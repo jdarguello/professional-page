@@ -1,0 +1,57 @@
+/* Design tokens.
+   Every colour is built from one number: --hue, set on <html> at build time
+   from site.theme.hue in content/profile.js. Lightness and chroma are fixed
+   here and chosen so text stays legible at any hue — tests/theme.test.js
+   proves it for the configured hue (and reads the values below, so keep the
+   `oklch(L C var(--hue))` shape when editing). Components use these names and
+   never a literal colour. */
+
+:root {
+  --hue: 28;
+
+  --font-display: "Bricolage Grotesque Variable", "Inter Variable", system-ui, sans-serif;
+  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --rail: 264px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: oklch(0.985 0.006 var(--hue));
+  --bg-2: oklch(0.962 0.01 var(--hue));
+  --surface: oklch(0.998 0.002 var(--hue));
+  --ink: oklch(0.21 0.02 var(--hue));
+  --ink-2: oklch(0.42 0.02 var(--hue));
+  --ink-3: oklch(0.51 0.02 var(--hue));
+  --accent: oklch(0.49 0.17 var(--hue));
+  --accent-ink: oklch(0.99 0.01 var(--hue));
+
+  --accent-soft: oklch(0.49 0.17 var(--hue) / 0.09);
+  --line: oklch(0.21 0.02 var(--hue) / 0.13);
+  --line-strong: oklch(0.21 0.02 var(--hue) / 0.3);
+  --hover: oklch(0.21 0.02 var(--hue) / 0.05);
+  --shadow: 0 1px 2px oklch(0.21 0.02 var(--hue) / 0.05),
+    0 14px 34px -14px oklch(0.21 0.02 var(--hue) / 0.16);
+  --ok: oklch(0.6 0.16 150);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(0.17 0.015 var(--hue));
+  --bg-2: oklch(0.14 0.015 var(--hue));
+  --surface: oklch(0.215 0.018 var(--hue));
+  --ink: oklch(0.96 0.008 var(--hue));
+  --ink-2: oklch(0.82 0.015 var(--hue));
+  --ink-3: oklch(0.7 0.015 var(--hue));
+  --accent: oklch(0.8 0.13 var(--hue));
+  --accent-ink: oklch(0.17 0.03 var(--hue));
+
+  --accent-soft: oklch(0.8 0.13 var(--hue) / 0.1);
+  --line: oklch(0.96 0.008 var(--hue) / 0.13);
+  --line-strong: oklch(0.96 0.008 var(--hue) / 0.3);
+  --hover: oklch(0.96 0.008 var(--hue) / 0.06);
+  --shadow: 0 1px 2px oklch(0 0 0 / 0.3), 0 16px 36px -14px oklch(0 0 0 / 0.55);
+  --ok: oklch(0.78 0.17 150);
+}

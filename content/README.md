@@ -1,0 +1,196 @@
+# Content reference
+
+Everything the page says comes from [`profile.js`](./profile.js). This file
+lists every field. After editing, run `npm run validate`: it names the exact
+field when something is missing or misspelled.
+
+## Conventions
+
+| Kind | How to write it |
+|---|---|
+| **Text** | A plain string, or one string per language: `{ en: "Career", es: "Carrera" }`. A plain string is shown as-is in every language (good for names and product names). If you use the object form, include every language in `site.languages`. |
+| **Date** | `"2024"` or `"2024-03"`. The page formats it for each language. |
+| **Period** | `start` and `end` dates. `end: null` means it is still going. |
+| **File** | A path under `public/`, without a leading slash: `"assets/profile.jpg"`. A full `https://` URL also works. The file must exist. |
+| **Link** | A full URL starting with `https://`, `http://` or `mailto:`. |
+| **Id** | Lowercase words joined by hyphens: `"data-platform"`. Unique within its list. Section ids appear in the address bar (`#/career`). |
+
+Anything marked *optional* can be left out; the page simply does not show it.
+
+This page is public. Leave out phone numbers, home addresses, ID or passport
+numbers, birth dates and anything else you would not put on a poster.
+`npm run validate` warns about text that looks like a phone or ID number, and
+about files in `public/` that nothing links to (they are published anyway).
+
+## `site`
+
+| Field | Kind | |
+|---|---|---|
+| `languages` | list of language codes | Required. The first is the default. Each needs interface strings in `src/i18n/ui.js` (`en` and `es` ship with the template). |
+| `theme` | object | Optional. |
+| `theme.hue` | number 0–360 | Accent colour on the OKLCH hue wheel: 28 vermilion, 60 amber, 150 green, 200 teal, 250 blue, 300 violet, 350 rose. Every hue keeps text legible; the tests check. |
+| `theme.mode` | `"auto"`, `"light"`, `"dark"` | `auto` follows the visitor's system. Visitors can always switch. |
+| `url` | link | Optional. Your public address, used in link previews. |
+
+## `identity`
+
+| Field | Kind | |
+|---|---|---|
+| `name` | object | Required. |
+| `name.given` | string | Required. Shown light, on the first line. |
+| `name.family` | string | Required. Shown bold, on the second line. |
+| `monogram` | 1–3 characters | Optional. Defaults to your initials. Used in the corner mark, the browser icon and the portrait card. |
+| `headline` | text | Required. Your one-line title. |
+| `location` | text | Optional. City and country are enough. |
+| `availability` | text | Optional. A short status with a green dot, such as "Open to speaking invitations". |
+| `photo` | file | Optional. Portrait, about 4:5, at least 800px wide. Without it, a monogram card is drawn. |
+| `roles` | list of text | Optional. Short phrases that rotate under your name. |
+| `summary` | text | Required. Two or three sentences; also the page description for search engines. |
+| `about` | list of text | Optional. Paragraphs for the About block. |
+| `highlights` | list | Optional. Up to four headline numbers. |
+| `highlights[].value` | string | The number as you want it shown: `"9"`, `"40+"`. |
+| `highlights[].label` | text | What it counts. |
+| `skills` | list | Optional. Groups of skills. |
+| `skills[].name` | text | Group name. |
+| `skills[].items` | list of text | Skills in the group. |
+
+## `links`
+
+| Field | Kind | |
+|---|---|---|
+| `email` | plain address | Optional. `"you@example.com"`, no `mailto:`. Shown on the Contact screen. |
+| `cv` | file, or one file per language | Optional. Adds "Download CV" buttons. `{ en: "assets/cv-en.pdf", es: "assets/cv-es.pdf" }` serves each visitor the right one. Check the PDF for private details first. |
+| `profiles` | list | Optional. Links to your other pages, in the order to show them. |
+| `profiles[].label` | string | "GitHub", "LinkedIn", "Google Scholar", … |
+| `profiles[].url` | link | |
+
+## `sections`
+
+A list. Each entry becomes one screen, in order, between Profile and Contact.
+Remove what you do not need, reorder freely, and use a type more than once if
+it helps (a career timeline and a community timeline, for example).
+
+Every section has:
+
+| Field | Kind | |
+|---|---|---|
+| `id` | id | Required. Not `profile` or `contact`, which are built in. |
+| `type` | one of the types below | Required. |
+| `label` | text | Required. The screen title and menu entry. |
+| `intro` | text | Optional. A sentence under the title. |
+
+### `type: "timeline"` — roles over time
+
+For careers, community work, volunteering, teaching.
+
+| Field | Kind | |
+|---|---|---|
+| `groups` | list | Required. Use one group if you do not need headings. |
+| `groups[].name` | text | Optional heading, such as "Professional experience". |
+| `groups[].items` | list | Required. Newest first. |
+| `…items[].id` | id | Required. |
+| `…items[].title` | text | Required. Your role. |
+| `…items[].org` | text | Required. The organisation. |
+| `…items[].start`, `end` | period | Required. `end: null` marks the role as current. |
+| `…items[].kind` | text | Optional. A small label: "Engineering", "Teaching". |
+| `…items[].location` | text | Optional. |
+| `…items[].notes` | list of text | Optional. What you did and what came of it, one sentence each. |
+| `…items[].tags` | list of text | Optional. Short takeaways shown as chips. |
+| `…items[].logo` | file | Optional. Square mark; initials are shown without it. |
+| `…items[].url` | link | Optional. |
+
+### `type: "talks"` — conference talks and appearances
+
+| Field | Kind | |
+|---|---|---|
+| `items` | list | Required. Newest first. |
+| `items[].id` | id | Required. |
+| `items[].event` | text | Required. The conference or show. |
+| `items[].title` | text | Required. The talk. |
+| `items[].date` | date | Required. |
+| `items[].city` | text | Optional. |
+| `items[].country` | two-letter code | Optional. `"CO"`, `"MX"`. The name is translated for you. Leave city and country out for online talks. |
+| `items[].desc` | text | Optional. One or two sentences. |
+| `items[].image` | file | Optional. A photo, landscape. Generated artwork is drawn without it. |
+| `items[].links` | object | Optional. Any of `event`, `slides`, `video`, each a link. |
+
+### `type: "projects"` — things you built
+
+| Field | Kind | |
+|---|---|---|
+| `items` | list | Required. |
+| `items[].id` | id | Required. |
+| `items[].name` | text | Required. |
+| `items[].tag` | text | Optional. A small label over the artwork. |
+| `items[].desc` | text | Required. One or two sentences. |
+| `items[].tech` | list of strings | Optional. |
+| `items[].url` | link | Optional. Shown as "Website". |
+| `items[].repo` | link | Optional. Shown as "Repository". |
+| `items[].image` | file | Optional. Generated artwork is drawn without it. |
+
+### `type: "education"` — degrees and programs
+
+| Field | Kind | |
+|---|---|---|
+| `items` | list | Required. Newest first. |
+| `items[].id` | id | Required. |
+| `items[].title` | text | Required. The degree or program. |
+| `items[].org` | text | Required. The institution. |
+| `items[].start` | date | Optional. |
+| `items[].end` | date or `null` | Required. `null` shows "In progress". |
+| `items[].award` | text | Optional. An honour, highlighted. |
+| `items[].notes` | list of text | Optional. |
+| `items[].logo` | file | Optional. |
+| `items[].url` | link | Optional. |
+
+### `type: "credentials"` — certifications and licences
+
+| Field | Kind | |
+|---|---|---|
+| `categories` | list | Required. |
+| `categories[].id` | id | Required. |
+| `categories[].name` | text | Required. |
+| `categories[].items` | list | Required. |
+| `…items[].name` | text | Required. |
+| `…items[].issuer` | string | Required. |
+| `…items[].year` | year | Required. `2024`. |
+| `…items[].level` | text | Optional. "Associate", "Professional". |
+| `…items[].url` | link | Optional. A verification page. Shown as "Verify". |
+| `…items[].featured` | `true` or `false` | Optional. Adds a star. |
+
+### `type: "publications"` — papers, articles, theses
+
+| Field | Kind | |
+|---|---|---|
+| `items` | list | Required. Newest first. |
+| `items[].id` | id | Required. |
+| `items[].title` | text | Required. |
+| `items[].authors` | string | Optional. As cited. |
+| `items[].venue` | text | Optional. Journal, conference or institution. |
+| `items[].date` | date | Required. |
+| `items[].kind` | text | Optional. "Journal article", "Thesis". |
+| `items[].url` | link | Optional. Shown as "Read". |
+
+## `contact`
+
+All optional. The Contact screen also shows `links.email`, `links.cv` and
+`links.profiles`.
+
+| Field | Kind | |
+|---|---|---|
+| `heading` | text | The large closing line. Defaults to "Let's talk." |
+| `sub` | text | A sentence under it. |
+| `meta` | list of text | Footer lines: where you are based, languages you speak. |
+
+## Where files go
+
+| What | Suggested path | Notes |
+|---|---|---|
+| Portrait | `public/assets/profile.jpg` | Remove location data from the photo before adding it. |
+| Organisation logos | `public/assets/orgs/<name>.svg` | SVG or PNG. Shown on a white tile in both themes. |
+| Talk photos | `public/assets/talks/<id>.jpg` | Landscape, about 1600px wide. |
+| Project images | `public/assets/projects/<id>.jpg` | Landscape. |
+| CV | `public/assets/cv.pdf` or `cv-en.pdf`, `cv-es.pdf` | Everything in `public/` is published. |
+
+Paths are only suggestions; what matters is that the path in `profile.js`
+matches the file.

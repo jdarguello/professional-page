@@ -1,0 +1,46 @@
+#!/usr/bin/env node
+/* Checks content/profile.js and prints anything that needs fixing.
+   Usage: npm run validate
+   Exits 1 when there are errors; warnings alone exit 0. */
+
+import { dirname, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { UI_LANGUAGES } from "../src/i18n/ui.js";
+import { validateProfile } from "../src/lib/schema.js";
+import { publicFileChecks } from "./public-files.mjs";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+/* content/profile.js, or the file named by PROFILE (relative to where you run this). */
+const profilePath = resolve(process.env.PROFILE ?? "content/profile.js");
+const { default: profile } = await import(pathToFileURL(profilePath).href);
+
+const shown = process.env.PROFILE ?? "content/profile.js";
+
+const { files, assetExists, nearestAsset } = publicFileChecks(root);
+const { errors, warnings } = validateProfile(profile, { uiLanguages: UI_LANGUAGES, assetExists, nearestAsset });
+
+/* Everything under public/ is published, linked or not. Point out files the
+   profile never mentions: a forgotten CV or scan would be public too.
+   Skipped when PROFILE previews another file, which does not own public/. */
+if (!process.env.PROFILE) {
+  const mentioned = new Set();
+  (function collect(value) {
+    if (typeof value === "string") mentioned.add(value);
+    else if (value !== null && typeof value === "object") Object.values(value).forEach(collect);
+  })(profile);
+  const hosting = new Set(["CNAME", ".nojekyll", "robots.txt"]);
+  for (const path of files) {
+    if (!hosting.has(path) && !mentioned.has(path)) {
+      warnings.push({ path: `public/${path}`, message: "is published, but nothing in the profile links to it" });
+    }
+  }
+}
+
+for (const { path, message } of warnings) console.warn(`warning  ${path} ${message}`);
+for (const { path, message } of errors) console.error(`error    ${path} ${message}`);
+
+if (errors.length > 0) {
+  console.error(`\n${shown} has ${errors.length} error(s). Field reference: content/README.md`);
+  process.exit(1);
+}
+console.log(`${shown} is valid${warnings.length ? ` (${warnings.length} warning(s))` : ""}.`);

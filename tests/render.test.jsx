@@ -1,0 +1,89 @@
+/* Every screen renders, in every language, for the sample profile and for the
+   smallest valid one. Rendering happens on the server, so this also proves no
+   screen needs the browser just to draw itself. */
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import profile from "../content/profile.js";
+import App from "../src/App.jsx";
+import { Pager } from "../src/components/bits.jsx";
+import { buildScreens, SECTION_TYPES } from "../src/lib/screens.js";
+import { SiteContext, makeSite } from "../src/lib/site.jsx";
+import { fullName } from "../src/lib/text.js";
+import { SCREEN_COMPONENTS } from "../src/screens/index.js";
+import everyType from "./fixtures/every-type.js";
+import minimal from "./fixtures/minimal.js";
+import withFiles from "./fixtures/with-files.js";
+
+function renderScreen(source, lang, id) {
+  const screens = buildScreens(source);
+  const screen = screens.find((entry) => entry.id === id);
+  const Screen = SCREEN_COMPONENTS[screen.type];
+  return renderToStaticMarkup(
+    <SiteContext.Provider value={makeSite({ profile: source, lang, screens, current: id })}>
+      <Screen section={screen.section} />
+      <Pager />
+    </SiteContext.Provider>,
+  );
+}
+
+const BROKEN = /undefined|\[object Object\]|NaN|Invalid Date/;
+
+/* The owner's real content, plus two fixtures that do not change when the
+   owner edits their profile: nothing optional, and everything optional. */
+describe.each([
+  ["content/profile.js", profile],
+  ["minimal fixture", minimal],
+  ["every-type fixture", everyType],
+  ["every-type fixture with files", withFiles],
+])("%s", (_label, source) => {
+  const cases = source.site.languages.flatMap((lang) =>
+    buildScreens(source).map((screen) => [lang, screen.id]),
+  );
+
+  it.each(cases)("%s · %s renders cleanly", (lang, id) => {
+    const html = renderScreen(source, lang, id);
+    expect(html.length).toBeGreaterThan(80);
+    expect(html).not.toMatch(BROKEN);
+  });
+
+  it("renders the whole shell with one navigation entry per screen", () => {
+    const html = renderToStaticMarkup(<App profile={source} />);
+    expect(html).not.toMatch(BROKEN);
+    expect(html).toContain(fullName(source.identity));
+    for (const screen of buildScreens(source)) expect(html).toContain(`href="#/${screen.id}"`);
+  });
+});
+
+describe("languages and links", () => {
+  it("shows a different page in each language", () => {
+    expect(renderScreen(everyType, "en", "profile")).not.toBe(renderScreen(everyType, "es", "profile"));
+    expect(renderScreen(everyType, "es", "work")).toContain("Rol actual");
+  });
+
+  it("offers the CV of the active language", () => {
+    expect(renderScreen(withFiles, "es", "contact")).toContain("cv-es.pdf");
+    expect(renderScreen(withFiles, "en", "contact")).not.toContain("cv-es.pdf");
+  });
+
+  it("opens outside links safely", () => {
+    for (const screen of buildScreens(withFiles)) {
+      const html = renderScreen(withFiles, "en", screen.id);
+      for (const [tag] of html.matchAll(/<a [^>]*href="https?:[^>]*>/g)) {
+        if (tag.includes("download")) continue;
+        expect(tag).toContain('target="_blank"');
+        expect(tag).toContain('rel="noopener noreferrer"');
+      }
+    }
+  });
+});
+
+describe("section types", () => {
+  it.each(SECTION_TYPES)("%s has a component", (type) => {
+    expect(SCREEN_COMPONENTS[type]).toBeTypeOf("function");
+  });
+
+  it("the every-type fixture really covers every type", () => {
+    const used = new Set(everyType.sections.map((section) => section.type));
+    expect([...used].sort()).toEqual([...SECTION_TYPES].sort());
+  });
+});

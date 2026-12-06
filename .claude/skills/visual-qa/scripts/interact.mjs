@@ -1,0 +1,358 @@
+#!/usr/bin/env node
+/* Drives the built site in a real headless browser and checks that it
+   behaves: the menu, arrow keys, pager and deep links, the language and
+   theme switches, every button on every screen, and the phone menu.
+
+   Nothing here names a screen or a language. Everything is read from the
+   page, so the checks keep working when the content changes.
+
+     node interact.mjs --url http://127.0.0.1:4179/ [--chrome /path/to/browser]
+
+   capture.sh runs this against its own preview server; run it by hand only
+   against a server you started yourself (npm run preview).
+   Needs Node 22 or newer. Exit status: 0 passed, 1 a check failed, 2 could
+   not start. */
+
+import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const option = (name) => {
+  const at = process.argv.indexOf(`--${name}`);
+  return at === -1 ? undefined : process.argv[at + 1];
+};
+
+const base = (option("url") ?? "").replace(/[?#].*$/, "");
+const chromePath = option("chrome") ?? process.env.CHROME;
+if (!/^https?:\/\/.+\/$/.test(base) || !chromePath) {
+  console.error("Usage: node interact.mjs --url http://127.0.0.1:4179/ --chrome /path/to/browser");
+  process.exit(2);
+}
+
+const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+
+/* ---------- browser ---------- */
+
+const dataDir = mkdtempSync(join(tmpdir(), "profile-qa-"));
+const chrome = spawn(
+  chromePath,
+  [
+    "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
+    "--force-prefers-reduced-motion", "--remote-debugging-port=0",
+    `--user-data-dir=${dataDir}`, "--window-size=1440,900", "about:blank",
+  ],
+  { stdio: ["ignore", "ignore", "pipe"] },
+);
+
+let closing = false;
+function shutDown(status) {
+  if (closing) return;
+  closing = true;
+  chrome.kill();
+  /* The browser may still be writing its profile for a moment. */
+  setTimeout(() => {
+    rmSync(dataDir, { recursive: true, force: true, maxRetries: 5 });
+    process.exit(status);
+  }, 300);
+}
+
+const endpoint = await new Promise((found) => {
+  let log = "";
+  const timer = setTimeout(() => found(null), 15000);
+  chrome.stderr.on("data", (chunk) => {
+    log += chunk;
+    const match = log.match(/DevTools listening on (ws:\/\/\S+)/);
+    if (match) {
+      clearTimeout(timer);
+      found(match[1]);
+    }
+  });
+  chrome.on("exit", () => found(null));
+});
+if (!endpoint) {
+  console.error("The browser did not start.");
+  shutDown(2);
+  await sleep(1000);
+}
+
+const socket = new WebSocket(endpoint);
+await new Promise((opened, failed) => {
+  socket.addEventListener("open", opened, { once: true });
+  socket.addEventListener("error", failed, { once: true });
+});
+
+let lastId = 0;
+const waiting = new Map();
+const problems = [];
+
+socket.addEventListener("message", (event) => {
+  const message = JSON.parse(event.data);
+  if (message.id) {
+    const call = waiting.get(message.id);
+    waiting.delete(message.id);
+    if (message.error) call?.reject(new Error(message.error.message));
+    else call?.resolve(message.result);
+    return;
+  }
+  /* Anything the page reports as an error counts against the run. */
+  const { method, params } = message;
+  if (method === "Runtime.exceptionThrown") {
+    const details = params.exceptionDetails;
+    problems.push(details.exception?.description?.split("\n")[0] ?? details.text);
+  } else if (method === "Runtime.consoleAPICalled" && params.type === "error") {
+    problems.push(params.args.map((arg) => arg.value ?? arg.description ?? "").join(" ").slice(0, 200));
+  } else if (method === "Log.entryAdded" && params.entry.level === "error") {
+    problems.push(`${params.entry.text} ${params.entry.url ?? ""}`.trim());
+  }
+});
+
+let session;
+const send = (method, params = {}) =>
+  new Promise((resolve, reject) => {
+    const id = ++lastId;
+    waiting.set(id, { resolve, reject });
+    socket.send(JSON.stringify({ id, method, params, ...(session ? { sessionId: session } : {}) }));
+  });
+
+const { targetId } = await send("Target.createTarget", { url: "about:blank" });
+session = (await send("Target.attachToTarget", { targetId, flatten: true })).sessionId;
+await Promise.all([send("Page.enable"), send("Runtime.enable"), send("Log.enable")]);
+
+/* ---------- helpers ---------- */
+
+async function page(expression) {
+  const { result, exceptionDetails } = await send("Runtime.evaluate", {
+    expression,
+    returnByValue: true,
+    awaitPromise: true,
+  });
+  if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
+  return result.value;
+}
+
+async function until(expression, ms = 3000) {
+  const end = Date.now() + ms;
+  for (;;) {
+    if (await page(expression)) return true;
+    if (Date.now() > end) return false;
+    await sleep(40);
+  }
+}
+
+/** A real page load (not a same-page hash change). */
+async function load(path = "") {
+  await send("Page.navigate", { url: "about:blank" });
+  await send("Page.navigate", { url: base + path });
+  return until(`document.readyState === "complete" && !!document.querySelector(".app")`, 8000);
+}
+
+async function press(key, keyCode) {
+  for (const type of ["keyDown", "keyUp"]) {
+    await send("Input.dispatchKeyEvent", { type, key, code: key, windowsVirtualKeyCode: keyCode });
+  }
+}
+
+const quote = (value) => JSON.stringify(value);
+const onScreen = (id) => `document.querySelector(".app")?.dataset.screen === ${quote(id)}`;
+const click = (selector) => page(`document.querySelector(${quote(selector)})?.click()`);
+const fitsWidth = `(() => {
+  const root = document.documentElement, stage = document.querySelector(".stage");
+  return root.scrollWidth <= root.clientWidth + 1 && stage.scrollWidth <= stage.clientWidth + 1;
+})()`;
+
+let failures = 0;
+function check(name, passed, detail = "") {
+  if (!passed) failures += 1;
+  console.log(`${passed ? "ok   " : "FAIL "} ${name}${passed || !detail ? "" : `  (${detail})`}`);
+}
+
+/* ---------- checks ---------- */
+
+try {
+  check("the page loads", await load());
+  const ids = await page(`[...document.querySelectorAll(".nav a")].map((a) => a.getAttribute("href").slice(2))`);
+  const [first, second] = ids;
+  const last = ids.at(-1);
+  const owner = await page(`document.querySelector(".brand-name").textContent`);
+  check(`it opens on the first screen (${first})`, await page(onScreen(first)));
+
+  /* Arrow keys step through the screens and stop at both ends. */
+  await press("ArrowRight", 39);
+  check("→ goes to the next screen", await until(onScreen(second)));
+  await press("ArrowLeft", 37);
+  check("← goes back", await until(onScreen(first)));
+  await press("ArrowLeft", 37);
+  await sleep(150);
+  check("← on the first screen stays there", await page(onScreen(first)));
+  await click(`.nav a[href="#/${last}"]`);
+  await until(onScreen(last));
+  await press("ArrowRight", 39);
+  await sleep(150);
+  check("→ on the last screen stays there", await page(onScreen(last)));
+
+  /* The menu opens every screen and each one is a complete page. */
+  for (const id of ids) {
+    await click(`.nav a[href="#/${id}"]`);
+    const arrived = await until(onScreen(id));
+    const state = arrived
+      ? await page(`(() => {
+          const marked = [...document.querySelectorAll('.nav a[aria-current="page"]')];
+          return {
+            marked: marked.length === 1 && marked[0].getAttribute("href") === ${quote(`#/${id}`)},
+            headings: document.querySelectorAll("main h1").length,
+            title: document.title,
+            top: document.querySelector(".stage").scrollTop,
+            fits: ${fitsWidth},
+          };
+        })()`)
+      : {};
+    const wrong = !arrived
+      ? "did not open"
+      : !state.marked
+        ? "menu does not mark it as current"
+        : state.headings !== 1
+          ? `${state.headings} main headings, expected 1`
+          : !state.title.includes(owner)
+            ? `tab title "${state.title}" lacks the owner's name`
+            : state.top !== 0
+              ? "does not start at the top"
+              : !state.fits
+                ? "content is wider than the window"
+                : "";
+    check(`menu opens ${id}`, wrong === "", wrong);
+  }
+
+  /* The pager at the foot of each screen walks the same order. */
+  await click(`.nav a[href="#/${first}"]`);
+  await until(onScreen(first));
+  let walked = true;
+  for (const id of ids.slice(1)) {
+    await click(".pager-next");
+    walked = walked && (await until(onScreen(id)));
+  }
+  check("the pager walks every screen in order", walked);
+  check("the last screen has no next link", await page(`!document.querySelector(".pager-next")`));
+
+  /* Addresses can be shared: a hash opens its screen, a bad one opens the first. */
+  await load(`#/${last}`);
+  check(`the address #/${last} opens that screen`, await page(onScreen(last)));
+  await load("#/no-such-screen");
+  check("an unknown address opens the first screen", await page(onScreen(first)));
+
+  /* Language switch: changes the text, is remembered, and ?lang= overrides it. */
+  const codes = await page(`[...document.querySelectorAll(".seg button")].map((b) => b.lang)`);
+  if (codes.length > 1) {
+    const seen = new Set();
+    for (const code of [...codes].reverse()) {
+      await click(`.seg button[lang="${code}"]`);
+      const switched = await until(`document.documentElement.lang === ${quote(code)}`);
+      const state = await page(`({
+        pressed: document.querySelector('.seg button[lang="${code}"]').getAttribute("aria-pressed"),
+        stored: localStorage.getItem("profile:lang"),
+        sample: document.querySelector(".skip").textContent,
+      })`);
+      const fresh = !seen.has(state.sample);
+      seen.add(state.sample);
+      check(
+        `the ${code.toUpperCase()} button switches the language`,
+        switched && state.pressed === "true" && state.stored === code && fresh,
+        !switched ? "page language did not change" : !fresh ? "interface text did not change" : "not marked or not stored",
+      );
+    }
+    await load();
+    check("the language choice survives a reload", await page(`document.documentElement.lang === ${quote(codes[0])}`));
+    await load(`?lang=${codes[1]}`);
+    check("?lang= in the address overrides it", await page(`document.documentElement.lang === ${quote(codes[1])}`));
+  } else {
+    check("one language: no language switch is shown", codes.length === 0);
+  }
+
+  /* Theme switch: repaints, is remembered, and ?theme= overrides it. */
+  await load();
+  const paint = `getComputedStyle(document.body).backgroundColor`;
+  const before = await page(`({ theme: document.documentElement.dataset.theme, paint: ${paint} })`);
+  await click(".prefs .icon-btn");
+  const flipped = await until(`document.documentElement.dataset.theme !== ${quote(before.theme)}`);
+  const after = await page(`({
+    theme: document.documentElement.dataset.theme,
+    paint: ${paint},
+    stored: localStorage.getItem("profile:theme"),
+  })`);
+  check(
+    "the theme button switches light and dark",
+    flipped && after.paint !== before.paint && after.stored === after.theme,
+    !flipped ? "theme did not change" : after.paint === before.paint ? "colours did not change" : "not stored",
+  );
+  await load();
+  check("the theme choice survives a reload", await page(`document.documentElement.dataset.theme === ${quote(after.theme)}`));
+  await load(`?theme=${before.theme}`);
+  check("?theme= in the address overrides it", await page(`document.documentElement.dataset.theme === ${quote(before.theme)}`));
+  await page(`localStorage.clear()`);
+
+  /* Every button on every screen does what its state says. */
+  await load();
+  for (const id of ids) {
+    await click(`.nav a[href="#/${id}"]`);
+    await until(onScreen(id));
+    const count = await page(`document.querySelectorAll("main button").length`);
+    const wrong = [];
+    for (let i = 0; i < count; i += 1) {
+      const button = `document.querySelectorAll("main button")[${i}]`;
+      const was = await page(`(() => {
+        const b = ${button};
+        const state = { expanded: b.getAttribute("aria-expanded"), pressed: b.getAttribute("aria-pressed") };
+        b.click();
+        return state;
+      })()`);
+      await sleep(60);
+      const now = await page(`(() => {
+        const b = ${button};
+        const panel = document.getElementById(b?.getAttribute("aria-controls") ?? "");
+        return {
+          label: (b?.innerText ?? "").trim().replace(/\\s+/g, " ").slice(0, 28),
+          expanded: b?.getAttribute("aria-expanded") ?? null,
+          pressed: b?.getAttribute("aria-pressed") ?? null,
+          panelInert: panel ? panel.inert : null,
+        };
+      })()`);
+      if (was.expanded !== null && now.expanded === was.expanded) wrong.push(`"${now.label}" did not open or close`);
+      if (now.panelInert !== null && now.panelInert !== (now.expanded === "false")) {
+        wrong.push(`"${now.label}" panel is ${now.panelInert ? "locked while open" : "reachable while closed"}`);
+      }
+      if (was.pressed === "false" && now.pressed !== "true") wrong.push(`"${now.label}" did not become selected`);
+    }
+    if (!(await page(fitsWidth))) wrong.push("content is wider than the window afterwards");
+    check(`controls on ${id} (${count} button${count === 1 ? "" : "s"})`, wrong.length === 0, wrong.slice(0, 3).join("; "));
+  }
+
+  /* Phone width: nothing spills sideways and the menu keeps the current item in view. */
+  await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await load();
+  const narrow = [];
+  for (const id of ids) {
+    await click(`.nav a[href="#/${id}"]`);
+    if (!(await until(onScreen(id)))) narrow.push(`${id} did not open`);
+    await sleep(80);
+    const state = await page(`(() => {
+      const menu = document.querySelector(".nav").getBoundingClientRect();
+      const item = document.querySelector('.nav a[aria-current="page"]').getBoundingClientRect();
+      return {
+        inView: item.left >= menu.left - 1 && item.right <= menu.right + 1,
+        fits: ${fitsWidth},
+      };
+    })()`);
+    if (!state.inView) narrow.push(`${id} is cut off in the menu`);
+    if (!state.fits) narrow.push(`${id} is wider than the phone`);
+  }
+  check("phone width: every screen fits and the menu follows", narrow.length === 0, narrow.slice(0, 3).join("; "));
+
+  const unique = [...new Set(problems)];
+  check("no errors in the browser console", unique.length === 0, unique.slice(0, 3).join(" | "));
+} catch (error) {
+  check("the run completed", false, error.message.split("\n")[0]);
+}
+
+console.log(failures ? `${failures} interaction check(s) failed.` : "Interaction checks passed.");
+socket.close();
+shutDown(failures ? 1 : 0);

@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Phone-width harness for the visual-qa skill.
+     Headless Chrome never lays a window out narrower than 500 CSS px, so a
+     "390px" screenshot of the site itself is a cropped 500px layout. Loading
+     the site in an iframe of the real phone width gives a true phone layout.
+     capture.sh copies this file next to the built site, opens it, and removes
+     it afterwards. Query: w, h, screen, and q (the site's own query string). -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>phone frame</title>
+    <style>
+      html, body { margin: 0; background: #777; }
+      iframe { display: block; border: 0; }
+    </style>
+  </head>
+  <body>
+    <iframe id="site" title="site"></iframe>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const frame = document.getElementById("site");
+      frame.width = params.get("w") || 390;
+      frame.height = params.get("h") || 844;
+      frame.src = "./?" + (params.get("q") || "") + "#/" + (params.get("screen") || "");
+      // Lift the site's layout self-check result onto this document, where
+      // --dump-dom can see it.
+      const poll = setInterval(() => {
+        try {
+          const result = frame.contentDocument.documentElement.dataset.qaOverflow;
+          if (result) {
+            document.documentElement.dataset.qaOverflow = result;
+            clearInterval(poll);
+          }
+        } catch (error) {}
+      }, 100);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+/* Interface copy — everything the template itself says.
+   The owner's words live in content/profile.js, never here.
+   To add a language: copy the `en` block under a new language code, translate
+   it, and list the code in `site.languages`. `npm test` checks that every
+   language has the same keys. */
+
+const plural = (one, many) => (n) => `${n} ${n === 1 ? one : many}`;
+
+export const UI = {
+  en: {
+    languageName: "English",
+    skip: "Skip to content",
+    nav: {
+      label: "Sections",
+      previous: "Previous",
+      next: "Next",
+      keys: "Switch sections",
+    },
+    prefs: {
+      language: "Language",
+      useLight: "Switch to light theme",
+      useDark: "Switch to dark theme",
+    },
+    common: {
+      present: "Present",
+      current: "Current",
+      inProgress: "In progress",
+      downloadCV: "Download CV",
+      getInTouch: "Get in touch",
+      all: "All",
+      website: "Website",
+      repository: "Repository",
+      verify: "Verify",
+      featured: "Featured",
+      read: "Read",
+      online: "Online",
+    },
+    profile: { label: "Profile", about: "About", skills: "Skills" },
+    timeline: { count: plural("role", "roles"), since: (year) => `since ${year}` },
+    talks: {
+      count: plural("talk", "talks"),
+      countries: plural("country", "countries"),
+      list: "All talks",
+      event: "Event",
+      slides: "Slides",
+      video: "Video",
+    },
+    projects: { count: plural("project", "projects") },
+    education: { count: plural("program", "programs") },
+    credentials: {
+      count: plural("credential", "credentials"),
+      categories: plural("category", "categories"),
+    },
+    publications: { count: plural("publication", "publications") },
+    contact: {
+      label: "Contact",
+      heading: "Let's talk.",
+      copy: "Copy address",
+      copied: "Copied",
+    },
+  },
+
+  es: {
+    languageName: "Español",
+    skip: "Saltar al contenido",
+    nav: {
+      label: "Secciones",
+      previous: "Anterior",
+      next: "Siguiente",
+      keys: "Cambiar de sección",
+    },
+    prefs: {
+      language: "Idioma",
+      useLight: "Cambiar a tema claro",
+      useDark: "Cambiar a tema oscuro",
+    },
+    common: {
+      present: "Actualidad",
+      current: "Actual",
+      inProgress: "En curso",
+      downloadCV: "Descargar CV",
+      getInTouch: "Hablemos",
+      all: "Todas",
+      website: "Sitio web",
+      repository: "Repositorio",
+      verify: "Verificar",
+      featured: "Destacada",
+      read: "Leer",
+      online: "En línea",
+    },
+    profile: { label: "Perfil", about: "Sobre mí", skills: "Habilidades" },
+    timeline: { count: plural("rol", "roles"), since: (year) => `desde ${year}` },
+    talks: {
+      count: plural("charla", "charlas"),
+      countries: plural("país", "países"),
+      list: "Todas las charlas",
+      event: "Evento",
+      slides: "Diapositivas",
+      video: "Video",
+    },
+    projects: { count: plural("proyecto", "proyectos") },
+    education: { count: plural("programa", "programas") },
+    credentials: {
+      count: plural("credencial", "credenciales"),
+      categories: plural("categoría", "categorías"),
+    },
+    publications: { count: plural("publicación", "publicaciones") },
+    contact: {
+      label: "Contacto",
+      heading: "Hablemos.",
+      copy: "Copiar dirección",
+      copied: "Copiado",
+    },
+  },
+};
+
+export const UI_LANGUAGES = Object.keys(UI);

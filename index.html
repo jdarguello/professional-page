@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- The title, description, language, accent hue, favicon and no-script
+     summary are filled in at build time from content/profile.js
+     (see the profile-head plugin in vite.config.js). Nothing here is personal. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Resolve the theme before first paint: ?theme= wins, then the visitor's
+      // stored choice, then the owner's mode, then the system preference.
+      (function () {
+        var root = document.documentElement;
+        var theme = null;
+        try {
+          theme =
+            new URLSearchParams(location.search).get("theme") ||
+            localStorage.getItem("profile:theme");
+        } catch (error) {}
+        if (theme !== "light" && theme !== "dark") {
+          var mode = root.getAttribute("data-mode");
+          var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+          theme = mode === "light" || mode === "dark" ? mode : dark ? "dark" : "light";
+        }
+        root.setAttribute("data-theme", theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
