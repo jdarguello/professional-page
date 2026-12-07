@@ -118,7 +118,7 @@ export default {
       type: "timeline",
       label: { en: "Experience", es: "Experiencia" },
       intro: {
-        en: "Today I lead InnerSource and platform strategy for the 15 subsidiaries of Grupo Credicorp; before that I ran Bancolombia's Open Source Program Office, where resolving license-compliance issues headed off legal action that could have cost nearly US$6 million.",
+        en: "Today I lead InnerSource and platform strategy across Credicorp's 15 subsidiaries. Before that, I ran Bancolombia's Open Source Program Office, where I headed off nearly US$6 million in potential legal costs by resolving open source license-compliance issues.",
         es: "Hoy lidero la estrategia de InnerSource y plataformas para las 15 subsidiarias del Grupo Credicorp. Antes dirigí la Oficina Open Source de Bancolombia, donde resolver los problemas de cumplimiento de licencias le evitó al banco acciones legales que podían costarle cerca de US$6 millones.",
       },
       groups: [
@@ -126,38 +126,35 @@ export default {
           items: [
             {
               id: "credicorp-innersource-lead",
-              title: { en: "InnerSource Program Lead", es: "Líder del Programa InnerSource" },
+              title: "InnerSource Program Lead",
               org: "Credicorp",
               start: "2026-05",
               end: null,
-              kind: "Holding",
+              kind: { en: "Holding company", es: "Holding" },
               location: { en: "Lima, Peru", es: "Lima, Perú" },
               notes: [
                 {
-                  en: "Lead Credicorp's InnerSource and platform strategy from the holding, and promote responsible innovation across all 15 of its subsidiaries.",
-                  es: "Desde el holding, lidero la estrategia de InnerSource y plataformas de Credicorp e impulso la innovación responsable en sus 15 subsidiarias.",
+                  en: "Spoke at Istio Day, KubeCon North America 2026, on governing AI agent identities with Istio: the security boundary is the mesh, not the model, and every action an agent takes is attributed to the person behind it.",
+                  es: "En el Istio Day de KubeCon North America 2026 expuse cómo gobernar con Istio la identidad de los agentes de IA: la frontera de seguridad no es el modelo sino la malla de servicios, y cada acción de un agente queda atribuida a la persona que está detrás.",
                 },
                 {
-                  en: "Work toward AI-orchestrated platform capabilities for the group, and an InnerSource culture that connects the corporate vision with the talent in each company.",
-                  es: "Trabajo para habilitar capacidades de plataforma orquestadas por IA y una cultura InnerSource que conecte la visión corporativa con el talento de cada empresa del grupo.",
+                  en: "With Oscar Lobaton Salas, prepared “GitOps in InnerSource” for InnerSource Summit 2026, a roadmap for opening enterprise infrastructure to anyone in the company: pull requests as the unit of contribution, guardrails as policy-as-code instead of approval boards.",
+                  es: "Con Oscar Lobaton Salas preparé para InnerSource Summit 2026 «GitOps in InnerSource», una hoja de ruta para abrir la infraestructura de una empresa a todos sus equipos: el pull request como unidad de contribución y los controles como policy-as-code, en lugar de comités de aprobación.",
                 },
                 {
-                  en: "With Oscar Lobaton Salas, took a roadmap to InnerSource Summit 2026 for running the whole infrastructure platform as an InnerSource project: pull requests as the unit of contribution, guardrails as policy-as-code instead of approval boards.",
-                  es: "Con Oscar Lobaton Salas llevé a InnerSource Summit 2026 una hoja de ruta para gestionar toda la plataforma de infraestructura como un proyecto InnerSource: el pull request como unidad de contribución y las reglas como policy-as-code, en lugar de comités de aprobación.",
-                },
-                {
-                  en: "Spoke at Istio Day, KubeCon North America 2026, on governing AI agents' identities with a service mesh, so that every action an agent takes is attributed to the person behind it.",
-                  es: "En el Istio Day de KubeCon North America 2026 expuse cómo gobernar con una malla de servicios la identidad de los agentes de IA, para que cada acción de un agente quede atribuida a la persona que lo usa.",
+                  en: "The mandate at holding level: AI-orchestrated platform capabilities, and an InnerSource culture that connects the corporate vision with the people in each company of the group.",
+                  es: "A nivel del holding, busco habilitar capacidades de plataforma orquestadas por IA y fomentar una cultura InnerSource que conecte la visión corporativa con el talento de cada empresa del grupo.",
                 },
               ],
               tags: [
-                { en: "15 subsidiaries", es: "15 subsidiarias" },
-                { en: "AI-orchestrated platforms", es: "Plataformas orquestadas por IA" },
+                { en: "Platform engineering", es: "Platform Engineering" },
+                { en: "AI agent identity", es: "Identidad de agentes de IA" },
+                "Policy-as-code",
               ],
             },
             {
               id: "bancolombia-ospo",
-              title: { en: "Tech Manager, Open Source Program Office", es: "Tech Manager de la Oficina Open Source" },
+              title: { en: "Tech Manager, Open Source Program Office", es: "Tech Manager, Oficina Open Source" },
               org: "Bancolombia",
               start: "2023-02",
               end: "2026-05",
@@ -165,20 +162,20 @@ export default {
               location: "Medellín, Colombia",
               notes: [
                 {
-                  en: "Defined the bank's open source governance rules for license compliance, and led the resolution of compliance issues that could have cost it nearly US$6 million in legal action.",
-                  es: "Definí las reglas de gobierno open source para cumplir las licencias del software que usa el banco, y lideré la solución de incumplimientos que podían costarle cerca de US$6 millones en acciones legales.",
+                  en: "At a bank with more than 10,000 repositories, defined open source governance guidelines for license compliance and led the resolution of compliance issues that could have cost it nearly US$6 million in legal action.",
+                  es: "En un banco con más de 10.000 repositorios, definí los lineamientos de gobierno open source para cumplir con los términos de cada licencia y lideré la solución de los problemas de cumplimiento que podían costarle cerca de US$6 millones en acciones legales.",
                 },
                 {
-                  en: "Led the 15-developer team behind Journey to Open, the strategy that took the bank from proprietary on-premise technology toward open source in the cloud and produced efficiencies close to US$1 million.",
-                  es: "Dirigí el equipo de 15 desarrolladores de Journey to Open, la estrategia que llevó al banco de tecnologías privativas on-premise hacia open source en la nube y generó eficiencias cercanas a US$1 millón.",
+                  en: "Set centralized quality and security guidelines for open source and InnerSource projects across Grupo Bancolombia, applied through GenAI controls that improved developer experience: overall efficiency rose by more than 20% and time to market fell by more than 30%.",
+                  es: "Fijé lineamientos centralizados de calidad y seguridad para los proyectos open source e InnerSource de todo el Grupo Bancolombia y los apliqué con controles basados en IA generativa que mejoraron la experiencia del desarrollador: la eficiencia operativa subió más de un 20% y el tiempo de salida a producción bajó más de un 30%.",
                 },
                 {
-                  en: "Set quality and security guidelines for open source and InnerSource projects across Grupo Bancolombia, enforced through GenAI-based controls that raised efficiency by more than 20% and cut time to market by more than 30%.",
-                  es: "Fijé los lineamientos de calidad y seguridad de los proyectos open source e InnerSource de todo el Grupo Bancolombia y los apliqué con controles basados en IA generativa: la eficiencia subió más de un 20% y el tiempo de salida a producción bajó más de un 30%.",
+                  en: "Led the 15 developers of Journey to Open, an initiative that has cut costs by close to US$1 million, and supported the bank's migrations from proprietary on-premise technology to open source in the cloud.",
+                  es: "Dirigí a los 15 desarrolladores de Journey to Open, una iniciativa que ha generado eficiencias cercanas a US$1 millón, y apoyé las migraciones del banco de tecnologías privativas on-premise a tecnologías open source en la nube.",
                 },
                 {
-                  en: "Ran the bank's tech communities, OpenTalks, Elixir Colombia and Bancolombia Tech, and at Bancolombia Tech showed how GitOps can govern more than 10,000 repositories and close to 2,000 pipeline runs a day.",
-                  es: "Estuve a cargo de las comunidades técnicas del banco (OpenTalks, Elixir Colombia y Bancolombia Tech), y en Bancolombia Tech mostré cómo gobernar con GitOps más de 10.000 repositorios y cerca de 2.000 ejecuciones de pipelines al día.",
+                  en: "Managed the bank's tech communities, among them OpenTalks, Elixir Colombia and Bancolombia Tech, and at DevOpsDays Lima 2025 gave a workshop on federating security and monitoring standards with GitOps.",
+                  es: "Gestioné las comunidades técnicas del banco, entre ellas OpenTalks, Elixir Colombia y Bancolombia Tech, y en DevOpsDays Lima 2025 dicté un taller sobre cómo federar estándares de seguridad y monitoreo con GitOps.",
                 },
                 {
                   en: "Named one of the winners of Efitón 2025, Bancolombia's recognition for solutions that strengthen the bank's efficiency and sustainability.",
@@ -193,7 +190,7 @@ export default {
             },
             {
               id: "tcs-technical-lead",
-              title: { en: "Tech Lead", es: "Líder técnico" },
+              title: "Tech Lead",
               org: "Tata Consultancy Services (TCS)",
               start: "2022-03",
               end: "2023-02",
@@ -221,29 +218,24 @@ export default {
             {
               id: "simma-mechanical-engineer",
               title: { en: "Mechanical Engineer, R&D", es: "Ingeniero mecánico de I+D" },
-              org: "Simma Estanterías",
+              org: "SIMMA Ltda",
               start: "2017-08",
               end: "2018-09",
               kind: { en: "Manufacturing", es: "Manufactura" },
               location: "Bucaramanga, Colombia",
               notes: [
                 {
-                  en: "Joined straight out of my degree and wrote Python software that designed the company's shelving automatically, producing the quote, the engineering report to international standards and the 2D and 3D CAD drawings.",
+                  en: "As a newly graduated engineer, wrote Python software that designed the company's shelving automatically and generated quotes, engineering reports to international standards and 2D and 3D CAD drawings.",
                   es: "Recién graduado, desarrollé en Python un software que diseñaba automáticamente las estanterías de la empresa y generaba la cotización, la memoria de cálculo según normas internacionales y los planos CAD en 2D y 3D.",
                 },
                 {
-                  en: "Analyzed structural connections with the finite element method (FEM).",
-                  es: "Analicé conexiones estructurales con el método de elementos finitos (FEM).",
-                },
-                {
-                  en: "Designed and built a fingerprint-based system, with a web platform, to record when staff arrived at work.",
+                  en: "Designed and built a fingerprint-based attendance system, with a web platform, to record when staff arrived at work.",
                   es: "Diseñé y construí un sistema biométrico de control de llegada del personal, con lector de huellas dactilares y plataforma web.",
                 },
               ],
               tags: [
                 { en: "Design automation", es: "Automatización del diseño" },
                 "Python",
-                "FEM",
               ],
             },
           ],
