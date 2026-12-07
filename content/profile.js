@@ -37,21 +37,25 @@ export default {
       { en: "Patent co-inventor", es: "Coinventor de una patente" },
     ],
     summary: {
-      en: "I lead the Credicorp group's strategy for InnerSource and AI-orchestrated platforms across all 15 of its subsidiaries. After five Kubernetes certifications I became a Kubestronaut in 2026, and I am now studying for an MSc in Computer Science at the University of Bath.",
-      es: "Lidero la estrategia de InnerSource y de plataformas orquestadas por IA para las 15 subsidiarias del Grupo Credicorp. Cinco certificaciones de Kubernetes me convirtieron en Kubestronaut en 2026, y hoy curso la maestría en Ciencias de la Computación de la Universidad de Bath.",
+      en: "I lead the Credicorp group's strategy for InnerSource and AI-orchestrated platforms across all 15 of its subsidiaries. I became a Kubestronaut in 2026, after five Kubernetes certifications, and I am now studying for an MSc in Computer Science at the University of Bath.",
+      es: "Lidero la estrategia de InnerSource y de plataformas orquestadas por IA para las 15 subsidiarias del Grupo Credicorp. En 2026 me convertí en Kubestronaut tras sumar cinco certificaciones de Kubernetes, y hoy curso la maestría en Ciencias de la Computación de la Universidad de Bath.",
     },
     about: [
       {
-        en: "I read a lot, and I keep trying to understand how the world around me works. That curiosity pulled me into software early: fresh out of engineering school, I wrote a Python tool that designed metal structures down to their CAD drawings.",
-        es: "Leo mucho y trato siempre de entender cómo funciona el mundo que me rodea. Esa curiosidad me llevó pronto al software: recién graduado, escribí en Python un programa que diseñaba estructuras metálicas y generaba sus planos CAD.",
+        en: "I read a lot and keep trying to understand how the world around me works. That curiosity pulled me into software early: I wrote a Python tool that designed metal structures down to their CAD drawings.",
+        es: "Leo mucho y trato siempre de entender cómo funciona el mundo que me rodea. Esa curiosidad me llevó pronto al software: escribí en Python un programa que diseñaba estructuras metálicas y generaba sus planos CAD.",
       },
       {
-        en: "Mechanical engineering taught me what it takes to create something that does not exist yet: as a student, I co-invented a patented extraction plant. It also left me with three questions I still ask. Why? What is left to do? What is the next step? They led me to automation and AI, and today they have me asking: what if a company's whole infrastructure were an InnerSource project that anyone inside it could extend?",
-        es: "La ingeniería mecánica me enseñó lo que exige crear algo que todavía no existe: cuando era estudiante, fui coinventor de una planta de extracción patentada. También me dejó tres preguntas que sigo haciéndome: ¿por qué?, ¿qué falta por hacer?, ¿cuál es el siguiente paso? Me llevaron a la automatización y la inteligencia artificial, y hoy me tienen pensando en esto: ¿y si toda la infraestructura de una empresa fuera un proyecto InnerSource que cualquiera dentro de ella pudiera ampliar?",
+        en: "Mechanical engineering taught me what it takes to create something that does not exist yet: as a student, I co-invented a patented plant for botanical extracts. It also left me with three questions I still ask. Why? What is left to do? What is the next step? They led me to automation and AI.",
+        es: "La ingeniería mecánica me enseñó lo que exige crear algo que todavía no existe: de estudiante fui coinventor de una planta patentada de extractos vegetales. También me dejó tres preguntas que sigo haciéndome: ¿por qué?, ¿qué falta por hacer?, ¿cuál es el siguiente paso? Me llevaron a la automatización y la IA.",
       },
       {
-        en: "If something doesn't exist, build it. InnerSource, which I lead today, asks the same of a whole company: a team that needs something shared does not wait for it; it uses it, or contributes back.",
-        es: "Si algo no existe, créalo. InnerSource, que hoy lidero, le pide lo mismo a toda una empresa: el equipo que necesita algo compartido no se queda esperando; lo usa o le aporta mejoras.",
+        en: "If it doesn't exist, build it. At Credicorp I lead the InnerSource program, which brings that rule to the whole company: a team missing a piece of a shared framework adds it instead of waiting for whoever maintains it.",
+        es: "Si no existe, créalo. En Credicorp lidero el programa InnerSource, que lleva esa regla a toda la empresa: el equipo al que le falta una pieza en un framework compartido la agrega sin esperar a quienes lo mantienen.",
+      },
+      {
+        en: "My next step is a question: what if a company's whole infrastructure were an InnerSource project that anyone inside it could extend?",
+        es: "Mi siguiente paso es una pregunta: ¿y si toda la infraestructura de una empresa fuera un proyecto InnerSource que cualquiera en la organización pudiera ampliar?",
       },
     ],
     highlights: [
