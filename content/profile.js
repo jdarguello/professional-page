@@ -212,6 +212,110 @@ export default {
     },
 
     {
+      id: "research",
+      type: "timeline",
+      label: { en: "Research & teaching", es: "Investigación y docencia" },
+      intro: {
+        en: "At the Industrial University of Santander I helped scale a lab method for producing plant extracts into a patented industrial process, then came back for my master's to write the Python and C++ software that simulates its solid–fluid separation.",
+        es: "En la Universidad Industrial de Santander ayudé a convertir un método de laboratorio para obtener extractos vegetales en un proceso industrial patentado; después volví para hacer la maestría y escribir en Python y C++ el software que simula su separación sólido-fluido.",
+      },
+      groups: [
+        {
+          name: { en: "Research", es: "Investigación" },
+          items: [
+            {
+              id: "graduate-research-assistant",
+              title: { en: "Graduate Research Assistant", es: "Auxiliar de investigación de posgrado" },
+              org: {
+                en: "Industrial University of Santander · CIBIMOL/CENIVAM",
+                es: "Universidad Industrial de Santander · CIBIMOL/CENIVAM",
+              },
+              start: "2019",
+              end: "2020-12",
+              notes: [
+                {
+                  en: "Wrote Python and C++ software that simulates sediment collection during extraction, and used it to reach nearly 90% solids separation.",
+                  es: "Desarrollé en Python y C++ un software que simula la recolección de sedimentos durante la extracción, y con él logré casi un 90% de separación de sólidos.",
+                },
+                {
+                  en: "Built it on open-source tools and my own gmsh meshing libraries to automate the design of a sedimentation system for dense substances from coupled fluid–particle (CFD-DEM) models.",
+                  es: "Lo construí sobre herramientas de código abierto y librerías de mallado propias basadas en gmsh, para automatizar el diseño de un sistema de sedimentación de sustancias densas a partir de modelos acoplados fluido-partícula (CFD-DEM).",
+                },
+                {
+                  en: "Improved the extraction plant's structural design with the finite element method (FEM).",
+                  es: "Mejoré el diseño estructural de la planta de extracción con el método de elementos finitos (FEM).",
+                },
+                {
+                  en: "Made the plant's filtering design my 2021 master's thesis, and presented its CFD and DEM model at a conference the same year.",
+                  es: "Dediqué mi tesis de maestría (2021) al diseño del sistema de filtrado de la planta, y ese mismo año presenté en un congreso su modelado con CFD y DEM.",
+                },
+              ],
+              tags: [
+                "Python · C++",
+                "CFD-DEM",
+                { en: "Nearly 90% solids separation", es: "Casi 90% de separación de sólidos" },
+              ],
+            },
+            {
+              id: "undergraduate-research-assistant",
+              title: { en: "Undergraduate Research Assistant", es: "Auxiliar de investigación de pregrado" },
+              org: {
+                en: "Industrial University of Santander · CIBIMOL/CENIVAM",
+                es: "Universidad Industrial de Santander · CIBIMOL/CENIVAM",
+              },
+              start: "2016-04",
+              end: "2017-06",
+              notes: [
+                {
+                  en: "Co-invented the patented extraction plant that applies matrix solid-phase dispersion (MSPD) on an industrial scale.",
+                  es: "Fui coinventor de la planta de extracción patentada que aplica la dispersión de matriz en fase sólida (MSPD) a escala industrial.",
+                },
+                {
+                  en: "Studied MSPD at lab scale, where it is used to analyze organic samples, and defined the mechanisms needed to scale it up for mass production.",
+                  es: "Estudié la MSPD a escala de laboratorio, donde se usa para analizar muestras orgánicas, y definí los mecanismos necesarios para escalarla a producción masiva.",
+                },
+                {
+                  en: "Designed and built the plant's prototype, which processes organic matter into extracts.",
+                  es: "Diseñé y construí el prototipo de la planta, que transforma materia orgánica en extractos.",
+                },
+              ],
+              tags: [
+                { en: "Patent", es: "Patente" },
+                { en: "Lab to industrial scale", es: "De laboratorio a escala industrial" },
+              ],
+            },
+          ],
+        },
+        {
+          name: { en: "Teaching", es: "Docencia" },
+          items: [
+            {
+              id: "programming-instructor",
+              title: { en: "Programming Instructor", es: "Profesor de programación" },
+              org: { en: "Industrial University of Santander", es: "Universidad Industrial de Santander" },
+              start: "2021-05",
+              end: "2021-12",
+              notes: [
+                {
+                  en: "Designed and taught programming lessons for more than 200 students, covering Python, Java, JavaScript, Angular, Django and Spring Boot.",
+                  es: "Enseñé Python, Java, JavaScript, Angular, Django y Spring Boot a más de 200 estudiantes, en clases que yo mismo diseñé.",
+                },
+                {
+                  en: "Went beyond syntax to teach the checks a team runs before code ships: static code analysis, unit and integration testing, and vulnerability scanning.",
+                  es: "Más allá de la sintaxis, enseñé los controles que un equipo aplica antes de llevar código a producción: análisis estático, pruebas unitarias y de integración, y escaneo de vulnerabilidades.",
+                },
+              ],
+              tags: [
+                { en: "200+ students", es: "Más de 200 estudiantes" },
+                { en: "Secure development", es: "Desarrollo seguro" },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    {
       id: "education",
       type: "education",
       label: { en: "Education", es: "Educación" },
