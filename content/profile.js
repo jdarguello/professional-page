@@ -159,20 +159,20 @@ export default {
               location: { en: "Lima, Peru", es: "Lima, Perú" },
               notes: [
                 {
-                  en: "Laid the foundations of Credicorp's InnerSource strategy, so that the holding and its subsidiaries can work together on multi-company projects.",
+                  en: "Laid the foundations of Credicorp's InnerSource strategy, so that the holding company and its subsidiaries can work together on multi-company projects.",
                   es: "Senté las bases de la estrategia de InnerSource de Credicorp para que el holding y sus subsidiarias puedan colaborar en proyectos multiempresa.",
                 },
                 {
-                  en: "Led Credicorp's Agile strategy, which has saved the holding nearly US$1 million.",
-                  es: "Lideré la estrategia ágil de Credicorp, con la que el holding ha ahorrado cerca de US$1 millón.",
+                  en: "Led Credicorp's Agile strategy, which has saved the holding company nearly US$1 million.",
+                  es: "Lideré la estrategia Agile de Credicorp, con la que el holding ha ahorrado cerca de US$1 millón.",
                 },
                 {
-                  en: "Built DevSecOps practices into the development lifecycle of InnerSource assets, the software the group's companies share with one another.",
-                  es: "Incorporé prácticas DevSecOps al ciclo de vida de desarrollo de los activos InnerSource: el software que comparten las empresas del grupo.",
+                  en: "Built DevSecOps practices into the development lifecycle of InnerSource assets, the code that Credicorp's companies can reuse and contribute to.",
+                  es: "Integré prácticas DevSecOps en el ciclo de vida de los activos InnerSource: el software que las empresas de Credicorp pueden reutilizar y mejorar.",
                 },
                 {
-                  en: "Defined a GitOps-based governance model for the infrastructure of the group's internal platforms and products.",
-                  es: "Definí un modelo de gobierno de la infraestructura basado en GitOps para las plataformas y los productos internos del grupo.",
+                  en: "Defined a GitOps-based model for governing the infrastructure behind internal platforms and products.",
+                  es: "Definí un modelo basado en GitOps para gobernar la infraestructura de las plataformas y los productos internos.",
                 },
               ],
               tags: [
