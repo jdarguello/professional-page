@@ -320,8 +320,8 @@ export default {
       type: "education",
       label: { en: "Education", es: "Formación" },
       intro: {
-        en: "I came to computer science through mechanical engineering: I co-invented a patented extraction plant as an undergraduate, wrote Python and C++ simulation software for my master's, studied AI and machine learning at UT Austin, and am now enrolled in an MSc in Computer Science at the University of Bath. In 2024 I was awarded a Fulbright–Minciencias scholarship.",
-        es: "Llegué a la computación desde la ingeniería mecánica: en el pregrado fui coinventor de una planta de extracción patentada, en la maestría escribí software de simulación en Python y C++, después estudié inteligencia artificial y machine learning en UT Austin, y hoy curso una maestría en Ciencias de la Computación en la Universidad de Bath. En 2024 obtuve la beca Fulbright–Minciencias.",
+        en: "I came to computer science through mechanical engineering, where I co-invented a patented extraction plant and wrote my own simulation software; in 2024 I won a Fulbright–Minciencias scholarship, and I am now studying for an MSc in Computer Science at Bath.",
+        es: "Llegué a la computación desde la ingeniería mecánica, donde fui coinventor de una planta de extracción patentada y escribí mi propio software de simulación; en 2024 obtuve la beca Fulbright–Minciencias y hoy curso una maestría en Ciencias de la Computación en la Universidad de Bath.",
       },
       items: [
         {
@@ -342,8 +342,8 @@ export default {
           end: "2024-07",
           notes: [
             {
-              en: "Covered Python foundations, machine learning, computer vision and natural language processing.",
-              es: "Incluyó fundamentos de Python, machine learning, visión por computador y procesamiento de lenguaje natural.",
+              en: "Studied Python foundations, machine learning, computer vision and natural language processing.",
+              es: "Estudié fundamentos de Python, machine learning, visión por computador y procesamiento de lenguaje natural.",
             },
           ],
         },
@@ -355,12 +355,12 @@ export default {
           end: "2021-08",
           notes: [
             {
-              en: "Wrote Python and C++ software that predicts how solids separate from the fluid during extraction, and used its CFD-DEM simulations to optimize sediment collection to nearly 90% solids separation.",
-              es: "Escribí en Python y C++ un software que predice cómo se separan los sólidos del fluido durante la extracción, y con sus simulaciones CFD-DEM optimicé la recolección de sedimentos hasta lograr casi un 90 % de separación de sólidos.",
+              en: "Reached nearly 90% solids separation in simulation by optimizing sediment collection with Python and C++ software I wrote to model the fluid and the particles together.",
+              es: "Logré en simulación casi un 90 % de separación de sólidos optimizando la recolección de sedimentos con un software propio en Python y C++ que modela a la vez el fluido y las partículas.",
             },
             {
-              en: "Thesis: design of the elution and filtering process of an extraction plant.",
-              es: "Tesis: diseño del proceso de elución y filtrado de una planta de extracción.",
+              en: "Thesis: designed the elution and filtering process of an extraction plant.",
+              es: "Tesis: diseñé el proceso de elución y filtrado de una planta de extracción.",
             },
             {
               en: "Came out of a mechanical engineering degree knowing C++, clean architecture, software quality and how to automate numerical methods.",
@@ -370,26 +370,22 @@ export default {
         },
         {
           id: "be-mechanical-engineering",
-          title: { en: "BE in Mechanical Engineering", es: "Pregrado en Ingeniería Mecánica" },
+          title: { en: "BE in Mechanical Engineering", es: "Ingeniería Mecánica" },
           org: "Universidad Industrial de Santander",
           start: "2012-09",
           end: "2017-06",
           award: {
-            en: "Co-inventor of the patented plant from my thesis",
-            es: "Coinventor de la planta patentada que diseñé en mi tesis",
+            en: "Co-inventor of a patented industrial-scale extraction plant",
+            es: "Coinventor de una planta de extracción industrial patentada",
           },
           notes: [
             {
-              en: "Thesis: designed a plant that takes matrix solid-phase dispersion (MSPD), a lab method for analyzing organic samples, to mass production of plant extracts.",
-              es: "Tesis: diseñé una planta que lleva la dispersión de matriz en fase sólida (MSPD), un método de laboratorio para analizar muestras orgánicas, a la producción masiva de extractos vegetales.",
+              en: "Thesis: designed an extraction plant to mass-produce vegetable extracts with matrix solid-phase dispersion (MSPD), a lab method for analyzing organic samples.",
+              es: "Tesis: diseñé una planta de extracción para producir extractos vegetales a gran escala con dispersión de matriz en fase sólida (MSPD), un método de laboratorio para analizar muestras orgánicas.",
             },
             {
-              en: "Designed and built the plant's prototype as an undergraduate research assistant.",
-              es: "Como auxiliar de investigación, diseñé y construí el prototipo de la planta.",
-            },
-            {
-              en: "Simulated the crushing and filtering stages of MSPD extract production with DEM and the finite volume method, in a paper for the 11th Colombian Congress on Numerical Methods (2017).",
-              es: "Simulé con DEM y volúmenes finitos las etapas de molienda y filtrado de la producción de extractos por MSPD, en una ponencia para el XI Congreso Colombiano de Métodos Numéricos (2017).",
+              en: "Simulated the crushing and filtering stages of MSPD extraction with the discrete element and finite volume methods, in a paper for the 11th Colombian Congress on Numerical Methods (2017).",
+              es: "Simulé las etapas de molienda y filtrado de la extracción por MSPD con los métodos de elementos discretos y de volúmenes finitos, en una ponencia para el XI Congreso Colombiano de Métodos Numéricos (2017).",
             },
           ],
         },
