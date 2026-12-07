@@ -472,7 +472,7 @@ export default {
     heading: { en: "If it doesn't exist, let's build it.", es: "Si no existe, creémoslo." },
     sub: {
       en: "Write to me about AI-orchestrated platforms and InnerSource culture: I lead Credicorp's group-wide strategy for both, across its 15 subsidiaries. At Bancolombia, my GenAI-based controls cut time to market by more than 30%.",
-      es: "Escríbeme para hablar de plataformas orquestadas por IA y cultura InnerSource: lidero la estrategia corporativa de Credicorp para impulsarlas en sus 15 subsidiarias. En Bancolombia implanté controles basados en IA generativa que recortaron en más de un 30% el tiempo de salida a producción.",
+      es: "Escríbeme para hablar de plataformas orquestadas por IA y cultura InnerSource: lidero la estrategia corporativa de Credicorp para impulsarlas en sus 15 subsidiarias. En Bancolombia implanté controles basados en IA generativa que recortaron más de un 30% el tiempo de salida a producción.",
     },
     meta: [
       { en: "Based in Bucaramanga, Colombia", es: "Desde Bucaramanga, Colombia" },
