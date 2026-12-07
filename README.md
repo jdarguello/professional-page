@@ -19,8 +19,15 @@ means editing that file and nothing else.
   education, credentials, publications). Use any of them, in any order, more
   than once if it helps, or none at all.
 - **Languages.** Write each text once per language; visitors switch with one
-  click and get dates and country names in their language. English and Spanish
-  interface strings are included.
+  click and get dates and country names in their language. Everyone starts in
+  the first language you list, whatever their browser is set to. English and
+  Spanish interface strings are included.
+- **One screen at a time.** The menu sits at the bottom, the current screen's
+  title at the top, and screens slide into each other; the arrow keys go round
+  all of them. Visitors who ask for reduced motion get plain changes.
+- **Talks as a console.** Each talk is international, local or an interview,
+  and visitors can filter by that. The selected talk shows its slides, talk
+  page, recording and event links, and a globe turns to where it was given.
 - **Your CV, for people who prefer a PDF.** Point `links.cv` at a file and it
   becomes the main button on the first screen, saved under your name.
 - **Your colour.** One number (`site.theme.hue`) sets the palette for both

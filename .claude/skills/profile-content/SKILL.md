@@ -91,8 +91,8 @@ change.
 
 ## 4. Write
 
-- **Headline**: what they are, in a handful of words. It appears in the menu
-  corner, the browser tab and link previews.
+- **Headline**: what they are, in a handful of words. It appears in the top
+  bar beside the name, the browser tab and link previews.
 - **Summary**: two or three sentences a stranger can follow. It doubles as the
   search-engine description.
 - **Notes** on a role: one sentence each, what they did and what came of it,
@@ -101,6 +101,14 @@ change.
 - **Highlights**: at most four numbers, and each must be true of the page:
   if it says "11 certifications", the credentials section lists eleven. Counts
   drift when content is edited later, so recheck them on every update.
+- **Talks**: every talk has a `category`. `"international"` is an event held
+  outside the owner's home country or drawing an international audience,
+  `"local"` is one at home (a meetup, a company or university event), and
+  `"interview"` is a podcast, panel or show where they were the guest. When a
+  talk fits two, ask the owner. Give each talk its `slides` and its `talk`
+  page in the programme whenever they exist, and check that every link opens
+  and shows that talk. Add `coords` for talks given in person, so they appear
+  on the globe.
 - **Lists run newest first**, and an ongoing role has `end: null`.
 - **Ids** are lowercase words joined by hyphens. A section's id is its public
   address (`#/career`), so do not rename one casually on a live site.

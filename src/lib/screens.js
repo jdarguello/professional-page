@@ -12,6 +12,10 @@ export const SECTION_TYPES = [
 
 export const RESERVED_IDS = ["profile", "contact"];
 
+/* How a talk is classified. The order here is the order of the filter on the
+   talks screen; each value has a label in src/i18n/ui.js (talks.categories). */
+export const TALK_CATEGORIES = ["international", "local", "interview"];
+
 export function buildScreens(profile) {
   return [
     { id: "profile", type: "profile" },

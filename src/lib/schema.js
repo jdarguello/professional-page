@@ -4,7 +4,7 @@
    (ordering, text that looks private). The field reference a person reads is
    content/README.md — keep the two in step. */
 
-import { RESERVED_IDS, SECTION_TYPES } from "./screens.js";
+import { RESERVED_IDS, SECTION_TYPES, TALK_CATEGORIES } from "./screens.js";
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}(?:-(?:0[1-9]|1[0-2]))?$/;
@@ -36,8 +36,8 @@ export const FIELDS = {
   timelineGroup: ["name", "items"],
   timelineItem: ["id", "title", "org", "start", "end", "kind", "location", "notes", "tags", "logo", "url"],
   talks: ["items"],
-  talk: ["id", "event", "title", "date", "city", "country", "desc", "image", "links"],
-  talkLinks: ["event", "slides", "video"],
+  talk: ["id", "event", "title", "date", "category", "city", "country", "coords", "desc", "image", "links"],
+  talkLinks: ["slides", "talk", "video", "event"],
   projects: ["items"],
   project: ["id", "name", "tag", "desc", "tech", "url", "repo", "image"],
   education: ["items"],
@@ -364,9 +364,19 @@ export function validateProfile(profile, options = {}) {
         text(`${itemPath}.event`, item.event, { required: true });
         text(`${itemPath}.title`, item.title, { required: true });
         date(`${itemPath}.date`, item.date, { required: true });
+        if (!TALK_CATEGORIES.includes(item.category)) {
+          fail(`${itemPath}.category`, `is required and must be one of: ${TALK_CATEGORIES.join(", ")}`);
+        }
         text(`${itemPath}.city`, item.city);
         if (!missing(item.country) && !COUNTRY.test(String(item.country))) {
           fail(`${itemPath}.country`, 'must be a two-letter country code such as "CO" (omit it for online talks)');
+        }
+        if (!missing(item.coords)) {
+          const [lat, lon] = Array.isArray(item.coords) ? item.coords : [];
+          const inRange = (value, limit) => typeof value === "number" && Math.abs(value) <= limit;
+          if (!Array.isArray(item.coords) || item.coords.length !== 2 || !inRange(lat, 90) || !inRange(lon, 180)) {
+            fail(`${itemPath}.coords`, "must be [latitude, longitude] in degrees, such as [4.71, -74.07]");
+          }
         }
         text(`${itemPath}.desc`, item.desc);
         file(`${itemPath}.image`, item.image);

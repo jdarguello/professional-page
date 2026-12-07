@@ -66,7 +66,7 @@ evidence, every note built on the same template.
 
 Does the strongest fact reach a reader who gives the page ten seconds, and a
 search engine that reads only the first lines? The page surfaces some fields
-far more than others: the headline (menu corner, browser tab, link previews),
+far more than others: the headline (top bar, browser tab, link previews),
 the summary (search-engine description), highlights, titles, the first note of
 the first item, tags. What matters most belongs there, stated in the words a
 recruiter would type into a search box: the role, the domain, the technology.

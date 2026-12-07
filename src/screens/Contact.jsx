@@ -25,7 +25,7 @@ export default function Contact() {
 
   return (
     <div className="contact">
-      <ScreenHead compact />
+      <ScreenHead />
       <h1 className="contact-heading">{t(contact.heading) || ui.contact.heading}</h1>
       {contact.sub && <p className="lede">{t(contact.sub)}</p>}
 

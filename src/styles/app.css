@@ -98,10 +98,10 @@ img, svg {
 }
 
 /* Small technical labels share one voice. */
-.eyebrow, .head-num, .head-kicker, .nav-num, .badge, .sub, .tl-date, .stat dt,
-.skills dt, .talk-event, .talk-stamp, .talk-where, .roster-where, .cred-meta,
-.tally-count, .creds-total span, .pub-date, .edu-when, .contact-meta, .prefs-hint,
-.pager-link small {
+.eyebrow, .head-kicker, .badge, .sub, .tl-date, .stat dt, .skills dt, .brand-name,
+.brand-role, .dock-index, .pager-hint, .filter-chip, .talk-event, .talk-stamp,
+.talk-cat, .talk-where, .roster-where, .roster-cat, .map-head, .map-foot,
+.cred-meta, .tally-count, .creds-total span, .pub-date, .edu-when, .contact-meta {
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
@@ -112,179 +112,31 @@ img, svg {
 
 /* ---------- shell ---------- */
 
+/* Three bands: the top bar (who this is, and the screen's title), the stage
+   (one screen at a time; it alone scrolls) and the dock (the menu). The
+   gutter is shared by all three, so their left edges line up, and it widens
+   on very large windows to keep the content to a readable measure. */
 .app {
+  --gutter: max(clamp(18px, 4.6vw, 68px), calc((100vw - 1440px) / 2));
+  position: relative;
   display: grid;
   height: 100dvh;
-  grid-template-columns: var(--rail) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-areas:
-    "brand stage"
-    "nav   stage"
-    "prefs stage";
-}
-
-.brand, .nav, .prefs {
-  border-right: 1px solid var(--line);
-  background: var(--bg-2);
-}
-
-.brand {
-  grid-area: brand;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 26px 24px 18px;
-}
-
-.brand-mark {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font: 800 15px/1 var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-.brand-text {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
-.brand-name {
-  font: 650 15.5px/1.2 var(--font-display);
-  letter-spacing: -0.01em;
-}
-
-.brand-role {
-  color: var(--ink-3);
-  font-size: 12.5px;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-.nav {
-  grid-area: nav;
-  overflow-y: auto;
-  padding: 8px 14px;
-}
-
-.nav ol {
-  display: grid;
-  gap: 2px;
-}
-
-.nav a {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  align-items: baseline;
-  padding: 9px 12px;
-  border-radius: 11px;
-  color: var(--ink-2);
-  font-size: 14.5px;
-  font-weight: 500;
-  transition: background 0.15s, color 0.15s;
-}
-
-.nav a:hover {
-  background: var(--hover);
-  color: var(--ink);
-}
-
-.nav a[aria-current="page"] {
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line), var(--shadow);
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.nav-num {
-  color: var(--ink-3);
-}
-
-.nav a[aria-current="page"] .nav-num {
-  color: var(--accent);
-}
-
-.prefs {
-  grid-area: prefs;
-  display: grid;
-  gap: 14px;
-  padding: 14px 24px 22px;
-}
-
-.prefs-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.seg {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--hover);
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-
-.seg button {
-  padding: 5px 12px;
-  border-radius: 999px;
-  color: var(--ink-3);
-  font: 600 12px/1.4 var(--font-mono);
-  letter-spacing: 0.06em;
-}
-
-.seg button[aria-pressed="true"] {
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line), var(--shadow);
-  color: var(--ink);
-}
-
-.icon-btn {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--ink-2);
-  transition: background 0.15s, color 0.15s;
-}
-
-.icon-btn:hover {
-  background: var(--hover);
-  color: var(--ink);
-}
-
-.prefs-hint {
-  color: var(--ink-3);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-}
-
-kbd {
-  display: inline-grid;
-  place-items: center;
-  min-width: 20px;
-  height: 20px;
-  margin-right: 3px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  font: 500 11px/1 var(--font-mono);
+    "top"
+    "stage"
+    "dock";
 }
 
 .backdrop {
-  grid-area: stage;
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: radial-gradient(900px 520px at 88% -8%, var(--accent-soft), transparent 70%), var(--bg);
+  background:
+    radial-gradient(900px 520px at 92% -10%, var(--accent-soft), transparent 70%),
+    linear-gradient(118deg, var(--bg) 0%, var(--bg-2) 58%, var(--bg) 100%);
   pointer-events: none;
 }
 
@@ -295,7 +147,239 @@ kbd {
   background-image: radial-gradient(var(--line-strong) 1px, transparent 1.4px);
   background-size: 22px 22px;
   mask-image: radial-gradient(ellipse 70% 62% at 88% 0%, #000 0%, transparent 72%);
-  opacity: 0.75;
+  opacity: 0.7;
+}
+
+/* Slow, quiet movement behind everything: two slanted bands of light and a
+   few drifting outlines. */
+.bd-band {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 44%;
+  width: 22vw;
+  background: linear-gradient(180deg, color-mix(in oklch, var(--surface) 62%, transparent), transparent 88%);
+  opacity: 0.55;
+  transform: skewX(-18deg);
+  animation: band 28s ease-in-out infinite alternate;
+}
+
+.bd-band-2 {
+  left: 72%;
+  width: 11vw;
+  opacity: 0.4;
+  animation-duration: 37s;
+  animation-direction: alternate-reverse;
+}
+
+.bd-shape {
+  position: absolute;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  background: color-mix(in oklch, var(--surface) 30%, transparent);
+  opacity: 0.7;
+  rotate: 45deg;
+  animation: float 19s ease-in-out infinite alternate;
+}
+
+/* Kept to the right and the lower edge, clear of the title and the text. */
+.bd-shape-1 {
+  top: 9%;
+  right: 22%;
+  width: 64px;
+}
+
+.bd-shape-2 {
+  top: 38%;
+  right: -78px;
+  width: 120px;
+  animation-duration: 24s;
+  animation-direction: alternate-reverse;
+}
+
+.bd-shape-3 {
+  bottom: -92px;
+  left: 44%;
+  width: 170px;
+  animation-duration: 31s;
+}
+
+@keyframes band {
+  to {
+    transform: translateX(6vw) skewX(-18deg);
+  }
+}
+
+@keyframes float {
+  to {
+    translate: 0 -24px;
+    rotate: 53deg;
+  }
+}
+
+.top {
+  grid-area: top;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(14px, 2.6vh, 26px) var(--gutter) 0;
+}
+
+/* A hairline with a square cap at each end, then the owner, then the title. */
+.top-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 820px;
+  border-top: 1px solid var(--line-strong);
+  container-type: inline-size;
+}
+
+.top-main::before,
+.top-main::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  background: var(--ink-3);
+}
+
+.top-main::before {
+  left: 0;
+}
+
+.top-main::after {
+  right: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  max-width: 100%;
+  padding-top: 13px;
+}
+
+.brand-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 800 11.5px/1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.brand-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 14px;
+  min-width: 0;
+}
+
+.brand-name {
+  color: var(--ink);
+  letter-spacing: 0.16em;
+}
+
+/* The profile screen states the headline itself, right below. */
+.app[data-type="profile"] .brand-role {
+  display: none;
+}
+
+.brand-role {
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --title-len is the title's character count, so any label fills the bar on
+   one line without running past it. */
+.top-title {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(4px, 1.2vh, 12px);
+  font-family: var(--font-display);
+  font-size: clamp(26px, min(calc(128cqi / var(--title-len, 10)), 7.4vh), 62px);
+  font-weight: 350;
+  line-height: 1.02;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  view-transition-name: title;
+}
+
+/* An echo of the title, set just behind it. */
+.top-title::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0.09em;
+  left: 0.09em;
+  z-index: -1;
+  color: var(--ink);
+  opacity: 0.09;
+}
+
+.prefs {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.seg {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: color-mix(in oklch, var(--surface) 70%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.seg button {
+  padding: 6px 12px;
+  border-radius: 7px;
+  color: var(--ink-3);
+  font: 600 12px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  transition: background 0.15s, color 0.15s;
+}
+
+.seg button:hover {
+  color: var(--ink);
+}
+
+.seg button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: color-mix(in oklch, var(--surface) 70%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+  transition: background 0.15s, color 0.15s;
+}
+
+.icon-btn:hover {
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .stage {
@@ -304,6 +388,7 @@ kbd {
   z-index: 1;
   overflow: hidden auto;
   outline: none;
+  view-transition-name: stage;
 }
 
 .screen {
@@ -311,82 +396,146 @@ kbd {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 1200px;
   min-height: 100%;
-  margin-inline: auto;
-  padding: clamp(28px, 5.5vh, 60px) clamp(20px, 4.5vw, 64px) 28px;
+  padding: clamp(14px, 2.8vh, 30px) var(--gutter) clamp(22px, 4vh, 40px);
 }
 
+/* A screen's parts arrive in quick succession, top first. */
 .screen > * {
-  animation: rise 0.42s var(--ease) backwards;
+  animation: rise 0.34s var(--ease) backwards;
 }
 
-.screen > :nth-child(2) { animation-delay: 60ms; }
-.screen > :nth-child(3) { animation-delay: 120ms; }
-.screen > :nth-child(4) { animation-delay: 180ms; }
+.screen > :nth-child(2) { animation-delay: 45ms; }
+.screen > :nth-child(3) { animation-delay: 90ms; }
+.screen > :nth-child(4) { animation-delay: 135ms; }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
+}
+
+.dock {
+  grid-area: dock;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 30px);
+  padding: 8px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, color-mix(in oklch, var(--bg) 55%, transparent), var(--bg) 75%);
+  backdrop-filter: blur(8px);
+}
+
+.dock-index {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.dock-index b {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.nav {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+.nav ol {
+  display: flex;
+  gap: 4px;
+  width: max-content;
+  margin-inline: auto;
+  padding: 4px 10px;
+}
+
+.nav a {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 9px 13px;
+  color: var(--ink-2);
+  font: 500 11.5px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--accent-ink);
+}
+
+/* The marker behind the active item. It is one element that moves, so it
+   glides from item to item instead of blinking out and in. */
+.nav-bar {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  transition: transform 0.38s var(--ease), width 0.38s var(--ease);
 }
 
 /* ---------- shared pieces ---------- */
 
 .head {
-  position: relative;
-  display: grid;
-  gap: 10px;
-  margin-bottom: clamp(24px, 4.5vh, 44px);
-}
-
-.head h1 {
-  font: 750 clamp(40px, 6.2vw, 76px)/0.95 var(--font-display);
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-.head-num {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 28px;
+  margin-bottom: clamp(16px, 3vh, 30px);
+}
+
+.head-text {
+  display: grid;
+  flex: 1 1 420px;
   gap: 8px;
-  color: var(--ink-3);
-}
-
-.head-num b {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.head-num-label {
-  margin-left: 6px;
-  color: var(--ink-2);
+  min-width: 0;
 }
 
 .head-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  color: var(--accent);
+  letter-spacing: 0.18em;
+}
+
+.head-kicker b {
+  font-weight: 600;
+}
+
+.head-kicker i {
   color: var(--ink-3);
+  font-style: normal;
 }
 
 .head-intro {
-  max-width: 62ch;
+  max-width: 76ch;
   color: var(--ink-2);
-  font-size: 17px;
-}
-
-.ghost {
-  position: absolute;
-  top: -0.16em;
-  right: -6px;
-  z-index: -1;
-  color: transparent;
-  font: 800 clamp(150px, 22vw, 300px)/0.8 var(--font-display);
-  letter-spacing: -0.06em;
-  -webkit-text-stroke: 1.5px var(--line-strong);
-  opacity: 0.6;
-  mask-image: linear-gradient(#000 30%, transparent 88%);
-  user-select: none;
-  pointer-events: none;
+  font-size: 15.5px;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .sub {
@@ -570,45 +719,33 @@ kbd {
 
 .pager {
   display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  margin-top: auto;
-  padding-top: clamp(40px, 7vh, 72px);
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding-left: clamp(12px, 2vw, 26px);
+  border-left: 1px solid var(--line);
 }
 
 .pager-link {
   display: grid;
-  gap: 2px;
-  min-width: 0;
-  padding: 11px 16px;
-  border-radius: 14px;
-  box-shadow: inset 0 0 0 1px var(--line);
-  transition: background 0.15s, box-shadow 0.15s;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink-2);
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
 }
 
 .pager-link:hover {
   background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  color: var(--ink);
 }
 
-.pager-link small {
-  display: flex;
-  align-items: center;
-  gap: 5px;
+.pager-hint {
+  margin-left: 6px;
   color: var(--ink-3);
-}
-
-.pager-link span {
-  font-weight: 600;
-}
-
-.pager-next {
-  margin-left: auto;
-  text-align: right;
-}
-
-.pager-next small {
-  justify-content: flex-end;
 }
 
 /* ---------- profile ---------- */
@@ -996,26 +1133,78 @@ button.tl-head:hover {
 
 /* ---------- talks ---------- */
 
+/* A console of three panels: the selected talk, the list, the globe. On a
+   wide window it fills the stage exactly and only the list scrolls. */
+
+.talk-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--surface) 60%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink-2);
+  transition: background 0.15s, box-shadow 0.15s, color 0.15s;
+}
+
+.filter-chip b {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.filter-chip:hover {
+  box-shadow: inset 0 0 0 1px var(--ink);
+  color: var(--ink);
+}
+
+.filter-chip[aria-pressed="true"] {
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--accent-ink);
+}
+
+.filter-chip[aria-pressed="true"] b {
+  color: inherit;
+}
+
 .talks {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.6fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(230px, 0.62fr);
+  grid-template-areas: "card roster";
   align-items: start;
-  gap: clamp(20px, 3vw, 36px);
+  gap: 14px;
+}
+
+.talks.has-map {
+  grid-template-areas:
+    "card roster"
+    "map  roster";
 }
 
 .talk-card {
+  grid-area: card;
   overflow: hidden;
-  border-radius: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
   background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line), var(--shadow);
-  scroll-margin-top: 16px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 12px;
 }
 
 .talk-media {
   position: relative;
-  aspect-ratio: 16 / 7.5;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
   background: var(--accent-soft);
   color: var(--accent);
+  animation: fade 0.3s var(--ease) backwards;
 }
 
 .talk-media img {
@@ -1024,22 +1213,34 @@ button.tl-head:hover {
   object-fit: cover;
 }
 
-.talk-stamp {
+.talk-stamp,
+.talk-cat {
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 12px;
   padding: 4px 10px;
-  border-radius: 7px;
+  border-radius: 6px;
+}
+
+.talk-stamp {
+  left: 12px;
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--line);
   color: var(--ink-2);
 }
 
+.talk-cat {
+  right: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
 .talk-body {
   display: grid;
+  align-content: start;
   justify-items: start;
-  gap: 10px;
-  padding: 24px 26px 26px;
+  gap: 8px;
+  padding: 18px 20px 20px;
+  animation: rise 0.3s var(--ease) backwards;
 }
 
 .talk-event {
@@ -1047,33 +1248,60 @@ button.tl-head:hover {
 }
 
 .talk-title {
-  font: 700 clamp(24px, 2.8vw, 34px)/1.12 var(--font-display);
-  letter-spacing: -0.025em;
+  font: 700 clamp(19px, 1.65vw, 25px)/1.15 var(--font-display);
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .talk-where {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   color: var(--ink-3);
 }
 
+.flag {
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
 .talk-desc {
-  max-width: 62ch;
+  max-width: 68ch;
   color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.55;
 }
 
 .talk-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 8px;
   margin-top: 6px;
 }
 
+.talk-links .btn {
+  gap: 7px;
+  border-radius: 8px;
+}
+
+.talk-links .btn .icon:first-child {
+  color: var(--accent);
+}
+
 .roster {
+  grid-area: roster;
   display: grid;
-  gap: 22px;
+  align-content: start;
+  gap: 16px;
+  padding: 14px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in oklch, var(--surface) 72%, transparent);
+}
+
+.roster .sub {
+  margin: 0 6px 6px;
 }
 
 .roster ul {
@@ -1083,12 +1311,12 @@ button.tl-head:hover {
 
 .roster-item {
   display: grid;
-  gap: 1px;
+  gap: 2px;
   width: 100%;
-  padding: 10px 14px;
-  border-radius: 13px;
+  padding: 9px 10px 9px 13px;
+  border-radius: 9px;
   text-align: left;
-  transition: background 0.15s;
+  transition: background 0.15s, box-shadow 0.15s;
 }
 
 .roster-item:hover {
@@ -1096,26 +1324,255 @@ button.tl-head:hover {
 }
 
 .roster-item[aria-pressed="true"] {
-  background: var(--surface);
-  box-shadow: inset 3px 0 0 var(--accent), 0 0 0 1px var(--line), var(--shadow);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1px var(--line);
 }
 
 .roster-event {
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 .roster-title {
+  display: -webkit-box;
+  overflow: hidden;
   color: var(--ink-2);
-  font-size: 13.5px;
-  line-height: 1.4;
+  font-size: 12.5px;
+  line-height: 1.38;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.roster-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .roster-where {
-  margin-top: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
   color: var(--ink-3);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.roster-cat {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink-2);
+  font-size: 9.5px;
+}
+
+.talk-map {
+  grid-area: map;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(145deg, color-mix(in oklch, var(--surface) 66%, transparent), transparent 78%);
+}
+
+.map-head,
+.map-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 14px;
+  padding: 12px 16px;
+  color: var(--ink-3);
+}
+
+.map-head b,
+.map-place {
+  color: var(--accent);
+}
+
+.globe {
+  display: block;
+  flex: 1;
+  align-self: center;
+  width: 100%;
+  min-height: 0;
+  max-height: 440px;
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.globe.is-dragging {
+  cursor: grabbing;
+}
+
+.globe-halo {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-dasharray: 2 7;
+}
+
+.globe-sea {
+  fill: color-mix(in oklch, var(--accent) 6%, var(--surface));
+}
+
+.globe-grid {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 0.6;
+}
+
+.globe-land {
+  fill: color-mix(in oklch, var(--accent) 30%, var(--surface));
+  stroke: var(--accent);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+
+.globe-rim {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.3;
+}
+
+.globe-marker {
+  cursor: pointer;
+  outline: none;
+}
+
+.marker-hit {
+  fill: transparent;
+}
+
+.marker-dot {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.globe-marker:hover .marker-dot,
+.globe-marker:focus-visible .marker-dot {
+  fill: var(--accent);
+  stroke-width: 2.4;
+}
+
+.globe-marker.is-active .marker-dot {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.marker-pulse {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 1.9s ease-out infinite;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+.marker-name,
+.marker-count {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.marker-name {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  stroke-width: 4.5px;
+}
+
+.marker-count {
   font-size: 10.5px;
+  stroke-width: 3px;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 1180px) {
+  .talks.has-map {
+    grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.56fr) minmax(0, 1fr);
+    grid-template-areas: "card roster map";
+  }
+
+  /* Fill the stage: the screen is exactly as tall as it, the console takes
+     what the heading leaves, and the list scrolls inside its own panel. */
+  .app[data-type="talks"] .screen {
+    height: 100%;
+    min-height: 600px;
+  }
+
+  .talks {
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  .talk-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .talk-media {
+    flex: 1 1 0;
+    min-height: 96px;
+    aspect-ratio: auto;
+  }
+
+  .talk-body {
+    flex: none;
+    max-height: 72%;
+    overflow-y: auto;
+  }
+
+  .roster {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .talk-map {
+    min-height: 0;
+  }
+
+  .globe {
+    max-height: none;
+    aspect-ratio: auto;
+  }
 }
 
 /* ---------- projects ---------- */
@@ -1481,64 +1938,195 @@ button.tl-head:hover {
   color: var(--ink-3);
 }
 
+/* ---------- moving between screens ---------- */
+
+/* Where the browser supports view transitions, a change of screen is one
+   move: the stage slides out and in along the direction of travel and the
+   title swaps, while the bars stay put. <html data-dir> carries the
+   direction (set in App.jsx); "fade" (language, theme) keeps the browser's
+   plain cross-fade. Both boxes are pinned so a stage of a different height
+   never stretches its picture. */
+
+::view-transition-group(stage),
+::view-transition-group(title) {
+  animation-duration: 0s;
+}
+
+::view-transition-old(stage),
+::view-transition-new(stage),
+::view-transition-old(title),
+::view-transition-new(title) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: left bottom;
+}
+
+::view-transition-old(title),
+::view-transition-new(title) {
+  object-position: left top;
+}
+
+html:is([data-dir="forward"], [data-dir="back"])::view-transition-old(root),
+html:is([data-dir="forward"], [data-dir="back"])::view-transition-new(root) {
+  animation: none;
+}
+
+html[data-dir="forward"]::view-transition-old(stage) {
+  animation: 0.15s ease-in both leave-left;
+}
+
+html[data-dir="forward"]::view-transition-new(stage) {
+  animation: 0.34s var(--ease) both enter-right;
+}
+
+html[data-dir="back"]::view-transition-old(stage) {
+  animation: 0.15s ease-in both leave-right;
+}
+
+html[data-dir="back"]::view-transition-new(stage) {
+  animation: 0.34s var(--ease) both enter-left;
+}
+
+html:is([data-dir="forward"], [data-dir="back"])::view-transition-old(title) {
+  animation: 0.13s ease-in both leave-up;
+}
+
+html:is([data-dir="forward"], [data-dir="back"])::view-transition-new(title) {
+  animation: 0.36s var(--ease) both enter-up;
+}
+
+@keyframes leave-left {
+  to {
+    opacity: 0;
+    transform: translateX(-26px);
+  }
+}
+
+@keyframes leave-right {
+  to {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+}
+
+@keyframes enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(34px);
+  }
+}
+
+@keyframes enter-left {
+  from {
+    opacity: 0;
+    transform: translateX(-34px);
+  }
+}
+
+@keyframes leave-up {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
 /* ---------- narrow layout ---------- */
 
 @media (max-width: 880px) {
-  .app {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "brand prefs"
-      "stage stage"
-      "nav   nav";
-  }
-
-  .brand, .prefs {
-    border-right: 0;
+  .top {
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px;
+    padding-bottom: 9px;
     border-bottom: 1px solid var(--line);
+    background: color-mix(in oklch, var(--bg) 78%, transparent);
   }
 
-  .brand {
-    padding: 10px 6px 10px 16px;
+  .top-main {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    border-top: 0;
   }
 
-  .brand-mark {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    font-size: 13px;
-  }
-
-  .brand-role, .prefs-hint {
+  .top-main::before,
+  .top-main::after {
     display: none;
   }
 
-  .prefs {
-    align-content: center;
-    padding: 10px 14px 10px 6px;
+  .brand {
+    flex: none;
+    max-width: none;
+    padding-top: 0;
   }
 
-  .nav {
-    overflow: auto hidden;
-    padding: 0;
-    border-top: 1px solid var(--line);
-    border-right: 0;
-    scrollbar-width: none;
+  .top-main:not(:has(.top-title)) .brand {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-role,
+  .top-main:has(.top-title) .brand-text {
+    display: none;
+  }
+
+  .brand-name {
+    letter-spacing: 0.1em;
+  }
+
+  .top-title {
+    margin-top: 0;
+    font-size: clamp(16px, 5.2vw, 23px);
+    font-weight: 450;
+    line-height: 1.12;
+    letter-spacing: 0.06em;
+    text-wrap: balance;
+    white-space: normal;
+  }
+
+  .top-title::before {
+    display: none;
+  }
+
+  .seg button {
+    padding: 6px 10px;
+  }
+
+  .dock {
+    gap: 0;
+    padding: 0 0 env(safe-area-inset-bottom);
+  }
+
+  .dock-index,
+  .pager {
+    display: none;
   }
 
   .nav ol {
-    display: flex;
-    width: max-content;
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    margin-inline: 0;
+    padding: 7px 10px;
   }
 
-  .nav a {
-    grid-template-columns: auto auto;
-    gap: 7px;
-    white-space: nowrap;
+  .nav-bar {
+    top: 8px;
+    bottom: 8px;
   }
 
-  .ghost {
-    opacity: 0.4;
+  .head-intro {
+    font-size: 15px;
   }
 
   .hero {
@@ -1579,9 +2167,21 @@ button.tl-head:hover {
   }
 
   .about,
-  .talks,
   .creds {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .talks,
+  .talks.has-map {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "card"
+      "roster"
+      "map";
+  }
+
+  .globe {
+    max-height: 340px;
   }
 
   .tl-item {

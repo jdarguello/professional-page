@@ -26,7 +26,7 @@ about files in `public/` that nothing links to (they are published anyway).
 
 | Field | Kind | |
 |---|---|---|
-| `languages` | list of language codes | Required. The first is the default. Each needs interface strings in `src/i18n/ui.js` (`en` and `es` ship with the template). |
+| `languages` | list of language codes | Required. The first is the language every visitor sees first, whatever their browser is set to; they switch with one click and the choice is remembered. Each needs interface strings in `src/i18n/ui.js` (`en` and `es` ship with the template). |
 | `theme` | object | Optional. |
 | `theme.hue` | number 0–360 | Optional; 155 (green) when left out. Accent colour on the OKLCH hue wheel: 28 vermilion, 60 amber, 130 leaf green, 155 green, 200 teal, 250 blue, 300 violet, 350 rose. The backgrounds and text take a faint tint of the same hue. Every hue keeps text legible; the tests check. |
 | `theme.mode` | `"auto"`, `"light"`, `"dark"` | `auto` follows the visitor's system. Visitors can always switch. |
@@ -101,6 +101,10 @@ For careers, community work, volunteering, teaching.
 
 ### `type: "talks"` — conference talks and appearances
 
+The screen is a console: the selected talk in full, the list by year, and a
+globe that turns to wherever the talk was given. A filter above it narrows all
+three to one category.
+
 | Field | Kind | |
 |---|---|---|
 | `items` | list | Required. Newest first. |
@@ -108,11 +112,13 @@ For careers, community work, volunteering, teaching.
 | `items[].event` | text | Required. The conference or show. |
 | `items[].title` | text | Required. The talk. |
 | `items[].date` | date | Required. |
+| `items[].category` | one of three words | Required. `"international"`, `"local"` or `"interview"`. Shown on the talk and used by the filter; the label is translated for you. |
 | `items[].city` | text | Optional. |
-| `items[].country` | two-letter code | Optional. `"CO"`, `"MX"`. The name is translated for you. Leave city and country out for online talks. |
+| `items[].country` | two-letter code | Optional. `"CO"`, `"MX"`. The name and the flag come from it. Leave city and country out for online talks. |
+| `items[].coords` | `[latitude, longitude]` | Optional. `[4.71, -74.07]`, in degrees, south and west negative. Puts the talk on the globe; talks in the same place share one marker. Leave it out for online talks. With no coordinates on any talk, the globe is not drawn. |
 | `items[].desc` | text | Optional. One or two sentences. |
 | `items[].image` | file | Optional. A photo, landscape. Generated artwork is drawn without it. |
-| `items[].links` | object | Optional. Any of `event`, `slides`, `video`, each a link. |
+| `items[].links` | object | Optional. Any of `slides`, `talk` (the talk's own page in the programme), `video` and `event` (the event's site), each a link. They become buttons on the talk, in that order. |
 
 ### `type: "projects"` — things you built
 

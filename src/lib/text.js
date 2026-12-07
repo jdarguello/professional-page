@@ -42,6 +42,19 @@ export function regionName(code, lang) {
   }
 }
 
+/** "CO" → the flag emoji. Systems whose fonts have no flags show the two
+    letters instead, which still reads. */
+export const flagOf = (code) =>
+  /^[A-Z]{2}$/.test(String(code ?? ""))
+    ? String.fromCodePoint(...Array.from(code, (letter) => 0x1f1a5 + letter.charCodeAt(0)))
+    : "";
+
+/** [4.71, -74.07] → "4.71° N · 74.07° W". */
+export function formatCoords([lat, lon], lang) {
+  const number = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return `${number.format(Math.abs(lat))}° ${lat < 0 ? "S" : "N"} · ${number.format(Math.abs(lon))}° ${lon < 0 ? "W" : "E"}`;
+}
+
 export const fullName = (identity) => `${identity.name.given} ${identity.name.family}`;
 
 /** First letters of the first words: "Kite Analytics" → "KA". */

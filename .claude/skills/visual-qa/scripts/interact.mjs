@@ -177,19 +177,23 @@ try {
   const owner = await page(`document.querySelector(".brand-name").textContent`);
   check(`it opens on the first screen (${first})`, await page(onScreen(first)));
 
-  /* Arrow keys step through the screens and stop at both ends. */
+  /* The first language leads, whatever language this browser asks for. */
+  const leading = await page(`document.querySelector(".seg button")?.lang ?? document.documentElement.lang`);
+  check(
+    `it opens in the first language (${leading})`,
+    await page(`document.documentElement.lang === ${quote(leading)}`),
+    `browser languages: ${await page(`navigator.languages.join(", ")`)}`,
+  );
+
+  /* Arrow keys step through the screens and wrap around at both ends. */
   await press("ArrowRight", 39);
   check("→ goes to the next screen", await until(onScreen(second)));
   await press("ArrowLeft", 37);
   check("← goes back", await until(onScreen(first)));
   await press("ArrowLeft", 37);
-  await sleep(150);
-  check("← on the first screen stays there", await page(onScreen(first)));
-  await click(`.nav a[href="#/${last}"]`);
-  await until(onScreen(last));
+  check("← on the first screen goes round to the last", await until(onScreen(last)));
   await press("ArrowRight", 39);
-  await sleep(150);
-  check("→ on the last screen stays there", await page(onScreen(last)));
+  check("→ on the last screen goes round to the first", await until(onScreen(first)));
 
   /* The menu opens every screen and each one is a complete page. */
   for (const id of ids) {
@@ -200,7 +204,7 @@ try {
           const marked = [...document.querySelectorAll('.nav a[aria-current="page"]')];
           return {
             marked: marked.length === 1 && marked[0].getAttribute("href") === ${quote(`#/${id}`)},
-            headings: document.querySelectorAll("main h1").length,
+            headings: document.querySelectorAll("h1").length,
             title: document.title,
             top: document.querySelector(".stage").scrollTop,
             fits: ${fitsWidth},
@@ -223,7 +227,7 @@ try {
     check(`menu opens ${id}`, wrong === "", wrong);
   }
 
-  /* The pager at the foot of each screen walks the same order. */
+  /* The pager in the bottom bar walks the same order, and round again. */
   await click(`.nav a[href="#/${first}"]`);
   await until(onScreen(first));
   let walked = true;
@@ -232,7 +236,21 @@ try {
     walked = walked && (await until(onScreen(id)));
   }
   check("the pager walks every screen in order", walked);
-  check("the last screen has no next link", await page(`!document.querySelector(".pager-next")`));
+  await click(".pager-next");
+  check("next on the last screen goes round to the first", await until(onScreen(first)));
+  await click(".pager-previous");
+  check("previous on the first screen goes round to the last", await until(onScreen(last)));
+
+  /* The marker in the menu ends up behind the current item (it may glide there). */
+  check(
+    "the menu marker follows the current screen",
+    await until(`(() => {
+      const item = document.querySelector('.nav a[aria-current="page"]').getBoundingClientRect();
+      const bar = document.querySelector(".nav-bar").getBoundingClientRect();
+      const middle = bar.left + bar.width / 2;
+      return bar.width > 0 && Math.abs(middle - (item.left + item.width / 2)) < 3;
+    })()`),
+  );
 
   /* Addresses can be shared: a hash opens its screen, a bad one opens the first. */
   await load(`#/${last}`);
@@ -299,12 +317,16 @@ try {
     const wrong = [];
     for (let i = 0; i < count; i += 1) {
       const button = `document.querySelectorAll("main button")[${i}]`;
+      /* A filter can shorten the list of buttons after it; those that are
+         gone were exercised by their neighbours of the same kind. */
       const was = await page(`(() => {
         const b = ${button};
+        if (!b) return null;
         const state = { expanded: b.getAttribute("aria-expanded"), pressed: b.getAttribute("aria-pressed") };
         b.click();
         return state;
       })()`);
+      if (was === null) break;
       await sleep(60);
       const now = await page(`(() => {
         const b = ${button};

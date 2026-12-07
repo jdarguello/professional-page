@@ -19,24 +19,26 @@ export function Logo({ src, name, size = 44 }) {
   );
 }
 
-/** Screen title block: position, title, a derived kicker and the optional intro.
-    `compact` keeps only the position line, for screens with their own heading. */
-export function ScreenHead({ kicker, compact = false }) {
+/** What opens every screen under the title in the top bar: its position, a
+    derived kicker ("7 talks · 2 countries") and the optional intro. Children
+    sit beside the text, for a screen's own controls. A screen with its own
+    heading passes no kicker and gets its name on that line instead. */
+export function ScreenHead({ kicker, children }) {
   const { screens, current, labelOf, t } = useSite();
   const index = Math.max(0, screens.findIndex((screen) => screen.id === current));
   const screen = screens[index];
   const intro = screen.section?.intro;
   return (
-    <header className={cx("head", compact && "head-compact")}>
-      <span className="ghost" aria-hidden="true">{pad(index + 1)}</span>
-      <p className="head-num">
-        <b>{pad(index + 1)}</b>
-        <span>/ {pad(screens.length)}</span>
-        {compact && <span className="head-num-label">{labelOf(screen)}</span>}
-      </p>
-      {!compact && <h1>{labelOf(screen)}</h1>}
-      {kicker && <p className="head-kicker">{kicker}</p>}
-      {intro && <p className="head-intro">{t(intro)}</p>}
+    <header className="head">
+      <div className="head-text">
+        <p className="head-kicker">
+          <b>{pad(index + 1)}</b>
+          <i aria-hidden="true">//</i>
+          <span>{kicker ?? labelOf(screen)}</span>
+        </p>
+        {intro && <p className="head-intro">{t(intro)}</p>}
+      </div>
+      {children}
     </header>
   );
 }
@@ -72,28 +74,41 @@ export function CvLink({ primary = false }) {
   );
 }
 
-/** Previous / next links at the foot of every screen. */
+/** Previous / next, in the bottom bar. They wrap around, like the arrow keys. */
 export function Pager() {
-  const { screens, current, labelOf, ui } = useSite();
-  const index = screens.findIndex((screen) => screen.id === current);
-  const previous = screens[index - 1];
-  const next = screens[index + 1];
+  const { screens, current, labelOf, ui, go } = useSite();
+  if (screens.length < 2) return null;
+  const index = Math.max(0, screens.findIndex((screen) => screen.id === current));
+  const previous = screens[(index - 1 + screens.length) % screens.length];
+  const next = screens[(index + 1) % screens.length];
+  /* A plain click keeps its direction of travel (the last screen leads
+     forward to the first); a modified click is left to the browser. */
+  const step = (event, target, direction) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    go(target.id, direction);
+  };
   return (
     <nav className="pager" aria-label={`${ui.nav.previous} / ${ui.nav.next}`}>
-      {previous ? (
-        <a className="pager-link" href={`#/${previous.id}`}>
-          <small><Icon id="arrow-left" size={12} /> {ui.nav.previous}</small>
-          <span>{labelOf(previous)}</span>
-        </a>
-      ) : (
-        <span />
-      )}
-      {next && (
-        <a className="pager-link pager-next" href={`#/${next.id}`}>
-          <small>{ui.nav.next} <Icon id="arrow-right" size={12} /></small>
-          <span>{labelOf(next)}</span>
-        </a>
-      )}
+      <a
+        className="pager-link pager-previous"
+        href={`#/${previous.id}`}
+        title={`${ui.nav.previous}: ${labelOf(previous)}`}
+        onClick={(event) => step(event, previous, -1)}
+      >
+        <Icon id="arrow-left" size={14} />
+        <span className="sr-only">{ui.nav.previous}: {labelOf(previous)}</span>
+      </a>
+      <a
+        className="pager-link pager-next"
+        href={`#/${next.id}`}
+        title={`${ui.nav.next}: ${labelOf(next)}`}
+        onClick={(event) => step(event, next, 1)}
+      >
+        <Icon id="arrow-right" size={14} />
+        <span className="sr-only">{ui.nav.next}: {labelOf(next)}</span>
+      </a>
+      <span className="pager-hint" aria-hidden="true">{ui.nav.keys}</span>
     </nav>
   );
 }

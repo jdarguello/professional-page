@@ -44,16 +44,24 @@ public/                 files published as-is (photo, logos, CV)
 index.html              empty shell; identity is injected at build time
 vite.config.js          build config + the plugin that writes title, description,
                         icon and no-JavaScript fallback from the profile
-src/App.jsx             shell: menu, language and theme switches, routing by #/id
+src/App.jsx             shell: top bar (owner, screen title, language and theme
+                        switches), the stage that shows one screen, bottom bar
+                        (menu, pager); routing by #/id; moves between screens
 src/screens/            one component per section type; index.js is the registry
-src/components/         shared pieces (icons, logo tile, generated artwork, pager)
+src/components/         shared pieces (icons, logo tile, generated artwork, pager,
+                        the talks globe)
 src/lib/schema.js       content rules; FIELDS is the single list of allowed fields
-src/lib/screens.js      section types and the screen list derived from content
-src/lib/text.js         language lookup, dates, names, asset URLs
+src/lib/screens.js      section types, talk categories and the screen list
+                        derived from content
+src/lib/text.js         language lookup, dates, names, flags, asset URLs
+src/lib/prefs.js        which language and theme a visitor starts in
+src/lib/geo.js          the globe's geometry (projection, land outline, grid)
+src/data/land.js        the globe's coastlines; generated, do not edit by hand
 src/i18n/ui.js          interface strings, one dictionary per language
 src/styles/tokens.css   every colour, derived from one hue; fonts; sizes
 src/styles/app.css      layout and components
-scripts/                validate-content, list-screens, public-files
+scripts/                validate-content, list-screens, public-files, build-land
+                        (regenerates src/data/land.js)
 tests/                  rules as tests; fixtures/ holds profiles used only by tests
 .claude/skills/         content-manager, profile-content, visual-qa, deploy-pages
 .claude/agents/         section-writer, section-reviewer: the content team
@@ -116,6 +124,16 @@ key the others have. Content languages are then chosen per profile in
 **Change the look.** Tokens first (`tokens.css`), then `app.css`. Check both
 themes, both sizes, and at least one hue far from the default
 (`tests/fixtures/every-type.js` uses a blue).
+
+**Change how screens move.** Going from one screen to another runs through
+`withTransition` in `src/App.jsx` (the View Transitions API); the animations
+are the `::view-transition-*` rules in `app.css`. Browsers without the API,
+and visitors who ask for reduced motion, get an immediate change, so nothing
+may depend on the animation having run. `visual-qa` captures with motion
+reduced; check motion itself in `npm run dev`.
+
+**Languages.** A visitor starts in the first language of `site.languages`,
+whatever their browser is set to, until they pick another (`src/lib/prefs.js`).
 
 ## Verifying
 

@@ -1,6 +1,10 @@
 /* Visitor preferences: language and theme.
-   Order of precedence: ?lang= / ?theme= in the URL, then the stored choice,
-   then the browser. Only an explicit toggle is stored. */
+   Language: ?lang= in the URL, then the visitor's stored choice, then the
+   first language in site.languages. The browser's language is not consulted:
+   the owner decides which language the page leads with, and a visitor who
+   wants another one switches once and is remembered.
+   Theme: ?theme=, then the stored choice, then the owner's mode or the system.
+   Only an explicit toggle is stored. */
 
 const KEYS = { lang: "profile:lang", theme: "profile:theme" };
 
@@ -10,12 +14,7 @@ export function initialLang(languages) {
     const fromUrl = new URLSearchParams(window.location.search).get("lang");
     if (languages.includes(fromUrl)) return fromUrl;
     const stored = window.localStorage.getItem(KEYS.lang);
-    if (languages.includes(stored)) return stored;
-    const preferred = (navigator.languages ?? [navigator.language ?? ""]).flatMap((tag) => [
-      tag,
-      tag.split("-")[0],
-    ]);
-    return preferred.find((tag) => languages.includes(tag)) ?? languages[0];
+    return languages.includes(stored) ? stored : languages[0];
   } catch {
     return languages[0];
   }

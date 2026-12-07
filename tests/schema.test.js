@@ -135,6 +135,26 @@ describe("validateProfile", () => {
     expect(check(profile).warnings).toEqual([]);
   });
 
+  it("asks for a talk's category and checks its coordinates", () => {
+    const profile = clone(minimal);
+    const talk = (extra) => ({ id: "t", event: "Conf", title: "Talk", date: "2025", ...extra });
+    const withTalk = (extra) => {
+      profile.sections = [{ id: "talks", type: "talks", label: "Talks", items: [talk(extra)] }];
+      return paths(check(profile));
+    };
+    expect(withTalk({})).toEqual(["sections[0].items[0].category"]);
+    expect(withTalk({ category: "keynote" })).toEqual(["sections[0].items[0].category"]);
+    expect(withTalk({ category: "interview" })).toEqual([]);
+    expect(withTalk({ category: "local", coords: [4.71, -74.07] })).toEqual([]);
+    // Longitude first is the usual slip: 106 is not a latitude.
+    expect(withTalk({ category: "local", coords: [106.8, -6.2] })).toEqual(["sections[0].items[0].coords"]);
+    expect(withTalk({ category: "local", coords: "4.71, -74.07" })).toEqual(["sections[0].items[0].coords"]);
+    expect(withTalk({ category: "local", links: { talk: "https://example.com/t" } })).toEqual([]);
+    expect(withTalk({ category: "local", links: { recording: "https://example.com/r" } })).toEqual([
+      "sections[0].items[0].links.recording",
+    ]);
+  });
+
   it("warns when a dated list is not newest first", () => {
     const profile = clone(minimal);
     profile.sections = [
@@ -143,8 +163,8 @@ describe("validateProfile", () => {
         type: "talks",
         label: "Talks",
         items: [
-          { id: "old", event: "A", title: "First", date: "2022-01" },
-          { id: "new", event: "B", title: "Second", date: "2024-01" },
+          { id: "old", event: "A", title: "First", date: "2022-01", category: "local" },
+          { id: "new", event: "B", title: "Second", date: "2024-01", category: "local" },
         ],
       },
     ];
