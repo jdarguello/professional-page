@@ -394,10 +394,10 @@ export default {
       type: "credentials",
       label: { en: "Certifications", es: "Certificaciones" },
       intro: {
-        en: "Between December 2025 and March 2026 I earned ten Linux Foundation certifications and the Kubestronaut title, which together cover a cloud-native platform layer by layer: Kubernetes and its security, GitOps delivery, platform engineering, observability, service mesh and policy enforcement.",
-        es: "De diciembre de 2025 a marzo de 2026 obtuve diez certificaciones de la Linux Foundation y el título de Kubestronaut, con las que cubrí capa por capa una plataforma cloud native: Kubernetes y su seguridad, entrega continua con GitOps, ingeniería de plataformas, observabilidad, service mesh y control de políticas.",
+        en: "Between December 2025 and March 2026 I earned ten Linux Foundation certifications and the Kubestronaut title, moving from Kubernetes security to platform engineering. In May 2026 I became Credicorp's InnerSource Program Lead, leading platform strategy across its 15 subsidiaries.",
+        es: "Entre diciembre de 2025 y marzo de 2026 obtuve diez certificaciones de la Linux Foundation y el título de Kubestronaut: empecé por la seguridad en Kubernetes y llegué a la ingeniería de plataformas. En mayo de 2026 pasé a liderar el programa InnerSource de Credicorp y su estrategia de plataformas en las 15 subsidiarias del grupo.",
       },
-      // `level` carries each certificate's expiry exactly as Certifications.csv gives it.
+      // `level` carries each certificate's dates exactly as Certifications.csv gives them; lapsed ones show their window.
       categories: [
         {
           id: "kubernetes",
@@ -436,13 +436,13 @@ export default {
               name: "CKA: Certified Kubernetes Administrator",
               issuer: "The Linux Foundation",
               year: 2024,
-              level: { en: "Valid until Jul 2026", es: "Vigente hasta jul. 2026" },
+              level: { en: "Validity: Jul 2024 – Jul 2026", es: "Vigencia: jul. 2024 – jul. 2026" },
             },
             {
               name: "CKAD: Certified Kubernetes Application Developer",
               issuer: "The Linux Foundation",
               year: 2024,
-              level: { en: "Valid until Jun 2026", es: "Vigente hasta jun. 2026" },
+              level: { en: "Validity: Jun 2024 – Jun 2026", es: "Vigencia: jun. 2024 – jun. 2026" },
               url: "https://www.credly.com/badges/06349961-3445-49c2-9b36-b0f7a01c5186/linked_in_profile",
             },
           ],
@@ -476,7 +476,7 @@ export default {
         },
         {
           id: "observability-mesh-policy",
-          name: { en: "Observability, mesh & policy", es: "Observabilidad, service mesh y políticas" },
+          name: { en: "Observability, service mesh & policy", es: "Observabilidad, service mesh y políticas" },
           items: [
             {
               name: "OTCA: OpenTelemetry Certified Associate",
@@ -524,7 +524,7 @@ export default {
               name: "AWS Certified Developer – Associate",
               issuer: "Amazon Web Services",
               year: 2022,
-              level: { en: "Valid until Sep 2025", es: "Vigente hasta sep. 2025" },
+              level: { en: "Validity: Sep 2022 – Sep 2025", es: "Vigencia: sep. 2022 – sep. 2025" },
               url: "https://www.credly.com/badges/b5f35dbb-62e8-4a9b-a707-8cecd1a31b81/linked_in_profile",
             },
           ],
@@ -537,7 +537,7 @@ export default {
               name: { en: "TOEFL iBT · English C1 (95/120)", es: "TOEFL iBT · inglés C1 (95/120)" },
               issuer: "ETS",
               year: 2024,
-              level: { en: "Valid until Mar 2026", es: "Vigente hasta mar. 2026" },
+              level: { en: "Validity: Mar 2024 – Mar 2026", es: "Vigencia: mar. 2024 – mar. 2026" },
             },
           ],
         },
