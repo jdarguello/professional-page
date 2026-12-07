@@ -204,10 +204,7 @@ export default {
         },
         {
           id: "ut-austin-ai-ml",
-          title: {
-            en: "Post-Graduate Program in AI and Machine Learning: Business Applications",
-            es: "Programa de posgrado en inteligencia artificial y aprendizaje automático: aplicaciones empresariales",
-          },
+          title: "Post-Graduate Program in AI and ML: Business Applications",
           org: "The University of Texas at Austin",
           start: "2023",
           end: "2024",
@@ -230,8 +227,8 @@ export default {
               es: "Tesis: diseño del proceso de elución y filtrado de una planta de extracción.",
             },
             {
-              en: "Added C++, clean architecture, software quality and the automation of numerical methods to my mechanical training.",
-              es: "Sumé a mi formación mecánica C++, arquitectura limpia, calidad de software y automatización de métodos numéricos.",
+              en: "As a graduate research assistant, I wrote Python and C++ software that predicts solid–fluid separation during extraction; with CFD-DEM simulation I optimized sediment collection to nearly 90% solids separation.",
+              es: "Como auxiliar de investigación en la maestría, escribí en Python y C++ un software que predice la separación sólido-fluido en la extracción; con simulación CFD-DEM optimicé la recolección de sedimentos hasta cerca del 90 % de separación de sólidos.",
             },
           ],
         },
@@ -241,11 +238,18 @@ export default {
           org: "Universidad Industrial de Santander",
           start: "2012-08",
           end: "2017-06",
-          award: { en: "Co-inventor on an invention patent", es: "Coinventor de una patente de invención" },
+          award: {
+            en: "Patent co-inventor: an extraction plant that runs matrix solid-phase dispersion at industrial scale",
+            es: "Coinventor de una patente de invención: planta que aplica la dispersión de matriz en fase sólida a escala industrial",
+          },
           notes: [
             {
-              en: "Thesis: design of the patented extraction plant, which turns vegetable matter into extracts by matrix solid-phase dispersion (MSPD).",
-              es: "Tesis: diseño de la planta de extracción patentada, que obtiene extractos de material vegetal por dispersión de matriz en fase sólida (MSPD).",
+              en: "As an undergraduate research assistant, I defined how to scale the method from laboratory sample analysis to mass production, then designed and built the prototype plant.",
+              es: "Como auxiliar de investigación en el pregrado, definí cómo llevar el método del análisis de muestras en laboratorio a la producción en masa, y luego diseñé y construí el prototipo de la planta.",
+            },
+            {
+              en: "Thesis: design of an extraction plant based on this method.",
+              es: "Tesis: diseño de una planta de extracción basada en este método.",
             },
           ],
         },
