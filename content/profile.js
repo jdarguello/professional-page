@@ -42,12 +42,12 @@ export default {
     },
     about: [
       {
-        en: "I read a lot and try to understand the world around me; science, engineering and software are among my deepest interests.",
-        es: "Leo mucho e intento entender el mundo que me rodea; la ciencia, la ingeniería y el software son mis grandes intereses.",
+        en: "I read a lot and try to understand the world around me by always asking three questions. Why? What more is left for me to do? What is the next step?",
+        es: "Leo mucho y trato de entender el mundo que me rodea haciéndome siempre tres preguntas: ¿por qué?, ¿qué más me hace falta por hacer?, ¿cuál es el siguiente paso?",
       },
       {
-        en: "Mechanical engineering taught me what it takes to create something that does not exist yet: as a student, I co-invented a patented extraction plant for botanical extracts. It also left me with three questions. Why? What else do I need to do? What is the next step? Answering them led me to automation and AI. After graduating, I wrote a Python tool that designed metal structures down to their CAD drawings.",
-        es: "La ingeniería mecánica me enseñó lo que exige crear algo que todavía no existe: de estudiante coinventé una planta de extracción patentada para extractos vegetales. También me dejó tres preguntas: ¿por qué?, ¿qué más me hace falta por hacer?, ¿cuál es el siguiente paso? Al responderlas llegué a la automatización y la IA. Recién graduado, escribí en Python un programa que diseñaba estructuras metálicas y generaba sus planos CAD.",
+        en: "Mechanical engineering, where those questions come from, taught me what it takes to create something that does not exist yet: as a student, I co-invented a patented extraction plant for botanical extracts. Answering those questions led me first to automation—after graduating, I wrote a Python tool that designed metal structures on its own, down to their CAD drawings—and then to AI.",
+        es: "La ingeniería mecánica, de donde vienen esas preguntas, me enseñó lo que exige crear algo que todavía no existe: de estudiante diseñé una planta que produce extractos vegetales, y soy coinventor de su patente. Al responderlas llegué primero a la automatización —recién graduado, escribí en Python un programa que diseñaba solo estructuras metálicas y sus planos CAD— y después a la IA.",
       },
       {
         en: "If it doesn't exist, build it. With InnerSource I take that rule to every company in the Credicorp group: a team missing a piece of a shared framework adds it instead of waiting for whoever maintains it.",
@@ -61,7 +61,7 @@ export default {
     highlights: [
       { value: "15", label: { en: "Subsidiaries, one strategy", es: "Subsidiarias, una estrategia" } },
       { value: "~US$6M", label: { en: "Legal risk averted at Bancolombia", es: "Riesgo legal evitado en Bancolombia" } },
-      { value: "30%+", label: { en: "Time to market cut at Bancolombia", es: "Menos tiempo a producción en Bancolombia" } },
+      { value: "30%+", label: { en: "Cut in time to market at Bancolombia", es: "Menos tiempo a producción en Bancolombia" } },
       { value: "~US$1M", label: { en: "Yearly savings at Bancolombia", es: "Ahorro anual en Bancolombia" } },
     ],
     skills: [
