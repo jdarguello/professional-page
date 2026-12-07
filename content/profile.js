@@ -22,64 +22,91 @@ export default {
   },
 
   identity: {
-    name: { given: "Lucía", family: "Herrera Vidal" },
-    headline: { en: "Data & ML Platform Engineer", es: "Ingeniera de Plataformas de Datos y ML" },
-    location: { en: "Bogotá, Colombia", es: "Bogotá, Colombia" },
-    availability: { en: "Open to speaking invitations", es: "Disponible para charlas" },
+    name: { given: "Juan David", family: "Argüello Plata" },
+    headline: {
+      en: "Open Source Program Office Lead & Cloud Architect",
+      es: "Líder de Oficina Open Source y Arquitecto Cloud",
+    },
+    location: "Bucaramanga, Colombia",
     photo: null, // "assets/profile.jpg" — until then a monogram card is shown
     roles: [
-      { en: "Data platform engineer", es: "Ingeniera de plataformas de datos" },
-      { en: "ML infrastructure lead", es: "Líder de infraestructura de ML" },
-      { en: "Conference speaker", es: "Conferencista" },
-      { en: "Open-source maintainer", es: "Mantenedora de código abierto" },
+      { en: "PhD candidate in Engineering", es: "Candidato a doctor en Ingeniería" },
+      { en: "Fulbright–Minciencias scholar", es: "Becario Fulbright–Minciencias" },
+      { en: "Patent co-inventor", es: "Coinventor de una patente" },
     ],
     summary: {
-      en: "I build the data and machine-learning platforms that product teams rely on every day: pipelines that finish on time, features that mean the same thing everywhere, and models that are boring to operate.",
-      es: "Construyo las plataformas de datos y aprendizaje automático de las que dependen los equipos de producto: pipelines que terminan a tiempo, features que significan lo mismo en todas partes y modelos aburridos de operar.",
+      en: "I run Bancolombia's Open Source Program Office and its team of 15 developers. I spared the bank legal action that could have cost nearly US$6 million by leading the work that resolved its open source compliance issues. Across the banking group, I defined GenAI-based quality and security controls that cut time to market by more than 30%.",
+      es: "Dirijo la Oficina Open Source de Bancolombia y su equipo de 15 desarrolladores. Le evité al banco acciones legales que podían costarle cerca de US$6 millones liderando el trabajo que resolvió sus problemas de cumplimiento en software open source. En todo el grupo bancario definí controles de calidad y seguridad basados en GenAI que recortaron en más de un 30% el tiempo de salida a producción.",
     },
     about: [
       {
-        en: "Nine years in, I still enjoy the unglamorous part of data work most. I started out writing nightly batch jobs for a logistics startup, and since then I have moved steadily toward the platform side: scheduling, lineage, feature stores and the tooling around them.",
-        es: "Tras nueve años, lo que más disfruto sigue siendo la parte menos vistosa del trabajo con datos. Empecé escribiendo procesos batch nocturnos en una startup de logística y desde entonces me he movido hacia la plataforma: orquestación, linaje, feature stores y las herramientas que los rodean.",
+        en: "If it doesn't exist, build it. As an undergraduate researcher at Universidad Industrial de Santander (UIS), I designed and built the prototype of a plant that produces vegetable extracts. The plant was patented, and I am one of its co-inventors. For my master's, I designed the filtering stage of a plant of the same kind and wrote Python and C++ software that predicts how the solids separate from the fluid. In simulation, the design separated nearly 90% of the solids.",
+        es: "Si no existe, créalo. Cuando era estudiante de pregrado y auxiliar de investigación en la Universidad Industrial de Santander (UIS), diseñé y construí el prototipo de una planta que produce extractos vegetales. La planta quedó patentada y soy uno de sus coinventores. En la maestría diseñé la etapa de filtrado de una planta del mismo tipo y escribí en Python y C++ un software que predice cómo se separan los sólidos del fluido. En la simulación, el diseño logró separar cerca del 90% de los sólidos.",
       },
       {
-        en: "I teach a data-systems course one evening a week, co-organize a local meetup, and maintain a few small open-source tools that came out of problems I kept solving twice.",
-        es: "Dicto un curso de sistemas de datos una noche por semana, coorganizo un meetup local y mantengo algunas herramientas de código abierto que nacieron de problemas que resolví más de una vez.",
+        en: "Between the two degrees, I worked as a mechanical engineer at SIMMA, a manufacturer of metal structures. When I left, I handed over a finished design tool written in Python. It designed structural members automatically and produced cost reports, engineering reports to international standards, and 2D and 3D CAD drawings.",
+        es: "Entre el pregrado y la maestría trabajé como ingeniero mecánico en SIMMA, un fabricante de estructuras metálicas. Al irme, le dejé a la empresa un software de diseño terminado, hecho en Python. El programa diseñaba automáticamente los miembros estructurales y generaba los informes de costos, los informes de ingeniería según normas internacionales y los planos CAD en 2D y 3D.",
+      },
+      {
+        en: "Whatever I learn, I pass on. As a technical lead at Tata Consultancy Services (TCS), I was in charge of training more than 100 developers in programming languages, frameworks and CI/CD. At UIS, I taught more than 200 students programming, code quality and security practices, in lessons I designed myself.",
+        es: "Lo que aprendo, lo enseño. Como líder técnico en Tata Consultancy Services (TCS), dirigí la formación de más de 100 desarrolladores en lenguajes de programación, frameworks y CI/CD. En la UIS diseñé y dicté clases de programación, prácticas de calidad y desarrollo seguro a más de 200 estudiantes.",
+      },
+      {
+        en: "Security runs through my cloud work. For TCS's clients, I led cloud security design: access control based on IAM and RBAC, and tools such as Falco, OPA and gVisor sandboxing. Since 2024 I have earned five Kubernetes certifications, including Certified Kubernetes Security Specialist.",
+        es: "La seguridad atraviesa mi trabajo en la nube. Para los clientes de TCS lideré las definiciones de seguridad en la nube: control de acceso basado en IAM y RBAC, y herramientas como Falco, OPA y el sandboxing de gVisor. Desde 2024 he obtenido cinco certificaciones de Kubernetes, entre ellas la Certified Kubernetes Security Specialist.",
+      },
+      {
+        en: "In 2024 I completed a postgraduate program in AI and machine learning at the University of Texas at Austin, the same year I was awarded a Fulbright–Minciencias scholarship. I am a PhD candidate in Engineering at UIS.",
+        es: "En 2024 terminé el programa de posgrado en inteligencia artificial y machine learning de la Universidad de Texas en Austin, el mismo año en que recibí la beca Fulbright–Minciencias. Soy candidato a doctor en Ingeniería en la UIS.",
       },
     ],
     highlights: [
-      { value: "9", label: { en: "Years in data engineering", es: "Años en ingeniería de datos" } },
-      { value: "40+", label: { en: "Models in production", es: "Modelos en producción" } },
-      { value: "5", label: { en: "Conference talks", es: "Charlas en conferencias" } },
-      { value: "3", label: { en: "Open-source tools", es: "Herramientas de código abierto" } },
+      { value: "~US$6M", label: { en: "Legal exposure averted", es: "Riesgo legal evitado" } },
+      { value: "30%+", label: { en: "Cut in time to market", es: "Menos tiempo a producción" } },
+      { value: "15", label: { en: "Developers led", es: "Desarrolladores a cargo" } },
+      { value: "100+", label: { en: "Developers trained", es: "Desarrolladores formados" } },
     ],
     skills: [
       {
-        name: { en: "Data platforms", es: "Plataformas de datos" },
-        items: ["Apache Spark", "Kafka", "Airflow", "dbt", "DuckDB", "PostgreSQL"],
+        name: { en: "Open source governance", es: "Gobernanza open source" },
+        items: [
+          "OSPO",
+          { en: "OSS compliance", es: "Cumplimiento de OSS" },
+          "InnerSource",
+          { en: "Governance models", es: "Modelos de gobernanza" },
+          { en: "GenAI quality and security controls", es: "Controles de calidad y seguridad con GenAI" },
+        ],
       },
       {
-        name: { en: "Machine learning", es: "Aprendizaje automático" },
-        items: ["Feature stores", "MLflow", "PyTorch", "Model serving", "Evaluation"],
+        name: { en: "Cloud & security", es: "Nube y seguridad" },
+        items: ["Kubernetes", "Docker", "AWS", "GitHub Actions", "DevSecOps", "IAM / RBAC", "OPA", "Falco", "gVisor"],
       },
       {
-        name: { en: "Cloud & delivery", es: "Nube y entrega" },
-        items: ["AWS", "Google Cloud", "Kubernetes", "Terraform", "GitHub Actions"],
+        name: { en: "Software development", es: "Desarrollo de software" },
+        items: ["Python", "Java", "Spring Boot", "TypeScript", "Angular", "Django", "Go", "C++", "PostgreSQL", "MongoDB"],
       },
       {
-        name: { en: "Languages", es: "Lenguajes" },
-        items: ["Python", "SQL", "Go", "Rust"],
+        name: { en: "AI & machine learning", es: "Inteligencia artificial" },
+        items: [
+          "Machine learning",
+          "Deep learning",
+          "TensorFlow",
+          { en: "Computer vision", es: "Visión por computador" },
+          { en: "Natural language processing", es: "Procesamiento de lenguaje natural" },
+        ],
+      },
+      {
+        name: { en: "Numerical simulation", es: "Simulación numérica" },
+        items: ["FEM", "CFD", "DEM", "gmsh"],
       },
     ],
   },
 
   links: {
-    email: "hello@example.com",
-    cv: "assets/cv-es.pdf", // one file for everyone, or one per language: { en: "assets/cv-en.pdf", es: "assets/cv-es.pdf" }
+    email: "juandavidarguello@gmail.com",
     profiles: [
-      { label: "GitHub", url: "https://example.com/github" },
-      { label: "LinkedIn", url: "https://example.com/linkedin" },
-      { label: "Google Scholar", url: "https://example.com/scholar" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/jdap" },
+      { label: "GitHub", url: "https://github.com/jdarguello" },
     ],
   },
 
