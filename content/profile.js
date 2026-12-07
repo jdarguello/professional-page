@@ -228,7 +228,7 @@ export default {
           city: "Salt Lake City",
           country: "US",
           desc: {
-            en: "The model is not the security boundary; the mesh is. I explained how Istio translates the identity of the person behind each agent request into the one the MCP server uses on third-party platforms such as GitHub, so an issue the agent opens is authored by that person, not by a bot.",
+            en: "The model is not the security boundary; the mesh is. I explained how Istio takes the identity of the person behind each agent request and translates it into the identity the MCP server uses on third-party platforms such as GitHub, so an issue the agent opens is authored by that person, not by a bot.",
             es: "La frontera de seguridad no está en el modelo, sino en el service mesh. Expliqué cómo Istio toma la identidad de la persona detrás de cada solicitud del agente y la traduce a la que usa el servidor MCP en plataformas de terceros como GitHub: así, el issue que abre el agente queda a nombre de esa persona, no de un bot.",
           },
         },
@@ -250,8 +250,8 @@ export default {
           city: "Lima",
           country: "PE",
           desc: {
-            en: "A year after I gave a GitOps governance workshop and led an Open Space on Platform Engineering in Lima, the conference put me on its speaker list again.",
-            es: "Un año después de dictar en Lima un taller de gobierno cloud-native con GitOps y liderar un Open Space sobre Platform Engineering, la conferencia volvió a incluirme entre sus ponentes.",
+            en: "A year after my GitOps governance workshop and the Open Space on Platform Engineering I shared with Carlos Candela, I was again among the conference's speakers.",
+            es: "Un año después de mi taller de gobierno cloud-native con GitOps y del Open Space sobre Platform Engineering que compartí con Carlos Candela, volví a estar entre los ponentes de la conferencia.",
           },
         },
         {
@@ -262,8 +262,8 @@ export default {
           city: "Lima",
           country: "PE",
           desc: {
-            en: "Drawing on hands-on experience in IT organizations with more than 1,000 developers, I showed teams how to federate security and monitoring standards across multicluster environments with GitOps, without slowing the business down. We then applied FluxCD, Crossplane, Prometheus and Falco to real banking cases, such as bank accounts and term deposits, and gave developers an easier way to manage infrastructure through Backstage and custom CLIs built with Devbox and Nushell.",
-            es: "A partir de experiencias prácticas en compañías de TI con más de 1.000 desarrolladores, enseñé a federar con GitOps estándares de seguridad y monitoreo en entornos multicluster sin frenar la velocidad del negocio. Luego aplicamos FluxCD, Crossplane, Prometheus y Falco a casos reales de la banca, como la gestión de cuentas y depósitos a plazo, y les facilitamos a los desarrolladores el manejo de la infraestructura con Backstage y CLI a la medida creadas con Devbox y Nushell.",
+            en: "I showed how IT companies with more than 1,000 developers can use GitOps to federate security and monitoring standards across multicluster environments without slowing the business down. We then applied FluxCD, Crossplane, Prometheus and Falco to real banking cases, such as managing bank accounts and term deposits.",
+            es: "Mostré cómo una compañía de TI con más de 1.000 desarrolladores puede usar GitOps para federar sus estándares de seguridad y monitoreo en entornos multicluster sin frenar la velocidad del negocio. Luego aplicamos FluxCD, Crossplane, Prometheus y Falco a casos reales de la banca, como la gestión de cuentas bancarias y de depósitos a plazo.",
           },
         },
         {
@@ -280,12 +280,12 @@ export default {
         },
         {
           id: "bancolombia-tech-2025-gitops",
-          event: "Bancolombia Tech",
+          event: { en: "Bancolombia Tech community", es: "Comunidad Bancolombia Tech" },
           title: { en: "GitOps for developer experience", es: "GitOps para la experiencia del desarrollador" },
           date: "2025-07",
           desc: {
-            en: "At Bancolombia Tech, one of the bank's communities I managed, I gave a 60-minute session, with a demo, on how GitOps can transform developer experience and speed up continuous delivery. The bank then had thousands of developers, more than 10,000 repositories and close to 2,000 pipeline runs a day, an infrastructure that can be overwhelming to govern with traditional DevOps practices.",
-            es: "En Bancolombia Tech, una de las comunidades del banco a mi cargo, di una sesión de 60 minutos, con demo, sobre cómo GitOps puede transformar la experiencia del desarrollador y acelerar la entrega continua de valor. El banco tenía entonces miles de desarrolladores, más de 10.000 repositorios y cerca de 2.000 ejecuciones de pipelines al día, una infraestructura cuyo gobierno puede resultar abrumador con prácticas DevOps tradicionales.",
+            en: "The bank then had thousands of developers, more than 10,000 repositories and close to 2,000 pipeline runs a day, and governing infrastructure that large can be overwhelming with traditional DevOps practices. In a 60-minute session with a demo, I showed how GitOps can transform developer experience and speed up the continuous delivery of value.",
+            es: "El banco tenía entonces miles de desarrolladores, más de 10.000 repositorios y cerca de 2.000 ejecuciones de pipelines al día, y gobernar una infraestructura tan amplia puede ser algo abrumador con prácticas DevOps tradicionales. En una sesión de 60 minutos, con demo incluida, mostré cómo GitOps puede transformar la experiencia del desarrollador y acelerar la entrega continua de valor.",
           },
         },
         {
@@ -294,8 +294,8 @@ export default {
           title: "Latin Tech Revolution",
           date: "2024-11",
           desc: {
-            en: "I spoke on the Latin Tech Revolution panel alongside IT leaders from Latin America, at the fifth edition of a festival focused on SRE, AI and modernizing the software development life cycle.",
-            es: "Fui panelista en el conversatorio Latin Tech Revolution, junto a líderes de TI de Latinoamérica, en la quinta edición de un festival centrado en SRE, IA y la modernización del ciclo de vida del desarrollo de software.",
+            en: "I spoke on this panel alongside other experts from Latin America. The fifth edition brought together speakers from the region, Spain and the United States to discuss topics such as SRE, AI and System Development Life Cycle (SDLC) modernization.",
+            es: "Participé como expositor en este conversatorio junto a otros expertos de Latinoamérica. La quinta edición reunió a ponentes de la región, España y Estados Unidos para hablar de temas como SRE, IA y la modernización del System Development Life Cycle (SDLC).",
           },
         },
       ],
