@@ -28,7 +28,7 @@ export default {
       es: "Líder de Oficina Open Source y Arquitecto Cloud",
     },
     location: "Bucaramanga, Colombia",
-    photo: null, // "assets/profile.jpg" — until then a monogram card is shown
+    photo: "assets/profile.jpg",
     roles: [
       { en: "PhD candidate in Engineering", es: "Candidato a doctor en Ingeniería" },
       { en: "Fulbright–Minciencias scholar", es: "Becario Fulbright–Minciencias" },
@@ -105,7 +105,7 @@ export default {
   links: {
     email: "juandavidarguello@gmail.com",
     profiles: [
-      { label: "LinkedIn", url: "https://www.linkedin.com/in/jdap" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/jdarp" },
       { label: "GitHub", url: "https://github.com/jdarguello" },
     ],
   },
