@@ -143,46 +143,76 @@ export default {
       type: "timeline",
       label: { en: "Experience", es: "Experiencia" },
       intro: {
-        en: "From mechanical engineer to IT lead: I started by automating metal-structure design in Python, went back to university to build simulation software and teach programming, and today I set the open-source rules for a Latin American banking group.",
-        es: "De ingeniero mecánico a líder TI: empecé automatizando en Python el diseño de estructuras metálicas, volví a la universidad a desarrollar software de simulación y a enseñar programación, y hoy defino las reglas del open source en un grupo bancario latinoamericano.",
+        en: "Today I lead InnerSource and platform strategy across Credicorp's 15 subsidiaries. Before that, I ran Bancolombia's Open Source Program Office and led the resolution of license-compliance issues that could have cost the bank nearly US$6 million in legal action.",
+        es: "Hoy lidero la estrategia de InnerSource y plataformas para las 15 subsidiarias del Grupo Credicorp. Antes dirigí la Oficina Open Source de Bancolombia, donde resolver los problemas de cumplimiento de licencias le evitó al banco acciones legales que podían costarle cerca de US$6 millones.",
       },
       groups: [
         {
           items: [
             {
+              id: "credicorp-innersource-lead",
+              title: "InnerSource Program Lead",
+              org: "Credicorp",
+              start: "2026-05",
+              end: null,
+              kind: { en: "Holding company", es: "Holding" },
+              location: { en: "Lima, Peru", es: "Lima, Perú" },
+              notes: [
+                {
+                  en: "Spoke at Istio Day, KubeCon North America 2026: for AI agents, the security boundary is the mesh, not the model, and every action is attributed to the person behind it.",
+                  es: "En el Istio Day de KubeCon North America 2026 sostuve que, con agentes de IA, la frontera de seguridad no es el modelo sino la malla de servicios, y que cada acción queda atribuida a la persona que está detrás.",
+                },
+                {
+                  en: "With Oscar Lobaton Salas, wrote the roadmap for our InnerSource Summit 2026 talk: open a company's entire infrastructure platform to everyone who works there, with guardrails as policy-as-code instead of approval boards.",
+                  es: "Con Oscar Lobaton Salas escribí la hoja de ruta de nuestra charla para InnerSource Summit 2026: abrir toda la plataforma de infraestructura de una empresa a todo el que trabaje en ella, con los controles como policy-as-code en lugar de comités de aprobación.",
+                },
+              ],
+              tags: [
+                { en: "Platform engineering", es: "Platform Engineering" },
+                { en: "AI agent identity", es: "Identidad de agentes de IA" },
+                "Policy-as-code",
+              ],
+            },
+            {
               id: "bancolombia-ospo",
-              title: { en: "Lead, Open Source Program Office", es: "Líder de la Oficina Open Source" },
+              title: { en: "Tech Manager, Open Source Program Office", es: "Tech Manager, Oficina Open Source" },
               org: "Bancolombia",
               start: "2023-02",
-              end: null,
+              end: "2026-05",
               kind: { en: "Banking", es: "Banca" },
               location: "Medellín, Colombia",
               notes: [
                 {
-                  en: "Led the resolution of the bank's open-source compliance issues, heading off legal action that could have cost it nearly US$6 million.",
-                  es: "Lideré la resolución de problemas de cumplimiento en software open source, lo que libró al banco de acciones legales que podrían haberle costado cerca de US$6 millones.",
+                  en: "Defined the bank's open source governance model so that its more than 10,000 repositories comply with the terms of every license they use.",
+                  es: "Definí el modelo de gobierno open source del banco para que sus más de 10.000 repositorios cumplan con los términos de cada licencia que usan.",
                 },
                 {
-                  en: "Headed open-source governance and InnerSource strategy, setting centralized quality and security guidelines across Grupo Cibest, a Latin American banking corporation.",
-                  es: "Encabecé el gobierno del software open source y la estrategia InnerSource, y establecí lineamientos centralizados de calidad y seguridad para el Grupo Cibest, una corporación bancaria latinoamericana.",
+                  en: "Cut time to market by more than 30% and raised overall efficiency by more than 20% with GenAI controls that apply centralized quality and security guidelines to open source and InnerSource projects across Grupo Bancolombia.",
+                  es: "Reduje en más de un 30% el tiempo de salida a producción y aumenté en más de un 20% la eficiencia operativa con controles basados en IA generativa, que aplican lineamientos centralizados de calidad y seguridad a los proyectos open source e InnerSource del Grupo Bancolombia.",
                 },
                 {
-                  en: "Applied those guidelines through GenAI-based controls that improved developer experience, raising efficiency by more than 20% and cutting time to market by more than 30%.",
-                  es: "Apliqué esos lineamientos con controles basados en IA generativa que mejoraron la experiencia del desarrollador: la eficiencia subió más de un 20% y el tiempo de salida a producción bajó más de un 30%.",
+                  en: "Led 15 developers in modernizing the bank with open source technology in the cloud, a strategy named Journey to Open that has cut costs by close to US$1 million.",
+                  es: "Dirigí a 15 desarrolladores en la modernización del banco con tecnologías open source en la nube, una estrategia llamada Journey to Open que ha reducido los costos en cerca de US$1 millón.",
                 },
                 {
-                  en: "Directed cloud-modernization initiatives built on open-source technology, cutting the bank's operating costs by close to US$1 million a year.",
-                  es: "Dirigí iniciativas de modernización en la nube basadas en tecnologías open source, que redujeron los costos operativos del banco en cerca de US$1 millón al año.",
+                  en: "At DevOpsDays Lima 2025, gave a workshop on federating security and monitoring standards across organizations with more than 1,000 developers, using GitOps, Backstage and custom CLIs.",
+                  es: "En DevOpsDays Lima 2025 dicté un taller sobre cómo federar estándares de seguridad y monitoreo en empresas con más de 1.000 desarrolladores, apoyado en GitOps, Backstage y CLI personalizadas.",
+                },
+                {
+                  en: "Named one of the winners of Efitón 2025, Bancolombia's recognition for solutions that strengthen the bank's efficiency and sustainability.",
+                  es: "Fui uno de los ganadores de Efitón 2025, el reconocimiento de Bancolombia a las soluciones que fortalecen la eficiencia y la sostenibilidad del banco.",
                 },
               ],
               tags: [
-                { en: "Team of 15 developers", es: "Equipo de 15 desarrolladores" },
-                { en: "InnerSource", es: "InnerSource" },
+                { en: "License compliance", es: "Cumplimiento de licencias" },
+                { en: "GenAI controls", es: "Controles con IA generativa" },
+                "GitOps",
+                { en: "Cloud modernization", es: "Modernización en la nube" },
               ],
             },
             {
               id: "tcs-technical-lead",
-              title: { en: "Technical Lead", es: "Líder técnico" },
+              title: "Tech Lead",
               org: "Tata Consultancy Services (TCS)",
               start: "2022-03",
               end: "2023-02",
@@ -209,26 +239,25 @@ export default {
             },
             {
               id: "simma-mechanical-engineer",
-              title: { en: "Mechanical Engineer", es: "Ingeniero mecánico" },
+              title: { en: "Mechanical Engineer, R&D", es: "Ingeniero mecánico de I+D" },
               org: "SIMMA Ltda",
               start: "2017-08",
-              end: "2018-10",
+              end: "2018-09",
               kind: { en: "Manufacturing", es: "Manufactura" },
-              location: "Santander, Colombia",
+              location: "Bucaramanga, Colombia",
               notes: [
                 {
-                  en: "Joined a metal-structures manufacturer as a new graduate and built Python software that automated the design of its structures.",
-                  es: "Entré recién graduado a una empresa de estructuras metálicas y desarrollé en Python un software que automatizó el diseño de esas estructuras.",
+                  en: "As a newly graduated engineer, wrote Python software that designed the company's shelving automatically and generated quotes, engineering reports to international standards and 2D and 3D CAD drawings.",
+                  es: "Recién graduado, desarrollé en Python un software que diseñaba automáticamente las estanterías de la empresa y generaba la cotización, la memoria de cálculo según normas internacionales y los planos CAD en 2D y 3D.",
                 },
                 {
-                  en: "By the time I left, the software was fully developed: it designed the structural members and produced cost reports, engineering reports to international standards, and 2D and 3D CAD drawings.",
-                  es: "Cuando salí de la empresa, el software ya estaba terminado: diseñaba los elementos estructurales y generaba reportes económicos, informes de ingeniería según normas internacionales y planos CAD en 2D y 3D.",
+                  en: "Designed and built a fingerprint-based attendance system, with a web platform, to record when staff arrived at work.",
+                  es: "Diseñé y construí un sistema biométrico de control de llegada del personal, con lector de huellas dactilares y plataforma web.",
                 },
               ],
               tags: [
                 { en: "Design automation", es: "Automatización del diseño" },
-                { en: "Python", es: "Python" },
-                { en: "CAD", es: "CAD" },
+                "Python",
               ],
             },
           ],
