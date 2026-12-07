@@ -118,7 +118,7 @@ export default {
       type: "timeline",
       label: { en: "Experience", es: "Experiencia" },
       intro: {
-        en: "Today I lead InnerSource and platform strategy across Credicorp's 15 subsidiaries. Before that, I ran Bancolombia's Open Source Program Office, where I headed off nearly US$6 million in potential legal costs by resolving open source license-compliance issues.",
+        en: "Today I lead InnerSource and platform strategy across Credicorp's 15 subsidiaries. Before that, I ran Bancolombia's Open Source Program Office and led the resolution of license-compliance issues that could have cost the bank nearly US$6 million in legal action.",
         es: "Hoy lidero la estrategia de InnerSource y plataformas para las 15 subsidiarias del Grupo Credicorp. Antes dirigí la Oficina Open Source de Bancolombia, donde resolver los problemas de cumplimiento de licencias le evitó al banco acciones legales que podían costarle cerca de US$6 millones.",
       },
       groups: [
@@ -138,12 +138,12 @@ export default {
                   es: "En el Istio Day de KubeCon North America 2026 expuse cómo gobernar con Istio la identidad de los agentes de IA: la frontera de seguridad no es el modelo sino la malla de servicios, y cada acción de un agente queda atribuida a la persona que está detrás.",
                 },
                 {
-                  en: "With Oscar Lobaton Salas, prepared “GitOps in InnerSource” for InnerSource Summit 2026, a roadmap for opening enterprise infrastructure to anyone in the company: pull requests as the unit of contribution, guardrails as policy-as-code instead of approval boards.",
-                  es: "Con Oscar Lobaton Salas preparé para InnerSource Summit 2026 «GitOps in InnerSource», una hoja de ruta para abrir la infraestructura de una empresa a todos sus equipos: el pull request como unidad de contribución y los controles como policy-as-code, en lugar de comités de aprobación.",
+                  en: "With Oscar Lobaton Salas, wrote the roadmap behind our InnerSource Summit 2026 talk: open a company's whole infrastructure platform to anyone who works there, with pull requests as the unit of contribution and guardrails as policy-as-code instead of approval boards.",
+                  es: "Con Oscar Lobaton Salas escribí la hoja de ruta de nuestra charla para InnerSource Summit 2026: abrir toda la plataforma de infraestructura de una empresa a cualquiera que trabaje en ella, con el pull request como unidad de contribución y los controles como policy-as-code, en lugar de comités de aprobación.",
                 },
                 {
-                  en: "The mandate at holding level: AI-orchestrated platform capabilities, and an InnerSource culture that connects the corporate vision with the people in each company of the group.",
-                  es: "A nivel del holding, busco habilitar capacidades de plataforma orquestadas por IA y fomentar una cultura InnerSource que conecte la visión corporativa con el talento de cada empresa del grupo.",
+                  en: "Push at holding level for AI-orchestrated platform capabilities across the group's companies, and for responsible innovation in each of them.",
+                  es: "A nivel del holding, impulso capacidades de plataforma orquestadas por IA para las empresas del grupo y la innovación responsable en cada una de ellas.",
                 },
               ],
               tags: [
@@ -162,20 +162,20 @@ export default {
               location: "Medellín, Colombia",
               notes: [
                 {
-                  en: "At a bank with more than 10,000 repositories, defined open source governance guidelines for license compliance and led the resolution of compliance issues that could have cost it nearly US$6 million in legal action.",
-                  es: "En un banco con más de 10.000 repositorios, definí los lineamientos de gobierno open source para cumplir con los términos de cada licencia y lideré la solución de los problemas de cumplimiento que podían costarle cerca de US$6 millones en acciones legales.",
+                  en: "At a bank with more than 10,000 repositories, led the resolution of open source compliance issues that could have cost it nearly US$6 million in legal action.",
+                  es: "En un banco con más de 10.000 repositorios, lideré la solución de los problemas de cumplimiento de licencias open source que podían costarle cerca de US$6 millones en acciones legales.",
                 },
                 {
-                  en: "Set centralized quality and security guidelines for open source and InnerSource projects across Grupo Bancolombia, applied through GenAI controls that improved developer experience: overall efficiency rose by more than 20% and time to market fell by more than 30%.",
-                  es: "Fijé lineamientos centralizados de calidad y seguridad para los proyectos open source e InnerSource de todo el Grupo Bancolombia y los apliqué con controles basados en IA generativa que mejoraron la experiencia del desarrollador: la eficiencia operativa subió más de un 20% y el tiempo de salida a producción bajó más de un 30%.",
+                  en: "Cut time to market by more than 30% and raised overall efficiency by more than 20% with GenAI controls that apply centralized quality and security guidelines to open source and InnerSource projects across Grupo Bancolombia.",
+                  es: "Reduje en más de un 30% el tiempo de salida a producción y aumenté en más de un 20% la eficiencia operativa con controles basados en IA generativa, que aplican lineamientos centralizados de calidad y seguridad a los proyectos open source e InnerSource del Grupo Bancolombia.",
                 },
                 {
-                  en: "Led the 15 developers of Journey to Open, an initiative that has cut costs by close to US$1 million, and supported the bank's migrations from proprietary on-premise technology to open source in the cloud.",
-                  es: "Dirigí a los 15 desarrolladores de Journey to Open, una iniciativa que ha generado eficiencias cercanas a US$1 millón, y apoyé las migraciones del banco de tecnologías privativas on-premise a tecnologías open source en la nube.",
+                  en: "Led 15 developers in Journey to Open, a strategy that has cut the bank's costs by close to US$1 million.",
+                  es: "Dirigí a 15 desarrolladores en Journey to Open, una estrategia que ha reducido los costos del banco en cerca de US$1 millón.",
                 },
                 {
-                  en: "Managed the bank's tech communities, among them OpenTalks, Elixir Colombia and Bancolombia Tech, and at DevOpsDays Lima 2025 gave a workshop on federating security and monitoring standards with GitOps.",
-                  es: "Gestioné las comunidades técnicas del banco, entre ellas OpenTalks, Elixir Colombia y Bancolombia Tech, y en DevOpsDays Lima 2025 dicté un taller sobre cómo federar estándares de seguridad y monitoreo con GitOps.",
+                  en: "At DevOpsDays Lima 2025, gave a workshop on federating security and monitoring standards in IT companies with more than 1,000 developers, using GitOps, Backstage and custom CLIs.",
+                  es: "En DevOpsDays Lima 2025 dicté un taller sobre cómo federar estándares de seguridad y monitoreo en compañías de TI con más de 1.000 desarrolladores, apoyado en GitOps, Backstage y CLI personalizadas.",
                 },
                 {
                   en: "Named one of the winners of Efitón 2025, Bancolombia's recognition for solutions that strengthen the bank's efficiency and sustainability.",
@@ -186,6 +186,7 @@ export default {
                 { en: "License compliance", es: "Cumplimiento de licencias" },
                 { en: "GenAI controls", es: "Controles con IA generativa" },
                 "GitOps",
+                { en: "Cloud migration", es: "Migración a la nube" },
               ],
             },
             {
