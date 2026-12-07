@@ -134,16 +134,12 @@ export default {
               location: { en: "Lima, Peru", es: "Lima, Perú" },
               notes: [
                 {
-                  en: "Spoke at Istio Day, KubeCon North America 2026, on governing AI agent identities with Istio: the security boundary is the mesh, not the model, and every action an agent takes is attributed to the person behind it.",
-                  es: "En el Istio Day de KubeCon North America 2026 expuse cómo gobernar con Istio la identidad de los agentes de IA: la frontera de seguridad no es el modelo sino la malla de servicios, y cada acción de un agente queda atribuida a la persona que está detrás.",
+                  en: "Spoke at Istio Day, KubeCon North America 2026: for AI agents, the security boundary is the mesh, not the model, and every action is attributed to the person behind it.",
+                  es: "En el Istio Day de KubeCon North America 2026 sostuve que, con agentes de IA, la frontera de seguridad no es el modelo sino la malla de servicios, y que cada acción queda atribuida a la persona que está detrás.",
                 },
                 {
-                  en: "With Oscar Lobaton Salas, wrote the roadmap behind our InnerSource Summit 2026 talk: open a company's whole infrastructure platform to anyone who works there, with pull requests as the unit of contribution and guardrails as policy-as-code instead of approval boards.",
-                  es: "Con Oscar Lobaton Salas escribí la hoja de ruta de nuestra charla para InnerSource Summit 2026: abrir toda la plataforma de infraestructura de una empresa a cualquiera que trabaje en ella, con el pull request como unidad de contribución y los controles como policy-as-code, en lugar de comités de aprobación.",
-                },
-                {
-                  en: "Push at holding level for AI-orchestrated platform capabilities across the group's companies, and for responsible innovation in each of them.",
-                  es: "A nivel del holding, impulso capacidades de plataforma orquestadas por IA para las empresas del grupo y la innovación responsable en cada una de ellas.",
+                  en: "With Oscar Lobaton Salas, wrote the roadmap for our InnerSource Summit 2026 talk: open a company's entire infrastructure platform to everyone who works there, with guardrails as policy-as-code instead of approval boards.",
+                  es: "Con Oscar Lobaton Salas escribí la hoja de ruta de nuestra charla para InnerSource Summit 2026: abrir toda la plataforma de infraestructura de una empresa a todo el que trabaje en ella, con los controles como policy-as-code en lugar de comités de aprobación.",
                 },
               ],
               tags: [
@@ -162,20 +158,20 @@ export default {
               location: "Medellín, Colombia",
               notes: [
                 {
-                  en: "At a bank with more than 10,000 repositories, led the resolution of open source compliance issues that could have cost it nearly US$6 million in legal action.",
-                  es: "En un banco con más de 10.000 repositorios, lideré la solución de los problemas de cumplimiento de licencias open source que podían costarle cerca de US$6 millones en acciones legales.",
+                  en: "Defined the bank's open source governance model so that its more than 10,000 repositories comply with the terms of every license they use.",
+                  es: "Definí el modelo de gobierno open source del banco para que sus más de 10.000 repositorios cumplan con los términos de cada licencia que usan.",
                 },
                 {
                   en: "Cut time to market by more than 30% and raised overall efficiency by more than 20% with GenAI controls that apply centralized quality and security guidelines to open source and InnerSource projects across Grupo Bancolombia.",
                   es: "Reduje en más de un 30% el tiempo de salida a producción y aumenté en más de un 20% la eficiencia operativa con controles basados en IA generativa, que aplican lineamientos centralizados de calidad y seguridad a los proyectos open source e InnerSource del Grupo Bancolombia.",
                 },
                 {
-                  en: "Led 15 developers in Journey to Open, a strategy that has cut the bank's costs by close to US$1 million.",
-                  es: "Dirigí a 15 desarrolladores en Journey to Open, una estrategia que ha reducido los costos del banco en cerca de US$1 millón.",
+                  en: "Led 15 developers in modernizing the bank with open source technology in the cloud, a strategy named Journey to Open that has cut costs by close to US$1 million.",
+                  es: "Dirigí a 15 desarrolladores en la modernización del banco con tecnologías open source en la nube, una estrategia llamada Journey to Open que ha reducido los costos en cerca de US$1 millón.",
                 },
                 {
-                  en: "At DevOpsDays Lima 2025, gave a workshop on federating security and monitoring standards in IT companies with more than 1,000 developers, using GitOps, Backstage and custom CLIs.",
-                  es: "En DevOpsDays Lima 2025 dicté un taller sobre cómo federar estándares de seguridad y monitoreo en compañías de TI con más de 1.000 desarrolladores, apoyado en GitOps, Backstage y CLI personalizadas.",
+                  en: "At DevOpsDays Lima 2025, gave a workshop on federating security and monitoring standards across organizations with more than 1,000 developers, using GitOps, Backstage and custom CLIs.",
+                  es: "En DevOpsDays Lima 2025 dicté un taller sobre cómo federar estándares de seguridad y monitoreo en empresas con más de 1.000 desarrolladores, apoyado en GitOps, Backstage y CLI personalizadas.",
                 },
                 {
                   en: "Named one of the winners of Efitón 2025, Bancolombia's recognition for solutions that strengthen the bank's efficiency and sustainability.",
@@ -186,7 +182,7 @@ export default {
                 { en: "License compliance", es: "Cumplimiento de licencias" },
                 { en: "GenAI controls", es: "Controles con IA generativa" },
                 "GitOps",
-                { en: "Cloud migration", es: "Migración a la nube" },
+                { en: "Cloud modernization", es: "Modernización en la nube" },
               ],
             },
             {
