@@ -212,6 +212,93 @@ export default {
     },
 
     {
+      id: "speaking",
+      type: "talks",
+      label: { en: "Speaking", es: "Charlas" },
+      intro: {
+        en: "One question runs through my talks, from a GitOps workshop in Lima to Istio Day at KubeCon North America 2026: how to govern a cloud-native platform without slowing down the business or the developers who build on it.",
+        es: "Una pregunta recorre mis charlas, desde un taller de GitOps en Lima hasta Istio Day en KubeCon North America 2026: cómo gobernar una plataforma cloud-native sin frenar al negocio ni a los desarrolladores que construyen sobre ella.",
+      },
+      items: [
+        {
+          id: "istio-day-kubecon-na-2026",
+          event: "Istio Day · KubeCon + CloudNativeCon North America 2026",
+          title: "Translating Mesh Identity into MCP Impersonation: Governing AI Agent Identities with Istio",
+          date: "2026-11",
+          city: "Salt Lake City",
+          country: "US",
+          desc: {
+            en: "The model is not the security boundary; the mesh is. Istio uses two identities on every agent request, the workload's (SPIFFE) and the user's (JWT), to decide which MCP servers and tools the agent can reach, then passes the user's on, so an issue the agent opens is authored by the person, not by a bot.",
+            es: "El límite de seguridad no es el modelo, es el service mesh. Istio usa dos identidades en cada solicitud de un agente, la de la carga de trabajo (SPIFFE) y la del usuario (JWT), para decidir a qué servidores MCP y herramientas puede llegar, y luego transmite la del usuario: el issue que abre el agente queda a nombre de la persona, no de un bot.",
+          },
+        },
+        {
+          id: "innersource-summit-2026",
+          event: "InnerSource Summit 2026",
+          title: "GitOps in InnerSource: A Roadmap for Enterprise Infrastructure Governance",
+          date: "2026-11",
+          desc: {
+            en: "What if a company's whole infrastructure platform were an InnerSource project? Oscar Lobaton Salas and I lay out the GitOps roadmap: pull requests as the unit of contribution, Trusted Committers written into CODEOWNERS, policy-as-code guardrails instead of approval boards, and a control plane where merged means deployed.",
+            es: "¿Y si toda la plataforma de infraestructura de una empresa fuera un proyecto InnerSource? Con Oscar Lobaton Salas trazamos la hoja de ruta con GitOps: el pull request como unidad de contribución, los Trusted Committers definidos en CODEOWNERS, guardrails de policy-as-code en lugar de comités de aprobación y un plano de control donde hacer merge es desplegar.",
+          },
+        },
+        {
+          id: "devopsdays-lima-2026",
+          event: "DevOpsDays Lima 2026",
+          title: { en: "Speaker", es: "Ponente" },
+          date: "2026-09",
+          city: "Lima",
+          country: "PE",
+        },
+        {
+          id: "devopsdays-lima-2025-workshop",
+          event: "DevOpsDays Lima 2025",
+          title: "Gobierno Cloud-Native con GitOps: Pilares de Seguridad y Monitoreo",
+          date: "2025-08",
+          city: "Lima",
+          country: "PE",
+          desc: {
+            en: "A hands-on workshop on federating security and monitoring standards through GitOps in IT organizations with more than 1,000 developers, without slowing the business down. Its examples come from banking, such as managing bank accounts and term deposits, and run on FluxCD, Crossplane, Prometheus, Falco and Backstage.",
+            es: "Taller práctico sobre cómo federar estándares de seguridad y monitoreo con GitOps en compañías de TI con más de 1.000 desarrolladores, sin frenar la velocidad del negocio. Los ejemplos salen de la banca, como la gestión de cuentas bancarias y CDT, y corren sobre FluxCD, Crossplane, Prometheus, Falco y Backstage.",
+          },
+        },
+        {
+          id: "devopsdays-lima-2025-open-space",
+          event: "DevOpsDays Lima 2025",
+          title: { en: "Open Space on Platform Engineering", es: "Open Space sobre Platform Engineering" },
+          date: "2025-08",
+          city: "Lima",
+          country: "PE",
+          desc: {
+            en: "Carlos Candela and I traced what Interbank's and Bancolombia's platform engineering journeys have in common, and what to weigh before using GenAI to improve developer experience.",
+            es: "Con Carlos Candela analizamos qué tienen en común los recorridos de Interbank y Bancolombia en Platform Engineering, y qué tener en cuenta al implementar GenAI para mejorar la experiencia del desarrollador.",
+          },
+        },
+        {
+          id: "bancolombia-tech-2025-gitops",
+          event: "Bancolombia Tech",
+          title: { en: "GitOps for developer experience", es: "GitOps para la experiencia del desarrollador" },
+          date: "2025-07",
+          desc: {
+            en: "Bancolombia has thousands of developers, more than 10,000 repositories and close to 2,000 pipeline runs a day, an infrastructure that is hard to govern with traditional DevOps practices. The 60-minute session, with a demo, shows how GitOps can transform developer experience and speed up continuous delivery.",
+            es: "Bancolombia tiene miles de desarrolladores, más de 10.000 repositorios y cerca de 2.000 ejecuciones de pipelines al día, una infraestructura difícil de gobernar con prácticas DevOps tradicionales. La sesión, de 60 minutos y con demo, muestra cómo GitOps puede transformar la experiencia del desarrollador y acelerar la entrega continua de valor.",
+          },
+        },
+        {
+          id: "devsecops-fest-credicorp-2024",
+          event: "DevSecOps Fest Credicorp 2024",
+          title: "Latin Tech Revolution",
+          date: "2024-11",
+          desc: {
+            en: "A panel with IT leaders from companies across Latin America on the technology trends transforming the region, at the fifth edition of the festival Credicorp organizes with .IMPACTO BCP.",
+            es: "Conversatorio con líderes de TI de empresas de toda Latinoamérica sobre las tendencias tecnológicas que están transformando la región, en la quinta edición del festival que Credicorp organiza con .IMPACTO BCP.",
+          },
+          links: { event: "https://devsecopsfest.com/" },
+        },
+      ],
+    },
+
+    {
       id: "research",
       type: "timeline",
       label: { en: "Research & teaching", es: "Investigación y docencia" },
