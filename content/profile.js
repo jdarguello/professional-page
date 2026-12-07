@@ -42,12 +42,12 @@ export default {
     },
     about: [
       {
-        en: "I read a lot and try to understand the world around me by always asking three questions. Why? What more is left for me to do? What is the next step?",
+        en: "I read a lot and try to understand the world around me by always asking three questions. Why? What is left for me to do? What is the next step?",
         es: "Leo mucho y trato de entender el mundo que me rodea haciéndome siempre tres preguntas: ¿por qué?, ¿qué más me hace falta por hacer?, ¿cuál es el siguiente paso?",
       },
       {
-        en: "Mechanical engineering, where those questions come from, taught me what it takes to create something that does not exist yet: as a student, I co-invented a patented extraction plant for botanical extracts. Answering those questions led me first to automation—after graduating, I wrote a Python tool that designed metal structures on its own, down to their CAD drawings—and then to AI.",
-        es: "La ingeniería mecánica, de donde vienen esas preguntas, me enseñó lo que exige crear algo que todavía no existe: de estudiante diseñé una planta que produce extractos vegetales, y soy coinventor de su patente. Al responderlas llegué primero a la automatización —recién graduado, escribí en Python un programa que diseñaba solo estructuras metálicas y sus planos CAD— y después a la IA.",
+        en: "Those questions come from mechanical engineering: creating something that does not exist yet keeps raising them. As a student, I co-invented a patented extraction plant that processes organic matter. Answering the questions took me to automation, and then to AI. Automation came first: after graduating, I wrote a Python tool that designed metal structures on its own, down to their CAD drawings.",
+        es: "Esas preguntas vienen de la ingeniería mecánica: crear algo que todavía no existe obliga a hacérselas constantemente. De estudiante fui coinventor de una planta de extracción patentada que procesa materia orgánica. Al responderlas llegué a la automatización y después a la IA. Primero fue la automatización: recién graduado, escribí en Python un programa que diseñaba automáticamente estructuras metálicas, planos CAD incluidos.",
       },
       {
         en: "If it doesn't exist, build it. With InnerSource I take that rule to every company in the Credicorp group: a team missing a piece of a shared framework adds it instead of waiting for whoever maintains it.",
