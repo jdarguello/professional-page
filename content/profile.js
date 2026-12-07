@@ -191,8 +191,8 @@ export default {
       type: "education",
       label: { en: "Education", es: "Formación" },
       intro: {
-        en: "I trained as a mechanical engineer and moved into software and machine learning; in 2024 I was awarded a Fulbright – Minciencias scholarship.",
-        es: "Me formé como ingeniero mecánico y di el salto al software y al aprendizaje automático; en 2024 obtuve la beca Fulbright – Minciencias.",
+        en: "I built the prototype of a patented extraction plant, wrote simulation software in Python and C++, and then moved into AI and machine learning; in 2024 I was awarded a Fulbright – Minciencias scholarship.",
+        es: "Construí el prototipo de una planta de extracción patentada, escribí software de simulación en Python y C++ y luego di el salto a la inteligencia artificial y al aprendizaje automático; en 2024 obtuve la beca Fulbright – Minciencias.",
       },
       items: [
         {
@@ -227,8 +227,12 @@ export default {
               es: "Tesis: diseño del proceso de elución y filtrado de una planta de extracción.",
             },
             {
-              en: "As a graduate research assistant, I wrote Python and C++ software that predicts solid–fluid separation during extraction; with CFD-DEM simulation I optimized sediment collection to nearly 90% solids separation.",
-              es: "Como auxiliar de investigación en la maestría, escribí en Python y C++ un software que predice la separación sólido-fluido en la extracción; con simulación CFD-DEM optimicé la recolección de sedimentos hasta cerca del 90 % de separación de sólidos.",
+              en: "As a graduate research assistant, I wrote Python and C++ software that predicts how solids settle out of the fluid, coupling computational fluid dynamics with the discrete element method (CFD-DEM).",
+              es: "Como auxiliar de investigación, desarrollé en Python y C++ un software que predice la sedimentación de los sólidos, con dinámica de fluidos computacional acoplada al método de elementos discretos (CFD-DEM).",
+            },
+            {
+              en: "With it, I optimized sediment collection, achieving nearly 90% solids separation.",
+              es: "Con él optimicé la recolección de sedimentos y logré cerca del 90 % de separación de sólidos.",
             },
           ],
         },
@@ -239,17 +243,17 @@ export default {
           start: "2012-08",
           end: "2017-06",
           award: {
-            en: "Patent co-inventor: an extraction plant that runs matrix solid-phase dispersion at industrial scale",
-            es: "Coinventor de una patente de invención: planta que aplica la dispersión de matriz en fase sólida a escala industrial",
+            en: "Co-inventor of a patented extraction plant that runs matrix solid-phase dispersion at industrial scale",
+            es: "Coinventor de una planta de extracción patentada que aplica la dispersión de matriz en fase sólida a escala industrial",
           },
           notes: [
             {
-              en: "As an undergraduate research assistant, I defined how to scale the method from laboratory sample analysis to mass production, then designed and built the prototype plant.",
-              es: "Como auxiliar de investigación en el pregrado, definí cómo llevar el método del análisis de muestras en laboratorio a la producción en masa, y luego diseñé y construí el prototipo de la planta.",
+              en: "In my thesis I designed an extraction plant that turns matrix solid-phase dispersion, a laboratory method for analyzing samples, into a way to mass-produce botanical extracts.",
+              es: "En mi tesis diseñé una planta de extracción que convierte la dispersión de matriz en fase sólida, un método de laboratorio para analizar muestras, en un proceso de producción masiva de extractos vegetales.",
             },
             {
-              en: "Thesis: design of an extraction plant based on this method.",
-              es: "Tesis: diseño de una planta de extracción basada en este método.",
+              en: "I designed and built the plant's prototype.",
+              es: "Diseñé y construí el prototipo de la planta.",
             },
           ],
         },
