@@ -519,6 +519,21 @@ export default {
           org: "University of Bath",
           start: "2026-03",
           end: null,
+          logo: "assets/orgs/university-of-bath.svg",
+          notes: [
+            {
+              en: "Bath is 125th of 1,504 universities in the QS World University Rankings 2027.",
+              es: "Bath ocupa el puesto 125 entre 1.504 universidades en el QS World University Rankings 2027.",
+            },
+            {
+              en: "In the UK it is 8th in The Guardian University Guide 2027 and in The Times and The Sunday Times Good University Guide 2027, which ranks Bath 10th for computer science.",
+              es: "En el Reino Unido ocupa el octavo lugar tanto en The Guardian University Guide 2027 como en The Times and The Sunday Times Good University Guide 2027, que además la sitúa en el décimo lugar en ciencias de la computación.",
+            },
+            {
+              en: "Bath designed the program for graduates from any background; its units include principles of programming, software engineering, algorithms and complexity, and artificial intelligence and machine learning.",
+              es: "Bath diseñó esta maestría para egresados de cualquier carrera; entre sus asignaturas están principios de programación, ingeniería de software, algoritmos y complejidad, e inteligencia artificial y machine learning.",
+            },
+          ],
         },
         {
           id: "ut-austin-ai-ml",
@@ -529,6 +544,7 @@ export default {
           org: "The University of Texas at Austin",
           start: "2023-06",
           end: "2024-07",
+          logo: "assets/orgs/ut-austin.png",
           notes: [
             {
               en: "Studied Python foundations, machine learning, computer vision and natural language processing.",
@@ -542,6 +558,7 @@ export default {
           org: "Universidad Industrial de Santander",
           start: "2019-08",
           end: "2021-08",
+          logo: "assets/orgs/uis.png",
           notes: [
             {
               en: "Reached nearly 90% solids separation in simulation by optimizing sediment collection with Python and C++ software I wrote to model the fluid and the particles together.",
@@ -563,6 +580,7 @@ export default {
           org: "Universidad Industrial de Santander",
           start: "2012-09",
           end: "2017-06",
+          logo: "assets/orgs/uis.png",
           award: {
             en: "Co-inventor of a patented industrial-scale extraction plant",
             es: "Coinventor de una planta de extracción industrial patentada",
