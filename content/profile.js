@@ -743,8 +743,8 @@ export default {
   contact: {
     heading: { en: "If it doesn't exist, let's build it.", es: "Si no existe, creémoslo." },
     sub: {
-      en: "Talk to me about open source governance, InnerSource or cloud architecture. At Bancolombia I lead the Open Source Program Office, where I put in place GenAI-based quality and security controls that cut time to production by more than 30%.",
-      es: "Hablemos de gobierno del software open source, InnerSource o arquitectura cloud. En Bancolombia lidero la Oficina Open Source, donde implanté controles de calidad y seguridad basados en IA generativa que redujeron en más de un 30 % el tiempo de salida a producción.",
+      en: "Write to me about AI-orchestrated platforms and InnerSource culture: I lead Credicorp's group-wide strategy for both, across its 15 subsidiaries. At Bancolombia, my GenAI-based controls cut time to market by more than 30%.",
+      es: "Escríbeme para hablar de plataformas orquestadas por IA y cultura InnerSource: lidero la estrategia corporativa de Credicorp para impulsarlas en sus 15 subsidiarias. En Bancolombia implanté controles basados en IA generativa que recortaron más de un 30% el tiempo de salida a producción.",
     },
     meta: [
       { en: "Based in Bucaramanga, Colombia", es: "Desde Bucaramanga, Colombia" },
