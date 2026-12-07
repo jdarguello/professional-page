@@ -216,8 +216,8 @@ export default {
       type: "timeline",
       label: { en: "Research & teaching", es: "Investigación y docencia" },
       intro: {
-        en: "At the Industrial University of Santander I helped scale a lab method for producing plant extracts into a patented industrial process, then came back for my master's to write the Python and C++ software that simulates its solid–fluid separation.",
-        es: "En la Universidad Industrial de Santander ayudé a convertir un método de laboratorio para obtener extractos vegetales en un proceso industrial patentado; después volví para hacer la maestría y escribir en Python y C++ el software que simula su separación sólido-fluido.",
+        en: "At the Industrial University of Santander I helped scale a lab method for producing plant extracts into a patented industrial process, then came back for my master's to write the Python and C++ software that simulates its solid–fluid separation. After that I taught programming there to more than 200 students.",
+        es: "En la Universidad Industrial de Santander ayudé a convertir un método de laboratorio para obtener extractos vegetales en un proceso industrial patentado; después volví para hacer la maestría y escribir en Python y C++ el software que simula su separación sólido-fluido. Luego, en la misma universidad, enseñé programación a más de 200 estudiantes.",
       },
       groups: [
         {
@@ -225,12 +225,12 @@ export default {
           items: [
             {
               id: "graduate-research-assistant",
-              title: { en: "Graduate Research Assistant", es: "Auxiliar de investigación de posgrado" },
+              title: { en: "Research Assistant", es: "Auxiliar de investigación" },
               org: {
                 en: "Industrial University of Santander · CIBIMOL/CENIVAM",
                 es: "Universidad Industrial de Santander · CIBIMOL/CENIVAM",
               },
-              start: "2019",
+              start: "2019-04",
               end: "2020-12",
               notes: [
                 {
@@ -242,8 +242,8 @@ export default {
                   es: "Lo construí sobre herramientas de código abierto y librerías de mallado propias basadas en gmsh, para automatizar el diseño de un sistema de sedimentación de sustancias densas a partir de modelos acoplados fluido-partícula (CFD-DEM).",
                 },
                 {
-                  en: "Improved the extraction plant's structural design with the finite element method (FEM).",
-                  es: "Mejoré el diseño estructural de la planta de extracción con el método de elementos finitos (FEM).",
+                  en: "Improved the plant's structural design with the finite element method (FEM) and defined its vacuum evaporator, which produces the extract and recovers the solvent.",
+                  es: "Mejoré el diseño estructural de la planta con el método de elementos finitos (FEM) y definí su evaporador al vacío, que obtiene el extracto y recupera el solvente.",
                 },
                 {
                   en: "Made the plant's filtering design my 2021 master's thesis, and presented its CFD and DEM model at a conference the same year.",
@@ -275,8 +275,8 @@ export default {
                   es: "Estudié la MSPD a escala de laboratorio, donde se usa para analizar muestras orgánicas, y definí los mecanismos necesarios para escalarla a producción masiva.",
                 },
                 {
-                  en: "Designed and built the plant's prototype, which processes organic matter into extracts.",
-                  es: "Diseñé y construí el prototipo de la planta, que transforma materia orgánica en extractos.",
+                  en: "Designed and built the plant's prototype: a ball mill redesigned as a pressure vessel, paired with an evaporator and a condenser that recover the solvent.",
+                  es: "Diseñé y construí el prototipo de la planta: un molino de bolas rediseñado como recipiente a presión, acoplado a un evaporador y un condensador que recuperan el solvente.",
                 },
               ],
               tags: [
@@ -291,14 +291,15 @@ export default {
           items: [
             {
               id: "programming-instructor",
-              title: { en: "Programming Instructor", es: "Profesor de programación" },
+              title: { en: "Lecturer", es: "Profesor" },
               org: { en: "Industrial University of Santander", es: "Universidad Industrial de Santander" },
-              start: "2021-05",
-              end: "2021-12",
+              start: "2021-04",
+              end: "2022-01",
+              kind: { en: "Programming", es: "Programación" },
               notes: [
                 {
-                  en: "Designed and taught programming lessons for more than 200 students, covering Python, Java, JavaScript, Angular, Django and Spring Boot.",
-                  es: "Enseñé Python, Java, JavaScript, Angular, Django y Spring Boot a más de 200 estudiantes, en clases que yo mismo diseñé.",
+                  en: "Designed and taught programming lessons for more than 200 students, covering Python, Java, SQL, Angular, Git and Django.",
+                  es: "Enseñé Python, Java, SQL, Angular, Git y Django a más de 200 estudiantes, en clases que yo mismo diseñé.",
                 },
                 {
                   en: "Went beyond syntax to teach the checks a team runs before code ships: static code analysis, unit and integration testing, and vulnerability scanning.",
