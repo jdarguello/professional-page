@@ -108,19 +108,19 @@ export default {
               notes: [
                 {
                   en: "Led the resolution of the bank's open-source compliance issues, heading off legal action that could have cost it nearly US$6 million.",
-                  es: "Lideré la resolución de los problemas del banco con las condiciones de uso del software open source, lo que evitó acciones legales que podrían haberle costado cerca de US$6 millones.",
+                  es: "Lideré la resolución de problemas de cumplimiento en software open source, lo que libró al banco de acciones legales que podrían haberle costado cerca de US$6 millones.",
                 },
                 {
-                  en: "Led open-source governance and InnerSource strategy, defining centralized quality and security guidelines across Grupo Cibest, a Latin American banking corporation.",
-                  es: "Encabecé el gobierno del software open source y la estrategia InnerSource, y fijé sus lineamientos centralizados de calidad y seguridad a nivel del Grupo Cibest, una corporación bancaria latinoamericana.",
+                  en: "Headed open-source governance and InnerSource strategy, setting centralized quality and security guidelines across Grupo Cibest, a Latin American banking corporation.",
+                  es: "Encabecé el gobierno del software open source y la estrategia InnerSource, y establecí lineamientos centralizados de calidad y seguridad para el Grupo Cibest, una corporación bancaria latinoamericana.",
                 },
                 {
-                  en: "Applied open-source quality and security guidelines through GenAI controls that improved developer experience: efficiency rose by more than 20% and time to market fell by more than 30%.",
-                  es: "Apliqué los lineamientos de calidad y seguridad del open source mediante controles de IA generativa que mejoraron la experiencia del desarrollador: la eficiencia subió más de un 20% y el tiempo de salida a producción bajó más de un 30%.",
+                  en: "Applied those guidelines through GenAI-based controls that improved developer experience, raising efficiency by more than 20% and cutting time to market by more than 30%.",
+                  es: "Apliqué esos lineamientos con controles basados en IA generativa que mejoraron la experiencia del desarrollador: la eficiencia subió más de un 20% y el tiempo de salida a producción bajó más de un 30%.",
                 },
                 {
                   en: "Directed cloud-modernization initiatives built on open-source technology, cutting the bank's operating costs by close to US$1 million a year.",
-                  es: "Dirigí estrategias de modernización en la nube basadas en tecnologías open source, que redujeron los costos operativos del banco en cerca de US$1 millón al año.",
+                  es: "Dirigí iniciativas de modernización en la nube basadas en tecnologías open source, que redujeron los costos operativos del banco en cerca de US$1 millón al año.",
                 },
               ],
               tags: [
@@ -143,11 +143,11 @@ export default {
                 },
                 {
                   en: "Advised banking and insurance clients, leading strategy work with them on Open Banking, Open Insurance and API architecture.",
-                  es: "Asesoré a clientes de banca y seguros, con quienes lideré las definiciones de negocio en Open Banking, Open Insurance y arquitectura de APIs.",
+                  es: "Asesoré a clientes de banca y seguros y lideré con ellos estrategias de Open Banking, Open Insurance y arquitectura de APIs.",
                 },
                 {
-                  en: "With the same clients, led the definition of cloud-security controls based on IAM and RBAC, using tools such as Falco, OPA and gVisor sandboxing.",
-                  es: "Con esos mismos clientes, lideré la definición de controles de seguridad en la nube basados en IAM y RBAC, con herramientas como Falco, OPA y el sandboxing de gVisor.",
+                  en: "With the same clients, defined cloud-security controls based on IAM and RBAC, using tools such as Falco, OPA and gVisor sandboxing.",
+                  es: "Con esos mismos clientes, definí controles de seguridad en la nube basados en IAM y RBAC, con herramientas como Falco, OPA y el sandboxing de gVisor.",
                 },
               ],
               tags: [
@@ -169,8 +169,8 @@ export default {
                   es: "Entré recién graduado a una empresa de estructuras metálicas y desarrollé en Python un software que automatizó el diseño de esas estructuras.",
                 },
                 {
-                  en: "Left the software complete: it designed the structural members and produced cost reports, engineering reports to international standards, and 2D and 3D CAD drawings.",
-                  es: "Al irme, el software quedó completo: diseñaba los elementos estructurales y generaba reportes económicos, informes de ingeniería según normas internacionales y planos CAD en 2D y 3D.",
+                  en: "By the time I left, the software was fully developed: it designed the structural members and produced cost reports, engineering reports to international standards, and 2D and 3D CAD drawings.",
+                  es: "Cuando salí de la empresa, el software ya estaba terminado: diseñaba los elementos estructurales y generaba reportes económicos, informes de ingeniería según normas internacionales y planos CAD en 2D y 3D.",
                 },
               ],
               tags: [
