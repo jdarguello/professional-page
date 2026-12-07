@@ -108,21 +108,24 @@ export default {
               notes: [
                 {
                   en: "Led the resolution of the bank's open-source compliance issues, heading off legal action that could have cost it nearly US$6 million.",
-                  es: "Lideré la resolución de los problemas de cumplimiento del banco en el uso de software open source, lo que evitó acciones legales que podrían haberle costado cerca de US$6 millones.",
+                  es: "Lideré la resolución de los problemas de compliance del banco en software open source, lo que evitó acciones legales que podrían haberle costado cerca de US$6 millones.",
                 },
                 {
-                  en: "Set the Cibest banking group's quality and security guidelines with GenAI-based controls that raised efficiency by more than 20% and cut time to market by more than 30%.",
-                  es: "Definí los lineamientos de calidad y seguridad del Grupo Cibest con controles basados en IA generativa, que elevaron la eficiencia operativa más de un 20% y redujeron en más de un 30% el tiempo de salida a producción.",
+                  en: "Led open-source governance and InnerSource strategy for Grupo Cibest, a Latin American banking corporation, with centralized quality and security guidelines for both.",
+                  es: "Encabecé el gobierno de software open source y la estrategia InnerSource del Grupo Cibest, una corporación bancaria latinoamericana, con lineamientos centralizados de calidad y seguridad para ambos.",
                 },
                 {
-                  en: "Directed cloud-modernization strategies built on open-source technology, which made the bank's commercial applications more efficient and cut its operating costs by close to US$1 million a year.",
-                  es: "Dirigí estrategias de modernización en la nube basadas en tecnologías open source, que hicieron más eficientes las aplicaciones comerciales y redujeron los costos operativos del banco en cerca de US$1 millón al año.",
+                  en: "Enforced the open-source guidelines through GenAI controls that improved developer experience, raising overall efficiency by more than 20% and cutting time to market by more than 30%.",
+                  es: "Apliqué los lineamientos de open source mediante controles de IA generativa que mejoraron la experiencia del desarrollador: la eficiencia operativa subió más de un 20% y el tiempo de salida a producción bajó más de un 30%.",
+                },
+                {
+                  en: "Directed cloud-modernization initiatives built on open-source technology, cutting the bank's operating costs by close to US$1 million a year.",
+                  es: "Dirigí estrategias de modernización en la nube basadas en tecnologías open source, que redujeron los costos operativos del banco en cerca de US$1 millón al año.",
                 },
               ],
               tags: [
                 { en: "Team of 15 developers", es: "Equipo de 15 desarrolladores" },
                 { en: "InnerSource", es: "InnerSource" },
-                { en: "Developer experience", es: "Experiencia del desarrollador" },
               ],
             },
             {
@@ -139,12 +142,12 @@ export default {
                   es: "Formé a más de 100 desarrolladores de la compañía en Java, Python, TypeScript, Angular, Spring Boot, Django y CI/CD.",
                 },
                 {
-                  en: "Led Open Banking, Open Insurance and API-architecture strategies with banking and insurance clients.",
-                  es: "Lideré estrategias de Open Banking, Open Insurance y arquitectura de APIs con clientes de banca y seguros.",
+                  en: "Consulted for banking and insurance clients, leading the business definition of their Open Banking, Open Insurance and API-architecture work.",
+                  es: "Asesoré a clientes de banca y seguros, con quienes lideré las definiciones de negocio en Open Banking, Open Insurance y arquitectura de APIs.",
                 },
                 {
-                  en: "Also led cloud-security strategies with those clients, based on IAM and RBAC and using Falco, OPA and gVisor sandboxing.",
-                  es: "También lideré estrategias de seguridad en la nube con esos clientes, basadas en IAM y RBAC y apoyadas en Falco, OPA y el sandboxing de gVisor.",
+                  en: "Led cloud-security definitions based on IAM and RBAC, with tools such as Falco, OPA and gVisor sandboxing.",
+                  es: "Lideré definiciones de seguridad en la nube basadas en IAM y RBAC, con herramientas como Falco, OPA y el sandboxing de gVisor.",
                 },
               ],
               tags: [
