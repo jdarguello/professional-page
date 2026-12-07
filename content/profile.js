@@ -228,8 +228,8 @@ export default {
           city: "Salt Lake City",
           country: "US",
           desc: {
-            en: "The model is not the security boundary; the mesh is. Istio uses two identities on every agent request, the workload's (SPIFFE) and the user's (JWT), to decide which MCP servers and tools the agent can reach, then passes the user's on, so an issue the agent opens is authored by the person, not by a bot.",
-            es: "El límite de seguridad no es el modelo, es el service mesh. Istio usa dos identidades en cada solicitud de un agente, la de la carga de trabajo (SPIFFE) y la del usuario (JWT), para decidir a qué servidores MCP y herramientas puede llegar, y luego transmite la del usuario: el issue que abre el agente queda a nombre de la persona, no de un bot.",
+            en: "The model is not the security boundary; the mesh is. I explained how Istio translates the identity of the person behind each agent request into the one the MCP server uses on third-party platforms such as GitHub, so an issue the agent opens is authored by that person, not by a bot.",
+            es: "La frontera de seguridad no está en el modelo, sino en el service mesh. Expliqué cómo Istio toma la identidad de la persona detrás de cada solicitud del agente y la traduce a la que usa el servidor MCP en plataformas de terceros como GitHub: así, el issue que abre el agente queda a nombre de esa persona, no de un bot.",
           },
         },
         {
@@ -238,17 +238,21 @@ export default {
           title: "GitOps in InnerSource: A Roadmap for Enterprise Infrastructure Governance",
           date: "2026-11",
           desc: {
-            en: "What if a company's whole infrastructure platform were an InnerSource project? Oscar Lobaton Salas and I lay out the GitOps roadmap: pull requests as the unit of contribution, Trusted Committers written into CODEOWNERS, policy-as-code guardrails instead of approval boards, and a control plane where merged means deployed.",
-            es: "¿Y si toda la plataforma de infraestructura de una empresa fuera un proyecto InnerSource? Con Oscar Lobaton Salas trazamos la hoja de ruta con GitOps: el pull request como unidad de contribución, los Trusted Committers definidos en CODEOWNERS, guardrails de policy-as-code en lugar de comités de aprobación y un plano de control donde hacer merge es desplegar.",
+            en: "What if a company's whole infrastructure platform were an InnerSource project? Oscar Lobaton Salas and I laid out the GitOps roadmap: pull requests as the unit of contribution, Trusted Committers written into CODEOWNERS, policy-as-code guardrails instead of approval boards, and a control plane where merged means deployed.",
+            es: "¿Y si toda la plataforma de infraestructura de una empresa fuera un proyecto InnerSource? Oscar Lobaton Salas y yo presentamos la hoja de ruta para lograrlo con GitOps: el pull request como unidad de contribución, los Trusted Committers definidos en CODEOWNERS, controles automáticos con políticas como código en lugar de comités de aprobación y un plano de control donde hacer merge es desplegar.",
           },
         },
         {
           id: "devopsdays-lima-2026",
           event: "DevOpsDays Lima 2026",
-          title: { en: "Speaker", es: "Ponente" },
+          title: { en: "Back as a speaker", es: "De vuelta como ponente" },
           date: "2026-09",
           city: "Lima",
           country: "PE",
+          desc: {
+            en: "A year after I gave a GitOps governance workshop and led an Open Space on Platform Engineering in Lima, the conference put me on its speaker list again.",
+            es: "Un año después de dictar en Lima un taller de gobierno cloud-native con GitOps y liderar un Open Space sobre Platform Engineering, la conferencia volvió a incluirme entre sus ponentes.",
+          },
         },
         {
           id: "devopsdays-lima-2025-workshop",
@@ -258,8 +262,8 @@ export default {
           city: "Lima",
           country: "PE",
           desc: {
-            en: "A hands-on workshop on federating security and monitoring standards through GitOps in IT organizations with more than 1,000 developers, without slowing the business down. Its examples come from banking, such as managing bank accounts and term deposits, and run on FluxCD, Crossplane, Prometheus, Falco and Backstage.",
-            es: "Taller práctico sobre cómo federar estándares de seguridad y monitoreo con GitOps en compañías de TI con más de 1.000 desarrolladores, sin frenar la velocidad del negocio. Los ejemplos salen de la banca, como la gestión de cuentas bancarias y CDT, y corren sobre FluxCD, Crossplane, Prometheus, Falco y Backstage.",
+            en: "Drawing on hands-on experience in IT organizations with more than 1,000 developers, I showed teams how to federate security and monitoring standards across multicluster environments with GitOps, without slowing the business down. We then applied FluxCD, Crossplane, Prometheus and Falco to real banking cases, such as bank accounts and term deposits, and gave developers an easier way to manage infrastructure through Backstage and custom CLIs built with Devbox and Nushell.",
+            es: "A partir de experiencias prácticas en compañías de TI con más de 1.000 desarrolladores, enseñé a federar con GitOps estándares de seguridad y monitoreo en entornos multicluster sin frenar la velocidad del negocio. Luego aplicamos FluxCD, Crossplane, Prometheus y Falco a casos reales de la banca, como la gestión de cuentas y depósitos a plazo, y les facilitamos a los desarrolladores el manejo de la infraestructura con Backstage y CLI a la medida creadas con Devbox y Nushell.",
           },
         },
         {
@@ -270,8 +274,8 @@ export default {
           city: "Lima",
           country: "PE",
           desc: {
-            en: "Carlos Candela and I traced what Interbank's and Bancolombia's platform engineering journeys have in common, and what to weigh before using GenAI to improve developer experience.",
-            es: "Con Carlos Candela analizamos qué tienen en común los recorridos de Interbank y Bancolombia en Platform Engineering, y qué tener en cuenta al implementar GenAI para mejorar la experiencia del desarrollador.",
+            en: "Carlos Candela and I looked at what Interbank's and Bancolombia's platform engineering journeys have in common, and at what to weigh when bringing in GenAI to improve developer experience.",
+            es: "Con Carlos Candela analizamos qué tienen en común las trayectorias de Interbank y Bancolombia en Platform Engineering y qué tener en cuenta al implementar GenAI para mejorar la experiencia del desarrollador.",
           },
         },
         {
@@ -280,8 +284,8 @@ export default {
           title: { en: "GitOps for developer experience", es: "GitOps para la experiencia del desarrollador" },
           date: "2025-07",
           desc: {
-            en: "Bancolombia has thousands of developers, more than 10,000 repositories and close to 2,000 pipeline runs a day, an infrastructure that is hard to govern with traditional DevOps practices. The 60-minute session, with a demo, shows how GitOps can transform developer experience and speed up continuous delivery.",
-            es: "Bancolombia tiene miles de desarrolladores, más de 10.000 repositorios y cerca de 2.000 ejecuciones de pipelines al día, una infraestructura difícil de gobernar con prácticas DevOps tradicionales. La sesión, de 60 minutos y con demo, muestra cómo GitOps puede transformar la experiencia del desarrollador y acelerar la entrega continua de valor.",
+            en: "At Bancolombia Tech, one of the bank's communities I managed, I gave a 60-minute session, with a demo, on how GitOps can transform developer experience and speed up continuous delivery. The bank then had thousands of developers, more than 10,000 repositories and close to 2,000 pipeline runs a day, an infrastructure that can be overwhelming to govern with traditional DevOps practices.",
+            es: "En Bancolombia Tech, una de las comunidades del banco a mi cargo, di una sesión de 60 minutos, con demo, sobre cómo GitOps puede transformar la experiencia del desarrollador y acelerar la entrega continua de valor. El banco tenía entonces miles de desarrolladores, más de 10.000 repositorios y cerca de 2.000 ejecuciones de pipelines al día, una infraestructura cuyo gobierno puede resultar abrumador con prácticas DevOps tradicionales.",
           },
         },
         {
@@ -290,10 +294,9 @@ export default {
           title: "Latin Tech Revolution",
           date: "2024-11",
           desc: {
-            en: "A panel with IT leaders from companies across Latin America on the technology trends transforming the region, at the fifth edition of the festival Credicorp organizes with .IMPACTO BCP.",
-            es: "Conversatorio con líderes de TI de empresas de toda Latinoamérica sobre las tendencias tecnológicas que están transformando la región, en la quinta edición del festival que Credicorp organiza con .IMPACTO BCP.",
+            en: "I spoke on the Latin Tech Revolution panel alongside IT leaders from Latin America, at the fifth edition of a festival focused on SRE, AI and modernizing the software development life cycle.",
+            es: "Fui panelista en el conversatorio Latin Tech Revolution, junto a líderes de TI de Latinoamérica, en la quinta edición de un festival centrado en SRE, IA y la modernización del ciclo de vida del desarrollo de software.",
           },
-          links: { event: "https://devsecopsfest.com/" },
         },
       ],
     },
