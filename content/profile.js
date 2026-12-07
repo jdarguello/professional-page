@@ -303,8 +303,8 @@ export default {
           country: "US",
           coords: [37.77, -122.42],
           desc: {
-            en: "What if a company's whole infrastructure platform were an InnerSource project? Oscar Lobaton Salas and I laid out the GitOps roadmap: pull requests as the unit of contribution, Trusted Committers written into CODEOWNERS, policy-as-code guardrails instead of approval boards, and a control plane where merged means deployed.",
-            es: "¿Y si toda la plataforma de infraestructura de una empresa fuera un proyecto InnerSource? Oscar Lobaton Salas y yo presentamos la hoja de ruta para lograrlo con GitOps: el pull request como unidad de contribución, los Trusted Committers definidos en CODEOWNERS, controles automáticos con políticas como código en lugar de comités de aprobación y un plano de control donde hacer merge es desplegar.",
+            en: "What if a company's whole infrastructure platform were an InnerSource project? At this online summit, Oscar Lobaton Salas and I laid out the GitOps roadmap: pull requests as the unit of contribution, Trusted Committers written into CODEOWNERS, policy-as-code guardrails instead of approval boards, and a control plane where merged means deployed.",
+            es: "¿Y si toda la plataforma de infraestructura de una empresa fuera un proyecto InnerSource? En esta cumbre en línea, Oscar Lobaton Salas y yo presentamos la hoja de ruta para lograrlo con GitOps: el pull request como unidad de contribución, los Trusted Committers definidos en CODEOWNERS, controles automáticos con políticas como código en lugar de comités de aprobación y un plano de control donde hacer merge es desplegar.",
           },
           links: {
             slides: "https://jdarguello.github.io/innersource-summit-2026/",
@@ -321,8 +321,8 @@ export default {
           country: "PE",
           coords: [-12.05, -77.04],
           desc: {
-            en: "MitoCode opened the fourth season of its Café con Mito podcast with me as the guest: 36 minutes on my path from mechanical engineering to tech leadership, and on what I have learned about InnerSource in large companies.",
-            es: "MitoCode abrió la cuarta temporada de su podcast Café con Mito con una entrevista conmigo: 36 minutos sobre mi camino de la ingeniería mecánica al liderazgo tecnológico y sobre lo que he aprendido de InnerSource en grandes empresas.",
+            en: "MitoCode opened the fourth season of its Café con Mito podcast with me as the guest: 36 minutes, in Spanish, on my path from mechanical engineering to tech leadership, and on what I have learned about InnerSource in large companies.",
+            es: "MitoCode abrió la cuarta temporada de su podcast Café con Mito con una entrevista conmigo: 36 minutos, en español, sobre mi camino de la ingeniería mecánica al liderazgo tecnológico y sobre lo que he aprendido de InnerSource en grandes empresas.",
           },
           links: { video: "https://www.youtube.com/watch?v=N1CVLgFAQsA" },
         },
@@ -335,6 +335,10 @@ export default {
           city: "San Francisco",
           country: "US",
           coords: [37.77, -122.42],
+          desc: {
+            en: "GitHub's Jueves de Quack show had me on a live online episode to talk about the InnerSource program I have led at Credicorp since May 2026.",
+            es: "Jueves de Quack, el show de GitHub, me invitó a un episodio en vivo y en línea para hablar del programa InnerSource que lidero en Credicorp desde mayo de 2026.",
+          },
           links: { video: "https://www.youtube.com/watch?v=aWz3BWj3d00" },
         },
         {
@@ -433,8 +437,8 @@ export default {
           country: "US",
           coords: [37.77, -122.42],
           desc: {
-            en: "GitHub sat down with me at Universe 2023, as Bancolombia's open source lead, for a special episode of its podcast. We talked about developer experience, how the bank manages open source, and how it encourages people to contribute to it and use it responsibly.",
-            es: "GitHub me entrevistó en Universe 2023, como líder de open source de Bancolombia, para un episodio especial de su podcast. Hablamos de la experiencia del desarrollador, de cómo gestiona el banco el open source y de cómo fomenta que se contribuya a él y que se use con responsabilidad.",
+            en: "GitHub sat down with me at Universe 2023, in my first year running Bancolombia's Open Source Program Office, for a special Spanish-language episode of its podcast. I shared my view of AI's global impact and explained how the bank manages open source and fosters both contribution and responsible use.",
+            es: "GitHub me entrevistó en Universe 2023, en mi primer año al frente de la Oficina Open Source de Bancolombia, para un episodio especial en español de su podcast. Compartí mi visión sobre el impacto global de la inteligencia artificial y expliqué cómo el banco gestiona el open source y fomenta tanto la contribución como su uso responsable.",
           },
           links: { video: "https://www.youtube.com/watch?v=xrhhYFZxeug" },
         },
