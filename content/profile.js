@@ -191,8 +191,8 @@ export default {
       type: "timeline",
       label: { en: "Research & teaching", es: "Investigación y docencia" },
       intro: {
-        en: "At Industrial University of Santander I helped scale a lab extraction method into a patented industrial plant, then came back for my master's to write the Python and C++ software that simulates its solid–fluid separation.",
-        es: "En la Universidad Industrial de Santander ayudé a llevar un método de extracción de laboratorio a una planta industrial patentada, y volví en la maestría para escribir en Python y C++ el software que simula su separación sólido-fluido.",
+        en: "At the Industrial University of Santander I helped scale a lab method for producing plant extracts into a patented industrial process, then came back for my master's to write the Python and C++ software that simulates its solid–fluid separation.",
+        es: "En la Universidad Industrial de Santander ayudé a convertir un método de laboratorio para obtener extractos vegetales en un proceso industrial patentado; después volví para hacer la maestría y escribir en Python y C++ el software que simula su separación sólido-fluido.",
       },
       groups: [
         {
@@ -209,20 +209,20 @@ export default {
               end: "2020-12",
               notes: [
                 {
-                  en: "Wrote Python and C++ software that predicts solid–fluid separation during extraction through a coupled fluid–particle (CFD-DEM) simulation, and used it to optimise sediment collection to nearly 90% solids separation.",
-                  es: "Desarrollé en Python y C++ un software que predice la separación sólido-fluido durante la extracción con una simulación acoplada fluido-partícula (CFD-DEM), y con él optimicé la recolección de sedimentos hasta casi un 90% de separación de sólidos.",
+                  en: "Wrote Python and C++ software that simulates sediment collection during extraction, and used it to reach nearly 90% solids separation.",
+                  es: "Desarrollé en Python y C++ un software que simula la recolección de sedimentos durante la extracción, y con él logré casi un 90% de separación de sólidos.",
                 },
                 {
-                  en: "Automated the design of a sedimentation system for dense substances with open-source tools, Jupyter and my own meshing libraries built on gmsh.",
-                  es: "Automaticé el diseño de un sistema de sedimentación de sustancias densas con herramientas de código abierto, Jupyter y librerías de mallado propias basadas en gmsh.",
+                  en: "Built it on open-source tools and my own gmsh meshing libraries to automate the design of a sedimentation system for dense substances from coupled fluid–particle (CFD-DEM) models.",
+                  es: "Lo construí sobre herramientas de código abierto y librerías de mallado propias basadas en gmsh, para automatizar el diseño de un sistema de sedimentación de sustancias densas a partir de modelos acoplados fluido-partícula (CFD-DEM).",
                 },
                 {
-                  en: "Improved the extraction plant's structural design with the finite element method (FEM), and analysed a ball mill's structural behaviour with FEM and the discrete element method (DEM).",
-                  es: "Mejoré el diseño estructural de la planta de extracción con elementos finitos (FEM) y, combinándolos con elementos discretos (DEM), analicé el comportamiento estructural de un molino de bolas.",
+                  en: "Improved the extraction plant's structural design with the finite element method (FEM).",
+                  es: "Mejoré el diseño estructural de la planta de extracción con el método de elementos finitos (FEM).",
                 },
                 {
-                  en: "Researched and specified the vacuum evaporator that produces the extracts and recovers the solvent.",
-                  es: "Investigué y definí el evaporador al vacío que produce los extractos y recupera el solvente.",
+                  en: "Made the plant's filtering design my 2021 master's thesis, and presented its CFD and DEM model at a conference the same year.",
+                  es: "Dediqué mi tesis de maestría (2021) al diseño del sistema de filtrado de la planta, y ese mismo año presenté en un congreso su modelado con CFD y DEM.",
                 },
               ],
               tags: [
@@ -246,7 +246,7 @@ export default {
                   es: "Fui coinventor de la planta de extracción patentada que aplica la dispersión de matriz en fase sólida (MSPD) a escala industrial.",
                 },
                 {
-                  en: "Studied MSPD at lab scale, where it is used to analyse organic samples, and defined the mechanisms needed to scale it up for mass production.",
+                  en: "Studied MSPD at lab scale, where it is used to analyze organic samples, and defined the mechanisms needed to scale it up for mass production.",
                   es: "Estudié la MSPD a escala de laboratorio, donde se usa para analizar muestras orgánicas, y definí los mecanismos necesarios para escalarla a producción masiva.",
                 },
                 {
@@ -256,7 +256,7 @@ export default {
               ],
               tags: [
                 { en: "Patent", es: "Patente" },
-                { en: "Lab to industrial scale", es: "Del laboratorio a la industria" },
+                { en: "Lab to industrial scale", es: "De laboratorio a escala industrial" },
               ],
             },
           ],
@@ -276,7 +276,7 @@ export default {
                   es: "Enseñé Python, Java, JavaScript, Angular, Django y Spring Boot a más de 200 estudiantes, en clases que yo mismo diseñé.",
                 },
                 {
-                  en: "Taught the checks a team runs before code ships, not just the syntax: static code analysis, unit and integration testing, and vulnerability scanning.",
+                  en: "Went beyond syntax to teach the checks a team runs before code ships: static code analysis, unit and integration testing, and vulnerability scanning.",
                   es: "Más allá de la sintaxis, enseñé los controles que un equipo aplica antes de llevar código a producción: análisis estático, pruebas unitarias y de integración, y escaneo de vulnerabilidades.",
                 },
               ],
