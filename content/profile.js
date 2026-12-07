@@ -471,8 +471,8 @@ export default {
   contact: {
     heading: { en: "If it doesn't exist, let's build it.", es: "Si no existe, creémoslo." },
     sub: {
-      en: "Write to me about InnerSource, AI-orchestrated platforms or open source governance. Today I lead Credicorp's InnerSource and platform strategy across its 15 subsidiaries; at Bancolombia, I resolved open source licensing compliance issues worth more than US$2.2 million.",
-      es: "Escríbeme para hablar de InnerSource, plataformas orquestadas por IA o gobernanza del open source. Hoy dirijo la estrategia de InnerSource y plataformas de Credicorp en sus 15 filiales; en Bancolombia resolví problemas de cumplimiento de licencias open source por más de US$2,2 millones.",
+      en: "Write to me about AI-orchestrated platforms and InnerSource culture: I lead Credicorp's group-wide strategy for both, across its 15 subsidiaries. At Bancolombia, my GenAI-based controls cut time to market by more than 30%.",
+      es: "Escríbeme para hablar de plataformas orquestadas por IA y cultura InnerSource: lidero la estrategia corporativa de Credicorp para impulsarlas en sus 15 subsidiarias. En Bancolombia implanté controles basados en IA generativa que recortaron en más de un 30% el tiempo de salida a producción.",
     },
     meta: [
       { en: "Based in Bucaramanga, Colombia", es: "Desde Bucaramanga, Colombia" },
