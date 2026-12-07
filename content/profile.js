@@ -91,8 +91,8 @@ export default {
       type: "timeline",
       label: { en: "Experience", es: "Experiencia" },
       intro: {
-        en: "From mechanical engineer to software leader: I started by automating metal-structure design in Python, and today I set the open-source rules for a Latin American banking group.",
-        es: "De ingeniero mecánico a líder de software: empecé automatizando en Python el diseño de estructuras metálicas y hoy defino las reglas del open source en un grupo bancario latinoamericano.",
+        en: "From mechanical engineer to IT lead: I started by automating metal-structure design in Python, went back to university to build simulation software and teach programming, and today I set the open-source rules for a Latin American banking group.",
+        es: "De ingeniero mecánico a líder TI: empecé automatizando en Python el diseño de estructuras metálicas, volví a la universidad a desarrollar software de simulación y a enseñar programación, y hoy defino las reglas del open source en un grupo bancario latinoamericano.",
       },
       groups: [
         {
@@ -108,21 +108,21 @@ export default {
               notes: [
                 {
                   en: "Led the resolution of the bank's open-source compliance issues, heading off legal action that could have cost it nearly US$6 million.",
-                  es: "Lideré la resolución de los problemas de cumplimiento open source del banco y evité acciones legales que podían costarle cerca de US$6 millones.",
+                  es: "Lideré la resolución de los problemas de cumplimiento del banco en el uso de software open source, lo que evitó acciones legales que podrían haberle costado cerca de US$6 millones.",
                 },
                 {
-                  en: "Defined open-source and InnerSource governance for the Grupo Cibest banking group; its GenAI-based quality and security controls raised operational efficiency by more than 20% and cut time to market by more than 30%.",
-                  es: "Definí el gobierno open source e InnerSource de todo el Grupo Cibest, con controles de calidad y seguridad basados en IA generativa que aumentaron la eficiencia operativa más de un 20% y recortaron más de un 30% el tiempo de salida a producción.",
+                  en: "Set the Cibest banking group's quality and security guidelines with GenAI-based controls that raised efficiency by more than 20% and cut time to market by more than 30%.",
+                  es: "Definí los lineamientos de calidad y seguridad del Grupo Cibest con controles basados en IA generativa, que elevaron la eficiencia operativa más de un 20% y redujeron en más de un 30% el tiempo de salida a producción.",
                 },
                 {
-                  en: "Directed the cloud modernization of the bank's commercial applications on open-source technology, saving about US$1 million a year in operating costs.",
-                  es: "Dirigí la modernización a la nube de las aplicaciones comerciales del banco con tecnologías open source, con un ahorro cercano a US$1 millón al año en costos operativos.",
+                  en: "Directed cloud-modernization strategies built on open-source technology, which made the bank's commercial applications more efficient and cut its operating costs by close to US$1 million a year.",
+                  es: "Dirigí estrategias de modernización en la nube basadas en tecnologías open source, que hicieron más eficientes las aplicaciones comerciales y redujeron los costos operativos del banco en cerca de US$1 millón al año.",
                 },
               ],
               tags: [
                 { en: "Team of 15 developers", es: "Equipo de 15 desarrolladores" },
                 { en: "InnerSource", es: "InnerSource" },
-                { en: "GenAI controls", es: "Controles con IA generativa" },
+                { en: "Developer experience", es: "Experiencia del desarrollador" },
               ],
             },
             {
@@ -131,7 +131,7 @@ export default {
               org: "Tata Consultancy Services (TCS)",
               start: "2022-03",
               end: "2023-02",
-              kind: { en: "IT consulting", es: "Consultoría TI" },
+              kind: { en: "IT consulting", es: "Consultoría de TI" },
               location: "Medellín, Colombia",
               notes: [
                 {
@@ -139,16 +139,15 @@ export default {
                   es: "Formé a más de 100 desarrolladores de la compañía en Java, Python, TypeScript, Angular, Spring Boot, Django y CI/CD.",
                 },
                 {
-                  en: "Led strategy for banking and insurance clients on Open Banking, Open Insurance and API architecture.",
-                  es: "Lideré con clientes de banca y seguros las definiciones de negocio en Open Banking, Open Insurance y arquitectura de APIs.",
+                  en: "Led Open Banking, Open Insurance and API-architecture strategies with banking and insurance clients.",
+                  es: "Lideré estrategias de Open Banking, Open Insurance y arquitectura de APIs con clientes de banca y seguros.",
                 },
                 {
-                  en: "Defined cloud security for those clients around IAM and RBAC, using Falco, OPA and gVisor sandboxing.",
-                  es: "Definí la seguridad en la nube de esos clientes con base en IAM y RBAC, usando Falco, OPA y sandboxing con gVisor.",
+                  en: "Also led cloud-security strategies with those clients, based on IAM and RBAC and using Falco, OPA and gVisor sandboxing.",
+                  es: "También lideré estrategias de seguridad en la nube con esos clientes, basadas en IAM y RBAC y apoyadas en Falco, OPA y el sandboxing de gVisor.",
                 },
               ],
               tags: [
-                { en: "100+ developers trained", es: "Más de 100 desarrolladores formados" },
                 { en: "Open Banking", es: "Open Banking" },
                 { en: "Cloud security", es: "Seguridad en la nube" },
               ],
@@ -164,7 +163,7 @@ export default {
               notes: [
                 {
                   en: "Joined a metal-structures manufacturer as a new graduate and built Python software that automated the design of its structures.",
-                  es: "Entré recién graduado a una empresa de estructuras metálicas y desarrollé en Python un software que automatizó su diseño.",
+                  es: "Entré recién graduado a una empresa de estructuras metálicas y desarrollé en Python un software que automatizó el diseño de esas estructuras.",
                 },
                 {
                   en: "Left the software complete: it designed the structural members and produced cost reports, engineering reports to international standards, and 2D and 3D CAD drawings.",
