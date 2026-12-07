@@ -216,8 +216,8 @@ export default {
       type: "timeline",
       label: { en: "Research & teaching", es: "Investigación y docencia" },
       intro: {
-        en: "I helped turn a lab technique for analyzing organic samples into a patented industrial extraction process, wrote the Python and C++ software that simulates its solid–fluid separation, and taught programming to more than 200 students.",
-        es: "Ayudé a convertir en un proceso de extracción industrial patentado una técnica de laboratorio para analizar muestras orgánicas, escribí en Python y C++ el software que simula la separación sólido-fluido del proceso y enseñé programación a más de 200 estudiantes.",
+        en: "I co-invented a patented extraction plant that takes an analytical lab technique to industrial scale, wrote the Python and C++ software that simulates its solid–fluid separation, and taught programming to more than 200 students.",
+        es: "Fui coinventor de una planta de extracción patentada que lleva a escala industrial una técnica analítica de laboratorio, escribí en Python y C++ el software que simula su separación sólido-fluido y enseñé programación a más de 200 estudiantes.",
       },
       groups: [
         {
@@ -238,16 +238,16 @@ export default {
                   es: "Desarrollé en Python y C++ un software que simula la recolección de sedimentos durante la extracción, y con él logré casi un 90% de separación de sólidos.",
                 },
                 {
-                  en: "Automated the design of a sedimentation system for dense substances with coupled fluid–particle models (CFD-DEM), using open-source tools and my own gmsh-based meshing libraries.",
+                  en: "Automated the design of a sedimentation system for dense substances through coupled fluid–particle models (CFD-DEM), using open-source tools and my own gmsh-based meshing libraries.",
                   es: "Automaticé el diseño de un sistema de sedimentación de sustancias densas mediante modelos acoplados fluido-partícula (CFD-DEM), con herramientas de código abierto y librerías de mallado propias basadas en gmsh.",
                 },
                 {
-                  en: "Improved the extraction plant's structural design by analyzing its ball mill with the finite element and discrete element methods (FEM and DEM).",
-                  es: "Mejoré el diseño estructural de la planta de extracción analizando su molino de bolas con los métodos de elementos finitos y elementos discretos (FEM y DEM).",
+                  en: "Improved the extraction plant's structural design with the finite element method (FEM).",
+                  es: "Mejoré el diseño estructural de la planta de extracción con el método de elementos finitos (FEM).",
                 },
                 {
-                  en: "Made the plant's filtering design my 2021 master's thesis, and presented its CFD and DEM model at a conference the same year.",
-                  es: "Dediqué mi tesis de maestría (2021) al diseño del sistema de filtrado de la planta, y ese mismo año presenté en un congreso su modelado con CFD y DEM.",
+                  en: "Made the plant's filtering design my 2021 master's thesis, and presented its computational fluid dynamics (CFD) and discrete element (DEM) model at a conference the same year.",
+                  es: "Dediqué mi tesis de maestría (2021) al diseño del sistema de filtrado de la planta, y ese mismo año presenté en un congreso su modelo de dinámica de fluidos computacional (CFD) y elementos discretos (DEM).",
                 },
               ],
               tags: [
@@ -267,12 +267,12 @@ export default {
               end: "2017-06",
               notes: [
                 {
-                  en: "Co-invented the patented extraction plant that takes matrix solid-phase dispersion (MSPD) to industrial scale, with a ball mill redesigned as a pressure vessel and a process that recovers the extraction solvent.",
-                  es: "Fui coinventor de la planta de extracción patentada que lleva la dispersión de matriz en fase sólida (MSPD) a escala industrial, con un molino de bolas rediseñado como recipiente a presión y un proceso que recupera el solvente de extracción.",
+                  en: "Co-invented the patented extraction plant, which pairs a ball mill redesigned as a pressure vessel with a process that recovers the extraction solvent.",
+                  es: "Fui coinventor de la planta de extracción patentada, que combina un molino de bolas rediseñado como recipiente a presión con un proceso que recupera el solvente de extracción.",
                 },
                 {
-                  en: "Studied MSPD at lab scale, where it is used to analyze organic samples, and defined the mechanisms needed to scale it up for mass production.",
-                  es: "Estudié la MSPD a escala de laboratorio, donde se usa para analizar muestras orgánicas, y definí los mecanismos necesarios para escalarla a producción masiva.",
+                  en: "Studied matrix solid-phase dispersion (MSPD) at lab scale, where it is used to analyze organic samples, and defined the mechanisms needed to scale it up for mass production.",
+                  es: "Estudié la dispersión de matriz en fase sólida (MSPD) a escala de laboratorio, donde se usa para analizar muestras orgánicas, y definí los mecanismos necesarios para escalarla a producción masiva.",
                 },
                 {
                   en: "Designed and built the plant's prototype, which processes organic matter into extracts.",
