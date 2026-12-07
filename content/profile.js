@@ -526,8 +526,8 @@ export default {
               es: "Bath ocupa el puesto 125 entre 1.504 universidades en el QS World University Rankings 2027.",
             },
             {
-              en: "Bath is 8th in the UK in two 2027 guides: The Times and The Sunday Times Good University Guide, and The Guardian University Guide.",
-              es: "Bath ocupa el puesto 8 del Reino Unido tanto en The Times and The Sunday Times Good University Guide 2027 como en The Guardian University Guide 2027.",
+              en: "Bath is 8th in the UK in two 2027 guides: The Guardian University Guide and the Good University Guide of The Times and The Sunday Times.",
+              es: "Bath ocupa el puesto 8 del Reino Unido tanto en la guía 2027 de The Guardian como en la de The Times and The Sunday Times.",
             },
             {
               en: "Bath is 10th in the UK for computer science in The Times and The Sunday Times guide for 2027.",
@@ -536,6 +536,10 @@ export default {
             {
               en: "Bath designed this MSc for graduates of any discipline, mechanical engineers among them, with units that run from algorithms and complexity to artificial intelligence and machine learning.",
               es: "Bath diseñó esta maestría para egresados de cualquier carrera, ingenieros mecánicos incluidos, con asignaturas que van desde algoritmos y complejidad hasta inteligencia artificial y machine learning.",
+            },
+            {
+              en: "For me, this MSc is part of staying in the technical work rather than stepping away from it.",
+              es: "Para mí, esta maestría es parte de seguir en el trabajo técnico y no alejarme de él.",
             },
           ],
         },
