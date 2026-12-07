@@ -435,18 +435,10 @@ export default {
       type: "publications",
       label: { en: "Publications", es: "Publicaciones" },
       intro: {
-        en: "In 2016–17 I designed and built the prototype of an extraction plant meant to take matrix solid-phase dispersion (MSPD) from lab sample analysis to the mass production of botanical extracts; the work led to a 2018 patent. I also simulated its crushing and filtering, and in 2024 co-authored two studies of Coffea arabica seedlings, one applying machine learning to precision agriculture.",
-        es: "Entre 2016 y 2017 diseñé y construí el prototipo de una planta de extracción pensada para llevar la dispersión de matriz en fase sólida (MSPD) del análisis de muestras en el laboratorio a la producción masiva de extractos vegetales; de ese trabajo salió una patente en 2018. También simulé su molienda y su filtrado, y en 2024 fui coautor de dos estudios sobre plántulas de Coffea arabica, uno de ellos con aprendizaje automático aplicado a la agricultura de precisión.",
+        en: "In 2016–17 I built the prototype behind a 2018 patent for an extraction plant that makes botanical extracts, its ball mill redesigned as a pressure vessel. My later publications moved from simulating that plant to applying machine learning in precision agriculture, in a 2024 study of Coffea arabica seedlings.",
+        es: "Entre 2016 y 2017 construí el prototipo que dio origen a una patente en 2018: una planta que produce extractos vegetales, con un molino de bolas rediseñado como recipiente a presión. Después, mis publicaciones pasaron de simular esa planta a aplicar aprendizaje automático en agricultura de precisión, con un estudio de 2024 sobre plántulas de Coffea arabica.",
       },
       items: [
-        {
-          id: "coffea-agronomic-design",
-          title: "Diseño experimental sobre las propiedades agronómicas en plántulas de Coffea arabica",
-          authors: "Juan David Argüello Plata, Octavio Andrés González, Cristian Hernández",
-          venue: { en: "Santo Domingo, Dominican Republic", es: "Santo Domingo, República Dominicana" },
-          date: "2024",
-          kind: { en: "Conference paper", es: "Ponencia" },
-        },
         {
           id: "coffea-ml-thesis",
           title: "Analysis of Coffea arabica seedling growth by implementing machine learning in precision agriculture",
@@ -455,6 +447,14 @@ export default {
           date: "2024",
           kind: { en: "Thesis", es: "Tesis" },
           url: "https://noesis.uis.edu.co/handle/20.500.14071/44039",
+        },
+        {
+          id: "coffea-agronomic-design",
+          title: "Diseño experimental sobre las propiedades agronómicas en plántulas de Coffea arabica",
+          authors: "Juan David Argüello Plata, Octavio Andrés González, Cristian Hernández",
+          venue: { en: "Santo Domingo, Dominican Republic", es: "Santo Domingo, República Dominicana" },
+          date: "2024",
+          kind: { en: "Conference paper", es: "Ponencia" },
         },
         {
           id: "cfd-dem-filtering",
