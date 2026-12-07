@@ -315,14 +315,14 @@ export default {
   ],
 
   contact: {
-    heading: { en: "Let's build something useful.", es: "Construyamos algo útil." },
+    heading: { en: "If it doesn't exist, let's build it.", es: "Si no existe, creémoslo." },
     sub: {
-      en: "Data platforms, ML infrastructure, or a stage to share what worked. Email is the fastest way to reach me.",
-      es: "Plataformas de datos, infraestructura de ML o un escenario para contar lo que funcionó. El correo es la forma más rápida de encontrarme.",
+      en: "Talk to me about open source governance, InnerSource or cloud architecture. At Bancolombia I lead the Open Source Program Office, where I put in place GenAI-based quality and security controls that cut time to production by more than 30%.",
+      es: "Hablemos de gobierno del software open source, InnerSource o arquitectura cloud. En Bancolombia lidero la Oficina Open Source, donde implanté controles de calidad y seguridad basados en IA generativa que redujeron en más de un 30 % el tiempo de salida a producción.",
     },
     meta: [
-      { en: "Based in Bogotá, Colombia · UTC−5", es: "Bogotá, Colombia · UTC−5" },
-      { en: "English · Spanish", es: "Inglés · Español" },
+      { en: "Based in Bucaramanga, Colombia", es: "Desde Bucaramanga, Colombia" },
+      { en: "Spanish · English C1 (TOEFL iBT)", es: "Español · Inglés C1 (TOEFL iBT)" },
     ],
   },
 };
