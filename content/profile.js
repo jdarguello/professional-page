@@ -42,19 +42,19 @@ export default {
     },
     about: [
       {
-        en: "I read a lot and try to understand the world around me by always asking three questions. Why? What is left for me to do? What is the next step?",
-        es: "Leo mucho y trato de entender el mundo que me rodea haciéndome siempre tres preguntas: ¿por qué?, ¿qué más me hace falta por hacer?, ¿cuál es el siguiente paso?",
+        en: "I live with three questions: Why? What else is still missing? What is the next step? I am usually deep in a book, trying to understand the world around me.",
+        es: "Vivo con tres preguntas: ¿por qué?, ¿qué más me hace falta por hacer?, ¿cuál es el siguiente paso? Suelo estar inmerso en la lectura, intentando entender el mundo que me rodea.",
       },
       {
-        en: "Those questions come from mechanical engineering: creating something that does not exist yet keeps raising them. As a student, I co-invented a patented extraction plant that processes organic matter. Answering the questions took me to automation, and then to AI. Automation came first: after graduating, I wrote a Python tool that designed metal structures on its own, down to their CAD drawings.",
-        es: "Esas preguntas vienen de la ingeniería mecánica: crear algo que todavía no existe obliga a hacérselas constantemente. De estudiante fui coinventor de una planta de extracción patentada que procesa materia orgánica. Al responderlas llegué a la automatización y después a la IA. Primero fue la automatización: recién graduado, escribí en Python un programa que diseñaba automáticamente estructuras metálicas, planos CAD incluidos.",
+        en: "The questions come from mechanical engineering, where creating what does not exist means asking them constantly. As a student, I co-invented a patented extraction plant that takes a lab technique to industrial scale. Answering them showed me what lights me up: automation and AI. I wrote a Python tool that designed metal structures on its own, down to their CAD drawings.",
+        es: "Esas preguntas vienen de la ingeniería mecánica, donde crear lo que no existe obliga a hacérselas siempre. De estudiante fui coinventor de una planta de extracción patentada que industrializa una técnica de laboratorio. Al responderlas descubrí lo que me enciende la vida: la automatización y la IA. Escribí en Python un programa que diseñaba automáticamente estructuras metálicas, planos CAD incluidos.",
       },
       {
         en: "If it doesn't exist, build it. With InnerSource I take that rule to every company in the Credicorp group: a team missing a piece of a shared framework adds it instead of waiting for whoever maintains it.",
         es: "Si no existe, créalo. Con InnerSource llevo esa regla a cada empresa del Grupo Credicorp: el equipo al que le falta una pieza en un framework compartido la agrega sin esperar a quienes lo mantienen.",
       },
       {
-        en: "My next step is a question: what if a company's whole infrastructure were an InnerSource project that anyone inside it could extend?",
+        en: "My next step is a question: what if a company's whole infrastructure were an InnerSource project that anyone in the company could extend?",
         es: "Mi siguiente paso es una pregunta: ¿y si toda la infraestructura de una empresa fuera un proyecto InnerSource que cualquiera en la organización pudiera ampliar?",
       },
     ],
