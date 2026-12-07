@@ -108,15 +108,15 @@ export default {
               notes: [
                 {
                   en: "Led the resolution of the bank's open-source compliance issues, heading off legal action that could have cost it nearly US$6 million.",
-                  es: "Lideré la resolución de los problemas de compliance del banco en software open source, lo que evitó acciones legales que podrían haberle costado cerca de US$6 millones.",
+                  es: "Lideré la resolución de los problemas del banco con las condiciones de uso del software open source, lo que evitó acciones legales que podrían haberle costado cerca de US$6 millones.",
                 },
                 {
-                  en: "Led open-source governance and InnerSource strategy for Grupo Cibest, a Latin American banking corporation, with centralized quality and security guidelines for both.",
-                  es: "Encabecé el gobierno de software open source y la estrategia InnerSource del Grupo Cibest, una corporación bancaria latinoamericana, con lineamientos centralizados de calidad y seguridad para ambos.",
+                  en: "Led open-source governance and InnerSource strategy, defining centralized quality and security guidelines across Grupo Cibest, a Latin American banking corporation.",
+                  es: "Encabecé el gobierno del software open source y la estrategia InnerSource, y fijé sus lineamientos centralizados de calidad y seguridad a nivel del Grupo Cibest, una corporación bancaria latinoamericana.",
                 },
                 {
-                  en: "Enforced the open-source guidelines through GenAI controls that improved developer experience, raising overall efficiency by more than 20% and cutting time to market by more than 30%.",
-                  es: "Apliqué los lineamientos de open source mediante controles de IA generativa que mejoraron la experiencia del desarrollador: la eficiencia operativa subió más de un 20% y el tiempo de salida a producción bajó más de un 30%.",
+                  en: "Applied open-source quality and security guidelines through GenAI controls that improved developer experience: efficiency rose by more than 20% and time to market fell by more than 30%.",
+                  es: "Apliqué los lineamientos de calidad y seguridad del open source mediante controles de IA generativa que mejoraron la experiencia del desarrollador: la eficiencia subió más de un 20% y el tiempo de salida a producción bajó más de un 30%.",
                 },
                 {
                   en: "Directed cloud-modernization initiatives built on open-source technology, cutting the bank's operating costs by close to US$1 million a year.",
@@ -142,12 +142,12 @@ export default {
                   es: "Formé a más de 100 desarrolladores de la compañía en Java, Python, TypeScript, Angular, Spring Boot, Django y CI/CD.",
                 },
                 {
-                  en: "Consulted for banking and insurance clients, leading the business definition of their Open Banking, Open Insurance and API-architecture work.",
+                  en: "Advised banking and insurance clients, leading strategy work with them on Open Banking, Open Insurance and API architecture.",
                   es: "Asesoré a clientes de banca y seguros, con quienes lideré las definiciones de negocio en Open Banking, Open Insurance y arquitectura de APIs.",
                 },
                 {
-                  en: "Led cloud-security definitions based on IAM and RBAC, with tools such as Falco, OPA and gVisor sandboxing.",
-                  es: "Lideré definiciones de seguridad en la nube basadas en IAM y RBAC, con herramientas como Falco, OPA y el sandboxing de gVisor.",
+                  en: "With the same clients, led the definition of cloud-security controls based on IAM and RBAC, using tools such as Falco, OPA and gVisor sandboxing.",
+                  es: "Con esos mismos clientes, lideré la definición de controles de seguridad en la nube basados en IAM y RBAC, con herramientas como Falco, OPA y el sandboxing de gVisor.",
                 },
               ],
               tags: [
