@@ -237,6 +237,96 @@ export default {
     },
 
     {
+      id: "speaking",
+      type: "talks",
+      label: { en: "Speaking", es: "Charlas" },
+      intro: {
+        en: "One question runs through my talks, from a GitOps workshop in Lima to Istio Day at KubeCon North America 2026: how to govern a cloud-native platform without slowing down the business or the developers who build on it.",
+        es: "Una pregunta recorre mis charlas, desde un taller de GitOps en Lima hasta Istio Day en KubeCon North America 2026: cómo gobernar una plataforma cloud-native sin frenar al negocio ni a los desarrolladores que construyen sobre ella.",
+      },
+      items: [
+        {
+          id: "istio-day-kubecon-na-2026",
+          event: "Istio Day · KubeCon + CloudNativeCon North America 2026",
+          title: "Translating Mesh Identity into MCP Impersonation: Governing AI Agent Identities with Istio",
+          date: "2026-11",
+          city: "Salt Lake City",
+          country: "US",
+          desc: {
+            en: "The model is not the security boundary; the mesh is. I explained how Istio takes the identity of the person behind each agent request and translates it into the identity the MCP server uses on third-party platforms such as GitHub, so an issue the agent opens is authored by that person, not by a bot.",
+            es: "La frontera de seguridad no está en el modelo, sino en el service mesh. Expliqué cómo Istio toma la identidad de la persona detrás de cada solicitud del agente y la traduce a la que usa el servidor MCP en plataformas de terceros como GitHub: así, el issue que abre el agente queda a nombre de esa persona, no de un bot.",
+          },
+        },
+        {
+          id: "innersource-summit-2026",
+          event: "InnerSource Summit 2026",
+          title: "GitOps in InnerSource: A Roadmap for Enterprise Infrastructure Governance",
+          date: "2026-11",
+          desc: {
+            en: "What if a company's whole infrastructure platform were an InnerSource project? Oscar Lobaton Salas and I laid out the GitOps roadmap: pull requests as the unit of contribution, Trusted Committers written into CODEOWNERS, policy-as-code guardrails instead of approval boards, and a control plane where merged means deployed.",
+            es: "¿Y si toda la plataforma de infraestructura de una empresa fuera un proyecto InnerSource? Oscar Lobaton Salas y yo presentamos la hoja de ruta para lograrlo con GitOps: el pull request como unidad de contribución, los Trusted Committers definidos en CODEOWNERS, controles automáticos con políticas como código en lugar de comités de aprobación y un plano de control donde hacer merge es desplegar.",
+          },
+        },
+        {
+          id: "devopsdays-lima-2026",
+          event: "DevOpsDays Lima 2026",
+          title: { en: "Back as a speaker", es: "De vuelta como ponente" },
+          date: "2026-09",
+          city: "Lima",
+          country: "PE",
+          desc: {
+            en: "A year after my GitOps governance workshop and the Open Space on Platform Engineering I shared with Carlos Candela, I was again among the conference's speakers.",
+            es: "Un año después de mi taller de gobierno cloud-native con GitOps y del Open Space sobre Platform Engineering que compartí con Carlos Candela, volví a estar entre los ponentes de la conferencia.",
+          },
+        },
+        {
+          id: "devopsdays-lima-2025-workshop",
+          event: "DevOpsDays Lima 2025",
+          title: "Gobierno Cloud-Native con GitOps: Pilares de Seguridad y Monitoreo",
+          date: "2025-08",
+          city: "Lima",
+          country: "PE",
+          desc: {
+            en: "I showed how IT companies with more than 1,000 developers can use GitOps to federate security and monitoring standards across multicluster environments without slowing the business down. We then applied FluxCD, Crossplane, Prometheus and Falco to real banking cases, such as managing bank accounts and term deposits.",
+            es: "Mostré cómo una compañía de TI con más de 1.000 desarrolladores puede usar GitOps para federar sus estándares de seguridad y monitoreo en entornos multicluster sin frenar la velocidad del negocio. Luego aplicamos FluxCD, Crossplane, Prometheus y Falco a casos reales de la banca, como la gestión de cuentas bancarias y de depósitos a plazo.",
+          },
+        },
+        {
+          id: "devopsdays-lima-2025-open-space",
+          event: "DevOpsDays Lima 2025",
+          title: { en: "Open Space on Platform Engineering", es: "Open Space sobre Platform Engineering" },
+          date: "2025-08",
+          city: "Lima",
+          country: "PE",
+          desc: {
+            en: "Carlos Candela and I looked at what Interbank's and Bancolombia's platform engineering journeys have in common, and at what to weigh when bringing in GenAI to improve developer experience.",
+            es: "Con Carlos Candela analizamos qué tienen en común las trayectorias de Interbank y Bancolombia en Platform Engineering y qué tener en cuenta al implementar GenAI para mejorar la experiencia del desarrollador.",
+          },
+        },
+        {
+          id: "bancolombia-tech-2025-gitops",
+          event: { en: "Bancolombia Tech community", es: "Comunidad Bancolombia Tech" },
+          title: { en: "GitOps for developer experience", es: "GitOps para la experiencia del desarrollador" },
+          date: "2025-07",
+          desc: {
+            en: "The bank then had thousands of developers, more than 10,000 repositories and close to 2,000 pipeline runs a day, and governing infrastructure that large can be overwhelming with traditional DevOps practices. In a 60-minute session with a demo, I showed how GitOps can transform developer experience and speed up the continuous delivery of value.",
+            es: "El banco tenía entonces miles de desarrolladores, más de 10.000 repositorios y cerca de 2.000 ejecuciones de pipelines al día, y gobernar una infraestructura tan amplia puede ser algo abrumador con prácticas DevOps tradicionales. En una sesión de 60 minutos, con demo incluida, mostré cómo GitOps puede transformar la experiencia del desarrollador y acelerar la entrega continua de valor.",
+          },
+        },
+        {
+          id: "devsecops-fest-credicorp-2024",
+          event: "DevSecOps Fest Credicorp 2024",
+          title: "Latin Tech Revolution",
+          date: "2024-11",
+          desc: {
+            en: "I spoke on this panel alongside other experts from Latin America. The fifth edition brought together speakers from the region, Spain and the United States to discuss topics such as SRE, AI and System Development Life Cycle (SDLC) modernization.",
+            es: "Participé como expositor en este conversatorio junto a otros expertos de Latinoamérica. La quinta edición reunió a ponentes de la región, España y Estados Unidos para hablar de temas como SRE, IA y la modernización del System Development Life Cycle (SDLC).",
+          },
+        },
+      ],
+    },
+
+    {
       id: "research",
       type: "timeline",
       label: { en: "Research & teaching", es: "Investigación y docencia" },
