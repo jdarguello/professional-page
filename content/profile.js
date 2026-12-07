@@ -30,48 +30,51 @@ export default {
     location: "Bucaramanga, Colombia",
     photo: null, // "assets/profile.jpg" — until then a monogram card is shown
     roles: [
-      { en: "Open source governance lead", es: "Líder de gobierno open source" },
-      { en: "Kubernetes-certified cloud architect", es: "Arquitecto cloud certificado en Kubernetes" },
       { en: "PhD candidate in Engineering", es: "Candidato a doctor en Ingeniería" },
       { en: "Fulbright–Minciencias scholar", es: "Becario Fulbright–Minciencias" },
-      { en: "Co-inventor of a patented extraction plant", es: "Coinventor de una planta de extracción patentada" },
+      { en: "Patent co-inventor", es: "Coinventor de una patente" },
     ],
     summary: {
-      en: "I run Bancolombia's Open Source Program Office and its team of 15 developers. I led the resolution of open source compliance issues that could have cost the bank nearly US$6 million in legal action, and defined GenAI-based quality and security controls for Grupo Cibest that cut time to market by more than 30%. I came to software from mechanical engineering, writing Python tools that automated structural design and engineering simulation.",
-      es: "Dirijo la Oficina Open Source de Bancolombia y su equipo de 15 desarrolladores. Lideré la resolución de problemas de cumplimiento de licencias open source que podrían haberle costado al banco cerca de US$6 millones en acciones legales, y establecí para el Grupo Cibest controles de calidad y seguridad basados en GenAI que redujeron en más de un 30% el tiempo de salida a producción. Llegué al software desde la ingeniería mecánica, escribiendo en Python herramientas que automatizaban el diseño estructural y la simulación numérica.",
+      en: "I run Bancolombia's Open Source Program Office and its team of 15 developers. I spared the bank legal action that could have cost nearly US$6 million, by leading the resolution of its open source compliance issues. Across the banking group, I defined GenAI-based quality and security controls that cut time to market by more than 30%.",
+      es: "Dirijo la Oficina Open Source de Bancolombia y su equipo de 15 desarrolladores. Le evité al banco acciones legales que podían costar cerca de US$6 millones, al liderar la solución de sus problemas de cumplimiento en software open source. En todo el grupo bancario definí controles de calidad y seguridad basados en GenAI que recortaron en más de un 30% el tiempo de salida a producción.",
     },
     about: [
       {
-        en: "If it doesn't exist, build it. In my first job as a mechanical engineer, at the metal-structures manufacturer SIMMA, that meant leaving behind Python software that designed structural members and produced cost reports, engineering reports to international standards and CAD drawings on its own. In my master's research at Universidad Industrial de Santander (UIS), it meant writing CFD-DEM simulation software in Python and C++ to design a solids-separation process that reached nearly 90% separation.",
-        es: "Si no existe, créalo. En mi primer trabajo como ingeniero mecánico, en SIMMA, una empresa de estructuras metálicas, eso significó dejar un software en Python que diseñaba los miembros estructurales y generaba por sí solo los reportes económicos, los informes de ingeniería según normas internacionales y los planos CAD. En mi investigación de maestría en la Universidad Industrial de Santander (UIS), significó escribir en Python y C++ un software de simulación CFD-DEM para diseñar un proceso de separación de sólidos que llegó a separar cerca del 90% de los sólidos.",
+        en: "If it doesn't exist, build it. As an undergraduate researcher at Universidad Industrial de Santander (UIS), I designed and built the prototype of a plant that produces vegetable extracts. The plant was patented, and I am one of its co-inventors. For my master's, I designed the filtering stage of a plant of the same kind and wrote Python and C++ software that predicts how the solids separate from the fluid. In simulation, the design separated nearly 90% of the solids.",
+        es: "Si no existe, créalo. Cuando era estudiante de pregrado y auxiliar de investigación en la Universidad Industrial de Santander (UIS), diseñé y construí el prototipo de una planta que produce extractos vegetales. La planta quedó patentada y soy uno de sus coinventores. En la maestría diseñé la etapa de filtrado de una planta del mismo tipo y escribí en Python y C++ un software que predice cómo se separan los sólidos del fluido. En la simulación, el diseño logró separar cerca del 90% de los sólidos.",
       },
       {
-        en: "Whatever I learn, I pass on. At Tata Consultancy Services I trained more than a hundred developers in Java, Python, TypeScript, Angular, Spring Boot and CI/CD, and advised Sura and Bancolombia on Open Banking, API architecture and cloud security built on IAM and RBAC. At UIS I taught software development, testing and secure coding to more than 200 students.",
-        es: "Lo que aprendo, lo enseño. En Tata Consultancy Services formé a más de cien desarrolladores en Java, Python, TypeScript, Angular, Spring Boot y CI/CD, y asesoré a Sura y a Bancolombia en Open Banking, arquitectura de APIs y seguridad en la nube basada en IAM y RBAC. En la UIS les enseñé desarrollo de software, pruebas y desarrollo seguro a más de 200 estudiantes.",
+        en: "Between the two degrees, I worked as a mechanical engineer at SIMMA, a manufacturer of metal structures. I left the company a finished design tool written in Python. It designed structural members automatically and produced cost reports, engineering reports to international standards, and 2D and 3D CAD drawings.",
+        es: "Entre el pregrado y la maestría trabajé como ingeniero mecánico en SIMMA, un fabricante de estructuras metálicas. Al irme, le dejé a la empresa un software de diseño en Python totalmente desarrollado. El programa diseñaba automáticamente los miembros estructurales y generaba los informes de costos, los informes de ingeniería según normas internacionales y los planos CAD en 2D y 3D.",
       },
       {
-        en: "My recent study follows the direction of my work at the bank, toward AI and secure cloud platforms: a postgraduate program in AI and machine learning at UT Austin, and in 2025 the CKS, KCSA and KCNA certifications on top of my CKA and CKAD.",
-        es: "Mis estudios recientes siguen la misma dirección que mi trabajo en el banco, hacia la IA y las plataformas cloud seguras: un posgrado en inteligencia artificial y machine learning en UT Austin y, en 2025, las certificaciones CKS, KCSA y KCNA, que se suman a mis CKA y CKAD.",
+        en: "Whatever I learn, I pass on. As a technical lead at Tata Consultancy Services, I ran the training of more than 100 developers in programming languages, frameworks and CI/CD. I also led strategy work with the firm's clients on Open Banking, Open Insurance, API architecture and cloud security. At UIS, I designed and taught lessons in programming, code quality and security practices for more than 200 students.",
+        es: "Lo que aprendo, lo enseño. Como líder técnico en Tata Consultancy Services, dirigí la formación de más de 100 desarrolladores en lenguajes de programación, frameworks y CI/CD. También lideré con los clientes de la firma estrategias de Open Banking, Open Insurance, arquitectura de APIs y seguridad en la nube. En la UIS diseñé y dicté clases de programación, prácticas de calidad y desarrollo seguro a más de 200 estudiantes.",
+      },
+      {
+        en: "My studies follow the same two lines as my work: AI and cloud security. In 2024 I completed a postgraduate program in AI and machine learning at the University of Texas at Austin, and between 2024 and 2025 I earned five Kubernetes certifications, including Certified Kubernetes Security Specialist. I am a PhD candidate in Engineering at UIS, and in 2024 I was awarded a Fulbright–Minciencias scholarship.",
+        es: "Mis estudios van por los mismos dos caminos que mi trabajo: la inteligencia artificial y la seguridad en la nube. En 2024 terminé el programa de posgrado en inteligencia artificial y machine learning de la Universidad de Texas en Austin, y entre 2024 y 2025 obtuve cinco certificaciones de Kubernetes, entre ellas la Certified Kubernetes Security Specialist. Soy candidato a doctor en Ingeniería en la UIS y en 2024 recibí la beca Fulbright–Minciencias.",
       },
     ],
     highlights: [
-      { value: "~US$6M", label: { en: "Legal exposure averted through OSS compliance", es: "Riesgo legal evitado con cumplimiento open source" } },
-      { value: "30%+", label: { en: "Shorter time to market with GenAI controls", es: "Menos tiempo de salida a producción con controles GenAI" } },
-      { value: "100+", label: { en: "Developers trained at TCS", es: "Desarrolladores formados en TCS" } },
-      { value: "5", label: { en: "Kubernetes certifications", es: "Certificaciones de Kubernetes" } },
+      { value: "~US$6M", label: { en: "Legal exposure averted", es: "Riesgo legal evitado" } },
+      { value: "30%+", label: { en: "Cut in time to market", es: "Menos tiempo a producción" } },
+      { value: "15", label: { en: "Developers led", es: "Desarrolladores a cargo" } },
+      { value: "100+", label: { en: "Developers trained", es: "Desarrolladores formados" } },
     ],
     skills: [
       {
-        name: { en: "Open source governance", es: "Gobierno open source" },
+        name: { en: "Open source governance", es: "Gobernanza open source" },
         items: [
-          { en: "License compliance", es: "Cumplimiento de licencias" },
+          "OSPO",
+          { en: "OSS compliance", es: "Cumplimiento de OSS" },
           "InnerSource",
-          { en: "Governance models", es: "Modelos de gobierno" },
+          { en: "Governance models", es: "Modelos de gobernanza" },
           { en: "GenAI quality and security controls", es: "Controles de calidad y seguridad con GenAI" },
         ],
       },
       {
-        name: { en: "Cloud & security", es: "Cloud y seguridad" },
+        name: { en: "Cloud & security", es: "Nube y seguridad" },
         items: ["Kubernetes", "Docker", "AWS", "GitHub Actions", "DevSecOps", "IAM / RBAC", "OPA", "Falco", "gVisor"],
       },
       {
@@ -79,7 +82,7 @@ export default {
         items: ["Python", "Java", "Spring Boot", "TypeScript", "Angular", "Django", "Go", "C++", "PostgreSQL", "MongoDB"],
       },
       {
-        name: { en: "AI & machine learning", es: "IA y machine learning" },
+        name: { en: "AI & machine learning", es: "Inteligencia artificial" },
         items: [
           "Machine learning",
           "Deep learning",
