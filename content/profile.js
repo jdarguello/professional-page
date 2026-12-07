@@ -216,8 +216,8 @@ export default {
       type: "timeline",
       label: { en: "Research & teaching", es: "Investigación y docencia" },
       intro: {
-        en: "At the Industrial University of Santander I helped scale a lab method for producing plant extracts into a patented industrial process, then came back for my master's to write the Python and C++ software that simulates its solid–fluid separation. After that I taught programming there to more than 200 students.",
-        es: "En la Universidad Industrial de Santander ayudé a convertir un método de laboratorio para obtener extractos vegetales en un proceso industrial patentado; después volví para hacer la maestría y escribir en Python y C++ el software que simula su separación sólido-fluido. Luego, en la misma universidad, enseñé programación a más de 200 estudiantes.",
+        en: "I helped turn a lab technique for analyzing organic samples into a patented industrial extraction process, wrote the Python and C++ software that simulates its solid–fluid separation, and taught programming to more than 200 students.",
+        es: "Ayudé a convertir en un proceso de extracción industrial patentado una técnica de laboratorio para analizar muestras orgánicas, escribí en Python y C++ el software que simula la separación sólido-fluido del proceso y enseñé programación a más de 200 estudiantes.",
       },
       groups: [
         {
@@ -238,12 +238,12 @@ export default {
                   es: "Desarrollé en Python y C++ un software que simula la recolección de sedimentos durante la extracción, y con él logré casi un 90% de separación de sólidos.",
                 },
                 {
-                  en: "Built it on open-source tools and my own gmsh meshing libraries to automate the design of a sedimentation system for dense substances from coupled fluid–particle (CFD-DEM) models.",
-                  es: "Lo construí sobre herramientas de código abierto y librerías de mallado propias basadas en gmsh, para automatizar el diseño de un sistema de sedimentación de sustancias densas a partir de modelos acoplados fluido-partícula (CFD-DEM).",
+                  en: "Automated the design of a sedimentation system for dense substances with coupled fluid–particle models (CFD-DEM), using open-source tools and my own gmsh-based meshing libraries.",
+                  es: "Automaticé el diseño de un sistema de sedimentación de sustancias densas mediante modelos acoplados fluido-partícula (CFD-DEM), con herramientas de código abierto y librerías de mallado propias basadas en gmsh.",
                 },
                 {
-                  en: "Improved the plant's structural design with the finite element method (FEM) and defined its vacuum evaporator, which produces the extract and recovers the solvent.",
-                  es: "Mejoré el diseño estructural de la planta con el método de elementos finitos (FEM) y definí su evaporador al vacío, que obtiene el extracto y recupera el solvente.",
+                  en: "Improved the extraction plant's structural design by analyzing its ball mill with the finite element and discrete element methods (FEM and DEM).",
+                  es: "Mejoré el diseño estructural de la planta de extracción analizando su molino de bolas con los métodos de elementos finitos y elementos discretos (FEM y DEM).",
                 },
                 {
                   en: "Made the plant's filtering design my 2021 master's thesis, and presented its CFD and DEM model at a conference the same year.",
@@ -267,16 +267,16 @@ export default {
               end: "2017-06",
               notes: [
                 {
-                  en: "Co-invented the patented extraction plant that applies matrix solid-phase dispersion (MSPD) on an industrial scale.",
-                  es: "Fui coinventor de la planta de extracción patentada que aplica la dispersión de matriz en fase sólida (MSPD) a escala industrial.",
+                  en: "Co-invented the patented extraction plant that takes matrix solid-phase dispersion (MSPD) to industrial scale, with a ball mill redesigned as a pressure vessel and a process that recovers the extraction solvent.",
+                  es: "Fui coinventor de la planta de extracción patentada que lleva la dispersión de matriz en fase sólida (MSPD) a escala industrial, con un molino de bolas rediseñado como recipiente a presión y un proceso que recupera el solvente de extracción.",
                 },
                 {
                   en: "Studied MSPD at lab scale, where it is used to analyze organic samples, and defined the mechanisms needed to scale it up for mass production.",
                   es: "Estudié la MSPD a escala de laboratorio, donde se usa para analizar muestras orgánicas, y definí los mecanismos necesarios para escalarla a producción masiva.",
                 },
                 {
-                  en: "Designed and built the plant's prototype: a ball mill redesigned as a pressure vessel, paired with an evaporator and a condenser that recover the solvent.",
-                  es: "Diseñé y construí el prototipo de la planta: un molino de bolas rediseñado como recipiente a presión, acoplado a un evaporador y un condensador que recuperan el solvente.",
+                  en: "Designed and built the plant's prototype, which processes organic matter into extracts.",
+                  es: "Diseñé y construí el prototipo de la planta, que transforma materia orgánica en extractos.",
                 },
               ],
               tags: [
@@ -291,11 +291,11 @@ export default {
           items: [
             {
               id: "programming-instructor",
-              title: { en: "Lecturer", es: "Profesor" },
+              title: { en: "Programming Instructor", es: "Profesor" },
               org: { en: "Industrial University of Santander", es: "Universidad Industrial de Santander" },
               start: "2021-04",
               end: "2022-01",
-              kind: { en: "Programming", es: "Programación" },
+              kind: { en: "Software development", es: "Desarrollo de software" },
               notes: [
                 {
                   en: "Designed and taught programming lessons for more than 200 students, covering Python, Java, SQL, Angular, Git and Django.",
@@ -307,7 +307,7 @@ export default {
                 },
               ],
               tags: [
-                { en: "200+ students", es: "Más de 200 estudiantes" },
+                { en: "Code quality", es: "Calidad de código" },
                 { en: "Secure development", es: "Desarrollo seguro" },
               ],
             },
