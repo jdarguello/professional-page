@@ -1,6 +1,6 @@
 ---
 name: profile-content
-description: Fill in or update the profile site's content (content/profile.js and the files in public/) from a CV, résumé, LinkedIn export, notes or a plain request. Use when someone wants to make this template their own, replace the sample persona, add or edit a job, talk, project, degree, certification or publication, add a photo, logo or downloadable CV, add a language, reorder or remove sections, or change the accent colour. Use it even for a one-line addition, because the page is public and the same privacy and accuracy checks apply.
+description: The rules for the profile site's content (content/profile.js and the files in public/), whatever the source is, a CV, résumé, LinkedIn export, notes or a plain request. They cover what may go on a public page, where each piece of a CV belongs, how to write it in every language, and how to handle a photo, logos and a downloadable CV. Use it directly to add a photo, logo or CV file, reorder or remove sections, change the accent colour, or set the template up for a new owner. New or rewritten text (a job, talk, project, degree, certification, publication, summary, a new language) starts with the content-manager skill instead, whose writers work to these rules.
 ---
 
 # Profile content
@@ -13,6 +13,18 @@ publishing anything they would not want public.
 `content/README.md` is the field reference. Read it before writing; do not work
 from memory of the field names. `npm run validate` will name any field you get
 wrong.
+
+## Who does the writing
+
+New and rewritten text goes through the `content-manager` skill: a writer for
+each page, a reviewer who scores the draft, and a new writer until it passes.
+This skill is the rulebook those writers follow, and the guide to everything
+around the writing: what to ask the owner, what stays off a public page,
+files, and first-time setup.
+
+If you were started as a `section-writer`, you are already inside that
+process. Sections 2 to 4 are yours; gathering, files, verification and the
+report to the owner are the manager's.
 
 ## Two things to hold on to
 
@@ -122,10 +134,15 @@ case-sensitive even if this computer is not.
   which looks fine, so skip a logo you cannot find a clean copy of.
 - **Talk and project images.** Landscape, about 1600px wide. Without one the
   page draws generated artwork.
-- **CV download.** Read the whole PDF before adding it. If it contains a
-  phone number, address, ID number, birth date, signature or referees, say so
-  and ask for a web version without them. Check the PDF's document properties
-  too (author, file path).
+- **CV download.** `links.cv` becomes the main button on the Profile screen,
+  so this file is the first thing many visitors open. Read the whole PDF
+  before adding it. If it contains a phone number, address, ID number, birth
+  date, signature or referees, say so and ask for a web version without them.
+  Referees are other people: their names, emails and phone numbers are not the
+  owner's to publish. If the owner has already named the file to use, you can
+  put it in place so they can see the button working, but list exactly what it
+  exposes and do not commit or publish it until they have decided. Check the
+  PDF's document properties too (author, file path).
 
 Delete files that are no longer referenced; everything in `public/` is
 published whether or not the page links to it.

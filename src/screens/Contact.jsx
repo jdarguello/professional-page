@@ -1,15 +1,15 @@
 import { useState } from "react";
 import Icon from "../components/Icon.jsx";
-import { ExternalLink, ScreenHead } from "../components/bits.jsx";
+import { CvLink, ExternalLink, ScreenHead } from "../components/bits.jsx";
 import { useSite } from "../lib/site.jsx";
-import { asset, fullName } from "../lib/text.js";
+import { fullName } from "../lib/text.js";
 
 /** The closing screen: one line, one address, the same links as the hero. */
 export default function Contact() {
   const { profile, t, ui } = useSite();
   const contact = profile.contact ?? {};
   const links = profile.links ?? {};
-  const cv = t(links.cv);
+  const hasCv = Boolean(t(links.cv));
   const profiles = links.profiles ?? [];
   const [copied, setCopied] = useState(false);
 
@@ -42,14 +42,11 @@ export default function Contact() {
         </p>
       )}
 
-      {(cv || profiles.length > 0) && (
+      {(hasCv || profiles.length > 0) && (
         <ul className="profiles">
-          {cv && (
+          {hasCv && (
             <li>
-              <a className="btn" href={asset(cv)} download>
-                <Icon id="download" />
-                {ui.common.downloadCV}
-              </a>
+              <CvLink />
             </li>
           )}
           {profiles.map((entry) => (

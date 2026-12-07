@@ -28,7 +28,7 @@ about files in `public/` that nothing links to (they are published anyway).
 |---|---|---|
 | `languages` | list of language codes | Required. The first is the default. Each needs interface strings in `src/i18n/ui.js` (`en` and `es` ship with the template). |
 | `theme` | object | Optional. |
-| `theme.hue` | number 0–360 | Accent colour on the OKLCH hue wheel: 28 vermilion, 60 amber, 150 green, 200 teal, 250 blue, 300 violet, 350 rose. Every hue keeps text legible; the tests check. |
+| `theme.hue` | number 0–360 | Optional; 155 (green) when left out. Accent colour on the OKLCH hue wheel: 28 vermilion, 60 amber, 130 leaf green, 155 green, 200 teal, 250 blue, 300 violet, 350 rose. The backgrounds and text take a faint tint of the same hue. Every hue keeps text legible; the tests check. |
 | `theme.mode` | `"auto"`, `"light"`, `"dark"` | `auto` follows the visitor's system. Visitors can always switch. |
 | `url` | link | Optional. Your public address, used in link previews. |
 
@@ -59,7 +59,7 @@ about files in `public/` that nothing links to (they are published anyway).
 | Field | Kind | |
 |---|---|---|
 | `email` | plain address | Optional. `"you@example.com"`, no `mailto:`. Shown on the Contact screen. |
-| `cv` | file, or one file per language | Optional. Adds "Download CV" buttons. `{ en: "assets/cv-en.pdf", es: "assets/cv-es.pdf" }` serves each visitor the right one. Check the PDF for private details first. |
+| `cv` | file, or one file per language | Optional. Becomes the main button on the Profile screen ("Download CV", with the file type beside it) and is repeated on Contact. Visitors save it under your name, whatever the file is called here. `{ en: "assets/cv-en.pdf", es: "assets/cv-es.pdf" }` serves each visitor the right one. Without a CV, the main button leads to the Contact screen instead. Check the file for private details first: a CV written to be sent to one employer often carries a phone number, a home address and referees' contact details. |
 | `profiles` | list | Optional. Links to your other pages, in the order to show them. |
 | `profiles[].label` | string | "GitHub", "LinkedIn", "Google Scholar", … |
 | `profiles[].url` | link | |

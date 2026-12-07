@@ -1,6 +1,6 @@
 import Icon from "./Icon.jsx";
 import { useSite } from "../lib/site.jsx";
-import { asset, initials } from "../lib/text.js";
+import { asset, fileExtension, fullName, initials } from "../lib/text.js";
 
 export const cx = (...names) => names.filter(Boolean).join(" ");
 
@@ -46,6 +46,28 @@ export function ExternalLink({ href, children, className = "xlink" }) {
     <a className={className} href={href} target="_blank" rel="noopener noreferrer">
       {children}
       <Icon id="arrow-up-right" size={14} />
+    </a>
+  );
+}
+
+/** The CV download, or nothing when the profile has no CV. Names the file type
+    on the button, and saves the file under the owner's name instead of
+    whatever it is called on the server. */
+export function CvLink({ primary = false }) {
+  const { profile, t, ui } = useSite();
+  const file = t(profile.links?.cv);
+  if (!file) return null;
+  const extension = fileExtension(file);
+  const saveAs = ui.common.cvFileName(fullName(profile.identity));
+  return (
+    <a
+      className={cx("btn", primary && "primary")}
+      href={asset(file)}
+      download={extension ? `${saveAs}.${extension}` : saveAs}
+    >
+      <Icon id="download" />
+      {ui.common.downloadCV}
+      {extension && <span className="btn-tag">{extension.toUpperCase()}</span>}
     </a>
   );
 }

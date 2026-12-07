@@ -65,6 +65,22 @@ describe("languages and links", () => {
     expect(renderScreen(withFiles, "en", "contact")).not.toContain("cv-es.pdf");
   });
 
+  it("makes the CV the one main button on the profile", () => {
+    const html = renderScreen(withFiles, "es", "profile");
+    const buttons = html.match(/<a class="btn primary"[^>]*>.*?<\/a>/g) ?? [];
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0]).toContain('href="https://example.com/cv-es.pdf"');
+    // Saved under the owner's name, and the file type is spelled out.
+    expect(buttons[0]).toContain(`download="${fullName(withFiles.identity)} - CV.pdf"`);
+    expect(buttons[0]).toContain(">PDF<");
+  });
+
+  it("leads to Contact from the profile when there is no CV", () => {
+    const html = renderScreen(everyType, "en", "profile");
+    expect(html.match(/<a class="btn primary"[^>]*>/g)).toEqual(['<a class="btn primary" href="#/contact">']);
+    expect(html).not.toContain("download=");
+  });
+
   it("opens outside links safely", () => {
     for (const screen of buildScreens(withFiles)) {
       const html = renderScreen(withFiles, "en", screen.id);

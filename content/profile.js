@@ -15,7 +15,7 @@ export default {
   site: {
     languages: ["en", "es"], // the first one is the default
     theme: {
-      hue: 28, // accent colour, 0–360 on the OKLCH wheel (28 = vermilion, 250 = blue, 160 = green)
+      hue: 155, // accent colour, 0–360 on the OKLCH wheel (155 = green, 250 = blue, 28 = vermilion)
       mode: "auto", // "auto" follows the visitor's system; or force "light" / "dark"
     },
     url: null, // your public address, e.g. "https://you.github.io/professional-page/"
@@ -75,7 +75,7 @@ export default {
 
   links: {
     email: "hello@example.com",
-    cv: null, // "assets/cv.pdf", or one per language: { en: "assets/cv-en.pdf", es: "assets/cv-es.pdf" }
+    cv: "assets/cv-es.pdf", // one file for everyone, or one per language: { en: "assets/cv-en.pdf", es: "assets/cv-es.pdf" }
     profiles: [
       { label: "GitHub", url: "https://example.com/github" },
       { label: "LinkedIn", url: "https://example.com/linkedin" },

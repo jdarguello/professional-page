@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Icon from "../components/Icon.jsx";
 import Motif from "../components/Motif.jsx";
-import { Chips, ExternalLink } from "../components/bits.jsx";
+import { Chips, CvLink, ExternalLink } from "../components/bits.jsx";
 import { prefersReducedMotion } from "../lib/prefs.js";
 import { useSite } from "../lib/site.jsx";
 import { asset, fullName, monogramOf } from "../lib/text.js";
@@ -29,7 +29,7 @@ export default function Profile() {
   const { identity } = profile;
   const links = profile.links ?? {};
   const roles = (identity.roles ?? []).map(t);
-  const cv = t(links.cv);
+  const hasCv = Boolean(t(links.cv));
   const profiles = links.profiles ?? [];
   const highlights = identity.highlights ?? [];
   const about = identity.about ?? [];
@@ -60,15 +60,14 @@ export default function Profile() {
           </h1>
           {roles.length > 0 && <Roles roles={roles} />}
           <p className="lede">{t(identity.summary)}</p>
+          {/* One main action: the CV when there is one, otherwise the way to Contact. */}
           <div className="actions">
-            <a className="btn primary" href="#/contact">
-              {ui.common.getInTouch}
-              <Icon id="arrow-right" />
-            </a>
-            {cv && (
-              <a className="btn" href={asset(cv)} download>
-                <Icon id="download" />
-                {ui.common.downloadCV}
+            {hasCv ? (
+              <CvLink primary />
+            ) : (
+              <a className="btn primary" href="#/contact">
+                {ui.common.getInTouch}
+                <Icon id="arrow-right" />
               </a>
             )}
           </div>

@@ -6,7 +6,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import profile from "../content/profile.js";
-import { contrast, oklchToLinearRgb } from "../src/lib/color.js";
+import { contrast, DEFAULT_HUE, oklchToLinearRgb } from "../src/lib/color.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/styles/tokens.css"), "utf8");
@@ -53,8 +53,12 @@ describe("theme tokens", () => {
     }
   });
 
+  it("tokens.css and the build agree on the default hue", () => {
+    expect(Number(/--hue:\s*([\d.]+);/.exec(css)?.[1])).toBe(DEFAULT_HUE);
+  });
+
   it.each(["light", "dark"])("%s theme is legible with the profile's hue", (theme) => {
-    expect(failures(theme, profile.site.theme?.hue ?? 28)).toEqual([]);
+    expect(failures(theme, profile.site.theme?.hue ?? DEFAULT_HUE)).toEqual([]);
   });
 
   it.each(["light", "dark"])("%s theme is legible at every hue", (theme) => {
@@ -66,7 +70,7 @@ describe("theme tokens", () => {
   it("keeps secondary text quieter than primary text", () => {
     for (const theme of ["light", "dark"]) {
       const t = tokens(theme);
-      const on = (name) => contrast(oklchToLinearRgb(...t[name], 28), oklchToLinearRgb(...t.bg, 28));
+      const on = (name) => contrast(oklchToLinearRgb(...t[name], DEFAULT_HUE), oklchToLinearRgb(...t.bg, DEFAULT_HUE));
       expect(on("ink")).toBeGreaterThan(on("ink-2"));
       expect(on("ink-2")).toBeGreaterThan(on("ink-3"));
     }

@@ -4,3 +4,12 @@ dist/
 .DS_Store
 *.log
 .claude/settings.local.json
+
+# Held back on purpose. This copy of the CV carries a home address, phone
+# numbers and referees' contact details, and this repository is public.
+# Remove these lines once a version meant for the web is in place, or once
+# the owner has decided to publish this one as it is.
+public/assets/cv-es.pdf
+
+# Writers of the content team work in worktrees here; each is a full checkout.
+.claude/worktrees/

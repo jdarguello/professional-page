@@ -132,7 +132,7 @@ repository is ever renamed or removed.
 |---|---|---|
 | Workflow fails at **validate** | A content problem; the log names the field | Fix `content/profile.js`, run `npm run validate` locally |
 | Workflow fails at **test** | A template rule was broken, or interface strings are missing for a language | Run `npm test` locally and read the failing test's name |
-| **Deploy** job fails with "Get Pages site failed" or a 404 | Pages is off, or its source is a branch | First-time setup, step 4 |
+| **Deploy** job fails with "Creating Pages deployment failed", "Get Pages site failed" or a 404, while the check job is green | Pages is off, or its source is a branch | First-time setup, step 4. Nothing is wrong with the site itself |
 | **Deploy** job says the branch is "not allowed to deploy to github-pages" | The run came from a branch other than the default one | Push to the default branch, or adjust Settings → Environments → github-pages |
 | No workflow run appears after a push | Actions disabled (fork), or the default branch is not the one in `deploy.yml` | First-time setup, steps 2 and 3 |
 | The address shows GitHub's 404 | Wrong address (a project site needs the `/repo/` path), the first deploy has not finished, or the repository is private on a free plan | `gh api "repos/{owner}/{repo}/pages" --jq .html_url` gives the real address |

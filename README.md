@@ -21,8 +21,10 @@ means editing that file and nothing else.
 - **Languages.** Write each text once per language; visitors switch with one
   click and get dates and country names in their language. English and Spanish
   interface strings are included.
-- **Your colour.** One number (`site.theme.hue`) sets the accent for both
-  themes. Text stays legible at every hue; the tests check.
+- **Your CV, for people who prefer a PDF.** Point `links.cv` at a file and it
+  becomes the main button on the first screen, saved under your name.
+- **Your colour.** One number (`site.theme.hue`) sets the palette for both
+  themes: green by default. Text stays legible at every hue; the tests check.
 - **Mistakes caught early.** `npm run validate` names the exact field that is
   missing, misspelled or pointing at a file that does not exist, and warns
   about anything that looks like a phone or ID number.
@@ -81,6 +83,7 @@ public/                your photo, logos and CV, published as-is
 src/                   the template: shell, one component per section type, styles
 tests/                 rules that keep the template reusable
 .claude/skills/        step-by-step guides for AI coding agents
+.claude/agents/        the writer and the reviewer every new text goes through
 .github/workflows/     checks every push; publishes main to GitHub Pages
 ```
 
@@ -91,14 +94,23 @@ section type, a field or a language.
 ## Working with an AI coding agent
 
 The repository is set up to be edited by an agent such as Claude Code.
-[`AGENTS.md`](AGENTS.md) is the working agreement, and three skills in
+[`AGENTS.md`](AGENTS.md) is the working agreement, and four skills in
 `.claude/skills/` cover the recurring jobs:
 
 | Skill | Ask for it like this |
 |---|---|
-| `profile-content` | "Fill in my profile from this CV", "add this talk" |
+| `content-manager` | "Fill in my profile from this CV", "add this talk", "rewrite my summary" |
+| `profile-content` | "Add my photo", "offer my CV as a download", "change the accent colour" |
 | `visual-qa` | "Check every screen still looks right" |
 | `deploy-pages` | "Publish the site", "why isn't my change live?" |
+
+`content-manager` does not write the text itself. It hands each page to a
+writer agent working in its own git worktree, has a second, critical agent
+score the draft (originality, visibility, readability, innovative posture, and
+whether every fact is in your source), and keeps putting new writers on a page
+until it passes. Pages are worked on in parallel. The agents are in
+`.claude/agents/`, the loop in `.claude/workflows/`, and what "passes" means
+in [`.claude/skills/content-manager/rubric.md`](.claude/skills/content-manager/rubric.md).
 
 `visual-qa` screenshots every screen in each language, theme and size and then
 uses the page like a visitor would (menu, arrow keys, language and theme

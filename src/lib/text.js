@@ -57,6 +57,10 @@ export function initials(text, max = 2) {
 export const monogramOf = (identity) =>
   identity.monogram ?? initials(`${identity.name.given.split(" ")[0]} ${identity.name.family}`);
 
+/** "assets/cv-es.pdf" → "pdf"; "" when the path has no extension. */
+export const fileExtension = (path) =>
+  /\.([a-z0-9]{1,5})(?:[?#].*)?$/i.exec(String(path ?? ""))?.[1].toLowerCase() ?? "";
+
 /** Resolve a path from content/profile.js against the deployed base URL. */
 export function asset(path) {
   if (!path) return "";

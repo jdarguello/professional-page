@@ -12,7 +12,10 @@ anyone's profile, so the repository has two kinds of change, and you should
 know which one you are making:
 
 - **Content change**: the owner's words, dates, links and files. Touches only
-  `content/` and `public/`. Use the `profile-content` skill.
+  `content/` and `public/`. New or rewritten text goes through the
+  `content-manager` skill, which has it written and reviewed by the content
+  team (below). The `profile-content` skill holds the rules that content
+  follows, and covers changes with no writing in them.
 - **Template change**: how any profile looks or behaves. Touches `src/`,
   `index.html`, `vite.config.js`, `scripts/`, `tests/`. Must keep working for
   profiles that look nothing like the current one.
@@ -52,7 +55,9 @@ src/styles/tokens.css   every colour, derived from one hue; fonts; sizes
 src/styles/app.css      layout and components
 scripts/                validate-content, list-screens, public-files
 tests/                  rules as tests; fixtures/ holds profiles used only by tests
-.claude/skills/         visual-qa, profile-content, deploy-pages
+.claude/skills/         content-manager, profile-content, visual-qa, deploy-pages
+.claude/agents/         section-writer, section-reviewer: the content team
+.claude/workflows/      content-team: the manager's write → review loop
 .github/workflows/      checks every push and PR; publishes the default branch
 ```
 
@@ -122,14 +127,49 @@ themes, both sizes, and at least one hue far from the default
 
 ## Skills
 
-Instructions for the three recurring jobs live in `.claude/skills/`. Claude
+Instructions for the four recurring jobs live in `.claude/skills/`. Claude
 Code loads them by name; any other agent can read the `SKILL.md` directly.
 
 | Skill | Use it to |
 |---|---|
-| `profile-content` | Fill in or update the profile from a CV or notes, safely for a public page |
+| `content-manager` | Add or rewrite anything the page says, through the content team |
+| `profile-content` | Know what may be published, where each piece of a CV goes, and how to handle photos, logos and CV files |
 | `visual-qa` | Screenshot every screen and drive the page in a real browser |
 | `deploy-pages` | Set up GitHub Pages, release, add a domain, check the live site |
+
+## The content team
+
+Text for the page is written and reviewed by subagents. Whoever receives the
+request acts as manager and does not type prose into `content/profile.js`
+directly.
+
+| Role | Defined in | Runs on | Job |
+|---|---|---|---|
+| Writer | `.claude/agents/section-writer.md` | Opus 5.5, high effort | Drafts one page, in its own git worktree |
+| Reviewer | `.claude/agents/section-reviewer.md` | Fable 5.2, extra-high effort | Checks the draft against its sources and scores it. Read-only |
+| Manager | `.claude/skills/content-manager/`, `.claude/workflows/content-team.js` | the session's model | One task per page, all pages at once; repeats each page until it passes |
+
+- A **page** is one screen: `profile`, `contact`, or one entry of `sections`.
+  Pages are worked on in parallel, each by its own writers and reviewers, and
+  no two writers edit the same block of the profile.
+- A draft is approved when it passes every gate (true to its sources, nothing
+  private, valid, complete in every language) and scores 8 or more on each of
+  originality, visibility, readability and innovative posture.
+  `.claude/skills/content-manager/rubric.md` defines all of it.
+- A draft that falls short goes to a **new** writer with fresh context, who
+  gets every review so far and starts from the best draft. Reviewers are new
+  each round as well, and are not told earlier scores. A page leaves the loop
+  unapproved, and unmerged, when it has not passed after five rounds or when
+  the reviewer finds that only facts the sources lack could lift it. Those
+  questions go to the owner; nobody answers them on the owner's behalf.
+- Drafts are commits on `draft/<run>/<page>-r<round>` branches, made in
+  worktrees under `.claude/worktrees/` (ignored by git). A worktree holds only
+  committed files, so a run starts from a clean checkout.
+- Changing the team is a template change. `tests/content-team.test.js` runs
+  the loop with stand-in agents and checks that model and effort, which are
+  set both in the agent files and in the workflow, agree.
+- Agent files are read when a session starts. After adding or editing one,
+  start a new session before relying on it.
 
 ## Privacy and publishing
 
@@ -140,4 +180,8 @@ Code loads them by name; any other agent can read the `SKILL.md` directly.
   lists files nothing refers to; remove them or ask.
 - Do not commit, push, enable Pages or change repository settings unless the
   owner asks for that step. A push to the default branch publishes the site.
+  The content team's writers commit their drafts to `draft/…` branches in
+  their own worktrees; that is part of a run the owner started. Merging an
+  approved draft into the checked-out branch still needs the owner's yes, and
+  nothing in the team pushes.
 - Screenshots and other QA output go in `.artifacts/` (ignored by git).

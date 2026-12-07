@@ -2,6 +2,10 @@
    Used by the theme tests (to prove the palette stays legible for the hue set
    in content/profile.js) and by the build (to paint the favicon). */
 
+/** Accent hue when a profile does not set site.theme.hue (a green).
+    `--hue` in tokens.css carries the same number; a test keeps them equal. */
+export const DEFAULT_HUE = 155;
+
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
 /** OKLCH → linear sRGB, unclamped. */

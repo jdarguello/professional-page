@@ -2,7 +2,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import { oklchToHex } from "./src/lib/color.js";
+import { DEFAULT_HUE, oklchToHex } from "./src/lib/color.js";
 import { fullName, monogramOf, tr } from "./src/lib/text.js";
 
 /* The site is built from content/profile.js. Set PROFILE to preview another
@@ -27,7 +27,7 @@ function profileHead() {
   const name = fullName(identity);
   const headline = t(identity.headline);
   const summary = t(identity.summary);
-  const hue = profile.site.theme?.hue ?? 28;
+  const hue = profile.site.theme?.hue ?? DEFAULT_HUE;
   const mode = profile.site.theme?.mode ?? "auto";
   const monogram = monogramOf(identity);
   const profiles = profile.links?.profiles ?? [];
