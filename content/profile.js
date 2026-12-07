@@ -42,16 +42,16 @@ export default {
     },
     about: [
       {
-        en: "I read a lot and keep trying to understand how the world around me works. That curiosity pulled me into software early: I wrote a Python tool that designed metal structures down to their CAD drawings.",
-        es: "Leo mucho y trato siempre de entender cómo funciona el mundo que me rodea. Esa curiosidad me llevó pronto al software: escribí en Python un programa que diseñaba estructuras metálicas y generaba sus planos CAD.",
+        en: "I read a lot and try to understand the world around me; science, engineering and software are among my deepest interests.",
+        es: "Leo mucho e intento entender el mundo que me rodea; la ciencia, la ingeniería y el software son mis grandes intereses.",
       },
       {
-        en: "Mechanical engineering taught me what it takes to create something that does not exist yet: as a student, I co-invented a patented plant for botanical extracts. It also left me with three questions I still ask. Why? What is left to do? What is the next step? They led me to automation and AI.",
-        es: "La ingeniería mecánica me enseñó lo que exige crear algo que todavía no existe: de estudiante fui coinventor de una planta patentada de extractos vegetales. También me dejó tres preguntas que sigo haciéndome: ¿por qué?, ¿qué falta por hacer?, ¿cuál es el siguiente paso? Me llevaron a la automatización y la IA.",
+        en: "Mechanical engineering taught me what it takes to create something that does not exist yet: as a student, I co-invented a patented extraction plant for botanical extracts. It also left me with three questions. Why? What else do I need to do? What is the next step? Answering them led me to automation and AI. After graduating, I wrote a Python tool that designed metal structures down to their CAD drawings.",
+        es: "La ingeniería mecánica me enseñó lo que exige crear algo que todavía no existe: de estudiante coinventé una planta de extracción patentada para extractos vegetales. También me dejó tres preguntas: ¿por qué?, ¿qué más me hace falta por hacer?, ¿cuál es el siguiente paso? Al responderlas llegué a la automatización y la IA. Recién graduado, escribí en Python un programa que diseñaba estructuras metálicas y generaba sus planos CAD.",
       },
       {
-        en: "If it doesn't exist, build it. At Credicorp I lead the InnerSource program, which brings that rule to the whole company: a team missing a piece of a shared framework adds it instead of waiting for whoever maintains it.",
-        es: "Si no existe, créalo. En Credicorp lidero el programa InnerSource, que lleva esa regla a toda la empresa: el equipo al que le falta una pieza en un framework compartido la agrega sin esperar a quienes lo mantienen.",
+        en: "If it doesn't exist, build it. With InnerSource I take that rule to every company in the Credicorp group: a team missing a piece of a shared framework adds it instead of waiting for whoever maintains it.",
+        es: "Si no existe, créalo. Con InnerSource llevo esa regla a cada empresa del Grupo Credicorp: el equipo al que le falta una pieza en un framework compartido la agrega sin esperar a quienes lo mantienen.",
       },
       {
         en: "My next step is a question: what if a company's whole infrastructure were an InnerSource project that anyone inside it could extend?",
@@ -60,9 +60,9 @@ export default {
     ],
     highlights: [
       { value: "15", label: { en: "Subsidiaries, one strategy", es: "Subsidiarias, una estrategia" } },
-      { value: "~US$6M", label: { en: "Legal exposure averted at Bancolombia", es: "Riesgo legal evitado en Bancolombia" } },
-      { value: "30%+", label: { en: "Cut in time to market at Bancolombia", es: "Menos tiempo a producción en Bancolombia" } },
-      { value: "~US$1M", label: { en: "Saved a year in operating costs at Bancolombia", es: "Ahorro operativo anual en Bancolombia" } },
+      { value: "~US$6M", label: { en: "Legal risk averted at Bancolombia", es: "Riesgo legal evitado en Bancolombia" } },
+      { value: "30%+", label: { en: "Time to market cut at Bancolombia", es: "Menos tiempo a producción en Bancolombia" } },
+      { value: "~US$1M", label: { en: "Yearly savings at Bancolombia", es: "Ahorro anual en Bancolombia" } },
     ],
     skills: [
       {
