@@ -159,18 +159,27 @@ export default {
               location: { en: "Lima, Peru", es: "Lima, Perú" },
               notes: [
                 {
-                  en: "Spoke at Istio Day, KubeCon North America 2026: for AI agents, the security boundary is the mesh, not the model, and every action is attributed to the person behind it.",
-                  es: "En el Istio Day de KubeCon North America 2026 sostuve que, con agentes de IA, la frontera de seguridad no es el modelo sino la malla de servicios, y que cada acción queda atribuida a la persona que está detrás.",
+                  en: "Laid the foundations of Credicorp's InnerSource strategy, so that the holding and its subsidiaries can work together on multi-company projects.",
+                  es: "Senté las bases de la estrategia de InnerSource de Credicorp para que el holding y sus subsidiarias puedan colaborar en proyectos multiempresa.",
                 },
                 {
-                  en: "With Oscar Lobaton Salas, wrote the roadmap for our InnerSource Summit 2026 talk: open a company's entire infrastructure platform to everyone who works there, with guardrails as policy-as-code instead of approval boards.",
-                  es: "Con Oscar Lobaton Salas escribí la hoja de ruta de nuestra charla para InnerSource Summit 2026: abrir toda la plataforma de infraestructura de una empresa a todo el que trabaje en ella, con los controles como policy-as-code en lugar de comités de aprobación.",
+                  en: "Led Credicorp's Agile strategy, which has saved the holding nearly US$1 million.",
+                  es: "Lideré la estrategia ágil de Credicorp, con la que el holding ha ahorrado cerca de US$1 millón.",
+                },
+                {
+                  en: "Built DevSecOps practices into the development lifecycle of InnerSource assets, the software the group's companies share with one another.",
+                  es: "Incorporé prácticas DevSecOps al ciclo de vida de desarrollo de los activos InnerSource: el software que comparten las empresas del grupo.",
+                },
+                {
+                  en: "Defined a GitOps-based governance model for the infrastructure of the group's internal platforms and products.",
+                  es: "Definí un modelo de gobierno de la infraestructura basado en GitOps para las plataformas y los productos internos del grupo.",
                 },
               ],
               tags: [
-                { en: "Platform engineering", es: "Platform Engineering" },
-                { en: "AI agent identity", es: "Identidad de agentes de IA" },
-                "Policy-as-code",
+                { en: "Multi-company projects", es: "Proyectos multiempresa" },
+                { en: "Nearly US$1M saved", es: "Cerca de US$1M de ahorro" },
+                "DevSecOps",
+                "GitOps",
               ],
             },
             {
