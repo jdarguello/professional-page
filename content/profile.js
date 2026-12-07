@@ -320,69 +320,76 @@ export default {
       type: "education",
       label: { en: "Education", es: "Formación" },
       intro: {
-        en: "I built the prototype of a patented extraction plant, wrote simulation software in Python and C++, and then moved into AI and machine learning; in 2024 I was awarded a Fulbright – Minciencias scholarship.",
-        es: "Construí el prototipo de una planta de extracción patentada, escribí software de simulación en Python y C++ y luego di el salto a la inteligencia artificial y al aprendizaje automático; en 2024 obtuve la beca Fulbright – Minciencias.",
+        en: "I came to computer science through mechanical engineering: I co-invented a patented extraction plant as an undergraduate, wrote Python and C++ simulation software for my master's, studied AI and machine learning at UT Austin, and am now enrolled in an MSc in Computer Science at the University of Bath. In 2024 I was awarded a Fulbright–Minciencias scholarship.",
+        es: "Llegué a la computación desde la ingeniería mecánica: en el pregrado fui coinventor de una planta de extracción patentada, en la maestría escribí software de simulación en Python y C++, después estudié inteligencia artificial y machine learning en UT Austin, y hoy curso una maestría en Ciencias de la Computación en la Universidad de Bath. En 2024 obtuve la beca Fulbright–Minciencias.",
       },
       items: [
         {
-          id: "phd-engineering",
-          title: { en: "PhD Candidate in Engineering", es: "Candidato a Doctor en Ingeniería" },
-          org: "Universidad Industrial de Santander",
-          start: "2021-02",
+          id: "msc-computer-science-bath",
+          title: { en: "MSc in Computer Science", es: "Maestría en Ciencias de la Computación" },
+          org: "University of Bath",
+          start: "2026-03",
           end: null,
         },
         {
           id: "ut-austin-ai-ml",
-          title: "Post-Graduate Program in AI and ML: Business Applications",
+          title: {
+            en: "Post Graduate Program in AI and Machine Learning",
+            es: "Programa de posgrado en inteligencia artificial y machine learning",
+          },
           org: "The University of Texas at Austin",
-          start: "2023",
-          end: "2024",
+          start: "2023-06",
+          end: "2024-07",
           notes: [
             {
-              en: "Coursework in Python foundations, machine learning, computer vision and natural language processing.",
-              es: "Cursos de fundamentos de Python, aprendizaje automático, visión por computador y procesamiento de lenguaje natural.",
+              en: "Covered Python foundations, machine learning, computer vision and natural language processing.",
+              es: "Incluyó fundamentos de Python, machine learning, visión por computador y procesamiento de lenguaje natural.",
             },
           ],
         },
         {
           id: "msc-mechanical-engineering",
-          title: { en: "MSc in Mechanical Engineering", es: "Magíster en Ingeniería Mecánica" },
+          title: { en: "MSc in Mechanical Engineering", es: "Maestría en Ingeniería Mecánica" },
           org: "Universidad Industrial de Santander",
-          start: "2019-02",
+          start: "2019-08",
           end: "2021-08",
           notes: [
+            {
+              en: "Wrote Python and C++ software that predicts how solids separate from the fluid during extraction, and used its CFD-DEM simulations to optimize sediment collection to nearly 90% solids separation.",
+              es: "Escribí en Python y C++ un software que predice cómo se separan los sólidos del fluido durante la extracción, y con sus simulaciones CFD-DEM optimicé la recolección de sedimentos hasta lograr casi un 90 % de separación de sólidos.",
+            },
             {
               en: "Thesis: design of the elution and filtering process of an extraction plant.",
               es: "Tesis: diseño del proceso de elución y filtrado de una planta de extracción.",
             },
             {
-              en: "As a graduate research assistant, I wrote Python and C++ software that predicts how solids settle out of the fluid, coupling computational fluid dynamics with the discrete element method (CFD-DEM).",
-              es: "Como auxiliar de investigación, desarrollé en Python y C++ un software que predice la sedimentación de los sólidos, con dinámica de fluidos computacional acoplada al método de elementos discretos (CFD-DEM).",
-            },
-            {
-              en: "With it, I optimized sediment collection, achieving nearly 90% solids separation.",
-              es: "Con él optimicé la recolección de sedimentos y logré cerca del 90 % de separación de sólidos.",
+              en: "Came out of a mechanical engineering degree knowing C++, clean architecture, software quality and how to automate numerical methods.",
+              es: "Salí de una maestría en ingeniería mecánica sabiendo C++, arquitectura limpia, calidad de software y cómo automatizar métodos numéricos.",
             },
           ],
         },
         {
           id: "be-mechanical-engineering",
-          title: { en: "BE in Mechanical Engineering", es: "Ingeniero Mecánico" },
+          title: { en: "BE in Mechanical Engineering", es: "Pregrado en Ingeniería Mecánica" },
           org: "Universidad Industrial de Santander",
-          start: "2012-08",
+          start: "2012-09",
           end: "2017-06",
           award: {
-            en: "Co-inventor of a patented extraction plant that runs matrix solid-phase dispersion at industrial scale",
-            es: "Coinventor de una planta de extracción patentada que aplica la dispersión de matriz en fase sólida a escala industrial",
+            en: "Co-inventor of the patented plant from my thesis",
+            es: "Coinventor de la planta patentada que diseñé en mi tesis",
           },
           notes: [
             {
-              en: "In my thesis I designed an extraction plant that turns matrix solid-phase dispersion, a laboratory method for analyzing samples, into a way to mass-produce botanical extracts.",
-              es: "En mi tesis diseñé una planta de extracción que convierte la dispersión de matriz en fase sólida, un método de laboratorio para analizar muestras, en un proceso de producción masiva de extractos vegetales.",
+              en: "Thesis: designed a plant that takes matrix solid-phase dispersion (MSPD), a lab method for analyzing organic samples, to mass production of plant extracts.",
+              es: "Tesis: diseñé una planta que lleva la dispersión de matriz en fase sólida (MSPD), un método de laboratorio para analizar muestras orgánicas, a la producción masiva de extractos vegetales.",
             },
             {
-              en: "I designed and built the plant's prototype.",
-              es: "Diseñé y construí el prototipo de la planta.",
+              en: "Designed and built the plant's prototype as an undergraduate research assistant.",
+              es: "Como auxiliar de investigación, diseñé y construí el prototipo de la planta.",
+            },
+            {
+              en: "Simulated the crushing and filtering stages of MSPD extract production with DEM and the finite volume method, in a paper for the 11th Colombian Congress on Numerical Methods (2017).",
+              es: "Simulé con DEM y volúmenes finitos las etapas de molienda y filtrado de la producción de extractos por MSPD, en una ponencia para el XI Congreso Colombiano de Métodos Numéricos (2017).",
             },
           ],
         },
