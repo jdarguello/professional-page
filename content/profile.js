@@ -35,8 +35,8 @@ export default {
       { en: "Patent co-inventor", es: "Coinventor de una patente" },
     ],
     summary: {
-      en: "I run Bancolombia's Open Source Program Office and its team of 15 developers. I spared the bank legal action that could have cost nearly US$6 million, by leading the resolution of its open source compliance issues. Across the banking group, I defined GenAI-based quality and security controls that cut time to market by more than 30%.",
-      es: "Dirijo la Oficina Open Source de Bancolombia y su equipo de 15 desarrolladores. Le evité al banco acciones legales que podían costar cerca de US$6 millones, al liderar la solución de sus problemas de cumplimiento en software open source. En todo el grupo bancario definí controles de calidad y seguridad basados en GenAI que recortaron en más de un 30% el tiempo de salida a producción.",
+      en: "I run Bancolombia's Open Source Program Office and its team of 15 developers. I spared the bank legal action that could have cost nearly US$6 million by leading the work that resolved its open source compliance issues. Across the banking group, I defined GenAI-based quality and security controls that cut time to market by more than 30%.",
+      es: "Dirijo la Oficina Open Source de Bancolombia y su equipo de 15 desarrolladores. Le evité al banco acciones legales que podían costarle cerca de US$6 millones liderando el trabajo que resolvió sus problemas de cumplimiento en software open source. En todo el grupo bancario definí controles de calidad y seguridad basados en GenAI que recortaron en más de un 30% el tiempo de salida a producción.",
     },
     about: [
       {
@@ -44,16 +44,20 @@ export default {
         es: "Si no existe, créalo. Cuando era estudiante de pregrado y auxiliar de investigación en la Universidad Industrial de Santander (UIS), diseñé y construí el prototipo de una planta que produce extractos vegetales. La planta quedó patentada y soy uno de sus coinventores. En la maestría diseñé la etapa de filtrado de una planta del mismo tipo y escribí en Python y C++ un software que predice cómo se separan los sólidos del fluido. En la simulación, el diseño logró separar cerca del 90% de los sólidos.",
       },
       {
-        en: "Between the two degrees, I worked as a mechanical engineer at SIMMA, a manufacturer of metal structures. I left the company a finished design tool written in Python. It designed structural members automatically and produced cost reports, engineering reports to international standards, and 2D and 3D CAD drawings.",
-        es: "Entre el pregrado y la maestría trabajé como ingeniero mecánico en SIMMA, un fabricante de estructuras metálicas. Al irme, le dejé a la empresa un software de diseño en Python totalmente desarrollado. El programa diseñaba automáticamente los miembros estructurales y generaba los informes de costos, los informes de ingeniería según normas internacionales y los planos CAD en 2D y 3D.",
+        en: "Between the two degrees, I worked as a mechanical engineer at SIMMA, a manufacturer of metal structures. When I left, I handed over a finished design tool written in Python. It designed structural members automatically and produced cost reports, engineering reports to international standards, and 2D and 3D CAD drawings.",
+        es: "Entre el pregrado y la maestría trabajé como ingeniero mecánico en SIMMA, un fabricante de estructuras metálicas. Al irme, le dejé a la empresa un software de diseño terminado, hecho en Python. El programa diseñaba automáticamente los miembros estructurales y generaba los informes de costos, los informes de ingeniería según normas internacionales y los planos CAD en 2D y 3D.",
       },
       {
-        en: "Whatever I learn, I pass on. As a technical lead at Tata Consultancy Services, I ran the training of more than 100 developers in programming languages, frameworks and CI/CD. I also led strategy work with the firm's clients on Open Banking, Open Insurance, API architecture and cloud security. At UIS, I designed and taught lessons in programming, code quality and security practices for more than 200 students.",
-        es: "Lo que aprendo, lo enseño. Como líder técnico en Tata Consultancy Services, dirigí la formación de más de 100 desarrolladores en lenguajes de programación, frameworks y CI/CD. También lideré con los clientes de la firma estrategias de Open Banking, Open Insurance, arquitectura de APIs y seguridad en la nube. En la UIS diseñé y dicté clases de programación, prácticas de calidad y desarrollo seguro a más de 200 estudiantes.",
+        en: "Whatever I learn, I pass on. As a technical lead at Tata Consultancy Services (TCS), I was in charge of training more than 100 developers in programming languages, frameworks and CI/CD. At UIS, I taught more than 200 students programming, code quality and security practices, in lessons I designed myself.",
+        es: "Lo que aprendo, lo enseño. Como líder técnico en Tata Consultancy Services (TCS), dirigí la formación de más de 100 desarrolladores en lenguajes de programación, frameworks y CI/CD. En la UIS diseñé y dicté clases de programación, prácticas de calidad y desarrollo seguro a más de 200 estudiantes.",
       },
       {
-        en: "My studies follow the same two lines as my work: AI and cloud security. In 2024 I completed a postgraduate program in AI and machine learning at the University of Texas at Austin, and between 2024 and 2025 I earned five Kubernetes certifications, including Certified Kubernetes Security Specialist. I am a PhD candidate in Engineering at UIS, and in 2024 I was awarded a Fulbright–Minciencias scholarship.",
-        es: "Mis estudios van por los mismos dos caminos que mi trabajo: la inteligencia artificial y la seguridad en la nube. En 2024 terminé el programa de posgrado en inteligencia artificial y machine learning de la Universidad de Texas en Austin, y entre 2024 y 2025 obtuve cinco certificaciones de Kubernetes, entre ellas la Certified Kubernetes Security Specialist. Soy candidato a doctor en Ingeniería en la UIS y en 2024 recibí la beca Fulbright–Minciencias.",
+        en: "Security runs through my cloud work. For TCS's clients, I led cloud security design: access control based on IAM and RBAC, and tools such as Falco, OPA and gVisor sandboxing. Since 2024 I have earned five Kubernetes certifications, including Certified Kubernetes Security Specialist.",
+        es: "La seguridad atraviesa mi trabajo en la nube. Para los clientes de TCS lideré las definiciones de seguridad en la nube: control de acceso basado en IAM y RBAC, y herramientas como Falco, OPA y el sandboxing de gVisor. Desde 2024 he obtenido cinco certificaciones de Kubernetes, entre ellas la Certified Kubernetes Security Specialist.",
+      },
+      {
+        en: "In 2024 I completed a postgraduate program in AI and machine learning at the University of Texas at Austin, the same year I was awarded a Fulbright–Minciencias scholarship. I am a PhD candidate in Engineering at UIS.",
+        es: "En 2024 terminé el programa de posgrado en inteligencia artificial y machine learning de la Universidad de Texas en Austin, el mismo año en que recibí la beca Fulbright–Minciencias. Soy candidato a doctor en Ingeniería en la UIS.",
       },
     ],
     highlights: [
