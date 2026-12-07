@@ -471,8 +471,8 @@ export default {
   contact: {
     heading: { en: "If it doesn't exist, let's build it.", es: "Si no existe, creémoslo." },
     sub: {
-      en: "Talk to me about open source governance, InnerSource or cloud architecture. At Bancolombia I lead the Open Source Program Office, where I put in place GenAI-based quality and security controls that cut time to production by more than 30%.",
-      es: "Hablemos de gobierno del software open source, InnerSource o arquitectura cloud. En Bancolombia lidero la Oficina Open Source, donde implanté controles de calidad y seguridad basados en IA generativa que redujeron en más de un 30 % el tiempo de salida a producción.",
+      en: "Write to me about InnerSource, AI-orchestrated platforms or open source governance. Today I lead Credicorp's InnerSource and platform strategy across its 15 subsidiaries; at Bancolombia, I resolved open source licensing compliance issues worth more than US$2.2 million.",
+      es: "Escríbeme para hablar de InnerSource, plataformas orquestadas por IA o gobernanza del open source. Hoy dirijo la estrategia de InnerSource y plataformas de Credicorp en sus 15 filiales; en Bancolombia resolví problemas de cumplimiento de licencias open source por más de US$2,2 millones.",
     },
     meta: [
       { en: "Based in Bucaramanga, Colombia", es: "Desde Bucaramanga, Colombia" },
