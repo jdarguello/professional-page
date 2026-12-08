@@ -943,6 +943,7 @@ img, svg {
 .stat {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
   gap: 6px;
   padding-top: 20px;
 }
@@ -1492,6 +1493,8 @@ button.tl-head:hover {
   }
 }
 
+/* Globe.jsx places these two by their size. After changing a font-size or
+   the letter-spacing here, change the advances it measures them with. */
 .marker-name,
 .marker-count {
   fill: var(--ink);

@@ -17,10 +17,10 @@ wrong.
 ## Who does the writing
 
 New and rewritten text goes through the `content-manager` skill: a writer for
-each page, a reviewer who scores the draft, and a new writer until it passes.
-This skill is the rulebook those writers follow, and the guide to everything
-around the writing: what to ask the owner, what stays off a public page,
-files, and first-time setup.
+each page, a reviewer who scores the draft, and that same writer revising it
+until it passes. This skill is the rulebook those writers follow, and the
+guide to everything around the writing: what to ask the owner, what stays off
+a public page, files, and first-time setup.
 
 If you were started as a `section-writer`, you are already inside that
 process. Sections 2 to 4 are yours; gathering, files, verification and the

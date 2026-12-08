@@ -2,8 +2,8 @@
 
 The one definition of "good enough" for anything written into
 `content/profile.js`. The writer aims at it, the reviewer scores against it,
-and the manager's loop (`.claude/workflows/content-team.js`) enforces the pass
-mark in code.
+and the review step of the manager's loop
+(`.claude/workflows/content-review.js`) enforces the pass mark in code.
 
 The reader to write for and judge as: someone deciding whether to contact this
 person about a job. A recruiter gives a page about ten seconds before deciding
@@ -118,11 +118,12 @@ without new facts is how invention starts. The reviewer says so
 questions to the owner. It is true only when nothing left to change can be
 done with the sources as they are.
 
-## Feedback the next writer can use
+## Feedback the writer can use
 
-A score without a reason sends the next writer in circles. For each criterion
+Every review goes back to the writer of the draft, who revises the same page.
+A score without a reason sends that writer in circles. For each criterion
 under the pass mark the reviewer gives: the exact words at fault, what is wrong
 with them, and the direction of the fix. The reviewer does not rewrite the
 page, and never suggests a fact the source does not contain.
 
-What already works is named too, so the next writer keeps it.
+What already works is named too, so the revision keeps it.

@@ -45,7 +45,7 @@ fi
 for path in \
   .claude/agents/section-writer.md \
   .claude/agents/section-reviewer.md \
-  .claude/workflows/content-team.js \
+  .claude/workflows/content-review.js \
   .claude/skills/content-manager/rubric.md \
   .claude/skills/content-manager/scripts/enter-worktree.sh; do
   git cat-file -e "HEAD:$path" 2>/dev/null || problem "$path is not in the last commit"

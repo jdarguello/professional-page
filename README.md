@@ -114,10 +114,11 @@ The repository is set up to be edited by an agent such as Claude Code.
 `content-manager` does not write the text itself. It hands each page to a
 writer agent working in its own git worktree, has a second, critical agent
 score the draft (originality, visibility, readability, innovative posture, and
-whether every fact is in your source), and keeps putting new writers on a page
-until it passes. Pages are worked on in parallel. The agents are in
-`.claude/agents/`, the loop in `.claude/workflows/`, and what "passes" means
-in [`.claude/skills/content-manager/rubric.md`](.claude/skills/content-manager/rubric.md).
+whether every fact is in your source), and sends each review back to that
+same writer, who revises until the page passes. Pages are worked on in
+parallel. The agents are in `.claude/agents/`, the review step in
+`.claude/workflows/`, and what "passes" means in
+[`.claude/skills/content-manager/rubric.md`](.claude/skills/content-manager/rubric.md).
 
 `visual-qa` screenshots every screen in each language, theme and size and then
 uses the page like a visitor would (menu, arrow keys, language and theme

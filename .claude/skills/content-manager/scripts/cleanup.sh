@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Clears away what a finished content-team run left behind:
-#   - the writers' worktrees under .claude/worktrees/ (one per page per round)
+#   - the writers' worktrees under .claude/worktrees/ (one per page: a writer
+#     keeps its worktree through every round)
 #   - the worktrees' own branches
 #   - the run's draft branches that are merged into the current branch
 #
@@ -22,7 +23,8 @@ if [ -z "$drafts" ]; then
   exit 0
 fi
 
-# A worktree belongs to this run when it sits on one of the run's draft commits.
+# A worktree belongs to this run when it sits on one of the run's draft
+# commits: a writer's worktree stays on the last draft it handed over.
 path=""; head=""; branch=""; locked=""
 finish_entry() {
   [ -n "$path" ] || return 0

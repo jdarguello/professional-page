@@ -65,7 +65,7 @@ scripts/                validate-content, list-screens, public-files, build-land
 tests/                  rules as tests; fixtures/ holds profiles used only by tests
 .claude/skills/         content-manager, profile-content, visual-qa, deploy-pages
 .claude/agents/         section-writer, section-reviewer: the content team
-.claude/workflows/      content-team: the manager's write → review loop
+.claude/workflows/      content-review: the review step of the manager's loop
 .github/workflows/      checks every push and PR; publishes the default branch
 ```
 
@@ -163,29 +163,39 @@ directly.
 
 | Role | Defined in | Runs on | Job |
 |---|---|---|---|
-| Writer | `.claude/agents/section-writer.md` | Opus 5.5, high effort | Drafts one page, in its own git worktree |
+| Writer | `.claude/agents/section-writer.md` | Opus 5.5, high effort | Drafts one page, in its own git worktree, and revises it after every review |
 | Reviewer | `.claude/agents/section-reviewer.md` | Fable 5.2, extra-high effort | Checks the draft against its sources and scores it. Read-only |
-| Manager | `.claude/skills/content-manager/`, `.claude/workflows/content-team.js` | the session's model | One task per page, all pages at once; repeats each page until it passes |
+| Manager | `.claude/skills/content-manager/`, `.claude/workflows/content-review.js` | the session's model | One task per page, all pages at once; has every draft reviewed and sends each review back to its writer until the page passes |
 
 - A **page** is one screen: `profile`, `contact`, or one entry of `sections`.
-  Pages are worked on in parallel, each by its own writers and reviewers, and
-  no two writers edit the same block of the profile.
+  Pages are worked on in parallel, each by its own writer, and no two writers
+  edit the same block of the profile.
 - A draft is approved when it passes every gate (true to its sources, nothing
   private, valid, complete in every language) and scores 8 or more on each of
   originality, visibility, readability and innovative posture.
   `.claude/skills/content-manager/rubric.md` defines all of it.
-- A draft that falls short goes to a **new** writer with fresh context, who
-  gets every review so far and starts from the best draft. Reviewers are new
-  each round as well, and are not told earlier scores. A page leaves the loop
-  unapproved, and unmerged, when it has not passed after five rounds or when
-  the reviewer finds that only facts the sources lack could lift it. Those
-  questions go to the owner; nobody answers them on the owner's behalf.
-- Drafts are commits on `draft/<run>/<page>-r<round>` branches, made in
-  worktrees under `.claude/worktrees/` (ignored by git). A worktree holds only
-  committed files, so a run starts from a clean checkout.
+- A page keeps **one writer** for the whole run. A draft that falls short
+  goes back to the writer who wrote it, as a message to that same agent, so
+  it revises with its worktree, its reading of the sources and every earlier
+  review still in context. A page gets another writer only if the first can
+  no longer be reached, and the manager reports it. Reviewers are the
+  opposite: every draft gets a new one, who is not told earlier scores.
+- A page leaves the loop unapproved, and unmerged, when it has not passed
+  after five rounds or when the reviewer finds that only facts the sources
+  lack could lift it. Those questions go to the owner; nobody answers them
+  on the owner's behalf.
+- A workflow script can start agents but cannot continue one, so the writers
+  are started and continued by the manager (Agent, then SendMessage). The
+  step in between is code: `content-review.js` starts the reviewer, applies
+  the pass mark and writes the message that goes back to the writer.
+- Drafts are commits on `draft/<run>/<page>-r<round>` branches, made in the
+  writer's worktree under `.claude/worktrees/` (ignored by git), one worktree
+  per page for the whole run. A worktree holds only committed files, so a run
+  starts from a clean checkout.
 - Changing the team is a template change. `tests/content-team.test.js` runs
-  the loop with stand-in agents and checks that model and effort, which are
-  set both in the agent files and in the workflow, agree.
+  the review step with stand-in agents, checks that it never starts a writer,
+  and checks that the reviewer's model and effort, which are set both in its
+  agent file and in the workflow, agree.
 - Agent files are read when a session starts. After adding or editing one,
   start a new session before relying on it.
 

@@ -16,7 +16,7 @@ export default {
     languages: ["en", "es"], // the first one is the default
     theme: {
       hue: 155, // accent colour, 0–360 on the OKLCH wheel (155 = green, 250 = blue, 28 = vermilion)
-      mode: "auto", // "auto" follows the visitor's system; or force "light" / "dark"
+      mode: "dark", // "auto" follows the visitor's system; or force "light" / "dark"
     },
     url: null, // your public address, e.g. "https://you.github.io/professional-page/"
   },
@@ -284,6 +284,7 @@ export default {
             en: "The model is not the security boundary; the mesh is. I explained how Istio takes the identity of the person behind each agent request and translates it into the identity the MCP server uses on third-party platforms such as GitHub, so an issue the agent opens is authored by that person, not by a bot.",
             es: "La frontera de seguridad no está en el modelo, sino en el service mesh. Expliqué cómo Istio toma la identidad de la persona detrás de cada solicitud del agente y la traduce a la que usa el servidor MCP en plataformas de terceros como GitHub: así, el issue que abre el agente queda a nombre de esa persona, no de un bot.",
           },
+          image: "assets/talks/kubecon-na-2026.webp",
           links: {
             slides: "https://github.com/jdarguello/istio-day/blob/main/presentation.pdf",
             talk: "https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1336104",
@@ -303,6 +304,7 @@ export default {
             en: "What if a company's whole infrastructure platform were an InnerSource project? At this online summit, Oscar Lobaton Salas and I laid out the GitOps roadmap: pull requests as the unit of contribution, Trusted Committers written into CODEOWNERS, policy-as-code guardrails instead of approval boards, and a control plane where merged means deployed.",
             es: "¿Y si toda la plataforma de infraestructura de una empresa fuera un proyecto InnerSource? En esta cumbre en línea, Oscar Lobaton Salas y yo presentamos la hoja de ruta para lograrlo con GitOps: el pull request como unidad de contribución, los Trusted Committers definidos en CODEOWNERS, controles automáticos con políticas como código en lugar de comités de aprobación y un plano de control donde hacer merge es desplegar.",
           },
+          image: "assets/talks/innersource-summit-2026.jpg",
           links: {
             slides: "https://jdarguello.github.io/innersource-summit-2026/",
             event: "https://innersourcecommons.org/list-events/innersource-summit-2026/",
@@ -321,6 +323,7 @@ export default {
             en: "MitoCode opened the fourth season of its Café con Mito podcast with me as the guest: 36 minutes, in Spanish, on my path from mechanical engineering to tech leadership, and on what I have learned about InnerSource in large companies.",
             es: "MitoCode abrió la cuarta temporada de su podcast Café con Mito con una entrevista conmigo: 36 minutos, en español, sobre mi camino de la ingeniería mecánica al liderazgo tecnológico y sobre lo que he aprendido de InnerSource en grandes empresas.",
           },
+          image: "assets/talks/cafe-con-mito-t4e1.jpg",
           links: { video: "https://www.youtube.com/watch?v=N1CVLgFAQsA" },
         },
         {
@@ -336,6 +339,7 @@ export default {
             en: "GitHub's Jueves de Quack show had me on a live online episode to talk about the InnerSource program I have led at Credicorp since May 2026.",
             es: "Jueves de Quack, el show de GitHub, me invitó a un episodio en vivo y en línea para hablar del programa InnerSource que lidero en Credicorp desde mayo de 2026.",
           },
+          image: "assets/talks/jueves-de-quack.jpg",
           links: { video: "https://www.youtube.com/watch?v=aWz3BWj3d00" },
         },
         {
@@ -354,6 +358,7 @@ export default {
             en: "A year after my GitOps governance workshop and the Open Space on Platform Engineering I shared with Carlos Candela, I was again among the conference's speakers.",
             es: "Un año después de mi taller de gobierno cloud-native con GitOps y del Open Space sobre Platform Engineering que compartí con Carlos Candela, volví a estar entre los ponentes de la conferencia.",
           },
+          image: "assets/talks/devopsdays-lima-2026.jpg",
           links: {
             slides: "https://talks.devopsdays.org/media/devopsdays-lima-2026/question_uploads/q462-Q9KAZV_fgh9Lrn.pdf",
             talk: "https://talks.devopsdays.org/devopsdays-lima-2026/talk/Q9KAZV/",
@@ -372,6 +377,7 @@ export default {
             en: "Pre-recorded for the first ArgoCon held in Asia, my talk wires AI agents into the Argo tools already in the cluster: Argo Events turns each Slack mention into its own Argo Workflow, and the agent's only path to a running service is a pull request that a human must merge before Argo CD deploys anything. AI proposes; a governed, auditable GitOps pipeline disposes.",
             es: "Pregrabada para la primera ArgoCon celebrada en Asia, mi charla conecta agentes de IA con las herramientas de Argo ya instaladas en el clúster: Argo Events convierte en un Argo Workflow propio cada mención al bot en Slack, y el único camino del agente hacia un servicio en marcha es un pull request; mientras una persona no lo fusione, Argo CD no despliega nada. La IA propone; un pipeline GitOps gobernado y auditable dispone.",
           },
+          image: "assets/talks/kubecon-japan-2026.webp",
           links: {
             video: "https://drive.google.com/file/d/1I3IyNBpbn-vzL7yiE8fOkQ35Ha7Iz-qy/view",
             event: "https://events.linuxfoundation.org/archive/2026/kubecon-cloudnativecon-japan/co-located-events/argocon/",
@@ -393,6 +399,7 @@ export default {
             en: "I showed how IT companies with more than 1,000 developers can use GitOps to federate security and monitoring standards across multicluster environments without slowing the business down. We then applied FluxCD, Crossplane, Prometheus and Falco to real banking cases, such as managing bank accounts and term deposits.",
             es: "Mostré cómo una compañía de TI con más de 1.000 desarrolladores puede usar GitOps para federar sus estándares de seguridad y monitoreo en entornos multicluster sin frenar la velocidad del negocio. Luego aplicamos FluxCD, Crossplane, Prometheus y Falco a casos reales de la banca, como la gestión de cuentas bancarias y de depósitos a plazo.",
           },
+          image: "assets/talks/devopsdays-lima-2025.jpg",
           links: {
             slides: "https://talks.devopsdays.org/media/devopsdays-lima-2025/submissions/GLLH88/resources/Workshop.pptx_tb4Y5IW.pdf",
             talk: "https://talks.devopsdays.org/devopsdays-lima-2025/talk/GLLH88/",
@@ -411,6 +418,7 @@ export default {
             en: "Carlos Candela and I looked at what Interbank's and Bancolombia's platform engineering journeys have in common, and at what to weigh when bringing in GenAI to improve developer experience.",
             es: "Con Carlos Candela analizamos qué tienen en común las trayectorias de Interbank y Bancolombia en Platform Engineering y qué tener en cuenta al implementar GenAI para mejorar la experiencia del desarrollador.",
           },
+          image: "assets/talks/devopsdays-lima-2025.jpg",
           links: { talk: "https://talks.devopsdays.org/devopsdays-lima-2025/talk/ATQBTH/" },
         },
         {
@@ -455,6 +463,7 @@ export default {
             en: "GitHub sat down with me at Universe 2023, in my first year running Bancolombia's Open Source Program Office, for a special Spanish-language episode of its podcast. I shared my view of AI's global impact and explained how the bank manages open source and fosters both contribution and responsible use.",
             es: "GitHub me entrevistó en Universe 2023, en mi primer año al frente de la Oficina Open Source de Bancolombia, para un episodio especial en español de su podcast. Compartí mi visión sobre el impacto global de la inteligencia artificial y expliqué cómo el banco gestiona el open source y fomenta tanto la contribución como su uso responsable.",
           },
+          image: "assets/talks/github-universe-2023.jpg",
           links: { video: "https://www.youtube.com/watch?v=xrhhYFZxeug" },
         },
       ],

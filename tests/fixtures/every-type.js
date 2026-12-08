@@ -89,7 +89,29 @@ export default {
           country: "NO",
           coords: [59.91, 10.75],
         },
+        /* Two talks in one place, which gives its marker a count, and that
+           place close enough to Oslo for their labels to need room. */
+        {
+          id: "next-door",
+          event: both("Regional conf", "Conf regional"),
+          title: both("A talk next door", "Una charla al lado"),
+          date: "2024-10",
+          category: "international",
+          city: "Aberdeen",
+          country: "GB",
+          coords: [57.15, -2.09],
+        },
         { id: "online", event: "Webinar", title: "An online talk", date: "2024", category: "interview" },
+        {
+          id: "next-door-again",
+          event: "Regional meetup",
+          title: "A second talk next door",
+          date: "2023-05",
+          category: "local",
+          city: "Aberdeen",
+          country: "GB",
+          coords: [57.15, -2.09],
+        },
       ],
     },
     {
