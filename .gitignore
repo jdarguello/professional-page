@@ -14,3 +14,4 @@ public/assets/cv-es.pdf
 
 # Writers of the content team work in worktrees here; each is a full checkout.
 .claude/worktrees/
+content/slides/DevOpsDays Lima 2026/Video - DevOpsDays Lima.mov
