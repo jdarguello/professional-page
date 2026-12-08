@@ -37,44 +37,32 @@ export default {
       { en: "Patent co-inventor", es: "Coinventor de una patente" },
     ],
     summary: {
-      en: "I lead corporate InnerSource and platform strategy for all 15 subsidiaries of the Credicorp group. Before that I ran Bancolombia's Open Source Program Office, where I put the bank's open source licensing in order and spared it legal action that could have cost nearly US$6 million. At KubeCon + CloudNativeCon North America 2026 I spoke on governing AI agent identities with Istio.",
-      es: "Desde el holding de Credicorp lidero la estrategia de InnerSource y plataformas de las 15 subsidiarias del grupo. Antes dirigí la Oficina Open Source de Bancolombia, donde puse en regla el uso de licencias open source y le evité al banco acciones legales que podían costarle cerca de US$6 millones. En KubeCon + CloudNativeCon North America 2026 hablé sobre cómo gobernar con Istio la identidad de los agentes de IA.",
+      en: "I lead the Credicorp group's strategy for InnerSource and AI-orchestrated platforms across all 15 of its subsidiaries. I became a Kubestronaut in 2026, after five Kubernetes certifications, and I am now studying for an MSc in Computer Science at the University of Bath.",
+      es: "Lidero la estrategia de InnerSource y de plataformas orquestadas por IA para las 15 subsidiarias del Grupo Credicorp. En 2026 me convertí en Kubestronaut tras sumar cinco certificaciones de Kubernetes, y hoy curso la maestría en Ciencias de la Computación de la Universidad de Bath.",
     },
     about: [
       {
-        en: "Since May 2026 I have led the InnerSource program at Credicorp, in Lima. InnerSource brings open source ways of working inside a company: a team that needs something from a shared framework, template or service does not wait for it; it uses it, or contributes back. My job covers three fronts for every company in the group: that culture, AI-orchestrated platform capabilities and responsible innovation.",
-        es: "Desde mayo de 2026 lidero el programa InnerSource de Credicorp, en Lima. InnerSource lleva la forma de trabajar del open source al interior de una empresa: el equipo que necesita algo de un framework, una plantilla o un servicio compartido no se queda esperando; lo usa o le aporta mejoras. Mi trabajo abarca tres frentes para todas las empresas del grupo: esa cultura, capacidades de plataforma orquestadas por IA e innovación responsable.",
+        en: "I live with three questions: Why? What else is still missing? What is the next step? I am usually deep in a book, trying to understand the world around me.",
+        es: "Vivo con tres preguntas: ¿por qué?, ¿qué más me hace falta por hacer?, ¿cuál es el siguiente paso? Suelo estar inmerso en la lectura, intentando entender el mundo que me rodea.",
       },
       {
-        en: "The question I am working on now: what if a company's whole infrastructure were an InnerSource project, open for anyone in the company to extend? With Oscar Lobaton Salas I prepared a roadmap for InnerSource Summit 2026 that answers it with GitOps: a pull request as the unit of contribution, guardrails as policy-as-code instead of approval boards, and a control plane where merged means deployed.",
-        es: "La pregunta que me ocupa ahora: ¿y si toda la infraestructura de una empresa fuera un proyecto InnerSource, que cualquier persona de la empresa pudiera extender? Con Oscar Lobaton Salas preparamos para InnerSource Summit 2026 una hoja de ruta que responde con GitOps: el pull request como unidad de contribución, los guardrails como políticas en código en lugar de comités de aprobación y un plano de control donde hacer merge es desplegar.",
+        en: "The questions come from mechanical engineering, where creating what does not exist means asking them constantly. As a student, I co-invented a patented extraction plant that takes a lab technique to industrial scale. Answering them showed me what lights me up: automation and AI. I wrote a Python tool that designed metal structures on its own, down to their CAD drawings.",
+        es: "Esas preguntas vienen de la ingeniería mecánica, donde crear lo que no existe obliga a hacérselas siempre. De estudiante fui coinventor de una planta de extracción patentada que industrializa una técnica de laboratorio. Al responderlas descubrí lo que me enciende la vida: la automatización y la IA. Escribí en Python un programa que diseñaba automáticamente estructuras metálicas, planos CAD incluidos.",
       },
       {
-        en: "At KubeCon + CloudNativeCon North America 2026 I gave the Istio Day talk “Governing AI Agent Identities with Istio”. Its question: your AI agent opens a GitHub issue, so who is accountable? On every request the service mesh reads two identities, the workload's and the human's, and they decide which Model Context Protocol (MCP) servers and tools the agent can reach. The MCP server then acts on GitHub as that person, so the issue is theirs, not a bot's. The model is not the security boundary; the mesh is.",
-        es: "En KubeCon + CloudNativeCon North America 2026 di en el Istio Day la charla «Governing AI Agent Identities with Istio». Su pregunta: si tu agente de IA abre un issue en GitHub, ¿quién responde por él? En cada solicitud, el service mesh lee dos identidades, la del workload y la de la persona, y con ellas decide a qué servidores y herramientas MCP (Model Context Protocol) llega el agente. Después, el servidor MCP actúa en GitHub con la identidad de esa persona, y el issue queda a su nombre, no al de un bot. El límite de seguridad no es el modelo: es el service mesh.",
+        en: "If it doesn't exist, build it. With InnerSource I take that rule to every company in the Credicorp group: a team missing a piece of a shared framework adds it instead of waiting for whoever maintains it.",
+        es: "Si no existe, créalo. Con InnerSource llevo esa regla a cada empresa del Grupo Credicorp: el equipo al que le falta una pieza en un framework compartido la agrega sin esperar a quienes lo mantienen.",
       },
       {
-        en: "From February 2023 to May 2026 I was Tech Manager at Bancolombia, running its Open Source Program Office with a team of 15 developers. The bank then had thousands of developers, more than 10,000 repositories and close to 2,000 pipeline runs a day. I directed cloud-modernization initiatives built on open source technology that cut operating costs by close to US$1 million a year. I also set quality and security guidelines for the whole banking group and enforced them through GenAI-based controls, which raised efficiency by more than 20%.",
-        es: "De febrero de 2023 a mayo de 2026 fui Tech Manager en Bancolombia, al frente de su Oficina Open Source y de un equipo de 15 desarrolladores. El banco tenía entonces miles de desarrolladores, más de 10.000 repositorios y cerca de 2.000 ejecuciones de pipelines al día. Dirigí iniciativas de modernización en la nube con tecnologías open source que bajaron los costos operativos en cerca de US$1 millón al año. También definí los lineamientos de calidad y seguridad del grupo bancario y los apliqué con controles de IA generativa que subieron la eficiencia más de un 20%.",
-      },
-      {
-        en: "I have not stepped away from the technical work. At DevOpsDays Lima 2025 I led a workshop on federating security and monitoring standards across clusters with GitOps, FluxCD, Crossplane, Prometheus, Falco and Backstage, and I was back as a speaker in 2026. After earning five Kubernetes certifications in 2024 and 2025, I became a Kubestronaut in January 2026; by March I had added seven more Linux Foundation certifications, from Argo to Istio and Kyverno. That month I also began an MSc in Computer Science at the University of Bath.",
-        es: "No me he alejado de lo técnico. En DevOpsDays Lima 2025 dicté un taller sobre cómo federar estándares de seguridad y monitoreo entre clústeres con GitOps, FluxCD, Crossplane, Prometheus, Falco y Backstage, y en 2026 volví como ponente. Tras obtener cinco certificaciones de Kubernetes en 2024 y 2025, en enero de 2026 me convertí en Kubestronaut; para marzo ya sumaba siete certificaciones más de The Linux Foundation, de Argo a Istio y Kyverno. Ese mismo mes empecé la maestría en Ciencias de la Computación de la Universidad de Bath.",
-      },
-      {
-        en: "If it doesn't exist, build it. As a mechanical engineering student at Universidad Industrial de Santander (UIS), I designed and built the prototype of an extraction plant for botanical extracts, and I am a co-inventor on its patent. At SIMMA I left behind a finished Python tool that designed metal structures down to their CAD drawings; for my master's I wrote Python and C++ software that predicts how solids and fluid separate during extraction.",
-        es: "Si no existe, créalo. Como estudiante de ingeniería mecánica en la Universidad Industrial de Santander (UIS), diseñé y construí el prototipo de una planta que produce extractos vegetales, y soy coinventor de su patente. En SIMMA dejé terminado un software en Python que diseñaba estructuras metálicas y generaba sus planos CAD; en la maestría escribí en Python y C++ un software que predice cómo se separan sólidos y fluido durante la extracción.",
-      },
-      {
-        en: "Whatever I learn, I pass on: I trained more than 100 developers at Tata Consultancy Services and taught programming to more than 200 students at UIS. In 2024 I completed the University of Texas at Austin's postgraduate program in AI and machine learning and was awarded a Fulbright–Minciencias scholarship.",
-        es: "Lo que aprendo, lo enseño: formé a más de 100 desarrolladores en Tata Consultancy Services y di clases de programación a más de 200 estudiantes en la UIS. En 2024 terminé el programa de posgrado en inteligencia artificial y machine learning de la Universidad de Texas en Austin y recibí la beca Fulbright–Minciencias.",
+        en: "My next step is a question: what if a company's whole infrastructure were an InnerSource project that anyone in the company could extend?",
+        es: "Mi siguiente paso es una pregunta: ¿y si toda la infraestructura de una empresa fuera un proyecto InnerSource que cualquiera en la organización pudiera ampliar?",
       },
     ],
     highlights: [
       { value: "15", label: { en: "Subsidiaries, one strategy", es: "Subsidiarias, una estrategia" } },
-      { value: "~US$6M", label: { en: "Legal exposure averted", es: "Riesgo legal evitado" } },
-      { value: "30%+", label: { en: "Cut in time to market", es: "Menos tiempo a producción" } },
-      { value: "~US$1M", label: { en: "Saved a year in operating costs", es: "Ahorro anual en costos operativos" } },
+      { value: "~US$6M", label: { en: "Legal risk averted at Bancolombia", es: "Riesgo legal evitado en Bancolombia" } },
+      { value: "30%+", label: { en: "Cut in time to market at Bancolombia", es: "Menos tiempo a producción en Bancolombia" } },
+      { value: "~US$1M", label: { en: "Yearly savings at Bancolombia", es: "Ahorro anual en Bancolombia" } },
     ],
     skills: [
       {
