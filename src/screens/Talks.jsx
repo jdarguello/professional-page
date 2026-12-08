@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import DeckViewer from "../components/DeckViewer.jsx";
 import Globe from "../components/Globe.jsx";
 import Icon from "../components/Icon.jsx";
 import Motif from "../components/Motif.jsx";
 import { ScreenHead } from "../components/bits.jsx";
+import { deckUrl, isDeck } from "../lib/decks.js";
 import { prefersReducedMotion } from "../lib/prefs.js";
 import { TALK_CATEGORIES } from "../lib/screens.js";
 import { useSite } from "../lib/site.jsx";
@@ -29,6 +31,12 @@ export default function Talks({ section }) {
   const items = section.items;
   const [filter, setFilter] = useState(null);
   const [selectedId, setSelectedId] = useState(items[0].id);
+  /* The slide deck open in the viewer, if any: its talk, and a number that is
+     new at every opening. The viewer tells us it has closed a moment after it
+     closes; a deck opened again in that moment gets a viewer of its own
+     instead of the one on its way out. */
+  const [deck, setDeck] = useState(null);
+  const openings = useRef(0);
   const cardRef = useRef(null);
   const rosterRef = useRef(null);
 
@@ -99,6 +107,16 @@ export default function Talks({ section }) {
   const links = LINKS.filter(([key]) => selected.links?.[key]);
   const flag = flagOf(selected.country);
 
+  /* A deck's button is a real link to the deck, so it can be copied or
+     opened in a tab; a plain click shows the deck here instead. */
+  const openDeck = (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openings.current += 1;
+    setDeck({ id: selected.id, opening: openings.current });
+  };
+  const deckTalk = deck && items.find((item) => item.id === deck.id && isDeck(item.links?.slides));
+
   return (
     <>
       <ScreenHead kicker={kicker}>
@@ -143,11 +161,19 @@ export default function Talks({ section }) {
               <ul className="talk-links">
                 {links.map(([key, icon]) => (
                   <li key={key}>
-                    <a className="btn small" href={selected.links[key]} target="_blank" rel="noopener noreferrer">
-                      <Icon id={icon} size={15} />
-                      {ui.talks[key]}
-                      <Icon id="arrow-up-right" size={12} />
-                    </a>
+                    {isDeck(selected.links[key]) ? (
+                      <a className="btn small" href={deckUrl(selected.links[key])} data-deck onClick={openDeck}>
+                        <Icon id={icon} size={15} />
+                        {ui.talks[key]}
+                        <Icon id="expand" size={12} />
+                      </a>
+                    ) : (
+                      <a className="btn small" href={selected.links[key]} target="_blank" rel="noopener noreferrer">
+                        <Icon id={icon} size={15} />
+                        {ui.talks[key]}
+                        <Icon id="arrow-up-right" size={12} />
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -213,6 +239,15 @@ export default function Talks({ section }) {
           </section>
         )}
       </div>
+
+      {deckTalk && (
+        <DeckViewer
+          key={deck.opening}
+          src={deckUrl(deckTalk.links.slides)}
+          title={t(deckTalk.title)}
+          onClose={() => setDeck((now) => (now === deck ? null : now))}
+        />
+      )}
     </>
   );
 }

@@ -1,0 +1,42 @@
+<svg class="dia" viewBox="0 0 1140 82" role="img" aria-label="Today: the human JWT is consumed at the waypoint under Strict; the gh-token-proxy sidecar in the MCP pod swaps in a GitHub App installation token, so the GitHub author is the App.">
+  <g data-step="0" data-effect="dia">
+    <g class="piece" id="f09t-workflow">
+      <rect class="box g" x="0" y="8" width="120" height="44" rx="9"/>
+      <text class="ttl g" x="60" y="36" text-anchor="middle">Workflow</text>
+    </g>
+    <g class="piece" id="f09t-waypoint">
+      <rect class="box m" x="250" y="8" width="170" height="44" rx="9"/>
+      <text class="ttl" x="335" y="26" text-anchor="middle">waypoint</text>
+      <text class="txt" x="335" y="44" text-anchor="middle">Strict · consumed</text>
+      <line class="gate ok" data-lit-at="1" x1="250" y1="12" x2="250" y2="48"/>
+    </g>
+    <g class="piece" id="f09t-mcp">
+      <rect class="box g" x="520" y="8" width="200" height="44" rx="9"/>
+      <text class="ttl g" x="620" y="26" text-anchor="middle">MCP pod</text>
+      <text class="txt" x="620" y="44" text-anchor="middle">gh-token-proxy</text>
+    </g>
+    <g class="piece" id="f09t-github">
+      <rect class="box g" x="840" y="8" width="80" height="44" rx="9"/>
+      <text class="ttl g" x="880" y="36" text-anchor="middle">GitHub</text>
+    </g>
+    <path class="ln g wire" d="M120 30 H250" marker-end="url(#ar-grey)" data-nodot=""/>
+    <path class="ln g wire" d="M420 30 H520" marker-end="url(#ar-grey)" data-nodot=""/>
+    <path class="ln g wire" d="M720 30 H840" marker-end="url(#ar-grey)" data-nodot=""/>
+  </g>
+  <g data-step="1" data-effect="flow">
+    <g class="piece" id="f09t-id-h">
+      <g class="badge id-h"><rect x="132" y="3" width="108" height="22" rx="11"/><text x="186" y="18.5" text-anchor="middle">human · JWT</text></g>
+    </g>
+    <path class="ln wire" d="M120 30 H250" marker-end="url(#ar-blue)" data-to="f09t-waypoint"/>
+    <g class="piece" id="f09t-app">
+      <g class="badge bad"><rect x="746" y="3" width="68" height="22" rx="11"/><text x="780" y="18.5" text-anchor="middle">App token</text></g>
+    </g>
+    <path class="ln bad wire" d="M720 30 H840" marker-end="url(#ar-bad)" data-to="f09t-github"/>
+    <path class="ln bad wire" d="M920 30 H970" marker-end="url(#ar-bad)" data-nodot=""/>
+    <g class="piece" id="f09t-author">
+      <rect class="box bad" x="970" y="8" width="170" height="44" rx="9"/>
+      <text class="ttl" x="1055" y="36" text-anchor="middle">author = the App</text>
+    </g>
+    <text class="txt" x="1140" y="76" text-anchor="end">attribution only in the Workflow archive and the gateway trace</text>
+  </g>
+</svg>

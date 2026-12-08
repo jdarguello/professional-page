@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-deck" content="istio-day-v2">
+<title>Translating Mesh Identity into MCP Impersonation — Istio Day NA 2026 · v2</title>
+<!--
+  Istio Day North America 2026 · Cloud Native Theater · 5-minute lightning talk · Wed 11 Nov 2026, 4:19–4:24 PM
+  "Translating Mesh Identity into MCP Impersonation: Governing AI Agent Identities with Istio"
+
+  v2 — ASSEMBLED FILE. Built by deck/tools/assemble.mjs from deck/shell.html (this file: tokens, components, player)
+  + deck/slides/NN-slug.html (one fragment per slide, each with its own scoped <style>) + deck/figures/*.svg.
+  Do not edit v2.html by hand: edit the fragments and re-assemble. Visual contract: deck/design-brief.md.
+
+  Template: template.html (the committee's template.pptx ported 1:1): 1280×720, Arial, one blue (#66A9E2 @ 76.5% → white),
+  "gradient" canvas (cover, speaker) and "content" canvas (white page + 98px gradient bar + event logo + slide number, injected here).
+  Script / source of truth: slides.md — its spoken words are the presenter notes (press N).
+
+  Keys:  → ← space PgDn PgUp  step, then slide      Shift+→ / ←  slide, skipping steps      Home End
+         N notes · R replay the current step · M reduced motion on/off · A reveal every step of the slide
+         F fullscreen · B black screen · T start/stop the talk timer (Shift+T resets; it also starts by itself on the first → off the cover)
+         1–9 pin the n-th hover preview of the slide (for a clicker; a click on the preview cell pins it too)
+  URL:   #n or #n.k (slide.step) · ?motion=reduce|full · ?steps=all · ?print=1 (every slide as one 1280×720 page, all revealed,
+         no motion — the PDF build) · ?check=1 (audit: overflow, small text, states; used by deck/tools/render.mjs)
+
+  Motion contract (presentation-motion): the DOM always holds the final state; every effect is a temporary Web-Animations
+  layer with fill: backwards that any navigation cancels. Going forward assembles a slide in the order it is spoken
+  (data-step="0" pieces), → reveals the next step with its score; going back arrives fully revealed, without motion.
+-->
+<style>
+:root {
+  /* the committee's template */
+  --blue: #66A9E2;
+  --blue-a: rgba(102, 169, 226, 0.765);     /* PPTX alpha 76471 */
+  --blue-flat: #8ABDE9;                     /* --blue-a composited on white */
+  --ink: #000000;
+  --ink-soft: #262626;
+  --white: #FFFFFF;
+  --grad-page: linear-gradient(to top, var(--blue-a) 0%, var(--white) 100%);
+  --grad-bar: linear-gradient(45deg, var(--blue-a) 0%, var(--white) 100%);
+  --font: Arial, Helvetica, 'Liberation Sans', sans-serif;
+  --mono: Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  /* supplementary tokens (tints and one deep shade of the template's blue; grey for "the how"; green/red for allowed/denied) */
+  --blue-deep: #2F6FA8;
+  --blue-tint: #EAF3FB;
+  --blue-line: #9CC7EC;
+  --mesh-bg:   #F1F7FC;
+  --design-bg: #FBFDFF;
+  --grey:      #767676;
+  --grey-dark: #444444;
+  --grey-tint: #F3F3F3;
+  --grey-line: #C9C9C9;
+  --ok:        #2E8B57;
+  --ok-tint:   #EAF5EE;
+  --bad:       #C0504A;
+  --bad-tint:  #FBF1F0;
+  --bad-pill:  #F8DCDA;
+  --mark:      #FFF2B3;                     /* the highlighter */
+
+  /* the three identity rails (brief §7): workload (SPIFFE, under the wire) · human (JWT, over the wire) · platform credential */
+  --id-w: #555555;
+  --id-h: #2F6FA8;
+  --id-p: #2E8B57;
+
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --slide-w: 1280px;
+  --slide-h: 720px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; background: #111; font-family: var(--font); overflow: hidden; }
+
+/* ---------- deck scaffolding (scaling + navigation) ---------- */
+#deck {
+  position: absolute; top: 50%; left: 50%;
+  width: var(--slide-w); height: var(--slide-h);
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+.slide {
+  position: absolute; inset: 0;
+  width: var(--slide-w); height: var(--slide-h);
+  overflow: hidden; display: none;
+  background: var(--white); color: var(--ink); font-family: var(--font);
+}
+.slide.active { display: block; z-index: 1; }
+.slide.leaving { display: block; z-index: 0; pointer-events: none; }   /* the outgoing slide stays under the fade-in: the bar never dips */
+
+#counter { position: fixed; bottom: 14px; right: 18px; color: #888; font-size: 14px; font-family: var(--font); z-index: 10; user-select: none; opacity: 0; transition: opacity .3s; }
+body.ui-on #counter, body.show-notes #counter { opacity: 1; }   /* the audience never sees the counter: it shows with the notes panel or on mouse movement */
+#progress { position: fixed; left: 0; bottom: 0; height: 3px; width: 0; background: var(--blue-deep); z-index: 10; transition: width .45s var(--ease); }
+#blk { position: fixed; inset: 0; background: #000; z-index: 100; display: none; }
+#blk.on { display: block; }
+
+/* presenter notes (press N) */
+.notes { display: none; }
+#notesPanel {
+  position: fixed; left: 0; right: 0; bottom: 0; max-height: 36%; overflow-y: auto;
+  background: rgba(0,0,0,0.9); color: #eee; font-size: 16px; line-height: 1.45; padding: 12px 22px 14px;
+  z-index: 20; display: none; border-top: 2px solid var(--blue);
+}
+#notesPanel .head { display: flex; justify-content: space-between; color: #9cc7ec; font-size: 13px; letter-spacing: .04em; margin-bottom: 8px; }
+#notesPanel .head b { color: #fff; font-size: 15px; }
+#notesPanel p { margin-bottom: 8px; }
+#notesPanel .t { color: var(--blue); font-weight: 700; }
+#notesPanel .warn { color: #F3C969; }
+#notesPanel em { color: #bfe0ff; }
+body.show-notes #notesPanel { display: block; }
+
+/* ============================================================
+   CANVAS 1 — "gradient" (cover, who am I)
+   ============================================================ */
+.slide.gradient { background-color: var(--white); background-image: var(--grad-page); }
+
+/* ============================================================
+   CANVAS 2 — "content": white page, 98px gradient bar + logo (the script injects .bar), h2 in the bar
+   ============================================================ */
+.slide.content { background: var(--white); }
+.slide.content .bar { position: absolute; left: 0; top: 0; width: 1280px; height: 98px; background-color: var(--white); background-image: var(--grad-bar); }
+.slide.content .bar img { position: absolute; left: 1089.8px; top: 1.7px; width: 152px; height: auto; }
+.slide.content .sno { position: absolute; right: 48px; bottom: 5px; font-size: 14px; line-height: 1; color: var(--grey); font-variant-numeric: tabular-nums; user-select: none; }   /* the template's ‹#› field: slide number bottom-right in grey, content layouts only (the script injects it). It sits in the strip under .body (y 701–715), aligned with its right edge, so it never meets content. The audience sees this one; #counter stays the presenter's */
+.slide.content h2 {                        /* template 24pt bold → 36px so the one-line titles clear the logo (right edge ≤ 1080) */
+  position: absolute; left: 48px; top: 0; height: 98px; width: 1030px;
+  display: grid; grid-auto-flow: column; justify-content: start; align-content: center; align-items: baseline;
+  font-size: 36px; font-weight: 700; line-height: 0.95;
+}
+.slide.content h2 .k { color: var(--blue-deep); margin-right: 12px; }
+.slide.content h2 .t { font-size: 28px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.slide.content .body { position: absolute; left: 48px; top: 118px; width: 1184px; height: 584px; font-size: 20px; line-height: 1.25; }
+.slide code { font-family: var(--mono); font-size: .92em; }
+
+/* ============================================================
+   LAYOUT "title" (cover): logo top-right, big bold title, accent subtitle, italic speaker block
+   ============================================================ */
+.slide.title-slide img.logo { position: absolute; left: 989.7px; top: -8.1px; width: 278.7px; height: auto; }
+.slide.title-slide h1 { position: absolute; left: 66px; top: 180px; width: 1140px; font-size: 64px; line-height: 1.12; font-weight: 700; }
+.slide.title-slide h1 small { display: block; margin-top: 22px; font-size: 0.5em; font-weight: 700; line-height: 1.25; color: var(--blue-deep); }
+.slide.title-slide .speakers { position: absolute; left: 77px; bottom: 88px; font-size: 40px; font-style: italic; line-height: 1.35; }
+.slide.title-slide .speakers .role { font-size: 26px; color: #333; }
+
+/* ============================================================
+   LAYOUT "speaker" (Who am I?)
+   ============================================================ */
+.slide.speaker h2 { position: absolute; top: 12px; left: 0; right: 0; text-align: center; color: var(--blue-deep); font-size: 80px; font-weight: 700; }
+.slide.speaker .card { position: absolute; right: 120px; top: 160px; width: 400px; text-align: center; border: 0; background: none; overflow: visible; }
+.slide.speaker .card .photo { width: 347px; height: 347px; margin: 0 auto 26px; border-radius: 50%; border: 3px solid var(--blue-deep); box-shadow: 0 8px 30px rgba(0,0,0,.22); overflow: hidden; background: #2b2b2b; }
+.slide.speaker .card .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 32%; display: block; }
+.slide.speaker .card .name { font-size: 32px; font-weight: 700; }
+.slide.speaker .card .role { font-size: 24px; font-weight: 700; opacity: .9; }
+.slide.speaker .bio { position: absolute; left: 90px; top: 158px; width: 620px; font-size: 27px; line-height: 1.5; list-style: none; }
+.slide.speaker .bio li { margin-bottom: 22px; padding-left: 38px; position: relative; }
+.slide.speaker .bio li::before { content: "▸"; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+.slide.speaker .bio b { color: var(--blue-deep); }
+.slide.speaker .bio a { color: var(--blue-deep); text-decoration: underline; }
+.slide.speaker img.logo-mini-left { position: absolute; bottom: 28px; left: 90px; width: 190px; height: auto; }
+
+/* ============================================================
+   COMPONENTS (design-brief §5) — the deck's shared vocabulary; anything else lives in the slide's own scoped <style>
+   ============================================================ */
+.kick { font-size: 20px; color: var(--grey); text-align: center; }
+.hdr, .lab { font-size: 12.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--grey); font-weight: 700; }
+.lab.b, .hdr.b { color: var(--blue-deep); }
+.tagline { text-align: center; font-weight: 700; font-size: 23px; line-height: 1.3; }
+.tagline b, .cap b, .sub b { color: var(--blue-deep); }
+.tagline i, .cap i { font-style: normal; color: var(--blue-deep); font-weight: 700; }
+.cap { font-size: 15px; line-height: 1.3; color: var(--ink-soft); }
+.sub { font-size: 17px; line-height: 1.3; color: var(--grey); }
+.red { color: var(--bad); } .green { color: var(--ok); } .blue { color: var(--blue-deep); } .grey { color: var(--grey); }
+.col { display: flex; flex-direction: column; } .row { display: flex; align-items: center; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; } .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gap-s { gap: 10px; } .gap-m { gap: 16px; } .gap-l { gap: 24px; }
+
+/* card: a policy / a panel with a tinted header and an optional dashed-topped caption */
+.card { border: 1.5px solid var(--blue-line); border-radius: 10px; overflow: hidden; background: #fff; }
+.card > .hd { background: var(--blue-tint); padding: 8px 14px; display: flex; justify-content: space-between; align-items: baseline; }
+.card > .hd b { font-size: 17px; color: var(--blue-deep); }
+.card > .hd span { color: var(--grey); font-size: 13.5px; }
+.card.g { border-color: var(--grey-line); } .card.g > .hd { background: var(--grey-tint); } .card.g > .hd b { color: var(--grey-dark); }
+.card.design { border: 2px dashed var(--blue-deep); background: var(--design-bg); }
+.card > .cap { padding: 8px 14px 10px; border-top: 1px dashed var(--blue-line); }
+
+/* tile: a question + its answer (the audit triad) */
+.tile { border: 1.5px solid var(--grey-line); border-radius: 10px; background: #fff; padding: 8px 14px; }
+.tile.bad { border-color: var(--bad); border-left-width: 5px; } .tile.ok { border-color: var(--ok); border-left-width: 5px; }
+.tile .q { font-size: 15.5px; font-style: italic; color: var(--grey); }
+.tile .a { margin-top: 4px; font-size: 21px; font-weight: 700; line-height: 1.2; }
+.tile .a small { display: block; font-weight: 400; font-size: 13.5px; color: var(--grey); margin-top: 3px; }
+.tile.bad .a { color: var(--bad); } .tile.ok .a { color: var(--ok); }
+
+/* pills, chips, tags, numbers */
+.pill { display: inline-block; background: var(--blue-tint); border: 1px solid var(--blue-line); border-radius: 6px; padding: 1px 9px 2px; white-space: nowrap; }
+.pill.bad { background: var(--bad-pill); border-color: transparent; color: var(--bad); }
+.pill.ok { background: var(--ok-tint); border-color: transparent; color: var(--ok); }
+.chip { display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--blue-deep); background: var(--blue-tint); border: 1px solid var(--blue-line); border-radius: 10px; padding: 2px 10px; white-space: nowrap; }
+.chip.g { color: var(--grey-dark); background: var(--grey-tint); border-color: var(--grey-line); }
+.chip.k { color: #fff; background: var(--blue-deep); border-color: var(--blue-deep); }
+.tag { display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--blue-deep); white-space: nowrap; }
+.tag.g { color: var(--grey); background: #fff; border: 1.5px solid var(--grey-line); }
+.tag.bad { background: var(--bad); } .tag.ok { background: var(--ok); }
+.tag em { font-style: normal; font-weight: 400; opacity: .9; text-transform: none; letter-spacing: 0; }
+.num { width: 30px; height: 30px; border-radius: 50%; background: var(--blue-deep); color: #fff; font-style: normal; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.num.g { background: var(--grey); } .num.bad { background: var(--bad); } .num.ok { background: var(--ok); }
+
+/* identity badges (the wire grammar): workload under the wire, human over it, platform credential after translation */
+.badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 2px 11px; font-size: 12.5px; font-weight: 700; color: #fff; background: var(--id-h); white-space: nowrap; }
+.badge.id-w { background: var(--id-w); } .badge.id-p { background: var(--id-p); } .badge.bad { background: var(--bad); }   /* .bad = a bot / App credential */
+.badge code { font-family: var(--mono); font-weight: 400; font-size: 12.5px; color: #fff; }
+/* a gate on an HTML wire: a bar that decides once lit */
+.gate { width: 6px; border-radius: 3px; background: var(--grey-line); transition: background .3s ease, box-shadow .3s ease; }
+.gate.lit.ok { background: var(--ok); box-shadow: 0 0 0 4px var(--ok-tint); }
+.gate.lit.bad { background: var(--bad); box-shadow: 0 0 0 4px var(--bad-tint); }
+
+/* code and tables */
+pre.code { font-family: var(--mono); font-size: 12.6px; line-height: 1.3; padding: 10px 12px 8px; white-space: pre; color: var(--ink); }
+pre.code .k { color: var(--blue-deep); }
+pre.code .c { color: var(--grey); font-style: italic; }
+.hl { background: var(--mark); font-weight: 700; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 18px; }
+.tbl th, .tbl td { padding: 5px 12px; border-bottom: 1px solid var(--grey-line); text-align: left; }
+.tbl th { font-size: 14.5px; color: var(--grey); font-weight: 700; }
+.tbl th code { font-size: 13.5px; }
+.tbl td code { font-size: 15.5px; color: var(--grey); }
+.tbl td.ok { color: var(--ok); font-weight: 700; } .tbl td.bad { color: var(--bad); font-weight: 700; }
+
+/* strips and HTML flows (today / design) */
+.strip { position: relative; border-radius: 12px; padding: 18px 16px 12px; border: 1.5px solid var(--grey-line); background: #fff; }
+.strip > .tag { position: absolute; top: -12px; left: 16px; }
+.strip.design { border: 2px dashed var(--blue-deep); background: var(--design-bg); }
+.flow { display: flex; align-items: stretch; }
+.flow .node { flex: 1; border-radius: 8px; padding: 7px 10px; font-size: 13.2px; line-height: 1.25; background: var(--grey-tint); border: 1px solid var(--grey-line); }
+.flow .node > b:first-child { display: block; font-size: 15px; margin-bottom: 2px; }
+.flow .node.b { background: var(--blue-tint); border-color: var(--blue-line); }
+.flow .node.k { background: var(--blue-deep); color: #fff; border-color: var(--blue-deep); }
+.flow .node.ok { background: #fff; border: 1.5px solid var(--ok); }
+.flow .node.d { background: #fff; border-style: dashed; color: var(--ink-soft); }
+.flow > .arr { width: 34px; flex: none; align-self: center; margin: 0 5px; }
+
+/* horizontal HTML arrow: a bar with a CSS head and an optional label; effect "sweep" reveals it from start to head */
+.arr { position: relative; height: 2px; background: var(--blue-deep); margin: 0 12px; }
+.arr::after { content: ''; position: absolute; right: -1px; top: -6px; border-left: 12px solid var(--blue-deep); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.arr.g { background: var(--grey-line); } .arr.g::after { border-left-color: var(--grey-line); }
+.arr.d { background: var(--grey); } .arr.d::after { border-left-color: var(--grey); }
+.arr.ok { background: var(--ok); } .arr.ok::after { border-left-color: var(--ok); }
+.arr.bad { background: var(--bad); } .arr.bad::after { border-left-color: var(--bad); }
+.arr.dash { background: repeating-linear-gradient(90deg, var(--grey) 0 8px, transparent 8px 14px); } .arr.dash::after { border-left-color: var(--grey); }   /* a direction, not a shipped path */
+.arr span { position: absolute; left: 50%; top: -20px; transform: translateX(-50%); font-size: 12.5px; font-weight: 700; white-space: nowrap; color: var(--blue-deep); }
+
+/* proof panels (screenshots with a dashed placeholder while the capture is missing: <img data-optional>) */
+.panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.panel { height: 250px; border: 1.5px solid var(--blue-line); border-radius: 10px; overflow: hidden; position: relative; background: var(--grey-tint); }
+.panel img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.panel .ph { position: absolute; inset: 10px; border: 2px dashed var(--grey-line); border-radius: 8px; padding: 14px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--grey); font-size: 14px; line-height: 1.35; }
+.panel .ph b { color: var(--ink-soft); font-size: 16.5px; margin-bottom: 6px; }
+.panel .ph code { font-size: 12.5px; color: var(--ink-soft); }
+.panel .ph .path { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--grey); margin-top: 8px; }
+
+/* ============================================================
+   SVG figures (design-brief §6): svg.dia with .piece groups, .ln connectors, .box/.ttl/.txt/.lab texts, badges and gates
+   ============================================================ */
+svg.dia { display: block; width: 100%; height: auto; font-family: var(--font); overflow: visible; }
+svg.dia text { fill: var(--ink); font-family: var(--font); }
+svg.dia .piece, svg.dia [data-step] > g, svg.dia [data-part], svg.dia .badge, svg.dia [data-effect] { transform-box: fill-box; transform-origin: center; }
+svg.dia .box { fill: #fff; stroke: var(--grey-line); stroke-width: 1.5; }
+svg.dia .box.b { fill: var(--blue-tint); stroke: var(--blue-line); }
+svg.dia .box.k { fill: var(--blue-deep); stroke: none; }
+svg.dia .box.g { fill: var(--grey-tint); stroke: var(--grey-line); }
+svg.dia .box.m { fill: var(--mesh-bg); stroke: var(--blue); stroke-width: 2; }
+svg.dia .box.w { fill: #fff; stroke: var(--blue-deep); stroke-width: 1.5; }
+svg.dia .box.ok { fill: #fff; stroke: var(--ok); stroke-width: 1.5; }
+svg.dia .box.bad { fill: var(--bad-tint); stroke: var(--bad); stroke-width: 1.5; }
+svg.dia .box.design { fill: var(--design-bg); stroke: var(--blue-deep); stroke-width: 2; stroke-dasharray: 7 5; }
+svg.dia .box.dash { stroke-dasharray: 5 4; }
+svg.dia .zt { fill: var(--blue-flat); }
+svg.dia .ln { fill: none; stroke: var(--blue-deep); stroke-width: 2.2; }
+svg.dia .ln.g { stroke: var(--grey-line); } svg.dia .ln.d { stroke-dasharray: 6 5; } svg.dia .ln.ok { stroke: var(--ok); } svg.dia .ln.bad { stroke: var(--bad); } svg.dia .ln.w { stroke: #fff; }
+svg.dia .ln.wire { stroke-width: 3; }
+svg.dia .ttl { font-size: 17px; font-weight: 700; } svg.dia .ttl.w { fill: #fff; } svg.dia .ttl.b { fill: var(--blue-deep); } svg.dia .ttl.g { fill: var(--grey-dark); }
+svg.dia .txt { font-size: 13.5px; fill: var(--grey); } svg.dia .txt.w { fill: #fff; } svg.dia .txt.k { fill: var(--ink); } svg.dia .txt.i { font-style: italic; }
+svg.dia .lab { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; fill: var(--blue-deep); } svg.dia .lab.g { fill: var(--grey); } svg.dia .lab.w { fill: #fff; }
+svg.dia .mono { font-family: var(--mono); }
+svg.dia .big { font-size: 25px; font-weight: 700; fill: var(--ink); }
+svg.dia .edge-lab { font-size: 14px; font-weight: 700; fill: var(--blue-deep); paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+svg.dia .edge-lab.m { stroke: var(--mesh-bg); }
+svg.dia .badge rect { fill: var(--id-h); }
+svg.dia .badge.id-w rect { fill: var(--id-w); } svg.dia .badge.id-p rect { fill: var(--id-p); } svg.dia .badge.bad rect { fill: var(--bad); }
+svg.dia .badge text { fill: #fff; font-size: 12.5px; font-weight: 700; }
+svg.dia .gate { stroke: var(--grey-line); stroke-width: 6; stroke-linecap: round; fill: none; transition: stroke .3s ease; }
+svg.dia .gate.lit.ok { stroke: var(--ok); } svg.dia .gate.lit.bad { stroke: var(--bad); }
+svg.dia .gate.dsh { stroke-dasharray: 6 5; stroke-linecap: butt; }   /* a design gate (not shipped): dashed; butt caps so the dashes survive */
+/* an empty identity slot on a wire without gates (03, 04): a dotted badge with the question nobody asks; .lit turns it red */
+svg.dia .hole rect { fill: #fff; stroke: var(--grey); stroke-width: 1.5; stroke-dasharray: 4 3; }
+svg.dia .hole text { fill: var(--grey); font-size: 16px; font-weight: 700; }   /* 16 px: it must read from the back of the theater (03, 2026-10-21) */
+svg.dia .hole.lit rect { stroke: var(--bad); fill: var(--bad-tint); } svg.dia .hole.lit text { fill: var(--bad); }
+svg.dia .flow-dot { fill: var(--blue-deep); stroke: #fff; stroke-width: 1.5; pointer-events: none; }
+svg.dia .flow-dot.bad { fill: var(--bad); } svg.dia .flow-dot.ok { fill: var(--ok); } svg.dia .flow-dot.g { fill: var(--grey); } svg.dia .flow-dot.w { fill: var(--id-w); }
+svg.dia .ln.live { stroke-dasharray: 6 8; animation: ln-live 1.4s linear infinite; }
+@keyframes ln-live { to { stroke-dashoffset: -28; } }
+.slide:not(.active) svg.dia .ln.live, html.reduce-motion svg.dia .ln.live, svg.dia [data-step]:not(.on) .ln.live { animation: none; }
+body.paused svg.dia .ln.live, body.hidden-tab svg.dia .ln.live { animation-play-state: paused; }
+
+/* ============================================================
+   steps: hidden until .on (the stable state). data-dim-at / data-lit-at switch .dim / .lit from a step on.
+   ============================================================ */
+[data-step]:not(.on) { visibility: hidden; }
+[data-dim-at], [data-lit-at] { transition: opacity .35s ease, color .3s ease, background-color .3s ease, border-color .3s ease; }
+.dim { opacity: .42; }
+.screen-only { } .print-only { display: none; }
+
+/* hover previews ([data-pick] cells set data-show on the slide; keys 1–9 / a click pin it) */
+[data-pick] { cursor: pointer; }
+html.reduce-motion [data-dim-at], html.reduce-motion [data-lit-at], html.reduce-motion .gate, html.reduce-motion #progress { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { [data-dim-at], [data-lit-at], .gate, #progress { transition: none !important; } }
+
+/* ============================================================
+   PDF build mode (?print=1): every slide becomes one 1280×720 page, everything revealed, no motion
+   ============================================================ */
+@page { size: 1280px 720px; margin: 0; }
+body.print-mode { overflow: visible; height: auto; background: #fff; }
+body.print-mode #counter, body.print-mode #notesPanel, body.print-mode #progress, body.print-mode #blk { display: none; }
+body.print-mode #deck { position: static; transform: none; width: 1280px; height: auto; }
+body.print-mode .slide { display: block; position: relative; inset: auto; page-break-after: always; break-inside: avoid; transform: translateZ(0); }
+body.print-mode .slide:last-child { page-break-after: auto; }
+body.print-mode [data-step] { visibility: visible; }
+body.print-mode .print-only { display: block; } body.print-mode .screen-only { display: none; }
+body.print-mode video { display: none; }
+body.print-mode svg.dia .ln.live { animation: none; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ar-blue"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FA8"/></marker>
+    <marker id="ar-grey"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9C9C9"/></marker>
+    <marker id="ar-dark"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#767676"/></marker>
+    <marker id="ar-white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FFFFFF"/></marker>
+    <marker id="ar-ok"    viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E8B57"/></marker>
+    <marker id="ar-bad"   viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0504A"/></marker>
+  </defs>
+</svg>
+
+<div id="deck">
+
+<!-- @slides -->
+
+
+</div>
+
+<div id="blk" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="counter"></div>
+<div id="notesPanel"></div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const deck = $('#deck'), slides = $$('.slide'), counter = $('#counter'), notesPanel = $('#notesPanel'), progress = $('#progress');
+  const params = new URLSearchParams(location.search);
+  const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const pad = n => String(n).padStart(2, '0');
+  const LOGO = 'assets/istio-day-na-logo.png';
+  const TALK_MS = 5 * 60 * 1000;
+  addEventListener('error', e => { const p = document.createElement('pre'); p.id = 'audit-error'; p.textContent = 'ERROR ' + e.message + ' @' + (e.lineno || '?'); document.body.append(p); });
+
+  /* ---------- furniture: the bar + logo + slide number on content slides, max step, aria ---------- */
+  slides.forEach((s, i) => {
+    if (s.classList.contains('content') && !s.querySelector(':scope > .bar')) {
+      const bar = document.createElement('div'); bar.className = 'bar';
+      const img = document.createElement('img'); img.src = LOGO; img.alt = 'Istio Day North America — Cloud Native Theater';
+      bar.append(img); s.prepend(bar);
+    }
+    if (s.classList.contains('content') && !s.querySelector(':scope > .sno')) {   // gradient slides carry none, like the template's title layouts
+      const n = document.createElement('div'); n.className = 'sno'; n.setAttribute('aria-hidden', 'true');
+      n.textContent = String(slides.length > 1 ? i + 1 : +((s.className.match(/\bp(\d{2})/) || [, 1])[1]));   // a single-slide render (render.mjs --slide) falls back to its pNN prefix
+      s.append(n);
+    }
+    const steps = $$('[data-step]', s).map(e => +e.dataset.step || 0);
+    s.dataset.max = steps.length ? Math.max(...steps) : 0;
+    if (!s.hasAttribute('aria-label')) s.setAttribute('aria-label', s.dataset.title || '');
+  });
+  $$('img[data-optional]').forEach(i => { const gone = () => i.remove(); i.addEventListener('error', gone); if (i.complete && i.naturalWidth === 0) gone(); });
+
+  const maxOf = s => +s.dataset.max || 0;
+  const stepsOf = s => $$('[data-step]', s);
+  const stepOf = e => +e.dataset.step || 0;
+
+  // the stable state of a slide at step k: .on / inert on stepped elements, .dim and .lit from data-dim-at / data-lit-at
+  function applyState(s, k) {
+    s.dataset.at = k;                                                   // the slide's current step (not data-step: that is for pieces)
+    stepsOf(s).forEach(e => { const on = stepOf(e) <= k; e.classList.toggle('on', on); e.inert = !on; e.setAttribute('aria-hidden', String(!on)); });
+    $$('[data-dim-at]', s).forEach(e => e.classList.toggle('dim', +e.dataset.dimAt <= k));
+    $$('[data-lit-at]', s).forEach(e => e.classList.toggle('lit', +e.dataset.litAt <= k));
+  }
+
+  /* ---------- PDF build mode (?print=1): stack every slide as one page, final state, no motion, and stop ---------- */
+  if (params.has('print')) {
+    document.body.classList.add('print-mode');
+    slides.forEach(s => { s.classList.add('active'); applyState(s, maxOf(s)); });
+    return;
+  }
+
+  /* ============================================================
+     Motion layer — Web Animations with cancel / pause / reduced motion (presentation-motion contract).
+     The DOM always holds the final state; every effect is a temporary layer with fill: backwards, so
+     cancelling it mid-flight simply leaves the stylesheet's own values on screen. Navigation never waits.
+     ============================================================ */
+  const motion = (function (root) {
+    const EASE = 'cubic-bezier(.16, 1, .3, 1)';
+    const pref = matchMedia('(prefers-reduced-motion: reduce)');
+    const live = new Set();
+    const onPreference = [];
+    let mode = 'system', paused = false;
+    const reduced = () => mode === 'reduce' || (mode === 'system' && pref.matches);
+    const cancel  = () => { live.forEach(a => a.cancel()); live.clear(); };
+    const sync    = () => { if (reduced()) { cancel(); return; } live.forEach(a => (paused || document.hidden) ? a.pause() : a.play()); };
+    function play(el, frames, o = {}) {
+      if (!(el instanceof Element) || !root.contains(el)) throw new TypeError('motion target must live inside #deck');
+      if (reduced()) return null;
+      const a = el.animate(frames, { duration: o.duration ?? 650, delay: o.delay ?? 0, easing: o.easing ?? EASE, fill: 'backwards' });
+      live.add(a);
+      if (paused || document.hidden) a.pause();
+      a.finished.then(() => live.delete(a), e => { live.delete(a); if (e.name !== 'AbortError') console.error('motion:', e); });
+      return a;
+    }
+    pref.addEventListener('change', () => { sync(); onPreference.forEach(f => f()); });
+    document.addEventListener('visibilitychange', () => { document.body.classList.toggle('hidden-tab', document.hidden); sync(); });
+    // freeze every live effect at t ms (headless motion captures); an effect already over at t is finished instead, so its
+    // cleanup runs (flow dots are removed) and the element shows its stylesheet state
+    const seek = t => [...live].forEach(a => { const end = a.effect.getComputedTiming().endTime; if (t >= end) a.finish(); else { a.pause(); a.currentTime = t; } });
+    return { play, cancel, seek, onPreference, get reduced() { return reduced(); }, setMode(v) { mode = v; sync(); }, setPaused(v) { paused = v; sync(); } };
+  })(deck);
+  let urlMode = params.get('motion'); if (!['reduce', 'full', 'system'].includes(urlMode)) urlMode = 'system';
+  if (params.get('check') === '1') urlMode = 'reduce';                 // the audit measures the stable state only
+  motion.setMode(urlMode);
+
+  /* ---------- effect vocabulary (durations in ms; the stylesheet always owns the final look) ---------- */
+  const T = { fade: 380, enter: 620, draw: 700, gap: 90 };
+  const RISE = y => [{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: 'translateY(0)' }];
+  const fx = {
+    fade:  (el, o = {}) => motion.play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: T.fade, ...o }),
+    rise:  (el, o = {}) => motion.play(el, RISE(o.y ?? 16), { duration: T.enter, ...o }),
+    drop:  (el, o = {}) => motion.play(el, [{ opacity: 0, transform: `translateY(-${o.y ?? 16}px)` }, { opacity: 1, transform: 'translateY(0)' }], { duration: T.enter, ...o }),
+    slide: (el, o = {}) => motion.play(el, [{ opacity: 0, transform: `translateX(${o.x ?? -14}px)` }, { opacity: 1, transform: 'translateX(0)' }], { duration: T.enter, ...o }),
+    pop:   (el, o = {}) => motion.play(el, [{ opacity: 0, transform: `scale(${o.from ?? .94})` }, { opacity: 1, transform: 'scale(1)' }], { duration: T.enter, ...o }),
+    // a horizontal HTML connector (.arr: bar + CSS head + label): revealed from its start to its head
+    sweep: (el, o = {}) => motion.play(el, [{ clipPath: `inset(${o.top ?? -26}px 100% ${o.bottom ?? -12}px 0)` }, { clipPath: `inset(${o.top ?? -26}px -8px ${o.bottom ?? -12}px 0)` }], { duration: 360, easing: 'linear', ...o }),
+    // the highlighter sweeps over a .hl span
+    mark:  (el, o = {}) => motion.play(el, [{ backgroundColor: 'rgba(255, 242, 179, 0)' }, { backgroundColor: '#FFF2B3' }], { duration: 460, ...o }),
+    // an SVG path: the stroke grows from its start (a dashed path is revealed by a clip in its direction instead);
+    // the arrowhead marker is withheld until the stroke arrives (restored on finish or cancel)
+    draw(path, o = {}) {
+      const len = path.getTotalLength(); if (!len) return null;
+      let a;
+      if (getComputedStyle(path).strokeDasharray === 'none') {
+        a = motion.play(path, [{ strokeDasharray: `${len} ${len}`, strokeDashoffset: len }, { strokeDasharray: `${len} ${len}`, strokeDashoffset: 0 }], { duration: T.draw, ...o });
+      } else {
+        const p0 = path.getPointAtLength(0), p1 = path.getPointAtLength(len), bb = path.getBBox(), m = '-10px';
+        const hz = bb.width >= bb.height, fw = hz ? p1.x >= p0.x : p1.y >= p0.y;
+        const hide = hz ? (fw ? `inset(${m} 100% ${m} ${m})` : `inset(${m} ${m} ${m} 100%)`) : (fw ? `inset(${m} ${m} 100% ${m})` : `inset(100% ${m} ${m} ${m})`);
+        a = motion.play(path, [{ clipPath: hide + ' fill-box' }, { clipPath: `inset(${m} ${m} ${m} ${m}) fill-box` }], { duration: T.draw, easing: 'linear', ...o });
+      }
+      const mk = path.getAttribute('marker-end');
+      if (a && mk) { path.removeAttribute('marker-end'); const back = () => path.setAttribute('marker-end', mk); a.finished.then(back, back); }
+      return a;
+    },
+    seq(els, f, { start = 0, gap = T.gap, ...o } = {}) { Array.from(els).forEach((el, k) => f(el, { ...o, delay: start + k * gap })); },
+  };
+
+  const rowsOf = el => { const tr = $$('tr', el); if (tr.length) return tr; const li = $$('li', el); if (li.length) return li; return [...el.children]; };
+  const pathsOf = el => el.matches('path') ? [el] : $$('path', el);
+  const piecesOf = el => { const p = $$('.piece', el); return p.length ? p : [...el.children]; };
+
+  // dia: a figure assembles — pieces rise one after another, connectors draw, stray texts fade; non-SVG children enter
+  function dia(el, base) {
+    const svg = el.matches('svg') ? el : el.querySelector('svg');
+    if (!svg) { [...el.children].forEach((c, k) => fx.rise(c, { delay: base + k * 120, y: 12 })); return; }
+    if (svg !== el) [...el.children].filter(c => c !== svg).forEach((c, k) => fx.rise(c, { delay: base + k * 120, y: 12 }));
+    const root = el.matches('svg, svg *') ? el : svg;
+    piecesOf(root).forEach((p, k) => motion.play(p, RISE(14), { duration: 620, delay: base + 120 + k * 90 }));
+    $$('path.ln', root).forEach((p, k) => fx.draw(p, { delay: base + 260 + k * 70 }));
+    $$(':scope > text', root).forEach(t => fx.fade(t, { duration: 500, delay: base + 900 }));
+  }
+  // flow: the request travels — pieces in order (data-delay="ms" on a piece offsets it), each path.ln drawn in sequence,
+  // a dot runs along each connector once (data-nodot skips it; data-stop="0.6" stops it at 60 % with a red pulse: a 403 never
+  // reaches the tool), the destination (data-to="id") gets a brief emphasis. Temporary layer only: with reduced motion nothing
+  // moves and the DOM is already the final state; the dot does not exist in the final state (created and removed by this code).
+  function flow(el, base) {
+    if (motion.reduced) return;
+    const svg = el.closest('svg') || el.querySelector('svg'); if (!svg) { dia(el, base); return; }
+    const NS = 'http://www.w3.org/2000/svg';
+    piecesOf(el).forEach((p, k) => motion.play(p, RISE(14), { duration: 600, delay: base + (p.dataset.delay !== undefined ? +p.dataset.delay : k * 88) }));
+    const paths = $$('path.ln', el), gap = Math.min(420, Math.max(240, 2600 / Math.max(paths.length, 1)));
+    paths.forEach((p, k) => {
+      const t = base + 240 + k * gap, len = p.getTotalLength();
+      fx.draw(p, { duration: 650, delay: t });
+      if (p.hasAttribute('data-nodot') || !len) return;
+      const stop = Math.min(1, Math.max(0.05, parseFloat(p.dataset.stop) || 1));
+      const n = Math.max(8, Math.min(70, Math.round(len * stop / 10))), frames = [];
+      for (let j = 0; j <= n; j++) { const q = p.getPointAtLength(len * stop * j / n); frames.push({ offset: j / n, transform: `translate(${q.x}px, ${q.y}px)`, opacity: j === 0 || (j === n && stop === 1) ? 0 : 1 }); }
+      const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', '5.5');
+      const tone = ['bad', 'ok', 'g', 'w'].find(c => p.classList.contains(c)) || (p.dataset.dot || '');
+      dot.setAttribute('class', 'flow-dot' + (tone ? ' ' + tone : '')); dot.setAttribute('aria-hidden', 'true'); svg.append(dot);
+      const dd = Math.max(650, Math.min(1100, len * stop * 1.6)), td = t + 220, done = () => dot.remove();
+      const an = motion.play(dot, frames, { duration: dd, delay: td, easing: 'linear' });
+      if (!an) { done(); return; }
+      if (stop < 1) {   // stopped at a gate: a short red pulse, then gone
+        const q = p.getPointAtLength(len * stop);
+        an.finished.then(() => {
+          dot.setAttribute('class', 'flow-dot bad');
+          const pulse = motion.play(dot, [{ transform: `translate(${q.x}px, ${q.y}px) scale(1)`, opacity: 1 }, { transform: `translate(${q.x}px, ${q.y}px) scale(2.2)`, opacity: 0 }], { duration: 420, easing: 'ease-out' });
+          if (pulse) pulse.finished.then(done, done); else done();
+        }, done);
+      } else an.finished.then(done, done);
+      const to = p.dataset.to && svg.querySelector('#' + CSS.escape(p.dataset.to));
+      if (to) motion.play(to, [{ transform: 'scale(1)', composite: 'add' }, { transform: 'scale(1.035)', composite: 'add' }, { transform: 'scale(1)', composite: 'add' }], { duration: 320, delay: td + dd - 100, easing: 'cubic-bezier(.4,0,.2,1)' });
+    });
+  }
+  function effect(el, base) {
+    const kind = el.dataset.effect || 'enter';
+    const d = base + (+el.dataset.delay || 0);
+    switch (kind) {
+      case 'fade':    fx.fade(el, { delay: d }); break;
+      case 'drop':    fx.drop(el, { delay: d }); break;
+      case 'slide':   fx.slide(el, { delay: d }); break;
+      case 'pop':     fx.pop(el, { delay: d }); break;
+      // ride: the element travels along the wire to its final place (data-ride = distance in px it comes from, default 120),
+      // at constant speed, and lands on the stylesheet's own opacity — so with data-dim-at it arrives and goes out there
+      case 'ride':    { const r = +el.dataset.ride || 120, end = getComputedStyle(el).opacity; motion.play(el, [{ opacity: 1, transform: `translateX(${-r}px)` }, { offset: .78, opacity: 1, transform: 'translateX(0)' }, { opacity: end, transform: 'translateX(0)' }], { duration: 900 + Math.min(600, r), delay: d, easing: 'cubic-bezier(.4, 0, .2, 1)' }); break; }
+      case 'sweep':   { const arrs = el.matches('.arr') ? [el] : $$('.arr', el); if (!el.matches('.arr')) fx.fade(el, { delay: d, duration: 220 }); arrs.forEach((a, k) => fx.sweep(a, { delay: d + k * 120 })); break; }
+      case 'mark':    fx.fade(el, { delay: d, duration: 300 }); $$('.hl', el).forEach((h, k) => fx.mark(h, { delay: d + 260 + k * 140 })); break;
+      case 'stagger': [...el.children].forEach((c, k) => motion.play(c, RISE(14), { duration: 600, delay: d + k * 85 })); break;
+      case 'rows':    rowsOf(el).forEach((r, k) => motion.play(r, RISE(10), { duration: 520, delay: d + k * 60 })); break;
+      case 'draw':    fx.fade(el, { delay: d, duration: 200 }); pathsOf(el).forEach((p, k) => fx.draw(p, { delay: d + k * 110 })); break;
+      case 'dia':     dia(el, d); break;
+      case 'flow':    flow(el, d); break;
+      case 'rise': case 'enter': default: fx.rise(el, { delay: d });
+    }
+  }
+
+  /* ---------- state → DOM ---------- */
+  let i = clamp((parseInt(location.hash.slice(1), 10) || 1) - 1, 0, slides.length - 1);
+  let step = parseInt((location.hash.split('.')[1] || '0'), 10) || 0;
+  const stepsAll = params.get('steps') === 'all';
+  let tx = 0, first = true;
+
+  // render(n, k, o): slide n at step k, as the stable final state; o.fade crossfades from the previous slide,
+  // o.enter plays the slide's entry score (data-step="0" pieces, in DOM order), o.stepAnim plays the score of
+  // the pieces that just switched on. Every path cancels first; nothing here creates content.
+  function render(n, k, o = {}) {
+    motion.cancel();
+    const from = slides[i];
+    i = clamp(n, 0, slides.length - 1);
+    const s = slides[i];
+    step = stepsAll ? maxOf(s) : clamp(k, 0, maxOf(s));
+    const changed = from !== s;
+    const was = new Set(stepsOf(s).filter(e => e.classList.contains('on')));
+    slides.forEach(x => { x.classList.remove('leaving'); x.classList.toggle('active', x === s); x.inert = x !== s; });
+    applyState(s, step);
+    if (changed) { delete s.dataset.show; delete s.dataset.pin; }      // hover previews reset on arrival
+    if (changed || first) syncClips();                                 // a step change must not restart a clip
+    first = false;
+    paint();
+
+    if (o.fade && changed) {   // the outgoing slide stays underneath until the new one is opaque (the shared bar never dips)
+      const id = ++tx;
+      const a = motion.play(s, [{ opacity: 0 }, { opacity: 1 }], { duration: o.enter ? 440 : 300, easing: 'ease-out' });
+      if (a) { from.classList.add('leaving'); const done = () => { if (id === tx) from.classList.remove('leaving'); }; a.finished.then(done, done); }
+    }
+    if (o.enter) {
+      const body = s.querySelector('.body');
+      if (body && changed) motion.play(body, [{ transform: 'translateX(16px)' }, { transform: 'translateX(0)' }], { duration: 520 });
+      stepsOf(s).filter(e => stepOf(e) === 0).forEach((e, j) => effect(e, 200 + j * T.gap));
+    }
+    if (o.stepAnim) stepsOf(s).filter(e => stepOf(e) === step && !was.has(e)).forEach((e, j) => effect(e, j * T.gap));
+  }
+
+  // Navigation: → reveals the next step, then advances; ← hides the last step, then goes back, arriving fully revealed.
+  // A jump forward enters with its score; a jump back arrives revealed.
+  function next() { if (i === 0 && timer.idle()) timer.start(); if (step < maxOf(slides[i])) render(i, step + 1, { stepAnim: true }); else if (i < slides.length - 1) render(i + 1, 0, { fade: true, enter: true }); }
+  function prev() { if (step > 0) render(i, step - 1, {}); else if (i > 0) render(i - 1, Infinity, { fade: true }); }
+  function jump(n) { n = clamp(n, 0, slides.length - 1); if (n !== i) render(n, n > i ? 0 : Infinity, { fade: true, enter: n > i }); }
+  function replay() { const s = slides[i]; stepsOf(s).forEach(e => e.classList.remove('on')); render(i, step, step ? { stepAnim: true } : { enter: true }); }
+  function revealAll() { render(i, Infinity, { stepAnim: true }); }
+
+  /* ---------- counter, progress, notes (with the talk timer) ---------- */
+  const timer = (function () {
+    let t0 = null, acc = 0;
+    const fmt = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    return {
+      idle: () => !t0 && acc === 0,
+      running: () => !!t0,
+      elapsed: () => acc + (t0 ? Date.now() - t0 : 0),
+      start() { if (!t0) t0 = Date.now(); paintHead(); },
+      toggle() { if (t0) { acc += Date.now() - t0; t0 = null; } else t0 = Date.now(); paintHead(); },
+      reset() { t0 = null; acc = 0; paintHead(); },
+      text() { const e = this.elapsed(); return (t0 ? '▶ ' : '⏸ ') + fmt(e) + ' / 5:00' + (e > TALK_MS ? ' · OVER' : ''); },
+    };
+  })();
+  function paintHead() {
+    const s = slides[i], h = notesPanel.querySelector('.head'); if (!h) return;
+    h.innerHTML = `<span><b>${i + 1} / ${slides.length}</b> · ${(s.dataset.title || '')} · step ${step} / ${maxOf(s)}</span><span>this slide: ${s.dataset.time || '—'} · talk ${timer.text()}</span>`;
+  }
+  function paint() {
+    counter.textContent = (i + 1) + ' / ' + slides.length + (motion.reduced ? ' · motion off' : '');
+    progress.style.width = (slides.length > 1 ? (i / (slides.length - 1)) * 100 : 0) + '%';
+    const notes = slides[i].querySelector('.notes');
+    notesPanel.innerHTML = '<div class="head"></div>' + (notes ? notes.innerHTML : '<em>No notes.</em>');
+    paintHead();
+    history.replaceState(null, '', '#' + (i + 1) + (step ? '.' + step : ''));
+  }
+  setInterval(() => { if (timer.running() && document.body.classList.contains('show-notes')) paintHead(); }, 1000);
+
+  /* ---------- looping clips: <video data-rate data-loop-start data-loop-end data-reveal-at> plays only on its slide;
+     at data-reveal-at seconds it reveals the slide's [data-step][data-auto] step(s) through the same render path as a key ---------- */
+  const clips = $$('.slide video[data-loop-end]');
+  function autoReveal(s) {
+    if (s !== slides[i]) return;
+    const k = Math.max(0, ...stepsOf(s).filter(e => e.hasAttribute('data-auto')).map(stepOf));
+    if (k > step) render(i, k, { stepAnim: true });
+  }
+  clips.forEach(v => {
+    const rate = parseFloat(v.dataset.rate) || 1, start = parseFloat(v.dataset.loopStart) || 0, end = parseFloat(v.dataset.loopEnd);
+    const apply = () => { v.playbackRate = rate; v.defaultPlaybackRate = rate; };
+    apply(); v.addEventListener('loadedmetadata', apply); v.addEventListener('play', apply);
+    v.addEventListener('ratechange', () => { if (v.playbackRate !== rate) apply(); });
+    const revealAt = parseFloat(v.dataset.revealAt);
+    const wrap = () => { if (!isNaN(revealAt) && v.currentTime >= revealAt) autoReveal(v.closest('.slide')); if (v.currentTime >= end) v.currentTime = start; };
+    const tick = () => { if (v.paused) return; wrap(); requestAnimationFrame(tick); };
+    v.addEventListener('play', () => requestAnimationFrame(tick));
+    v.addEventListener('timeupdate', wrap);
+    v.addEventListener('ended', () => { v.currentTime = start; v.play(); });
+  });
+  function syncClips() {
+    clips.forEach(v => {
+      const active = v.closest('.slide').classList.contains('active');
+      if (active) { v.currentTime = parseFloat(v.dataset.loopStart) || 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      else if (!v.paused) v.pause();
+    });
+  }
+
+  /* ---------- hover previews: hovering a [data-pick] cell sets data-show on its slide (the slide's CSS reacts);
+     a click pins it (and is not a slide advance); keys 1–9 pin the n-th cell for a clicker ---------- */
+  function pin(sl, k) { if (sl.dataset.pin === k) { delete sl.dataset.pin; delete sl.dataset.show; } else { sl.dataset.pin = k; sl.dataset.show = k; } }
+  $$('[data-pick]').forEach(el => {
+    const sl = el.closest('.slide'), k = el.dataset.pick;
+    el.addEventListener('mouseenter', () => { if (!sl.dataset.pin) sl.dataset.show = k; });
+    el.addEventListener('mouseleave', () => { if (!sl.dataset.pin) delete sl.dataset.show; });
+    el.addEventListener('click', e => { e.stopPropagation(); pin(sl, k); });
+  });
+  function pinByKey(d) { const el = $$('[data-pick]', slides[i])[Number(d) - 1]; if (el) pin(slides[i], el.dataset.pick); }
+
+  /* ---------- reduced motion: follows the OS setting; M toggles it by hand (shown in the counter) ---------- */
+  const html = document.documentElement;
+  let manual = urlMode;
+  function reflectMotion() { html.classList.toggle('reduce-motion', motion.reduced); paint(); }
+  function toggleMotion() { manual = manual === 'reduce' ? 'system' : 'reduce'; motion.setMode(manual); reflectMotion(); render(i, step, {}); }
+  motion.onPreference.push(reflectMotion);
+
+  let paused = false;
+  function setPaused(v) { paused = v; motion.setPaused(v); document.body.classList.toggle('paused', v); }
+  async function fullscreen() { try { if (document.fullscreenElement) await document.exitFullscreen(); else await html.requestFullscreen(); } catch {} }
+
+  function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 720); deck.style.setProperty('--scale', s * 0.985); }
+
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+    const k = e.key, kl = k.toLowerCase();
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); e.shiftKey ? jump(i + 1) : next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); e.shiftKey ? jump(i - 1) : prev(); }
+    else if (k === 'Home') jump(0);
+    else if (k === 'End') jump(slides.length - 1);
+    else if (kl === 'n') { document.body.classList.toggle('show-notes'); paintHead(); }
+    else if (kl === 'r') replay();
+    else if (kl === 'a') revealAll();
+    else if (kl === 'm') toggleMotion();
+    else if (kl === 'f') fullscreen();
+    else if (kl === 't') { if (e.shiftKey) timer.reset(); else timer.toggle(); }
+    else if (kl === 'b') { $('#blk').classList.toggle('on'); setPaused($('#blk').classList.contains('on')); }
+    else if (k === 'Escape') { $('#blk').classList.remove('on'); setPaused(false); }
+    else if (/^[1-9]$/.test(k)) pinByKey(k);
+  });
+  $('#blk').addEventListener('click', () => { $('#blk').classList.remove('on'); setPaused(false); });
+  addEventListener('click', (e) => { if (e.target.closest('a, button, input, select, textarea, label, [contenteditable], #notesPanel, [data-pick], [data-ui]')) return; next(); });   // data-ui: an interactive region of a slide (a widget): clicks inside never advance
+  addEventListener('hashchange', () => { const [a, b] = location.hash.slice(1).split('.').map(Number); const n = clamp((a || 1) - 1, 0, slides.length - 1), s = b || 0; if (n !== i || s !== step) render(n, s, { fade: n !== i, enter: n > i }); });
+  addEventListener('resize', fit);
+  addEventListener('pagehide', () => motion.cancel());
+  let uiTimer; addEventListener('pointermove', () => { document.body.classList.add('ui-on'); clearTimeout(uiTimer); uiTimer = setTimeout(() => document.body.classList.remove('ui-on'), 1800); });
+
+  fit();
+  reflectMotion();
+  // ?play=1 with #n.k: arrive at step k-1 and reveal step k with its score (k = 0: the entry score); with &at=T every effect is
+  // frozen at T ms, so a headless capture shows the exact state of the motion at that instant (deck/tools/render.mjs --mid)
+  if (params.has('play')) {
+    const k = step;   // render() rewrites `step`, so keep the target
+    if (k > 0) { render(i, k - 1, {}); render(i, k, { stepAnim: true }); } else render(i, 0, { enter: true });
+    const at = +params.get('at'); if (at > 0) motion.seek(at);
+    if (params.has('debug')) { const d = document.createElement('pre'); d.id = 'play-debug'; d.textContent = 'step=' + step + ' max=' + maxOf(slides[i]) + ' reduced=' + motion.reduced + ' anims=' + document.getAnimations().map(a => (a.effect && a.effect.target ? a.effect.target.tagName + '.' + (a.effect.target.getAttribute('class') || '').split(' ')[0] : '?') + ':' + a.playState + '@' + Math.round(a.currentTime || 0)).join(' | '); document.body.append(d); }
+  } else render(i, step, { enter: true });
+
+  /* ============================================================
+     Audit (?check=1, used by deck/tools/render.mjs): per slide at its final step — leaf elements outside the safe box
+     (content: y 100–706, x 44–1236 besides the bar/h2/slide number; gradient: the 1280×720 page), an h2 that reaches the logo,
+     text under 12.5 px effective (SVG text scaled by its viewBox) — then the state machine: next / prev / reveal / jump.
+     ============================================================ */
+  if (params.get('check') === '1') {
+    motion.setMode('reduce'); html.classList.add('reduce-motion');
+    deck.style.transform = 'none'; deck.style.top = '0'; deck.style.left = '0';
+    const out = [];
+    const SKIP = '.bar, .sno, .notes, #counter, #notesPanel, #progress, #blk, img.logo, .logo-mini-left, .print-only, .flow-dot';
+    const desc = (el, r) => el.tagName.toLowerCase() + (el.getAttribute('class') ? '.' + String(el.getAttribute('class')).split(' ')[0] : '') + '@t' + Math.round(r.top) + '/b' + Math.round(r.bottom) + '/l' + Math.round(r.left) + '/r' + Math.round(r.right) + ' «' + el.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) + '»';
+    slides.forEach((s, gi) => {
+      render(gi, maxOf(s), {});
+      const content = s.classList.contains('content');
+      const box = content ? { t: 100, b: 706, l: 44, r: 1236 } : { t: -0.5, b: 720, l: -0.5, r: 1280 };
+      const bad = [], small = []; let maxB = 0;
+      if (content) { const h = s.querySelector('h2'); if (h) { const rg = document.createRange(); rg.selectNodeContents(h); const rr = rg.getBoundingClientRect(); if (rr.right > 1082) bad.push('h2 reaches the logo @r' + Math.round(rr.right) + ' «' + h.textContent.trim().slice(0, 50) + '»'); } }
+      $$('*', s).forEach(el => {
+        if (el.closest(SKIP) || el.matches(SKIP) || (content && el.closest('h2'))) return;
+        const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
+        if (r.bottom > maxB) maxB = r.bottom;
+        const leaf = !el.querySelector('*');
+        const over = r.bottom > box.b + 0.5 || r.right > box.r + 0.5 || r.left < box.l - 0.5 || r.top < box.t - 0.5;
+        if (over && leaf) bad.push(desc(el, r));
+        const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+        if (own) {
+          let fs = parseFloat(getComputedStyle(el).fontSize);
+          const svg = el.closest('svg'); if (svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) fs *= svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+          if (fs < 12.45) small.push(desc(el, r) + ' ' + fs.toFixed(1) + 'px');
+        }
+      });
+      const status = bad.length ? 'OVERFLOW' : small.length ? 'SMALL' : 'ok';
+      out.push(`${pad(gi + 1)} ${status.padEnd(8)} max-bottom=${Math.round(maxB)} limit=${box.b} steps=${maxOf(s)} ${s.dataset.title || ''}` + (bad.length ? '\n     ' + bad.slice(0, 8).join('\n     ') : '') + (small.length ? '\n     small: ' + small.slice(0, 8).join('\n     small: ') : ''));
+    });
+    const t = []; const probe = slides.findIndex(s => maxOf(s) >= 2);
+    if (probe < 0) t.push('states: no slide with ≥ 2 steps; state test skipped');
+    else {
+      const on = () => $$('[data-step].on', slides[probe]).length;
+      render(probe, 0, {}); const on0 = on(); next(); const on1 = on(); prev(); const back = on(); revealAll(); const onAll = on(), total = stepsOf(slides[probe]).length;
+      jump(0); const act = slides.filter(s => s.classList.contains('active')).length; motion.cancel(); const anims = document.getAnimations().length;
+      const hidden = $$('[data-step]:not(.on)', slides[probe]); const inertOk = hidden.every(e => e.inert);
+      t.push(`states: step0=${on0} step1=${on1} back=${back} all=${onAll}/${total} active-after-jump=${act} animations-after-cancel=${anims} hidden-inert=${inertOk}`);
+    }
+    const pre = document.createElement('pre'); pre.id = 'audit'; pre.textContent = out.join('\n') + '\n' + t.join('\n'); document.body.append(pre);
+    document.title = 'AUDIT ' + (out.some(l => /OVERFLOW|SMALL/.test(l)) ? 'FAIL' : 'OK');
+  }
+})();
+</script>
+</body>
+</html>

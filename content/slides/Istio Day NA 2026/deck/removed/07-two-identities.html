@@ -1,0 +1,128 @@
+<!-- ══════════════ 07 · TWO IDENTITIES ══════════════ -->
+<section class="slide content p07" data-title="Two identities on every request" data-time="50 s">
+  <style>
+    .p07 .stage { position: relative; height: 308px; }
+    .p07 .stage svg.dia { position: absolute; left: 0; top: 0; }
+    .p07 .stage .card { position: absolute; left: 272px; width: 640px; }
+    .p07 .stage .c7 { top: 0; }
+    .p07 .stage .c4 { top: 236px; }
+    .p07 .card > .hd span { font-size: 15px; font-style: italic; }
+    .p07 .card > .hd { padding: 6px 14px; }
+    .p07 .card.g > .hd span { color: var(--grey-dark); }
+    .p07 .card > .hd b { font-size: 18px; }
+    .p07 pre.code { font-size: 14px; line-height: 1.3; padding: 8px 14px 8px; }
+    .p07 .wp-sub { opacity: .4; transition: opacity .35s ease; }
+    .p07 .wp-sub.lit { opacity: 1; }
+    .p07 .stem-h { stroke: var(--id-h); stroke-width: 2.2; fill: none; }
+    .p07 .stem-w { stroke: var(--id-w); stroke-width: 2.2; fill: none; }
+    .p07 .rail { margin-top: 14px; }
+    .p07 .rail .badge.dim { opacity: 1; background: var(--grey-line); color: var(--grey-dark); border: 1.5px dashed var(--grey); padding: 0 9.5px; text-decoration: line-through; }
+    .p07 .rail .flow .node { font-size: 14px; line-height: 1.28; padding: 8px 10px 9px; }
+    .p07 .rail .flow > .arr { width: 26px; margin: 0 4px; }
+    .p07 .nh { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .p07 .nh b { font-size: 15px; }
+    .p07 .rail code { font-family: var(--mono); font-size: 13px; }
+    .p07 .rail .cap { margin-top: 10px; text-align: center; font-size: 17px; }
+    .p07 .tagline { margin-top: 10px; }
+  </style>
+  <h2><span class="k">Identities:</span><span class="t">two identities on every request</span></h2>
+  <div class="body">
+
+    <div class="stage">
+      <svg class="dia" viewBox="0 0 1184 318" role="img" aria-label="One MCP tools/call request from platform-agent to the MCP waypoint carries a workload identity under the wire (L4, ztunnel) and a human identity over it (L7, JWT)">
+        <g data-step="0" data-effect="flow">
+          <g class="piece" id="f07-agent">
+            <rect class="box b" x="0" y="146" width="190" height="100" rx="12"/>
+            <text class="ttl" x="95" y="190" text-anchor="middle">platform-agent</text>
+            <text class="txt" x="95" y="213" text-anchor="middle">kagent Agent</text>
+          </g>
+          <g class="piece" id="f07-wp">
+            <rect class="box k" x="994" y="146" width="190" height="100" rx="12"/>
+            <text class="ttl w" x="1089" y="177" text-anchor="middle">MCP waypoint</text>
+            <text class="txt w" x="1089" y="197" text-anchor="middle">agentgateway</text>
+            <g class="wp-sub" data-lit-at="2">
+              <text class="txt w" x="1089" y="218" text-anchor="middle">Strict · remote JWKS</text>
+              <text class="txt w" x="1089" y="236" text-anchor="middle">iss + aud</text>
+            </g>
+          </g>
+          <path class="ln wire" d="M190 196 H994" marker-end="url(#ar-blue)" data-to="f07-wp"/>
+          <g class="piece" id="f07-call">
+            <text class="edge-lab" x="241" y="186" text-anchor="middle">tools/call</text>
+          </g>
+        </g>
+        <g data-step="1" data-effect="enter">
+          <line class="stem-w" x1="592" y1="196" x2="592" y2="212"/>
+          <line class="stem-w" x1="592" y1="234" x2="592" y2="244"/>
+          <g class="badge id-w"><rect x="518" y="212" width="148" height="22" rx="11"/><text x="592" y="228" text-anchor="middle">workload · SPIFFE</text></g>
+        </g>
+        <g data-step="2" data-effect="drop">
+          <line class="stem-h" x1="592" y1="156" x2="592" y2="196"/>
+          <g class="badge id-h"><rect x="534" y="158" width="116" height="22" rx="11"/><text x="592" y="174" text-anchor="middle">human · JWT</text></g>
+        </g>
+        <g data-step="3" data-effect="ride" data-ride="334" data-delay="500" data-dim-at="3">
+          <line class="stem-h" x1="926" y1="180" x2="926" y2="196"/>
+          <g class="badge id-h"><rect x="868" y="158" width="116" height="22" rx="11"/><text x="926" y="174" text-anchor="middle">human · JWT</text></g>
+        </g>
+      </svg>
+
+      <div class="card c7" data-step="2" data-effect="mark">
+        <div class="hd"><b>L7 · agentgateway waypoint</b><span>on whose behalf</span></div>
+<pre class="code">Authorization: Bearer eyJhbGciOiJSUzI1NiIs…
+  <span class="k">iss:</span> https://auth.&lt;tenant&gt;/realms/enterpriseclaw
+  <span class="k">aud:</span> issue-tracker
+  <span class="hl">sub: alice</span>
+  <span class="hl">resource_access.issue-tracker.roles: [issue:create]</span></pre>
+      </div>
+
+      <div class="card g c4" data-step="1" data-effect="enter">
+        <div class="hd"><b>L4 · ztunnel · mTLS</b><span>which pod is calling</span></div>
+<pre class="code">source.principal = spiffe://cluster.local/ns/kagent/sa/platform-agent</pre>
+      </div>
+    </div>
+
+    <div class="rail">
+      <div class="strip" data-step="3" data-effect="fade">
+        <span class="tag g">How the bearer got here</span>
+        <div class="flow">
+          <div class="node" data-step="3" data-effect="enter">
+            <div class="nh"><b>Workflow step 0</b><span class="badge id-h">JWT</span></div>
+            Session-Broker reader <code>POST /identity/resolve</code>
+          </div>
+          <div class="arr g" data-step="3" data-effect="sweep" data-delay="60"></div>
+          <div class="node" data-step="3" data-effect="enter" data-delay="120">
+            <div class="nh"><b>A2A</b><span class="badge id-h">JWT</span></div>
+            <code>message/send</code> with <code>Authorization: Bearer</code>
+          </div>
+          <div class="arr g" data-step="3" data-effect="sweep" data-delay="180"></div>
+          <div class="node" data-step="3" data-effect="enter" data-delay="240">
+            <div class="nh"><b>A2A waypoint</b><span class="badge id-h">JWT</span></div>
+            Validates; passthrough <b>on</b>, so the agent receives it
+          </div>
+          <div class="arr g" data-step="3" data-effect="sweep" data-delay="300"></div>
+          <div class="node" data-step="3" data-effect="enter" data-delay="360">
+            <div class="nh"><b>kagent</b><span class="badge id-h">JWT</span></div>
+            Forwards it to the tool call only because the tool ref says <code>allowedHeaders: ["Authorization"]</code>
+          </div>
+          <div class="arr g" data-step="3" data-effect="sweep" data-delay="420"></div>
+          <div class="node b" data-step="3" data-effect="enter" data-delay="480">
+            <div class="nh"><b>MCP waypoint</b><span class="badge id-h" data-dim-at="3">JWT</span></div>
+            Validates again: Strict, remote JWKS, issuer + audience. And <b>consumes</b> it
+          </div>
+        </div>
+      </div>
+      <div class="cap" data-step="3" data-effect="fade" data-delay="500"><b>Propagation is upstream of enforcement.</b> No policy can authorize a token that never reached the wire.</div>
+    </div>
+
+    <div class="tagline" data-step="4" data-effect="fade">Neither identity is decided by the model. <i>The model is not even asked.</i></div>
+
+  </div>
+  <aside class="notes">
+    <p><span class="t">50 s · Two identities on every request.</span></p>
+    <p>Every request carries two identities. <em>(→ step 1)</em></p>
+    <p>The workload one is ztunnel's mTLS: the SPIFFE ID of the agent pod. It says which pod is calling. <em>(→ step 2)</em></p>
+    <p>The human one is a Keycloak JWT, resolved from the Slack user before the agent runs. It says on whose behalf. The waypoint validates it, Strict mode, remote JWKS, issuer and audience. <em>(→ step 3)</em></p>
+    <p>The lesson that cost us a week: propagation is upstream of enforcement. kagent only forwards the headers you allow-list per tool, so the bearer rides on the tool call because we said so, not by accident. And the token is consumed at the waypoint; it never reaches the tool. <em>(→ step 4)</em></p>
+    <p>Neither identity is decided by the model. The model is not even asked.</p>
+    <p class="warn">⚠ All real and verified: kagent <code>allowedHeaders</code> pass-through (echo-MCP dry-run, 25 Jun 2026), bearer survives the L7 hop (same day), Strict JWT validation with a real RS256 Keycloak token (same day), two accepted issuers on the MCP routes (fix of 1 Jul 2026). The A2A ingress has <code>passthrough</code> on so the agent receives the bearer; the MCP catalog leaves it off so the JWT stops at the mesh. Tenant host kept generic on the slide (<code>auth.&lt;tenant&gt;</code>); the token shown is a truncated header only, never a real token.</p>
+  </aside>
+</section>

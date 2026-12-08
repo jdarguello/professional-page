@@ -155,6 +155,37 @@ describe("validateProfile", () => {
     ]);
   });
 
+  it("takes a talk's slides as a link or as a deck beside the profile", () => {
+    const profile = clone(minimal);
+    const withSlides = (slides, options) => {
+      profile.sections = [
+        {
+          id: "talks",
+          type: "talks",
+          label: "Talks",
+          items: [{ id: "t", event: "Conf", title: "Talk", date: "2025", category: "local", links: { slides } }],
+        },
+      ];
+      return check(profile, options).errors;
+    };
+    const field = ["sections[0].items[0].links.slides"];
+    expect(withSlides("https://example.com/slides.pdf")).toEqual([]);
+    expect(withSlides("slides/my-talk/index.html")).toEqual([]);
+    // Anything else is neither: a bare file, a path outside slides/, a way out of it.
+    for (const wrong of ["slides.pdf", "decks/my-talk/index.html", "slides/my-talk/notes.md", "slides/../index.html", "/slides/a.html"]) {
+      expect(withSlides(wrong).map((error) => error.path), wrong).toEqual(field);
+    }
+    // The deck has to be there, in the letter case the profile gives it.
+    const missing = withSlides("slides/my-talk/index.html", { deckExists: () => false });
+    expect(missing.map((error) => error.path)).toEqual(field);
+    expect(missing[0].message).toContain("does not exist");
+    const miscased = withSlides("slides/My-Talk/index.html", {
+      deckExists: () => false,
+      nearestDeck: () => "slides/my-talk/index.html",
+    });
+    expect(miscased[0].message).toContain("capital letters must match");
+  });
+
   it("warns when a dated list is not newest first", () => {
     const profile = clone(minimal);
     profile.sections = [

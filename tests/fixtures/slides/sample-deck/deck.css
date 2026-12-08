@@ -1,0 +1,16 @@
+/* The sample deck's look. The page background is one more file the deck
+   publishes, named here and nowhere in the HTML. */
+html, body { height: 100%; margin: 0; }
+body {
+  display: grid;
+  place-items: center;
+  background: #f4f6fb url("art/paper.svg");
+  color: #16203a;
+  font: 400 clamp(16px, 2.4vw, 30px)/1.4 system-ui, sans-serif;
+}
+.slide { display: none; padding: 6vmin; text-align: center; }
+.slide.active { display: block; }
+.slide img { display: block; margin: 0 auto 4vmin; width: 18vmin; height: 18vmin; }
+h1 { margin: 0 0 0.3em; font-size: 2em; line-height: 1.1; }
+p { margin: 0; }
+#count { position: fixed; right: 3vmin; bottom: 2vmin; font-size: 0.6em; opacity: 0.7; }

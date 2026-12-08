@@ -4,6 +4,7 @@
    (ordering, text that looks private). The field reference a person reads is
    content/README.md — keep the two in step. */
 
+import { DECK_ROOT, isDeck } from "./decks.js";
 import { RESERVED_IDS, SECTION_TYPES, TALK_CATEGORIES } from "./screens.js";
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -55,7 +56,13 @@ const missing = (value) => value === undefined || value === null;
 const sortable = (date) => String(date ?? "").padEnd(7, "-00");
 
 export function validateProfile(profile, options = {}) {
-  const { assetExists = () => true, nearestAsset = () => null, uiLanguages = null } = options;
+  const {
+    assetExists = () => true,
+    nearestAsset = () => null,
+    deckExists = () => true,
+    nearestDeck = () => null,
+    uiLanguages = null,
+  } = options;
   const errors = [];
   const warnings = [];
   const fail = (path, message) => errors.push({ path, message });
@@ -185,6 +192,29 @@ export function validateProfile(profile, options = {}) {
       near
         ? `points to public/${value}, but the file is public/${near}; capital letters must match once published`
         : `points to public/${value}, which does not exist`,
+    );
+  }
+
+  /** A talk's slides: a link, or a deck — an HTML file under slides/, beside
+      the profile file, that the page shows in a viewer. */
+  function slides(path, value) {
+    if (missing(value)) return;
+    if (typeof value === "string" && LINK.test(value)) return;
+    if (!isDeck(value)) {
+      fail(path, `must be a full URL, or the path of a deck such as "${DECK_ROOT}/my-talk/index.html"`);
+      return;
+    }
+    if (value.split("/").some((part) => part === "" || part === "." || part === "..")) {
+      fail(path, `must be a plain path under ${DECK_ROOT}/, with no "./", "../" or doubled slash in it`);
+      return;
+    }
+    if (deckExists(value)) return;
+    const near = nearestDeck(value);
+    fail(
+      path,
+      near
+        ? `points to ${value}, but the file is ${near}; capital letters must match once published`
+        : `points to ${value}, which does not exist (decks are kept beside the profile file, in ${DECK_ROOT}/)`,
     );
   }
 
@@ -381,7 +411,10 @@ export function validateProfile(profile, options = {}) {
         text(`${itemPath}.desc`, item.desc);
         file(`${itemPath}.image`, item.image);
         if (object(`${itemPath}.links`, item.links, FIELDS.talkLinks, { required: false })) {
-          for (const key of Object.keys(item.links)) link(`${itemPath}.links.${key}`, item.links[key]);
+          for (const key of Object.keys(item.links)) {
+            const check = key === "slides" ? slides : link;
+            check(`${itemPath}.links.${key}`, item.links[key]);
+          }
         }
       });
       newestFirst(`${path}.items`, items, "date");

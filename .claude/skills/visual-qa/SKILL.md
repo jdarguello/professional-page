@@ -29,7 +29,11 @@ server when it finishes. It does three things:
 3. **Interaction check.** A headless browser clicks through the menu, arrow
    keys, pager, shared links (`#/id`), language and theme switches, every
    button on every screen, and the phone menu, and reports any error the page
-   logs.
+   logs. Every slide deck is opened in its viewer: it has to load, take the
+   arrow keys without moving the page behind it, close with Escape and with
+   its button, hand the focus back, open again at once, and fit a phone.
+   The check shows that a deck opens, not that its slides look right; open
+   one and step through it yourself after changing a deck or the viewer.
 
 Screens and languages are read from the content, so the script never needs
 editing when sections change.

@@ -1,0 +1,506 @@
+<!-- ══════════════ 06 · THE PLATFORM ══════════════ -->
+<section class="slide content p06" data-pin="slack" data-title="The platform in one picture" data-time="50 s">
+  <style>
+    .p06 .body { display: flex; flex-direction: column; gap: 10px; }
+    .p06 .map { position: relative; flex: none; }           /* the figure at 1 unit = 1 px, so the logos below sit on viewBox coordinates */
+    .p06 .map svg.dia { flex: none; }
+    .p06 svg.dia .ln.cp { stroke: var(--grey); stroke-dasharray: 5 5; }   /* control plane (istiod → data plane): grey, dashed */
+    .p06 .tl { position: absolute; display: block; width: auto; pointer-events: none; }   /* tool logos: <img> from assets/logos/ (brief §4) */
+    .p06 .tl.istio    { left: 280px;  top: 11px;  height: 24px; }
+    .p06 .tl.kagent   { left: 618px;  top: 59px;  height: 16px; }
+    .p06 .tl.kmcp     { left: 617px;  top: 298px; height: 18px; }
+    .p06 .tl.gh1      { left: 628px;  top: 332px; height: 16px; }
+    .p06 .tl.crossplane { left: 631px; top: 363px; height: 20px; }
+    .p06 .tl.gh3      { left: 628px;  top: 398px; height: 16px; }
+    .p06 .tl.agw      { left: 322px;  top: 208px; height: 26px; }
+    .p06 .tl.claude   { left: 1057px; top: 208px; height: 22px; }
+    .p06 .tl.aws      { left: 1089px; top: 209px; height: 22px; }
+    .p06 .tl.slack    { left: 26px;   top: 4px;   height: 18px; }
+    .p06 .tl.bs       { left: 28px;   top: 53px;  height: 18px; }
+    .p06 .tl.cc       { left: 26px;   top: 102px; height: 18px; }
+    .p06 .tl.argo     { left: 10px;   top: 210px; height: 26px; }
+    .p06 .tl.keycloak { left: 33px;   top: 436px; height: 16px; }
+    .p06 .tagline { margin-top: auto; }
+    /* ── doors + clickable platform pieces (7 Nov 2026; brief §7.2, model: InnerSource 08 «click widgets»). data-pick on a piece →
+       data-show on the section (hover) → its rect is outlined; a click, or keys 1–8 in DOM order (istiod · ztunnel · kagent · kmcp ·
+       agentgateway · Slack · Backstage · Claude Code), pins it → data-pin → its window (.wg) opens NEXT TO its piece, with a pointer on
+       the edge that faces it (anchored 7 Nov 2026 pm): a door window slides out to the right of its door, top-aligned with it (x 186);
+       istiod / agentgateway open to their right (x 518), kagent / kmcp to their left (x 0), all four between the mesh header row (y 44)
+       and the ztunnel band (y 486) so both stay readable. × (a data-pick button, no script) or the same key closes it; data-ui keeps
+       clicks inside from advancing the deck (shell). istiod and the ztunnel band share the l4 window. Backstage has two windows — the
+       scaffolder form (pin backstage) and the chat panel (pin bschat) — swapped by the Form / Chat toggle in its header (data-pick
+       buttons, so no script). The door windows wear their brand chrome through the --slack-* / --bs-* / --cc-* tokens of the shell.
+       Hidden in ?print=1; no motion under reduce. */
+    .p06 #f06-pa, .p06 #f06-gi { pointer-events: none; }   /* rows drawn over kagent / kmcp: the click falls through to the group */
+    .p06 svg.dia [data-pick] > rect:first-of-type { transition: stroke .18s, stroke-width .18s, filter .18s; }
+    .p06[data-show="l4"] #f06-istiod > rect:first-of-type, .p06[data-show="l4"] #f06-ztunnel > rect:first-of-type,
+    .p06[data-show="kagent"] #f06-kagent > rect:first-of-type, .p06[data-show="kmcp"] #f06-kmcp > rect:first-of-type,
+    .p06[data-show="slack"] #f06-slack > rect, .p06[data-show="backstage"] #f06-backstage > rect, .p06[data-show="bschat"] #f06-backstage > rect,
+    .p06[data-show="claude"] #f06-claude > rect { stroke: var(--blue-deep); stroke-width: 3; }
+    .p06[data-show="l7"] #f06-agw > rect:first-of-type { stroke: var(--ink); stroke-width: 3; }
+    /* the windows live inside .map (1 unit = 1 px). The pointer is a rotated square behind the panes (z-index -1 inside the window's own
+       stacking context): only its outer half shows, in the colour of the pane it leaves; --pt puts it level with the piece's centre */
+    .p06 .wg { display: none; position: absolute; width: 588px; z-index: 5; flex-direction: column; border: 1.5px solid var(--blue-line); border-radius: 12px;
+      background: var(--white); box-shadow: 0 18px 44px -18px var(--ink); text-align: left; cursor: default; color: var(--ink); font-size: 15px; line-height: 1.3; }
+    .p06 .wg::before { content: ''; position: absolute; z-index: -1; top: var(--pt); left: -9px; width: 16px; height: 16px; transform: rotate(45deg); background: var(--ink);
+      border: 1.5px solid var(--blue-line); border-color: transparent transparent var(--blue-line) var(--blue-line); }
+    .p06 .wg.pr::before { left: auto; right: -9px; border-color: var(--blue-line) var(--blue-line) transparent transparent; }
+    .p06 .wg.plat { left: 518px; top: 44px; width: 666px; max-height: 440px; }   /* istiod / agentgateway → to their right (to the map edge, so Bedrock is covered whole), under the mesh header row, above the band */
+    .p06 .wg.plat.pr { left: 0; width: 588px; }                     /* kagent / kmcp → to their left (588: ends 14 px before them) */
+    .p06 .wg-l4 { --pt: 8px; } .p06 .wg-l7 { --pt: 199px; } .p06 .wg-kagent { --pt: 82px; } .p06 .wg-kmcp { --pt: 330px; }   /* level with agentgateway 251 · kagent 134 · kmcp 382 (minus top 44 and half the pointer); L4 from its dark title bar, into istiod's top (50–138) */
+    .p06 .wg.door { left: 186px; width: 580px; --pt: 14px; }      /* a door window slides out of its door (doors at x 16–170, 44 px tall) */
+    .p06 .wg-slack { top: 0; } .p06 .wg-bs, .p06 .wg-bs2 { top: 49px; } .p06 .wg-cc { top: 98px; }
+    .p06[data-pin="l4"] .wg-l4, .p06[data-pin="l7"] .wg-l7, .p06[data-pin="kagent"] .wg-kagent, .p06[data-pin="kmcp"] .wg-kmcp, .p06[data-pin="slack"] .wg-slack,
+    .p06[data-pin="backstage"] .wg-bs, .p06[data-pin="bschat"] .wg-bs2, .p06[data-pin="claude"] .wg-cc { display: flex; animation: p06-wg .42s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes p06-wg { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+    @keyframes p06-line { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+    .p06 .wg .wbar { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 7px 0 12px; flex: none; border-radius: 10.5px 10.5px 0 0; background: var(--blue-deep); color: var(--white); font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+    .p06 .wg .wbar img { height: 18px; width: auto; display: block; }
+    .p06 .wg .sp { flex: 1; }
+    .p06 .wg .x { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; width: 22px; height: 22px; flex: none; border-radius: 50%; background: var(--white);
+      color: var(--blue-deep); font-family: var(--font); font-size: 16px; font-weight: 700; line-height: 22px; text-align: center; cursor: pointer; }
+    .p06 .wg .x:hover { background: var(--blue-tint); }
+    .p06 .wg .meta { display: flex; align-items: center; gap: 8px; padding: 5px 12px; flex: none; background: var(--blue-tint); border-bottom: 1px solid var(--blue-line); }
+    .p06 .wg pre.code { margin: 0; flex: none; padding: 6px 12px 5px; line-height: 1.25; background: var(--ink); color: var(--white); overflow: hidden; }   /* 1.25: the four platform windows must fit the 440 px slot */
+    .p06 .wg pre.code .k { color: var(--blue); }
+    .p06 .wg pre.code .c { color: var(--grey-line); }
+    .p06 .wg pre.code .hl { color: var(--ink); }
+    .p06 .wg > .cap { flex: none; padding: 7px 12px 9px; background: var(--white); border-radius: 0 0 10.5px 10.5px; }
+    .p06 .wg.door > .cap { border-top: 1px solid var(--grey-line); }
+    .p06 .wg .l { display: block; animation: p06-line .3s ease-out both; animation-delay: calc(.15s + var(--i, 0) * .22s); }
+    .p06 .wg .okm { color: var(--ok); font-weight: 700; }
+    .p06 .wg-l4 { border-color: var(--grey-line); }                    /* L4 = the workload rail: grey, like .card.g */
+    .p06 .wg-l4::before { background: var(--grey-dark); border-color: transparent transparent var(--grey-dark) var(--grey-dark); }   /* leaves the title bar */
+    .p06 .wg-l4 .wbar { background: var(--grey-dark); }
+    .p06 .wg-l4 .x { color: var(--grey-dark); }
+    .p06 .wg-l4 .meta { background: var(--grey-tint); border-bottom-color: var(--grey-line); }
+    /* Slack — brand chrome: aubergine toolbar + sidebar (the default Slack theme), white message pane, square avatars, APP badge */
+    .p06 .wg-slack { border-color: var(--slack-side); color: var(--slack-text); }
+    .p06 .wg-slack::before { background: var(--slack-side); border-color: transparent transparent var(--slack-side) var(--slack-side); }
+    .p06 .wg-slack .wbar { height: 36px; background: var(--slack-side); color: var(--white); }
+    .p06 .wg-slack .wbar .srch { flex: 1; margin: 0 8px 0 4px; height: 24px; line-height: 24px; padding: 0 10px; border-radius: 6px; background: var(--slack-aubergine); color: var(--slack-side-text); font-size: 12.5px; font-weight: 400; }
+    .p06 .wg-slack .x { background: var(--slack-aubergine); color: var(--white); }
+    .p06 .wg-slack .x:hover { background: var(--slack-active); }
+    .p06 .wg-slack .ui { display: flex; flex: 1; }
+    .p06 .wg-slack .side { flex: none; width: 150px; padding: 10px 0 12px; background: var(--slack-side); color: var(--slack-side-text); font-size: 13.5px; }
+    .p06 .wg-slack .side .ws { padding: 0 12px 8px; color: var(--white); font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+    .p06 .wg-slack .side .sec { padding: 6px 12px 3px; font-size: 12.5px; }
+    .p06 .wg-slack .side .ch { padding: 3px 8px 3px 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p06 .wg-slack .side .ch.on { background: var(--slack-active); color: var(--white); font-weight: 700; }
+    .p06 .wg-slack .main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--white); }
+    .p06 .wg-slack .chh { padding: 7px 14px; font-size: 15px; font-weight: 700; border-bottom: 1px solid var(--grey-line); }
+    .p06 .wg-slack .msgs { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 10px 14px 12px; }
+    .p06 .wg-slack .msg { display: flex; gap: 9px; align-items: flex-start; }
+    .p06 .wg-slack .av { width: 34px; height: 34px; flex: none; border-radius: 6px; background: var(--slack-active); color: var(--white); font-size: 17px; font-weight: 700; line-height: 34px; text-align: center; }
+    .p06 .wg-slack .av.app { background: var(--slack-aubergine); }
+    .p06 .wg-slack .who { font-size: 15px; font-weight: 700; }
+    .p06 .wg-slack .who .tm { color: var(--slack-muted); font-weight: 400; font-size: 12.5px; margin-left: 6px; }
+    .p06 .wg-slack .who .app { display: inline-block; margin-left: 6px; padding: 0 4px; border-radius: 3px; background: var(--grey-tint); color: var(--slack-muted); font-size: 12.5px; font-weight: 700; line-height: 16px; vertical-align: 1px; }
+    .p06 .wg-slack .tx { font-size: 15px; line-height: 1.35; }
+    .p06 .wg-slack .men { color: var(--slack-link); background: var(--slack-mention); font-weight: 700; border-radius: 3px; padding: 0 2px; }
+    .p06 .wg-slack .lnk { color: var(--slack-link); font-weight: 700; }
+    .p06 .wg-slack .okm { color: var(--slack-green); }
+    /* Backstage — brand chrome: the dark sidebar with the icon, the default page-header gradient, the light page, MUI-style fields,
+       uppercase primary button; the Form / Chat toggle in the header swaps the two windows (same door, same place, same outcome) */
+    .p06 .wg-bs, .p06 .wg-bs2 { min-height: 410px; border-color: var(--bs-dark); color: var(--bs-text); }   /* one height for form and chat: the toggle swaps them in place */
+    .p06 .wg-bs::before, .p06 .wg-bs2::before { background: var(--bs-dark); border-color: transparent transparent var(--bs-dark) var(--bs-dark); }
+    .p06 .bsui { display: flex; flex: 1; }
+    .p06 .bsui .side { flex: none; width: 52px; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 10px 0; background: var(--bs-dark); border-radius: 10.5px 0 0 0; }
+    .p06 .bsui .side img { height: 26px; width: auto; display: block; margin-bottom: 4px; }
+    .p06 .bsui .side .ico { width: 18px; height: 18px; border: 2px solid var(--bs-muted); border-radius: 4px; }
+    .p06 .bsui .side .ico.on { border-color: var(--bs-teal); background: var(--bs-teal); }
+    .p06 .bsui .main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--bs-bg); }
+    .p06 .bsui .bhd { display: flex; align-items: center; gap: 10px; height: 58px; flex: none; padding: 0 10px 0 16px; color: var(--white); background: linear-gradient(100deg, var(--bs-wine), var(--bs-navy)); border-radius: 0 10.5px 0 0; }
+    .p06 .bsui .bhd .ti { font-size: 17px; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+    .p06 .bsui .bhd .ti small { display: block; font-size: 12.5px; font-weight: 400; color: var(--bs-line); }
+    .p06 .bsui .tgl { display: flex; flex: none; border: 1.5px solid var(--white); border-radius: 4px; overflow: hidden; }
+    .p06 .bsui .tgl button, .p06 .bsui .tgl .on { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0 10px; height: 24px; line-height: 24px; background: transparent; color: var(--white); font-family: var(--font); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+    .p06 .bsui .tgl .on { background: var(--white); color: var(--bs-navy); cursor: default; }
+    .p06 .bsui .tgl button:hover { background: var(--bs-navy); }
+    .p06 .bsui .x { background: var(--white); color: var(--bs-navy); }
+    .p06 .bsui .x:hover { background: var(--bs-line); }
+    .p06 .bsui .page { flex: 1; padding: 12px 14px; }
+    .p06 .bsui .card { background: var(--white); border: 1px solid var(--bs-line); border-radius: 4px; padding: 12px 14px; }
+    .p06 .bsui .frm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+    .p06 .bsui .lab { display: block; margin-bottom: 3px; color: var(--bs-muted); }
+    .p06 .bsui .f { display: block; width: 100%; box-sizing: border-box; height: 30px; margin: 0; padding: 0 10px; border: 1.5px solid var(--bs-line); border-radius: 4px;
+      background: var(--white); color: var(--bs-text); font-family: var(--font); font-size: 14.5px; font-weight: 700; outline: none; }
+    .p06 .bsui .f:focus { border-color: var(--bs-blue); box-shadow: 0 0 0 1px var(--bs-blue); }
+    .p06 .bsui .act { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+    .p06 .bsui .btn { display: inline-block; padding: 0 14px; height: 30px; line-height: 30px; border-radius: 4px; background: var(--bs-blue); color: var(--white); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .p06 .bsui .res { margin: 12px -14px -12px; padding: 9px 14px; background: var(--ok-tint); border-top: 1.5px solid var(--ok); border-radius: 0 0 4px 4px; font-size: 14.5px; line-height: 1.3; }
+    .p06 .bsui .thr { display: flex; flex-direction: column; gap: 10px; }
+    .p06 .bsui .cm { display: flex; gap: 9px; align-items: flex-start; }
+    .p06 .bsui .av { width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--bs-navy); color: var(--white); font-size: 15px; font-weight: 700; line-height: 30px; text-align: center; }
+    .p06 .bsui .av.bot { background: var(--bs-dark); display: flex; align-items: center; justify-content: center; }
+    .p06 .bsui .av.bot img { height: 16px; width: auto; display: block; }
+    .p06 .bsui .who { font-size: 12.5px; font-weight: 700; color: var(--bs-muted); }
+    .p06 .bsui .bub { font-size: 14.5px; line-height: 1.35; }
+    .p06 .bsui .bub.ok { margin-top: 2px; padding: 4px 8px; background: var(--ok-tint); border-left: 3px solid var(--ok); }
+    .p06 .bsui .fld { display: inline-block; margin: 5px 4px 0 0; padding: 1px 8px; border-radius: 10px; background: var(--bs-bg); border: 1px solid var(--bs-line); font-size: 12.5px; font-weight: 700; color: var(--bs-text); }
+    .p06 .bsui .in { display: flex; align-items: center; margin-top: 12px; height: 32px; padding: 0 12px; border: 1.5px solid var(--bs-line); border-radius: 16px; color: var(--bs-muted); font-size: 13.5px; }
+    .p06 .bsui .in .snd { margin-left: auto; color: var(--bs-blue); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    /* Claude Code — brand chrome: Claude's warm dark terminal, the orange mark for the prompt and the tool bullet, the bordered input box */
+    .p06 .wg-cc { background: var(--cc-bg); border-color: var(--cc-bar); color: var(--cc-text); }
+    .p06 .wg-cc::before { background: var(--cc-bar); border-color: transparent transparent var(--cc-bar) var(--cc-bar); }
+    .p06 .wg-cc .wbar { background: var(--cc-bar); color: var(--cc-text); font-family: var(--mono); font-weight: 400; }
+    .p06 .wg-cc .wbar img { height: 16px; margin: 0 2px 0 4px; }
+    .p06 .wg-cc .x { background: var(--cc-muted); color: var(--cc-bg); }
+    .p06 .wg-cc .x:hover { background: var(--cc-text); }
+    .p06 .wg-cc .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; margin-right: -3px; }
+    .p06 .wg-cc .dot.r { background: var(--bad); } .p06 .wg-cc .dot.y { background: var(--mark); } .p06 .wg-cc .dot.g { background: var(--ok); margin-right: 6px; }
+    .p06 .wg-cc .trm { flex: 1; padding: 12px 14px 10px; font-family: var(--mono); font-size: 13px; line-height: 19px; white-space: pre-wrap; }
+    .p06 .wg-cc .trm .l { min-height: 19px; }
+    .p06 .wg-cc .pr { color: var(--cc-orange); font-weight: 700; }
+    .p06 .wg-cc .cm { color: var(--white); font-weight: 700; }
+    .p06 .wg-cc .bu { color: var(--cc-orange); }
+    .p06 .wg-cc .mu { color: var(--cc-muted); }
+    .p06 .wg-cc .an { color: var(--cc-muted); font-style: italic; }
+    .p06 .wg-cc .okm { color: var(--cc-green); }
+    .p06 .wg-cc .in { margin-top: 8px; padding: 2px 8px; border: 1px solid var(--cc-muted); border-radius: 6px; }
+    .p06 .wg-cc .cur { display: inline-block; width: 8px; height: 14px; margin-left: 4px; background: var(--cc-text); vertical-align: -2px; animation: p06-blink 1s steps(2, start) infinite; }
+    @keyframes p06-blink { to { opacity: 0; } }
+    .p06:is(html.reduce-motion *) .wg, .p06:is(html.reduce-motion *) .wg * { animation: none !important; }
+    .p06:is(body.print-mode *) .wg { display: none !important; }
+  </style>
+  <h2><span class="k">The platform:</span><span class="t">every agentic hop is a mesh hop</span></h2>
+  <div class="body">
+    <div class="map">
+      <svg class="dia" viewBox="0 0 1184 540" role="img" aria-label="Istio ambient mesh box: istiod as the control plane issues SPIFFE certs and pushes policy to ztunnel (the per-node L4 data plane: istio-cni redirect, HBONE mTLS, L4 AuthorizationPolicy) and a SPIFFE cert to agentgateway, the ambient L7 waypoint, which routes A2A to the kagent agents, MCP to the kmcp servers and LLM to Claude on AWS Bedrock. On the left, in grey, three doors stacked — Slack (live), Backstage and Claude Code (dashed: scenario) — converge on one bus into the Istio ingress gateway and Argo Events, then the Argo Workflow and the Session-Broker; istiod, the ztunnel band, agentgateway, kagent, kmcp and the three doors open a configuration or example window on click; the request travels Slack to Workflow to agentgateway to platform-agent and back to agentgateway to github-issues.">
+  <g data-step="0" data-effect="dia">
+    <g class="piece" id="f06-mesh">
+      <rect class="box m" x="262" y="0" width="706" height="540" rx="14"/>
+      <text class="ttl b" x="306" y="32">Istio ambient</text>
+      <text class="txt" x="440" y="32">every pod gets a SPIFFE identity</text>
+    </g>
+    <g class="piece" id="f06-istiod" data-pick="l4">
+      <rect class="box w" x="302" y="50" width="200" height="88" rx="12"/>
+      <text class="lab" x="318" y="69">control plane</text>
+      <text class="ttl" x="318" y="94">istiod</text>
+      <text class="txt" x="318" y="114">CA → SPIFFE certs</text>
+      <text class="txt" x="318" y="131">xDS → config + policy</text>
+    </g>
+    <g class="piece" id="f06-ztunnel" data-pick="l4">
+      <rect class="zt" x="278" y="486" width="674" height="44" rx="8"/>
+      <text class="ttl" x="600" y="505" text-anchor="middle">ztunnel · L4 · mTLS + SPIFFE for every pod</text>
+      <text class="txt k" x="600" y="523" text-anchor="middle">per node · istio-cni redirects every pod · HBONE mTLS · L4 AuthorizationPolicy</text>
+    </g>
+    <g class="piece" id="f06-l4">
+      <rect class="box w" x="902" y="493" width="38" height="30" rx="7"/>
+      <text class="ttl b" x="921" y="514" text-anchor="middle">L4</text>
+    </g>
+    <path class="ln cp" d="M302 110 H280 V486" marker-end="url(#ar-dark)"/>
+    <text class="txt i" x="292" y="474">SPIFFE certs · L4 policy</text>
+  </g>
+  <g data-step="1" data-effect="dia">
+    <g class="piece" id="f06-kagent" data-pick="kagent">
+      <rect class="box b" x="602" y="50" width="346" height="168" rx="12"/>
+      <text class="lab" x="640" y="72">kagent · agents</text>
+      <text class="txt" x="932" y="72" text-anchor="end">Agent CRD</text>
+      <rect class="box w" x="618" y="117" width="314" height="28" rx="8"/>
+      <text class="ttl" x="630" y="136">general-classifier</text>
+      <text class="txt" x="920" y="136" text-anchor="end">toolless triage</text>
+      <rect class="box w" x="618" y="150" width="314" height="28" rx="8"/>
+      <text class="ttl" x="630" y="169">github-reader</text>
+      <text class="txt" x="920" y="169" text-anchor="end">read-only</text>
+      <text class="txt" x="618" y="204">Agent CRD → Deployment → its own SPIFFE ID</text>
+    </g>
+    <g class="piece" id="f06-pa">
+      <rect class="box w" x="618" y="84" width="314" height="28" rx="8"/>
+      <text class="ttl" x="630" y="103">platform-agent</text>
+      <text class="txt" x="920" y="103" text-anchor="end">write</text>
+    </g>
+    <g class="piece" id="f06-kmcp" data-pick="kmcp">
+      <rect class="box b" x="602" y="290" width="346" height="184" rx="12"/>
+      <text class="lab" x="642" y="312">kmcp · MCP servers</text>
+      <text class="txt" x="932" y="312" text-anchor="end">MCPServer CRD</text>
+      <rect class="box w" x="618" y="359" width="314" height="28" rx="8"/>
+      <text class="ttl" x="652" y="378">infra-provisioning</text>
+      <text class="txt mono" x="920" y="378" text-anchor="end">/provisioning</text>
+      <rect class="box w" x="618" y="392" width="314" height="28" rx="8"/>
+      <text class="ttl" x="652" y="411">github-readonly</text>
+      <text class="txt mono" x="920" y="411" text-anchor="end">--read-only</text>
+      <text class="txt i" x="618" y="451">scenario</text>
+      <rect class="box w dash" x="696" y="432" width="112" height="28" rx="8"/>
+      <text class="ttl" x="752" y="451" text-anchor="middle">Outlook</text>
+      <rect class="box w dash" x="820" y="432" width="112" height="28" rx="8"/>
+      <text class="ttl" x="876" y="451" text-anchor="middle">Confluence</text>
+    </g>
+    <g class="piece" id="f06-gi">
+      <rect class="box w" x="618" y="326" width="314" height="28" rx="8"/>
+      <text class="ttl" x="652" y="345">github-issues</text>
+      <text class="txt mono" x="920" y="345" text-anchor="end">/issues</text>
+    </g>
+  </g>
+  <g data-step="2" data-effect="dia">
+    <g class="piece" id="f06-agw" data-pick="l7">
+      <rect class="box k" x="302" y="186" width="200" height="130" rx="12"/>
+      <rect x="318" y="204" width="34" height="34" rx="7" fill="var(--white)"/>
+      <text class="ttl w" x="362" y="227">agentgateway</text>
+      <text class="txt w" x="402" y="260" text-anchor="middle">the ambient L7 waypoint</text>
+      <text class="txt w" x="402" y="280" text-anchor="middle">JWT + per-route policy</text>
+      <text class="txt w" x="402" y="301" text-anchor="middle">A2A · MCP · LLM</text>
+    </g>
+    <g class="piece" id="f06-l7">
+      <rect class="box w" x="474" y="172" width="38" height="26" rx="7"/>
+      <text class="ttl b" x="493" y="191" text-anchor="middle">L7</text>
+    </g>
+    <path class="ln cp" d="M402 138 V186" marker-end="url(#ar-dark)"/>
+    <path class="ln" d="M502 216 C552 216 552 98 602 98" marker-end="url(#ar-blue)"/>
+    <path class="ln" d="M502 284 C552 284 552 340 602 340" marker-end="url(#ar-blue)"/>
+    <path class="ln" d="M502 250 H1000" marker-end="url(#ar-blue)"/>
+    <g class="piece" id="f06-bedrock">
+      <rect class="box g" x="1000" y="196" width="184" height="116" rx="12"/>
+      <text class="txt k" x="1092" y="256" text-anchor="middle">Claude on</text>
+      <text class="ttl" x="1092" y="278" text-anchor="middle">AWS Bedrock</text>
+      <text class="txt" x="1092" y="300" text-anchor="middle">IRSA role · Guardrails</text>
+    </g>
+    <text class="txt i" x="394" y="166" text-anchor="end">SPIFFE cert</text>
+    <text class="edge-lab m" x="548" y="86" text-anchor="middle">A2A</text>
+    <text class="edge-lab m" x="526" y="330" text-anchor="middle">MCP</text>
+    <text class="edge-lab m" x="775" y="242" text-anchor="middle">LLM</text>
+  </g>
+  <g data-step="3" data-effect="dia">
+    <g class="piece" id="f06-slack" data-pick="slack">
+      <rect class="box g" x="16" y="0" width="154" height="44" rx="10"/>
+      <text class="ttl g" x="50" y="19">Slack</text>
+      <text class="txt" x="26" y="36">in a thread</text>
+    </g>
+    <g class="piece" id="f06-backstage" data-pick="backstage">
+      <rect class="box g dash" x="16" y="49" width="154" height="44" rx="10"/>
+      <text class="ttl g" x="50" y="68">Backstage</text>
+      <text class="txt" x="26" y="85">a scaffolder form</text>
+    </g>
+    <g class="piece" id="f06-claude" data-pick="claude">
+      <rect class="box g dash" x="16" y="98" width="154" height="44" rx="10"/>
+      <text class="ttl g" x="50" y="117">Claude Code</text>
+      <text class="txt" x="26" y="134">a terminal</text>
+    </g>
+    <g class="piece" id="f06-workflow">
+      <rect class="box g" x="0" y="204" width="170" height="92" rx="10"/>
+      <text class="ttl g" x="38" y="229">Argo Workflow</text>
+      <text class="txt" x="85" y="249" text-anchor="middle">one short-lived run</text>
+      <text class="txt" x="85" y="265" text-anchor="middle">per message</text>
+      <text class="txt" x="85" y="281" text-anchor="middle">the A2A client</text>
+    </g>
+    <g class="piece" id="f06-broker">
+      <rect class="box g" x="0" y="386" width="170" height="74" rx="10"/>
+      <text class="ttl g" x="85" y="412" text-anchor="middle">Session-Broker</text>
+      <text class="txt" x="85" y="432" text-anchor="middle">Slack user →</text>
+      <text class="txt" x="57" y="449">Keycloak JWT</text>
+    </g>
+    <path class="ln g" d="M16 22 H6 V149 H85 V155"/>
+    <path class="ln g" d="M16 71 H6"/>
+    <path class="ln g" d="M16 120 H6"/>
+    <path class="ln g" d="M85 190 V204" marker-end="url(#ar-grey)"/>
+    <text class="txt" x="85" y="168" text-anchor="middle">Istio ingress gateway</text>
+    <text class="txt" x="85" y="185" text-anchor="middle">→ Argo Events</text>
+    <path class="ln g" d="M85 296 V386" marker-start="url(#ar-grey)" marker-end="url(#ar-grey)"/>
+    <path class="ln wire" d="M170 250 H302" marker-end="url(#ar-blue)"/>
+    <text class="edge-lab" x="216" y="238" text-anchor="middle"><tspan x="216" dy="-16">A2A +</tspan><tspan x="216" dy="16">Bearer JWT</tspan></text>
+  </g>
+  <g data-step="4" data-effect="flow">
+    <g class="piece"></g>
+    <!-- invisible guide (stroke: none): the dot runs Slack → Workflow in one go along the door bus and across the ingress-gateway label; the visible segments are drawn in step 3 -->
+    <path class="ln g" style="stroke: none" d="M16 22 H6 V149 H85 V204" data-to="f06-workflow"/>
+    <path class="ln wire" d="M170 250 H302" marker-end="url(#ar-blue)" data-to="f06-agw"/>
+    <path class="ln" d="M502 216 C552 216 552 98 602 98" marker-end="url(#ar-blue)" data-to="f06-pa"/>
+    <path class="ln d" d="M602 112 C560 112 556 232 502 232" marker-end="url(#ar-blue)" data-to="f06-agw"/>
+    <path class="ln" d="M502 284 C552 284 552 340 602 340" marker-end="url(#ar-blue)" data-to="f06-gi"/>
+  </g>
+</svg>
+      <img class="tl istio" src="assets/logos/istio.svg" alt="Istio" data-step="0" data-effect="fade" data-delay="700">
+      <img class="tl kagent" src="assets/logos/kagent.svg" alt="kagent" data-step="1" data-effect="fade" data-delay="500">
+      <img class="tl kmcp" src="assets/logos/kmcp.svg" alt="kmcp" data-step="1" data-effect="fade" data-delay="700">
+      <img class="tl gh1" src="assets/logos/github.svg" alt="GitHub" data-step="1" data-effect="fade" data-delay="800">
+      <img class="tl crossplane" src="assets/logos/crossplane.svg" alt="Crossplane" data-step="1" data-effect="fade" data-delay="800">
+      <img class="tl gh3" src="assets/logos/github.svg" alt="GitHub" data-step="1" data-effect="fade" data-delay="800">
+      <img class="tl agw" src="assets/logos/agentgateway.svg" alt="agentgateway" data-step="2" data-effect="fade" data-delay="500">
+      <img class="tl claude" src="assets/logos/claude.svg" alt="Claude" data-step="2" data-effect="fade" data-delay="1100">
+      <img class="tl aws" src="assets/logos/aws.svg" alt="AWS" data-step="2" data-effect="fade" data-delay="1100">
+      <img class="tl slack" src="assets/logos/slack.svg" alt="Slack" data-step="3" data-effect="fade" data-delay="500">
+      <img class="tl bs" src="assets/logos/backstage.svg" alt="Backstage" data-step="3" data-effect="fade" data-delay="540">
+      <img class="tl cc" src="assets/logos/claude.svg" alt="Claude Code" data-step="3" data-effect="fade" data-delay="580">
+      <img class="tl argo" src="assets/logos/argo.svg" alt="Argo" data-step="3" data-effect="fade" data-delay="600">
+      <img class="tl keycloak" src="assets/logos/keycloak.svg" alt="Keycloak" data-step="3" data-effect="fade" data-delay="700">
+      <!-- click windows (opened by data-pin, anchored next to their piece: see the CSS note). l7 / kagent / kmcp: compacted from the
+           EnterpriseClaw repo; l4: design; the door windows (Slack · Backstage form + chat · Claude Code) are illustrative examples
+           (issues 128 / 129, PR 130, wf-7f3a…, team-payments) in each product's own colours (shell --slack-* / --bs-* / --cc-* tokens) -->
+      <div class="wg plat wg-l4" data-ui>
+        <div class="wbar">L4 · Istio AuthorizationPolicy<span class="sp"></span><span class="tag">DESIGN <em>· not in the repo yet</em></span><button class="x" data-pick="l4" aria-label="close">×</button></div>
+        <div class="meta"><span class="chip g">authored once · pushed by istiod · enforced by ztunnel</span></div>
+        <pre class="code"><span class="k">apiVersion:</span> security.istio.io/v1
+<span class="k">kind:</span> PeerAuthentication
+<span class="k">metadata:</span> { name: default, namespace: kagent }
+<span class="k">spec:</span>
+  <span class="k">mtls:</span>
+    <span class="k">mode:</span> STRICT  <span class="c"># ztunnel: HBONE mTLS on every hop, no sidecars</span>
+---
+<span class="k">apiVersion:</span> security.istio.io/v1
+<span class="k">kind:</span> AuthorizationPolicy
+<span class="k">metadata:</span> { name: mcp-catalog-callers, namespace: kagent }
+<span class="k">spec:</span>
+  <span class="k">selector:</span>
+    <span class="k">matchLabels:</span>
+      gateway.networking.k8s.io/gateway-name: agentic-mcp-gw
+  <span class="k">action:</span> ALLOW
+  <span class="k">rules:</span>
+    - <span class="k">from:</span>
+        - <span class="k">source:</span>
+            <span class="k">principals:</span> [<span class="hl">"cluster.local/ns/kagent/sa/platform-agent"</span>]</pre>
+        <div class="cap">which workload may even open a connection to the tool catalog · the toolless triage agent is not on the list · identity = the SPIFFE cert istiod issued, mTLS = ztunnel.</div>
+      </div>
+      <div class="wg plat wg-l7" data-ui>
+        <div class="wbar">L7 · agentgateway waypoint — AgentgatewayPolicy on the /issues route<span class="sp"></span><button class="x" data-pick="l7" aria-label="close">×</button></div>
+        <div class="meta"><span class="chip">proven · dry-run 25–26 Jun 2026</span></div>
+        <pre class="code"><span class="k">apiVersion:</span> agentgateway.dev/v1alpha1
+<span class="k">kind:</span> AgentgatewayPolicy
+<span class="k">metadata:</span> { name: github-issues-jwt, namespace: kagent }
+<span class="k">spec:</span>
+  <span class="k">targetRefs:</span>  <span class="c"># /issues → github-issues-backend</span>
+    - { kind: HTTPRoute, name: github-issues-route }
+  <span class="k">traffic:</span>
+    <span class="k">jwtAuthentication:</span>
+      <span class="k">mode:</span> Strict  <span class="c"># 401 tokenless / forged; jwt.* exposed to CEL</span>
+      <span class="k">providers:</span>
+        - <span class="k">issuer:</span> https://auth.&lt;tenant&gt;/realms/enterpriseclaw
+          <span class="k">audiences:</span> ["issue-tracker"]
+          <span class="k">jwks:</span> { remote: … keycloak.keycloak.svc …/openid-connect/certs }
+    <span class="k">authorization:</span>
+      <span class="k">action:</span> Allow
+      <span class="k">policy:</span>
+        <span class="k">matchExpressions:</span>
+          - <span class="hl">'has(jwt.resource_access) &amp;&amp; "issue-tracker" in</span>
+             <span class="hl">jwt.resource_access &amp;&amp; "issue:create" in</span>
+             <span class="hl">jwt.resource_access["issue-tracker"].roles'</span></pre>
+        <div class="cap">the JWT is validated — and consumed — here: which human may invoke which tool · a 403 never reaches the MCP · the model is not consulted.</div>
+      </div>
+      <div class="wg plat pr wg-kagent" data-ui>
+        <div class="wbar">kagent · Agent CRD — platform-agent<span class="sp"></span><span class="chip">live</span><button class="x" data-pick="kagent" aria-label="close">×</button></div>
+        <pre class="code"><span class="k">apiVersion:</span> kagent.dev/v1alpha2
+<span class="k">kind:</span> Agent
+<span class="k">metadata:</span> { name: platform-agent, namespace: kagent }
+<span class="k">spec:</span>
+  <span class="k">type:</span> Declarative
+  <span class="k">declarative:</span>
+    <span class="c"># Claude on Bedrock, through agentgateway</span>
+    <span class="k">modelConfig:</span> bedrock-claude-haiku
+    <span class="k">systemMessage:</span> |
+      … Authorization is NOT your responsibility: the mesh enforces it.
+      If a tool call is rejected (403), do not retry — report it. …
+    <span class="k">tools:</span>
+      - <span class="k">type:</span> McpServer
+        <span class="k">mcpServer:</span>
+          <span class="k">kind:</span> RemoteMCPServer
+          <span class="k">name:</span> github-issues  <span class="c"># → agentic-mcp-gw:8080/issues</span>
+                               <span class="c"># (the waypoint, never the MCP Service)</span>
+          <span class="k">toolNames:</span> ["issue_write", "issue_read",
+                      "list_issues", "search_issues"]
+          <span class="c"># forward the user bearer to the MCP call</span>
+          <span class="hl"><span class="k">allowedHeaders:</span> ["Authorization"]</span></pre>
+        <div class="cap">Agent CRD → Deployment → its own SPIFFE ID · tools are reached only through the waypoint · the bearer rides along.</div>
+      </div>
+      <div class="wg plat pr wg-kmcp" data-ui>
+        <div class="wbar">kmcp · MCPServer CRD — github-issues<span class="sp"></span><span class="chip">live</span><button class="x" data-pick="kmcp" aria-label="close">×</button></div>
+        <pre class="code"><span class="k">apiVersion:</span> kagent.dev/v1alpha1
+<span class="k">kind:</span> MCPServer
+<span class="k">metadata:</span> { name: github-issues, namespace: kagent }
+<span class="k">spec:</span>
+  <span class="k">transportType:</span> stdio  <span class="c"># kmcp wraps it as StreamableHTTP on :3000/mcp</span>
+  <span class="k">deployment:</span>
+    <span class="k">image:</span> ghcr.io/github/github-mcp-server
+    <span class="k">cmd:</span> ./github-mcp-server
+    <span class="k">args:</span> ["stdio"]
+    <span class="k">port:</span> 3000
+    <span class="k">env:</span>
+      <span class="c"># only issue tools live here: reaching it == the capability</span>
+      <span class="hl"><span class="k">GITHUB_TOOLSETS:</span> "issues"</span>
+    <span class="k">secretRefs:</span> [{ name: github-creds }]
+    <span class="k">sidecars:</span>
+      - <span class="k">name:</span> gh-token-proxy  <span class="c"># swaps in the GitHub App token per request</span>
+                              <span class="c"># — today the author is the App</span>
+---
+<span class="k">kind:</span> RemoteMCPServer · <span class="k">name:</span> github-issues
+<span class="c"># the agent sees the waypoint, not the server</span>
+<span class="k">url:</span> http://agentic-mcp-gw.kagent.svc:8080/issues</pre>
+        <div class="cap">today the MCP speaks to GitHub as an App · the human comes only as far as the waypoint → slide 7 translates it.</div>
+      </div>
+      <div class="wg door wg-slack" data-ui>
+        <div class="wbar"><img src="assets/logos/slack.svg" alt=""><span class="srch">Search EnterpriseClaw</span><button class="x" data-pick="slack" aria-label="close">×</button></div>
+        <div class="ui">
+          <div class="side">
+            <div class="ws">EnterpriseClaw ▾</div>
+            <div class="sec">Channels</div>
+            <div class="ch"># general</div>
+            <div class="ch"># eng-platform</div>
+            <div class="ch on"># platform-requests</div>
+            <div class="sec">Apps</div>
+            <div class="ch">EnterpriseClaw</div>
+          </div>
+          <div class="main">
+            <div class="chh"># platform-requests</div>
+            <div class="msgs">
+              <div class="msg l" style="--i:0"><span class="av">a</span><div><div class="who">alice<span class="tm">9:41 AM</span></div><div class="tx"><span class="men">@EnterpriseClaw</span> open an issue in platform/catalog: checkout needs a dev Postgres before Friday</div></div></div>
+              <div class="msg l" style="--i:3"><span class="av app">E</span><div><div class="who">EnterpriseClaw<span class="app">APP</span><span class="tm">9:41 AM</span></div><div class="tx"><span class="okm">✔</span> Opened <span class="lnk">platform/catalog&#35;128</span> · "Dev Postgres for checkout" · requested by alice · run wf-7f3a</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="cap">the Slack EventSource → Sensor → one Workflow run per message · <i>live today</i>.</div>
+      </div>
+      <div class="wg door wg-bs" data-ui>
+        <div class="bsui">
+          <div class="side"><img src="assets/logos/backstage.svg" alt=""><span class="ico"></span><span class="ico"></span><span class="ico on"></span><span class="ico"></span></div>
+          <div class="main">
+            <div class="bhd"><div class="ti">Request a platform change<small>Create · Scaffolder template · platform-change</small></div><span class="sp"></span>
+              <div class="tgl"><span class="on">Form</span><button data-pick="bschat">Chat</button></div><button class="x" data-pick="backstage" aria-label="close">×</button></div>
+            <div class="page"><div class="card">
+              <div class="frm">
+                <div><label class="lab" for="p06-f-service">Service</label><input class="f" id="p06-f-service" value="checkout" spellcheck="false"></div>
+                <div><label class="lab" for="p06-f-change">Change</label><input class="f" id="p06-f-change" value="Managed database" spellcheck="false"></div>
+                <div><label class="lab" for="p06-f-engine">Engine</label><input class="f" id="p06-f-engine" value="PostgreSQL 16" spellcheck="false"></div>
+                <div><label class="lab" for="p06-f-env">Environment</label><input class="f" id="p06-f-env" value="dev" spellcheck="false"></div>
+                <div><label class="lab" for="p06-f-owner">Owner</label><input class="f" id="p06-f-owner" value="team-payments" spellcheck="false"></div>
+              </div>
+              <div class="act"><span class="btn">Create</span></div>
+              <div class="res l" style="--i:2">→ webhook → Argo Events · run wf-7f3b · <span class="okm">PR &#35;130 opened</span> · awaiting review</div>
+            </div></div>
+          </div>
+        </div>
+        <div class="cap">a scaffolder action posts to an Argo Events webhook EventSource · <i>scenario: not in the repo yet</i>.</div>
+      </div>
+      <div class="wg door wg-bs2" data-ui>
+        <div class="bsui">
+          <div class="side"><img src="assets/logos/backstage.svg" alt=""><span class="ico"></span><span class="ico"></span><span class="ico on"></span><span class="ico"></span></div>
+          <div class="main">
+            <div class="bhd"><div class="ti">Request a platform change<small>Create · chat with the platform assistant</small></div><span class="sp"></span>
+              <div class="tgl"><button data-pick="backstage">Form</button><span class="on">Chat</span></div><button class="x" data-pick="bschat" aria-label="close">×</button></div>
+            <div class="page"><div class="card">
+              <div class="thr">
+                <div class="cm l" style="--i:0"><span class="av">a</span><div><div class="who">alice</div><div class="bub">checkout needs a managed Postgres for dev before Friday — PostgreSQL 16, owned by team-payments.</div></div></div>
+                <div class="cm l" style="--i:2"><span class="av bot"><img src="assets/logos/backstage.svg" alt=""></span><div><div class="who">EnterpriseClaw · platform assistant</div><div class="bub">Filing a platform change from your message:<br><span class="fld">Service · checkout</span><span class="fld">Managed database</span><span class="fld">PostgreSQL 16</span><span class="fld">dev</span><span class="fld">Owner · team-payments</span></div></div></div>
+                <div class="cm l" style="--i:4"><span class="av bot"><img src="assets/logos/backstage.svg" alt=""></span><div><div class="who">EnterpriseClaw · platform assistant</div><div class="bub ok">→ webhook → Argo Events · run wf-7f3b · <span class="okm">PR &#35;130 opened</span> · awaiting review</div></div></div>
+              </div>
+              <div class="in">Message the platform assistant…<span class="snd">Send</span></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="cap">the same request as a Backstage chat panel: the assistant fills the template and posts to the same webhook · <i>scenario: not in the repo yet</i>.</div>
+      </div>
+      <div class="wg door wg-cc" data-ui>
+        <div class="wbar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><img src="assets/logos/claude.svg" alt="">Claude Code — ~/checkout<span class="sp"></span><button class="x" data-pick="claude" aria-label="close">×</button></div>
+        <div class="trm"><span class="l" style="--i:0"><span class="pr">&gt;</span> <span class="cm">Ask the platform for a dev Postgres for checkout and file the issue</span></span><span class="l" style="--i:1"></span><span class="l" style="--i:2"><span class="bu">⏺</span> <span class="cm">enterpriseclaw · request</span>(kind: managed-database,
+    engine: postgresql-16, env: dev)  <span class="an">← an MCP tool</span></span><span class="l" style="--i:3"><span class="mu">  ⎿  accepted by Argo Events · run wf-7f3c · you are alice (Keycloak)</span></span><span class="l" style="--i:4"><span class="okm">⏺</span> Opened platform/catalog&#35;129 · awaiting review</span><span class="l in" style="--i:5"><span class="pr">&gt;</span><span class="cur"></span></span></div>
+        <div class="cap">the same door from a terminal: Claude Code calls the platform's MCP tool, the request enters through Argo Events · <i>scenario</i>.</div>
+      </div>
+    </div>
+  <aside class="notes">
+    <p><span class="t">50 s · The platform in one picture.</span></p>
+    <p>Here is the platform. Istio ambient. ztunnel gives every pod a SPIFFE identity and mTLS at layer 4, no sidecars. <em>(→ the mesh box, istiod and the ztunnel band assemble; istiod's dashed line down to ztunnel: certs + L4 policy)</em></p>
+    <p>The agentic pieces are the kagent trio, three CNCF sandbox projects. kagent runs agents as CRDs, so each agent is a Deployment with its own ServiceAccount, its own SPIFFE ID. kmcp runs MCP servers on-cluster the same way. <em>(→ step 1: the kagent agents and the kmcp servers appear inside the mesh)</em></p>
+    <p>And agentgateway is the layer-7 data plane between them, deployed as the ambient waypoint: A2A in to the agents, MCP out to the tools, and it is also the LLM gateway to Bedrock. One waypoint, three protocols. <em>(→ step 2: agentgateway in the centre with its L7 marker and istiod's SPIFFE cert; the A2A, MCP and LLM arrows are drawn in that order; Bedrock)</em></p>
+    <p>The front door is an Argo Workflow, one run per message, acting as the A2A client. That is all you need to know about Argo today. <em>(→ step 3: the three doors in grey — Slack, then Backstage and Claude Code dashed (scenario) — on one bus into the Istio ingress gateway → Argo Events label, Argo Workflow and Session-Broker, and the wire into agentgateway)</em></p>
+    <p>Every hop in this picture is a mesh hop. That is the whole trick. <em>(→ step 4: the request runs Slack, Workflow, agentgateway, platform-agent, agentgateway, github-issues; caption; next: two identities)</em></p>
+    <p>Hover / click (7 Nov 2026): every door and every platform piece opens a window anchored next to it, with a pointer towards the piece: a door's window slides out to its right, istiod and agentgateway open to their right, kagent and kmcp to their left, the four platform windows sitting between the mesh header row and the ztunnel band (hover outlines the piece; a click or its key pins the window). Keys in DOM order: 1 istiod · 2 ztunnel (1 and 2 open the same L4 window) · 3 kagent · 4 kmcp · 5 agentgateway · 6 Slack · 7 Backstage · 8 Claude Code. × or the same key closes it; another key switches window; clicks and typing inside a window never advance the deck (the Backstage fields are editable). Windows: L4 = the PeerAuthentication STRICT + the AuthorizationPolicy from the Reach slide · L7 = the AgentgatewayPolicy on the /issues route · kagent = the platform-agent Agent CRD · kmcp = the github-issues MCPServer + its RemoteMCPServer · Slack thread · Backstage scaffolder form (the Form / Chat toggle in its header swaps it for a Backstage chat panel: the same request, the same outcome) · Claude Code console. The door windows wear their own brands — Slack's aubergine theme, Backstage's dark sidebar and default header gradient, Claude Code's warm dark terminal with the orange mark — so the room recognises them before reading. A key works even before its piece has been revealed: press them on the final step.</p>
+    <p class="warn">⚠ Verify on kagent 0.9.9 that an <code>Agent</code> gets a dedicated ServiceAccount; if agents share the kagent SA, add per-agent SAs (small change): the abstract's "each agent becomes a first-class principal" depends on it. Confirm on the AWS cluster that <code>agentic-mcp-gw</code> and <code>agentic-a2a-gw</code> pods are ztunnel-captured before saying "deployed as the ambient waypoint" (the chart sets <code>istio.autoEnabled: true</code>, but the <code>mcp-gateway/gateway.yaml</code> comment still says "mesh-less here"). The LLM gateway is explicitly mesh-less today (<code>llm-gateway/gateway.yaml</code>): the arrow stays, the claim is only "LLM gateway". The front-door labels are real and live (Slack door + agent middle, July 2026). Istio pieces as deployed by the <code>istio-system</code> Argo CD Application (Istio 1.30.1: <code>base</code>, <code>istiod</code>, <code>cni</code>, <code>ztunnel</code> charts) plus the <code>istio-ingress</code> chart as the front door; the agentgateway proxies take their SPIFFE identity from istiod through <code>istio.autoEnabled: true</code>, so the istiod → waypoint line is that cert, not an xDS push (agentgateway's own controller programs it). Logos are <code>&lt;img&gt;</code> overlays from <code>assets/logos/</code> (provenance in <code>assets/logos/SOURCES.md</code>). Cut second if long: drop the LLM sentence; the arrow stays in step 2. · Doors and windows (7 Nov 2026): only the Slack EventSource exists in the repo; the Backstage and Claude Code doors are a scenario (dashed, no EventSource and no platform MCP tool in the repo), say «could» for both. The L4 window is DESIGN: no <code>AuthorizationPolicy</code> or <code>PeerAuthentication</code> is authored in the repo yet (CLAUDE.md §3); verify the selector label <code>gateway.networking.k8s.io/gateway-name: agentic-mcp-gw</code> on the real waypoint pods before showing it as built. The L7, kagent and kmcp windows are real but compacted (<code>gitops/agentic/mcp-gateway/policies.yaml</code>, <code>gitops/agentic/agents/platform-agent/agent.yaml</code>, <code>gitops/agentic/mcps/github-issues.yaml</code> + <code>mcp-gateway/remotemcpservers.yaml</code>; long trailing comments moved to their own line, the CEL re-wrapped, <code>…</code> marks cuts; issuer host generic <code>auth.&lt;tenant&gt;</code>). The examples in the door windows (issues 128 and 129, PR 130, runs wf-7f3a/b/c, <code>team-payments</code>, alice) are illustrative, not a real run; the Backstage Chat view is the same scenario as the form (no chat plugin in the repo either). Brand colours in the three door windows are recognisers of other people's products, not deck palette: they stay inside those windows.</p>
+  </aside>
+</section>

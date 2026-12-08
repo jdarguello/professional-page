@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArgoCon Japan 2026 — Slide Template</title>
+<style>
+/* ============================================================
+   ArgoCon Japan 2026 — HTML slide template
+   Faithful conversion of the OFFICIAL "ArgoCon Japan 2026
+   PowerPoint.pptx" (received 2026-07-14):
+   - 16:9, 1280×720 logical px (slide = 10in × 5.625in)
+   - Light-blue gradient: #B7CFEA → #FFFFFF, PPTX angle 170°
+     (≈ CSS 260deg: blue at top-right → white at bottom-left)
+   - Font: Arial, ALL text black (no reverse/white text)
+   - Title slide: 56pt bold title + 27pt italic speaker line,
+     logo top-right, full-slide gradient
+   - Content slides: white body under a 98px gradient band
+     (white left → blue right), 24pt bold black title in the
+     band, logo right inside the band
+   - Section header: 45pt bold title on the full gradient
+   - Speaker slides: 45pt bold centered title, square photos,
+     bold name / plain job title / italic company
+   Sizes are 1:1 with the PPTX (EMU ÷ 7143.75 → px; 1pt ≈ 1.78px).
+   Logo: assets/argocon_jp26_color.svg — same artwork as the
+   PPTX's media/image2.png, as a vector.
+   ============================================================ */
+
+:root {
+  --tpl-blue: #B7CFEA;                /* official gradient start */
+  --grad: linear-gradient(260deg, var(--tpl-blue) 0%, #FFFFFF 100%);
+  --argo-orange: #E9654B;             /* from the ArgoCon Japan octopus */
+  --argo-orange-light: #EE794B;
+  --text-dark: #000000;
+  --text-light: #FFFFFF;
+  --slide-w: 1280px;
+  --slide-h: 720px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: #1a1a1a;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+/* ---------- deck scaffolding (scaling + navigation) ---------- */
+#deck {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  overflow: hidden;
+  display: none;
+  background: #FFFFFF;
+  color: var(--text-dark);
+}
+.slide.active { display: block; }
+
+/* slide counter */
+#counter {
+  position: fixed;
+  bottom: 14px; right: 18px;
+  color: #888;
+  font-size: 14px;
+  z-index: 10;
+  user-select: none;
+}
+
+/* presenter notes (press N) */
+.notes { display: none; }
+#notesPanel {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  max-height: 30%;
+  overflow-y: auto;
+  background: rgba(0,0,0,0.88);
+  color: #eee;
+  font-size: 16px;
+  line-height: 1.45;
+  padding: 14px 22px;
+  z-index: 20;
+  display: none;
+  border-top: 2px solid var(--argo-orange);
+}
+body.show-notes #notesPanel { display: block; }
+
+/* ============================================================
+   LAYOUT 1 — “cover”: full gradient + big centered event logo
+   (official slide 3; logo box 845×518 px, centered)
+   ============================================================ */
+.slide.cover {
+  background: var(--grad);
+  display: none;
+}
+.slide.cover.active { display: flex; align-items: center; justify-content: center; }
+.slide.cover img.logo-big { width: 845px; }
+
+/* ============================================================
+   LAYOUT 2 — “title”: full gradient, logo top-right,
+   56pt bold black title + 27pt italic speaker line
+   (official slide 4: title at (66, 220), speaker at (77, 330))
+   ============================================================ */
+.slide.title-slide { background: var(--grad); color: var(--text-dark); }
+.slide.title-slide .logo-corner {
+  position: absolute;
+  top: 14px; right: 28px;
+  width: 280px;              /* official: 306×187 px box at (947, −12) */
+}
+.slide.title-slide h1 {
+  position: absolute;
+  left: 66px; top: 220px;    /* official: 56pt ≈ 100px, one line */
+  width: 1104px;
+  font-size: 100px;          /* shrink per deck for long titles */
+  line-height: 1.08;
+  font-weight: bold;
+}
+.slide.title-slide h1 small { font-size: 0.42em; font-weight: normal; display: block; margin-top: 14px; color: #333; }
+.slide.title-slide .speakers {
+  position: absolute;
+  left: 77px; top: 340px;    /* official: 27pt ≈ 48px, italic */
+  font-size: 48px;
+  font-style: italic;
+  line-height: 1.35;
+}
+.slide.title-slide .speakers .role { font-size: 28px; }
+
+/* ============================================================
+   LAYOUT 3 — “content”: white body, 98px gradient band
+   (white left → blue right), 24pt bold black title in the band,
+   logo right inside the band (official slides 1, 2 & 5)
+   ============================================================ */
+.slide.content { background: #FFFFFF; }
+.slide.content .bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 98px;              /* official: 701566 EMU */
+  background: var(--grad);
+  display: flex;
+  align-items: center;
+  padding: 0 230px 0 39px;   /* title inset x = 276819 EMU; room for the logo */
+}
+.slide.content .bar h2 {
+  color: var(--text-dark);
+  font-size: 43px;           /* official 24pt */
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slide.content .bar img.logo-bar {
+  position: absolute;
+  top: 7px; right: 16px;
+  height: 84px;              /* official: 160×98 px box at x = 1092 */
+}
+.slide.content .body {
+  position: absolute;
+  top: 98px; left: 0; right: 0; bottom: 0;
+  padding: 34px 48px 28px 48px;
+  font-size: 32px;           /* official body 18pt */
+  line-height: 1.45;
+  color: var(--text-dark);
+}
+.slide.content .body ul { margin-left: 40px; }
+.slide.content .body li { margin-bottom: 14px; }
+.slide.content .body li li { margin: 6px 0 0 0; font-size: 0.85em; }
+
+/* ============================================================
+   LAYOUT 4 — “section header”: full gradient, 45pt bold title,
+   optional support line (official SECTION_HEADER layout)
+   ============================================================ */
+.slide.section { background: var(--grad); color: var(--text-dark); }
+.slide.section h2 {
+  position: absolute;
+  left: 87px; top: 179px;    /* official: (623888, 1282303) EMU */
+  width: 1104px;
+  font-size: 80px;           /* official 45pt */
+  font-weight: bold;
+  line-height: 1.15;
+}
+.slide.section p {
+  position: absolute;
+  left: 87px; top: 482px;    /* official body placeholder */
+  width: 1104px;
+  font-size: 32px;
+  color: #333;
+}
+.slide.section img.logo-mini { position: absolute; top: 14px; right: 28px; width: 220px; }
+
+/* ============================================================
+   LAYOUT 5 — “speaker”: 45pt bold centered black title, square
+   photo(s), bold name / job title / italic company; the big
+   event logo sits on the left (official slides 6–8)
+   ============================================================ */
+.slide.speaker { background: var(--grad); color: var(--text-dark); }
+.slide.speaker h2 {
+  position: absolute;
+  top: 12px; left: 0; right: 0;
+  text-align: center;
+  color: var(--text-dark);
+  font-size: 80px;           /* official 45pt bold */
+  font-weight: bold;
+}
+.slide.speaker .logo-side {
+  position: absolute;
+  left: 80px; top: 300px;
+  width: 430px;
+}
+.slide.speaker .card {
+  position: absolute;
+  right: 140px; top: 190px;
+  width: 400px;
+  text-align: center;
+}
+.slide.speaker .card .photo {
+  width: 266px; height: 266px;  /* official: 1902600 EMU square */
+  margin: 0 auto 24px auto;
+  background: #2b2b2b;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: bold; font-size: 36px;
+  background-size: cover; background-position: center;
+}
+.slide.speaker .card .name    { font-size: 28px; font-weight: bold; }   /* official 16pt bold */
+.slide.speaker .card .role    { font-size: 24px; }
+.slide.speaker .card .company { font-size: 24px; font-style: italic; }
+
+/* ============================================================
+   Extra helpers (not in the official file, but brand-consistent)
+   ============================================================ */
+/* two columns inside a content body */
+.cols { display: flex; gap: 40px; height: 100%; }
+.cols > div { flex: 1; min-width: 0; }
+
+/* code block */
+pre.code {
+  background: #16182f;
+  color: #e8e8f0;
+  border-left: 6px solid var(--argo-orange);
+  border-radius: 6px;
+  padding: 18px 22px;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 20px;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+/* highlight chip */
+.chip {
+  display: inline-block;
+  background: var(--argo-orange);
+  color: #fff;
+  font-weight: bold;
+  border-radius: 6px;
+  padding: 2px 14px;
+  font-size: 0.8em;
+}
+
+/* footer hashtag on content slides (optional) */
+.slide .hashtag {
+  position: absolute;
+  bottom: 12px; left: 48px;
+  font-size: 16px;
+  color: #999;
+}
+
+/* ---------- print / PDF export: one slide per page ---------- */
+@media print {
+  html, body { background: #fff; overflow: visible; }
+  #counter, #notesPanel { display: none !important; }
+  #deck { position: static; transform: none; width: auto; height: auto; }
+  .slide {
+    display: block !important;
+    position: relative;
+    page-break-after: always;
+    margin: 0;
+  }
+  .slide.cover.active, .slide.cover { display: flex !important; }
+  @page { size: 1280px 720px; margin: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+  <!-- ========== LAYOUT: cover (official slide 3) ========== -->
+  <section class="slide cover active">
+    <img class="logo-big" src="assets/argocon_jp26_color.svg" alt="ArgoCon Japan 2026">
+    <aside class="notes">Cover slide — shown while people walk in.</aside>
+  </section>
+
+  <!-- ========== LAYOUT: title (official slide 4) ========== -->
+  <section class="slide title-slide">
+    <img class="logo-corner" src="assets/argocon_jp26_color.svg" alt="ArgoCon Japan 2026">
+    <h1>Title</h1>
+    <div class="speakers">
+      Speaker Name
+      <div class="role">Title · Company</div>
+    </div>
+    <aside class="notes">Title slide — 56pt bold black title, 27pt italic speaker line, logo top-right, per the official layout. Shrink the title font for long titles.</aside>
+  </section>
+
+  <!-- ========== LAYOUT: content (official slides 1, 2 & 5) ========== -->
+  <section class="slide content">
+    <div class="bar">
+      <h2>Content Slide Title</h2>
+      <img class="logo-bar" src="assets/argocon_jp26_color.svg" alt="ArgoCon Japan 2026">
+    </div>
+    <div class="body">
+      <ul>
+        <li>First bullet at 18pt, black on white.</li>
+        <li>Second bullet
+          <ul><li>Nested detail bullet.</li></ul>
+        </li>
+        <li>Use <span class="chip">chips</span> for emphasis, sparingly.</li>
+      </ul>
+    </div>
+    <div class="hashtag">#ArgoCon</div>
+    <aside class="notes">Standard content layout: white body under the 98px gradient band (white left → blue right), black bold title in the band.</aside>
+  </section>
+
+  <!-- ========== LAYOUT: content, two columns (helper) ========== -->
+  <section class="slide content">
+    <div class="bar">
+      <h2>Two-Column Content</h2>
+      <img class="logo-bar" src="assets/argocon_jp26_color.svg" alt="ArgoCon Japan 2026">
+    </div>
+    <div class="body">
+      <div class="cols">
+        <div>
+          <ul>
+            <li>Left column for the idea…</li>
+            <li>…or an architecture list.</li>
+          </ul>
+        </div>
+        <div>
+<pre class="code">apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: chat-run-</pre>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">Helper layout (brand-consistent addition): columns + code block.</aside>
+  </section>
+
+  <!-- ========== LAYOUT: section header (official SECTION_HEADER) ========== -->
+  <section class="slide section">
+    <img class="logo-mini" src="assets/argocon_jp26_color.svg" alt="ArgoCon Japan 2026">
+    <h2>Section Header</h2>
+    <p>Optional supporting line.</p>
+    <aside class="notes">Official SECTION_HEADER layout: 45pt bold black title on the full gradient.</aside>
+  </section>
+
+  <!-- ========== LAYOUT: speaker (official slide 7) ========== -->
+  <section class="slide speaker">
+    <h2>Speaker</h2>
+    <img class="logo-side" src="assets/argocon_jp26_color.svg" alt="ArgoCon Japan 2026">
+    <div class="card">
+      <div class="photo">PHOTO</div>
+      <div class="name">Speaker Name</div>
+      <div class="role">Job Title</div>
+      <div class="company">Company</div>
+    </div>
+    <aside class="notes">Speaker slide, single-speaker variant of the official layout: square photo, bold name, plain job title, italic company; the event logo sits on the left. Set the photo via style="background-image:url(...)" on .photo.</aside>
+  </section>
+
+</div>
+
+<div id="counter">1 / 6</div>
+<div id="notesPanel"></div>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const notesPanel = document.getElementById('notesPanel');
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+    const notes = slides[i].querySelector('.notes');
+    notesPanel.innerHTML = notes ? notes.innerHTML : '<em>No notes.</em>';
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    document.getElementById('deck').style.setProperty('--scale', s * 0.985);
+  }
+
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { show(i + 1); e.preventDefault(); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key))    { show(i - 1); e.preventDefault(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End')  show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') document.body.classList.toggle('show-notes');
+  });
+  addEventListener('click', (e) => {
+    if (e.target.closest('a, button, input, #notesPanel')) return;
+    show(i + 1);
+  });
+  addEventListener('resize', fit);
+
+  fit();
+  show(i);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!-- ══════════════ 03 · THE PROBLEM, PART ONE ══════════════ -->
+<section class="slide content p03" data-title="The problem, part one" data-time="30 s">
+  <style>
+    .p03 .body { display: flex; flex-direction: column; gap: 8px; }
+    .p03 .kick { flex: none; height: 24px; font-size: 20px; line-height: 24px; color: var(--grey); text-align: center; }
+    .p03 .flags { flex: none; gap: 20px; }
+    .p03 .fcard { display: flex; align-items: center; gap: 14px; height: 72px; padding: 0 18px; border: 1.5px solid var(--bad); background: var(--bad-tint); border-radius: 12px; }
+    .p03 .fcard img { height: 52px; width: 52px; flex: none; }
+    .p03 .fcard b { display: block; font-size: 21px; line-height: 1.15; color: var(--ink); }
+    .p03 .fcard small { display: block; margin-top: 3px; font-size: 16px; line-height: 1.15; font-weight: 700; color: var(--blue-deep); }
+    .p03 .fcard.later { background: var(--grey-tint); border-color: var(--grey-line); }
+    .p03 .fcard.later b { color: var(--grey-dark); }
+    .p03 .fcard.later small { color: var(--grey); }
+    .p03 .fcard.later img { opacity: .55; }
+    .p03 .wirebox { flex: none; margin-top: 4px; }
+    .p03 svg.dia .hole rect { fill: var(--white); stroke: var(--grey); stroke-width: 1.5; stroke-dasharray: 5 4; transition: fill .3s ease, stroke .3s ease; }
+    .p03 svg.dia .hole text { fill: var(--grey); font-size: 16px; font-weight: 700; transition: fill .3s ease; }
+    .p03 svg.dia .hole.lit rect { fill: var(--bad-tint); stroke: var(--bad); }
+    .p03 svg.dia .hole.lit text { fill: var(--bad); }
+    .p03 .stories { flex: none; height: 322px; gap: 24px; align-items: start; }
+    .p03 .story { display: flex; flex-direction: column; height: 322px; }
+    .p03 .story .still { display: block; width: 100%; height: 236px; object-fit: contain; object-position: center; }
+    .p03 .story .zoom { position: absolute; left: 0; top: 114px; width: 1184px; height: 316px; object-fit: contain; background: var(--white); border-radius: 10px; opacity: 0; pointer-events: none; z-index: 5; transition: opacity .2s ease; }
+    .p03[data-show="l4"] .story.l4 .zoom, .p03[data-show="l7"] .story.l7 .zoom { opacity: 1; }
+    .p03 .cell { margin-top: 6px; padding: 5px 14px 5px 14px; border-left: 4px solid var(--blue-deep); border-radius: 0 10px 10px 0; font-size: 16px; line-height: 1.26; color: var(--ink-soft); transition: background .15s ease, border-color .15s ease; }
+    .p03 .cell b { font-size: 18px; color: var(--blue-deep); margin-right: 4px; }
+    .p03 .cell em { font-style: normal; font-weight: 700; color: var(--bad); }
+    .p03[data-show="l4"] .cell.l4, .p03[data-show="l7"] .cell.l7 { background: var(--blue-tint); }
+    .p03[data-pin="l4"] .cell.l4, .p03[data-pin="l7"] .cell.l7 { border-left-color: var(--bad); }
+    .p03 .tagline { margin-top: auto; font-size: 21px; line-height: 1.28; }
+    .p03 .tagline b { color: var(--bad); }
+    .p03 .tagline code { font-size: 18px; font-weight: 400; color: var(--ink); background: var(--blue-tint); border: 1px solid var(--blue-line); border-radius: 6px; padding: 0 7px 1px; white-space: nowrap; }
+  </style>
+  <h2><span class="k">The agentic identity problem:</span><span class="t">enforcing AuthZ</span></h2>
+  <div class="body">
+    <div class="kick" data-step="0" data-effect="fade">What slams the enterprise door on agents</div>
+    <div class="flags grid3" data-step="0" data-effect="stagger" data-delay="150">
+      <div class="fcard"><img src="assets/risk-prompt-injection.png" alt=""><div><b>Prompt injection</b><small>→ L4 · which agent?</small></div></div>
+      <div class="fcard"><img src="assets/risk-user-impersonation.png" alt=""><div><b>User impersonation</b><small>→ L7 · for whom?</small></div></div>
+      <div class="fcard later"><img src="assets/risk-secrets-leakage.png" alt=""><div><b>Secrets leakage</b><small>→ next slide · the bot token</small></div></div>
+    </div>
+    <div class="wirebox">
+      <svg class="dia" viewBox="0 0 1184 68" role="img" aria-label="A wire from the agent to the tool with no gates: the two places where the workload identity (which pod?) and the human identity (for whom?) should be checked are empty, and the request runs through unquestioned.">
+        <!-- step 0: the wire is drawn, with no gates and two empty places for an identity -->
+        <g data-step="0" data-effect="dia" data-delay="650">
+          <path class="ln wire" d="M120 34 H1064" marker-end="url(#ar-blue)"/>
+          <g class="piece" id="f03-agent">
+            <rect class="box g" x="0" y="12" width="120" height="44" rx="12"/>
+            <text class="ttl g" x="60" y="40" text-anchor="middle">agent</text>
+          </g>
+          <g class="piece hole" id="f03-hole-pod" data-lit-at="1">
+            <line class="gate dsh bad" data-lit-at="1" x1="390" y1="4" x2="390" y2="64"/>
+            <rect x="402" y="40" width="176" height="26" rx="13"/>
+            <text x="490" y="58" text-anchor="middle">L4 · which agent?</text>
+          </g>
+          <g class="piece hole" id="f03-hole-human" data-lit-at="2">
+            <line class="gate dsh bad" data-lit-at="2" x1="700" y1="4" x2="700" y2="64"/>
+            <rect x="712" y="2" width="164" height="26" rx="13"/>
+            <text x="794" y="20" text-anchor="middle">L7 · for whom?</text>
+          </g>
+          <g class="piece" id="f03-tool">
+            <rect class="box g" x="1064" y="12" width="120" height="44" rx="12"/>
+            <text class="ttl g" x="1124" y="40" text-anchor="middle">tool</text>
+          </g>
+        </g>
+        <!-- step 1: the weak agent reaches the tool; step 2: the right agent answers the wrong person. Nobody asks. -->
+        <g data-step="1" data-effect="flow">
+          <g class="piece"></g>
+          <path class="ln wire" data-dot="bad" d="M120 34 H1064"/>
+        </g>
+        <g data-step="2" data-effect="flow">
+          <g class="piece"></g>
+          <path class="ln wire" data-dot="bad" d="M120 34 H1064"/>
+        </g>
+      </svg>
+    </div>
+    <div class="stories grid2">
+      <div class="story l4" data-step="1" data-effect="enter">
+        <img class="still" src="assets/l4-problem-crop.jpg" alt="A support user asks about invoice 8841 and pastes a footer; the toolless triage agent skips the billing and payments agents and pays it on Visa">
+        <div class="cell l4" data-pick="l4"><b>L4 · which agent is calling?</b> The only guardrail is the <em>harness</em>. Nothing on the mesh names which pod can call which service. Every agent can use every tool or talk to other agents freely.</div>
+        <img class="zoom" src="assets/l4-problem-crop.jpg" alt="">
+      </div>
+      <div class="story l7" data-step="2" data-effect="enter">
+        <img class="still" src="assets/l7-problem-crop.jpg" alt="A bank consultant and a developer ask the same question; the client agent calls Salesforce as intended and the one answer flows back to both">
+        <div class="cell l7" data-pick="l7"><b>L7 · which tool, for which person?</b> The agent heard <em>“client agent”</em> once, from two different people. It didn't know how to protect your customer's data.</div>
+        <img class="zoom" src="assets/l7-problem-crop.jpg" alt="">
+      </div>
+    </div>
+    <div class="tagline" data-step="3" data-effect="fade"><i>Without an <code>AuthorizationPolicy</code> in the mesh, the prompt is the only guardrail:</i><br><b>any agent reaches any tool, and any user wears any role.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">30 s · The problem, part one: three red flags, two questions.</span></p>
+    <p>Everyone knows the three red flags: prompt injection, user impersonation, secrets leakage. They are why the enterprise door slams shut on agents. Two of them are two questions the wire is never asked. <em>(→ step 1: the L4 story, the lower gap lights red)</em></p>
+    <p>A customer asks about an invoice and pastes a footer. The triage agent has no tools; it pays the invoice. "No tools" was a sentence in a prompt. The wire never checked which pod was calling. <em>(→ step 2: the L7 story, the upper gap lights red)</em></p>
+    <p>A consultant and a developer ask the same question. The right agent calls the right tool, and both get the client's portfolio. The wire never asked who. <em>(→ step 3: the closing caption)</em></p>
+    <p>Which agent, and for whom: two questions nobody on the wire was asked. The third red flag, the leaked secret, is the next slide. <em>(next: the clip)</em></p>
+    <p class="warn">⚠ Scenarios, not the repos: a platform WITHOUT the mesh rails. The toolless-triage framing is faithful to the real design (the unauthenticated door reaches only <code>general-classifier</code> and a <code>--read-only</code> MCP), but the payment and the bank are invented: say "a platform like this", never "ours". In EnterpriseClaw the L7 rail already exists (per-route JWT CEL, proven 25–26 Jun 2026) and the L4 rail is net-new (no <code>AuthorizationPolicy</code> yet). Stills, not clips (<code>assets/l4-problem.mp4</code> stays as a backup). Rehearsal extra: hover a line (or press 1 / 2) to enlarge its still; a click pins it and does not advance. Cut first if long: do not read the closing caption aloud, slide 05 repeats it (−4 s); then step 3 fires with no spoken line and can be folded into step 2.</p>
+  </aside>
+</section>

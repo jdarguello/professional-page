@@ -141,7 +141,17 @@ case-sensitive even if this computer is not.
   press or brand page. Without one the page draws the organisation's initials,
   which looks fine, so skip a logo you cannot find a clean copy of.
 - **Talk and project images.** Landscape, about 1600px wide. Without one the
-  page draws generated artwork.
+  page draws generated artwork. A talk's card shows a wide strip from the
+  middle of its picture, taller when the talk has little text; look at the
+  card at both sizes before calling a picture done.
+- **Slide decks.** A talk's `slides` is a link, or a deck: slides written as a
+  web page, kept in `content/slides/` (not `public/`) and opened on the page.
+  The path starts at `slides/` and names the `.html` file. Only the deck and
+  the files it names are published; `npm run decks` lists them and counts
+  what is left out. Before pointing a talk at a deck, open it and go through
+  it: presenter notes, rehearsal timers and anything it loads from another
+  site are published with it, so tell the owner what a visitor will be able
+  to see. Do not edit the owner's deck to change that without asking.
 - **CV download.** `links.cv` becomes the main button on the Profile screen,
   so this file is the first thing many visitors open. Read the whole PDF
   before adding it. If it contains a phone number, address, ID number, birth

@@ -1,0 +1,52 @@
+<!-- ══════════════ 09 · TRANSLATION ══════════════ -->
+<section class="slide content p09" data-title="Translation" data-time="60 s">
+  <style>
+    .p09 .body { display: flex; flex-direction: column; gap: 22px; }
+    .p09 .strip { padding: 16px 22px 8px; flex: none; }
+    .p09 .strip.design { padding: 18px 22px 10px; }
+    .p09 .strip svg.dia { width: 1140px; height: auto; }
+    .p09 .strip.today svg.dia { margin-top: 2px; }
+    .p09 svg.dia .badge.bad rect { fill: var(--bad); }
+    .p09 svg.dia .txt.hdrs { fill: var(--id-p); font-weight: 700; }
+    .p09 .result { display: flex; justify-content: space-between; align-items: center; gap: 0; margin-top: 10px; padding: 8px 18px; font-size: 17px; line-height: 1.2; }
+    .p09 .result > div + div { border-left: 1.5px dashed var(--blue-line); padding-left: 22px; }
+    .p09 .result b { color: var(--ink); }
+    .p09 .result .h { color: var(--ok); }
+    .p09 .dirrow { display: flex; align-items: center; padding-left: 4px; }
+    .p09 .dirrow .arr { width: 150px; flex: none; margin: 0 14px 0 0; background: repeating-linear-gradient(90deg, var(--grey) 0 8px, transparent 8px 13px); }
+    .p09 .dirrow .cap { font-size: 15px; }
+    .p09 .dirrow .cap b { color: var(--ink); }
+  </style>
+  <h2><span class="k">Translation:</span><span class="t">mesh identity → MCP impersonation</span></h2>
+  <div class="body">
+    <div class="strip today" data-dim-at="2">
+      <span class="tag g">Today</span>
+      <!-- @figure: 09-translation-today.svg -->
+    </div>
+
+    <div class="strip design" data-step="2" data-effect="fade">
+      <span class="tag">Design <em>· decided 10 Oct 2026 · not shipped</em></span>
+      <!-- @figure: 09-translation-design.svg -->
+      <div class="card design result" data-step="4" data-effect="rows">
+        <div>author = <b class="h">the human</b></div>
+        <div>reach = <b>mesh catalog ∩ the human's own platform permissions</b></div>
+        <div>revoke once, <b>revoked everywhere</b></div>
+      </div>
+    </div>
+
+    <div class="dirrow" data-step="5" data-effect="sweep">
+      <div class="arr d"></div>
+      <div class="cap"><i>direction:</i> token exchange at the waypoint itself</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">60 s · Translation.</span></p>
+    <p>Now the gap, and the title of this talk.</p>
+    <p>Under Strict JWT the bearer is consumed at the waypoint. It should be: GitHub cannot validate a Keycloak token. So today the MCP still talks to GitHub as an App, and the issue author is a bot. <em>(→ step 1: the human JWT runs to the waypoint and is consumed; the App token and "author = the App" appear in red)</em></p>
+    <p>The translation is to make Keycloak the identity hub. Lifecycle comes in through SCIM, supported since 26.8: deactivate the person once. Acting-as goes out through identity brokering: the human links GitHub, Microsoft and Atlassian once, at the same login wall; Keycloak stores those tokens; the broker returns a per-platform bundle. <em>(→ step 2: the DESIGN band appears; Today dims)</em></p>
+    <p>Then the mesh does what it already does: the waypoint authorizes the route on the Keycloak claims first, and only then hands that MCP route its own platform credential, nothing else. Mesh authorization first, impersonation second. <em>(→ step 3: the request travels the design wire; the platform headers come from the hub and the waypoint forwards only that route's credential to GitHub)</em></p>
+    <p>The agent's reach becomes the intersection of the mesh catalog and the human's own permissions. The issue is authored by the person. Revoke the person, and the agent is revoked on every platform. <em>(→ step 4: the result box; the human badge dims behind the gate)</em></p>
+    <p>This is the design, not shipped. Today the translation happens in the workflow step and the MCP sidecar; the direction is exchange at the waypoint itself. <em>(→ step 5: the dashed direction arrow)</em></p>
+    <p class="warn">⚠ The whole bottom strip is design (decided 10 Oct 2026), labelled as such on the slide. Say "design" out loud once; do not say "we ship" or "in production". Keycloak's SCIM feature is a server (inbound provisioning into Keycloak): never imply it provisions GitHub/Atlassian/Microsoft accounts or yields a token (sources: keycloak.org, Apr 2026 experimental, Oct 2026 26.8.0 supported). Prerequisites tracked in the repos, not here: Session-Broker pins Keycloak 25 (Bitnami chart 22.2.3) → upgrade to 26.8; GitHub as an IdP with storeToken: true; the broker token endpoint (/realms/{realm}/broker/{alias}/token, read-token role) verified on 26.8; GitHub App user-to-server tokens (expiring, refreshable) vs OAuth App tokens decided; the gh-token-proxy honours a per-request header; the kmcp HTTP wrapper passes that header to the stdio server session (or the MCP moves to an HTTP transport). The Session-Broker reader must still never call Keycloak: the platform token bundle is fetched on the write path and cached, then read with the rest. The impersonated credential must never widen reach beyond the mesh catalog: waypoint authz on the Keycloak JWT stays mandatory on every route.</p>
+  </aside>
+</section>

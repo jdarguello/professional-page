@@ -29,6 +29,7 @@ npm run validate     # check content/profile.js; names the field that is wrong
 npm test             # content, rendering in every language, colour contrast, template rules
 npm run build        # production build in dist/
 npm run screens      # the screen ids, in order
+npm run decks        # the slide decks, the files each one publishes, and what is left out
 PROFILE=tests/fixtures/every-type.js npm run dev   # preview another profile file
 ```
 
@@ -40,20 +41,24 @@ Vitest. No CSS framework, no chart or animation library.
 ```
 content/profile.js      the owner's content: the only file most edits touch
 content/README.md       every field, explained
+content/slides/         slide decks a talk opens on the page; only a deck and the
+                        files it names are published, the rest is working files
 public/                 files published as-is (photo, logos, CV)
 index.html              empty shell; identity is injected at build time
-vite.config.js          build config + the plugin that writes title, description,
-                        icon and no-JavaScript fallback from the profile
+vite.config.js          build config + the plugins that write title, description,
+                        icon and no-JavaScript fallback from the profile, and
+                        that serve and publish the slide decks
 src/App.jsx             shell: top bar (owner, screen title, language and theme
                         switches), the stage that shows one screen, bottom bar
                         (menu, pager); routing by #/id; moves between screens
 src/screens/            one component per section type; index.js is the registry
 src/components/         shared pieces (icons, logo tile, generated artwork, pager,
-                        the talks globe)
+                        the talks globe, the slide-deck viewer)
 src/lib/schema.js       content rules; FIELDS is the single list of allowed fields
 src/lib/screens.js      section types, talk categories and the screen list
                         derived from content
 src/lib/text.js         language lookup, dates, names, flags, asset URLs
+src/lib/decks.js        what counts as a slide deck, and its address on the site
 src/lib/prefs.js        which language and theme a visitor starts in
 src/lib/geo.js          the globe's geometry (projection, land outline, grid)
 src/data/land.js        the globe's coastlines; generated, do not edit by hand
@@ -61,7 +66,9 @@ src/i18n/ui.js          interface strings, one dictionary per language
 src/styles/tokens.css   every colour, derived from one hue; fonts; sizes
 src/styles/app.css      layout and components
 scripts/                validate-content, list-screens, public-files, build-land
-                        (regenerates src/data/land.js)
+                        (regenerates src/data/land.js), slide-decks (which
+                        files a deck publishes; serves them in dev and copies
+                        them into the build), list-decks
 tests/                  rules as tests; fixtures/ holds profiles used only by tests
 .claude/skills/         content-manager, profile-content, visual-qa, deploy-pages
 .claude/agents/         section-writer, section-reviewer: the content team
@@ -206,6 +213,11 @@ directly.
   source document contains.
 - Everything in `public/` is published, linked or not. `npm run validate`
   lists files nothing refers to; remove them or ask.
+- A slide deck is published as it is, with every file it names: presenter
+  notes written into it are public too. The rest of `content/slides/` stays
+  off the site, but a commit puts it in the repository, which is public.
+  `npm run decks` lists both; commit only what a deck publishes unless the
+  owner says otherwise.
 - Do not commit, push, enable Pages or change repository settings unless the
   owner asks for that step. A push to the default branch publishes the site.
   The content team's writers commit their drafts to `draft/…` branches in

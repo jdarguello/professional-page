@@ -1,0 +1,136 @@
+<svg class="dia" viewBox="0 0 1184 540" role="img" aria-label="Istio ambient mesh box: istiod as the control plane issues SPIFFE certs and pushes policy to ztunnel (the per-node L4 data plane: istio-cni redirect, HBONE mTLS, L4 AuthorizationPolicy) and a SPIFFE cert to agentgateway, the ambient L7 waypoint, which routes A2A to the kagent agents, MCP to the kmcp servers and LLM to Claude on AWS Bedrock. Slack, the Istio ingress gateway and Argo Events, the Argo Workflow and the Session-Broker are greyed on the left; the request travels Slack to Workflow to agentgateway to platform-agent and back to agentgateway to github-issues.">
+  <g data-step="0" data-effect="dia">
+    <g class="piece" id="f06-mesh">
+      <rect class="box m" x="262" y="0" width="706" height="540" rx="14"/>
+      <text class="ttl b" x="306" y="32">Istio ambient</text>
+      <text class="txt" x="440" y="32">no sidecars · every pod gets a SPIFFE identity</text>
+    </g>
+    <g class="piece" id="f06-istiod">
+      <rect class="box w" x="302" y="50" width="200" height="88" rx="12"/>
+      <text class="lab" x="318" y="69">control plane</text>
+      <text class="ttl" x="318" y="94">istiod</text>
+      <text class="txt" x="318" y="114">CA → SPIFFE certs</text>
+      <text class="txt" x="318" y="131">xDS → config + policy</text>
+    </g>
+    <g class="piece" id="f06-ztunnel">
+      <rect class="zt" x="278" y="486" width="674" height="44" rx="8"/>
+      <text class="ttl" x="600" y="505" text-anchor="middle">ztunnel · L4 · mTLS + SPIFFE for every pod</text>
+      <text class="txt k" x="600" y="523" text-anchor="middle">per node · istio-cni redirects every pod · HBONE mTLS · L4 AuthorizationPolicy</text>
+    </g>
+    <g class="piece" id="f06-l4">
+      <rect class="box w" x="902" y="493" width="38" height="30" rx="7"/>
+      <text class="ttl b" x="921" y="514" text-anchor="middle">L4</text>
+    </g>
+    <path class="ln cp" d="M302 110 H280 V486" marker-end="url(#ar-dark)"/>
+    <text class="txt i" x="292" y="474">SPIFFE certs · L4 policy</text>
+  </g>
+  <g data-step="1" data-effect="dia">
+    <g class="piece" id="f06-kagent">
+      <rect class="box b" x="602" y="50" width="346" height="168" rx="12"/>
+      <text class="lab" x="640" y="72">kagent · agents</text>
+      <text class="txt" x="932" y="72" text-anchor="end">Agent CRD</text>
+      <rect class="box w" x="618" y="117" width="314" height="28" rx="8"/>
+      <text class="ttl" x="630" y="136">general-classifier</text>
+      <text class="txt" x="920" y="136" text-anchor="end">toolless triage</text>
+      <rect class="box w" x="618" y="150" width="314" height="28" rx="8"/>
+      <text class="ttl" x="630" y="169">github-reader</text>
+      <text class="txt" x="920" y="169" text-anchor="end">read-only</text>
+      <text class="txt" x="618" y="204">Agent CRD → Deployment → its own SPIFFE ID</text>
+    </g>
+    <g class="piece" id="f06-pa">
+      <rect class="box w" x="618" y="84" width="314" height="28" rx="8"/>
+      <text class="ttl" x="630" y="103">platform-agent</text>
+      <text class="txt" x="920" y="103" text-anchor="end">write</text>
+    </g>
+    <g class="piece" id="f06-kmcp">
+      <rect class="box b" x="602" y="290" width="346" height="184" rx="12"/>
+      <text class="lab" x="642" y="312">kmcp · MCP servers</text>
+      <text class="txt" x="932" y="312" text-anchor="end">MCPServer CRD</text>
+      <rect class="box w" x="618" y="359" width="314" height="28" rx="8"/>
+      <text class="ttl" x="652" y="378">infra-provisioning</text>
+      <text class="txt mono" x="920" y="378" text-anchor="end">/provisioning</text>
+      <rect class="box w" x="618" y="392" width="314" height="28" rx="8"/>
+      <text class="ttl" x="652" y="411">github-readonly</text>
+      <text class="txt mono" x="920" y="411" text-anchor="end">--read-only</text>
+      <text class="txt i" x="618" y="451">scenario</text>
+      <rect class="box w dash" x="696" y="432" width="112" height="28" rx="8"/>
+      <text class="ttl" x="752" y="451" text-anchor="middle">Outlook</text>
+      <rect class="box w dash" x="820" y="432" width="112" height="28" rx="8"/>
+      <text class="ttl" x="876" y="451" text-anchor="middle">Confluence</text>
+    </g>
+    <g class="piece" id="f06-gi">
+      <rect class="box w" x="618" y="326" width="314" height="28" rx="8"/>
+      <text class="ttl" x="652" y="345">github-issues</text>
+      <text class="txt mono" x="920" y="345" text-anchor="end">/issues</text>
+    </g>
+  </g>
+  <g data-step="2" data-effect="dia">
+    <g class="piece" id="f06-agw">
+      <rect class="box k" x="302" y="186" width="200" height="130" rx="12"/>
+      <rect x="318" y="204" width="34" height="34" rx="7" fill="var(--white)"/>
+      <text class="ttl w" x="362" y="227">agentgateway</text>
+      <text class="txt w" x="402" y="260" text-anchor="middle">the ambient L7 waypoint</text>
+      <text class="txt w" x="402" y="280" text-anchor="middle">JWT + per-route policy</text>
+      <text class="txt w" x="402" y="301" text-anchor="middle">A2A · MCP · LLM</text>
+    </g>
+    <g class="piece" id="f06-l7">
+      <rect class="box w" x="474" y="172" width="38" height="26" rx="7"/>
+      <text class="ttl b" x="493" y="191" text-anchor="middle">L7</text>
+    </g>
+    <path class="ln cp" d="M402 138 V186" marker-end="url(#ar-dark)"/>
+    <path class="ln" d="M502 216 C552 216 552 98 602 98" marker-end="url(#ar-blue)"/>
+    <path class="ln" d="M502 284 C552 284 552 340 602 340" marker-end="url(#ar-blue)"/>
+    <path class="ln" d="M502 250 H1000" marker-end="url(#ar-blue)"/>
+    <g class="piece" id="f06-bedrock">
+      <rect class="box g" x="1000" y="196" width="184" height="116" rx="12"/>
+      <text class="txt k" x="1092" y="256" text-anchor="middle">Claude on</text>
+      <text class="ttl" x="1092" y="278" text-anchor="middle">AWS Bedrock</text>
+      <text class="txt" x="1092" y="300" text-anchor="middle">IRSA role · Guardrails</text>
+    </g>
+    <text class="txt i" x="394" y="166" text-anchor="end">SPIFFE cert</text>
+    <text class="edge-lab m" x="548" y="86" text-anchor="middle">A2A</text>
+    <text class="edge-lab m" x="526" y="330" text-anchor="middle">MCP</text>
+    <text class="edge-lab m" x="775" y="242" text-anchor="middle">LLM</text>
+  </g>
+  <g data-step="3" data-effect="dia">
+    <g class="piece" id="f06-slack">
+      <rect class="box g" x="0" y="40" width="170" height="74" rx="10"/>
+      <text class="ttl g" x="78" y="69">Slack</text>
+      <text class="txt" x="85" y="88" text-anchor="middle">the order,</text>
+      <text class="txt" x="85" y="105" text-anchor="middle">in a thread</text>
+    </g>
+    <g class="piece" id="f06-workflow">
+      <rect class="box g" x="0" y="198" width="170" height="104" rx="10"/>
+      <text class="ttl g" x="38" y="226">Argo Workflow</text>
+      <text class="txt" x="85" y="248" text-anchor="middle">one short-lived run</text>
+      <text class="txt" x="85" y="265" text-anchor="middle">per message</text>
+      <text class="txt" x="85" y="282" text-anchor="middle">the A2A client</text>
+    </g>
+    <g class="piece" id="f06-broker">
+      <rect class="box g" x="0" y="386" width="170" height="74" rx="10"/>
+      <text class="ttl g" x="85" y="412" text-anchor="middle">Session-Broker</text>
+      <text class="txt" x="85" y="432" text-anchor="middle">Slack user →</text>
+      <text class="txt" x="57" y="449">Keycloak JWT</text>
+    </g>
+    <path class="ln g" d="M85 114 V138"/>
+    <path class="ln g" d="M85 178 V198" marker-end="url(#ar-grey)"/>
+    <text class="txt" x="85" y="153" text-anchor="middle">Istio ingress gateway</text>
+    <text class="txt" x="85" y="170" text-anchor="middle">→ Argo Events</text>
+    <path class="ln g" d="M85 302 V386" marker-start="url(#ar-grey)" marker-end="url(#ar-grey)"/>
+    <path class="ln wire" d="M170 250 H302" marker-end="url(#ar-blue)"/>
+    <text class="edge-lab" x="216" y="238" text-anchor="middle"><tspan x="216" dy="-16">A2A +</tspan><tspan x="216" dy="16">Bearer JWT</tspan></text>
+    <text class="txt" x="97" y="349">step 0</text>
+    <text class="txt" x="0" y="490">grey = the plumbing,</text>
+    <text class="txt" x="0" y="507">one label each</text>
+    <text class="txt" x="0" y="524">dashed = scenario only</text>
+  </g>
+  <g data-step="4" data-effect="flow">
+    <g class="piece"></g>
+    <!-- invisible guide (stroke: none): the dot runs Slack → Workflow in one go across the ingress-gateway label; the visible segments are drawn in step 3 -->
+    <path class="ln g" style="stroke: none" d="M85 114 V198" data-to="f06-workflow"/>
+    <path class="ln wire" d="M170 250 H302" marker-end="url(#ar-blue)" data-to="f06-agw"/>
+    <path class="ln" d="M502 216 C552 216 552 98 602 98" marker-end="url(#ar-blue)" data-to="f06-pa"/>
+    <path class="ln d" d="M602 112 C560 112 556 232 502 232" marker-end="url(#ar-blue)" data-to="f06-agw"/>
+    <path class="ln" d="M502 284 C552 284 552 340 602 340" marker-end="url(#ar-blue)" data-to="f06-gi"/>
+  </g>
+</svg>

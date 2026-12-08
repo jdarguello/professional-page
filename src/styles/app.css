@@ -1290,6 +1290,75 @@ button.tl-head:hover {
   color: var(--accent);
 }
 
+/* The slide-deck viewer: a modal over the page. Its frame keeps 16:9 and is
+   as large as the window allows once the bar has its room. */
+.deck {
+  --deck-gap: clamp(8px, 2.4vmin, 28px);
+  --deck-bar: 52px;
+  width: min(
+    calc(100vw - 2 * var(--deck-gap)),
+    calc((100dvh - 2 * var(--deck-gap) - var(--deck-bar)) * 16 / 9)
+  );
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  animation: rise 0.28s var(--ease) backwards;
+}
+
+.deck::backdrop {
+  background: color-mix(in oklch, var(--bg-2) 88%, transparent);
+}
+
+.deck-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--deck-bar);
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.deck-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.deck-title .icon {
+  flex: none;
+  color: var(--accent);
+}
+
+.deck-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deck-tools {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.deck-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: var(--bg-2);
+}
+
 .roster {
   grid-area: roster;
   display: grid;

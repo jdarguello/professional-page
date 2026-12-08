@@ -8,12 +8,21 @@ import { UI_LANGUAGES } from "../src/i18n/ui.js";
 import { validateProfile } from "../src/lib/schema.js";
 import { buildScreens } from "../src/lib/screens.js";
 import { publicFileChecks } from "../scripts/public-files.mjs";
+import { deckLibrary } from "../scripts/slide-decks.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const { assetExists, nearestAsset } = publicFileChecks(root);
 
+const decks = deckLibrary(resolve(root, "content"));
+
 describe("content/profile.js", () => {
-  const { errors, warnings } = validateProfile(profile, { assetExists, nearestAsset, uiLanguages: UI_LANGUAGES });
+  const { errors, warnings } = validateProfile(profile, {
+    assetExists,
+    nearestAsset,
+    deckExists: decks.exists,
+    nearestDeck: decks.nearest,
+    uiLanguages: UI_LANGUAGES,
+  });
 
   it("has no validation errors", () => {
     expect(errors.map(({ path, message }) => `${path} ${message}`)).toEqual([]);

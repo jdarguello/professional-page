@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De OpenClaw a EnterpriseClaw — DevOpsDays Lima 2026</title>
+<style>
+/* ============================================================
+   De OpenClaw a EnterpriseClaw — DevOpsDays Lima 2026
+   Built on the official speaker template (template.html):
+   16:9 1280×720, Orbitron/Poppins/Consolas, hero gradient +
+   light/dark content canvases, official component styles.
+   Deck-specific additions are at the bottom of this stylesheet.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Poppins:ital,wght@0,200;0,300;0,400;0,600;0,700;1,300;1,400&display=swap');
+
+:root {
+  --hero-grad: linear-gradient(90deg, #030366 0%, #53099E 50%, #6B51EF 100%);
+  --purple: #6B51EF;
+  --green-bright: #93E279;
+  --green-deep: #2E7D22;
+  --lavender: #C4B0FF;
+  --ink-dark: #1E0C3A;
+  --gold: #E0B84D;
+  --red: #E27979;
+
+  --font-display: 'Orbitron', 'Avenir Next Condensed', sans-serif;
+  --font-body: 'Poppins', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-mono: Consolas, 'JetBrains Mono', Menlo, monospace;
+
+  --slide-w: 1280px;
+  --slide-h: 720px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: #111;
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+#deck {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  overflow: hidden;
+  display: none;
+  background: #FFFFFF;
+  color: var(--ink-dark);
+}
+.slide.active { display: block; }
+
+#counter {
+  position: fixed;
+  bottom: 14px; right: 18px;
+  color: #888;
+  font-size: 14px;
+  font-family: var(--font-mono);
+  z-index: 10;
+  user-select: none;
+}
+
+.notes { display: none; }
+#notesPanel {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  max-height: 30%;
+  overflow-y: auto;
+  background: rgba(0,0,0,0.88);
+  color: #eee;
+  font-size: 16px;
+  line-height: 1.45;
+  padding: 14px 22px;
+  z-index: 20;
+  display: none;
+  border-top: 2px solid var(--green-bright);
+}
+body.show-notes #notesPanel { display: block; }
+
+.slide.light {
+  --accent: var(--green-deep);
+  --ink: #1E0C3A;
+  --body-c: #3A3358;
+  --body-c2: #2A2440;
+  --muted: #6E6690;
+  --surface: #F1EEFA;
+  --surface-2: #EAE6F7;
+  background: #FFFFFF;
+}
+.slide.dark {
+  --accent: var(--green-bright);
+  --ink: #FFFFFF;
+  --body-c: #E6E0F5;
+  --body-c2: #E6E0F5;
+  --muted: #9C93C4;
+  --surface: #33206B;
+  --surface-2: #2A1A55;
+  background: linear-gradient(90deg, #1E0C3A 0%, #2A1060 100%);
+  color: #FFFFFF;
+}
+
+.slide.hero {
+  background: var(--hero-grad);
+  color: #FFFFFF;
+}
+.slide.hero .glow { position: absolute; border-radius: 50%; }
+.slide.hero .glow.green {
+  top: -62px; left: 999px;
+  width: 318px; height: 318px;
+  background: linear-gradient(90deg, #76EE4E 0%, #5CD435 100%);
+  opacity: 0.07;
+}
+.slide.hero .glow.blue {
+  top: 489px; left: 88px;
+  width: 307px; height: 307px;
+  background: linear-gradient(90deg, #3F8CFA 0%, #2270E8 100%);
+  opacity: 0.05;
+}
+.slide.hero img.swoosh { position: absolute; pointer-events: none; }
+
+.footer {
+  position: absolute;
+  left: 116px; right: 100px; bottom: 21px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: #FFFFFF;
+}
+.slide.light .footer { color: var(--ink); }
+.slide.dark .footer { color: #FFFFFF; }
+
+/* ---- title layout ---- */
+.slide.title-slide .eyebrow {
+  position: absolute;
+  left: 88px; top: 130px;
+  width: 428px; height: 44px;
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+  background: var(--green-bright);
+  border-radius: 7px;
+  font-family: var(--font-body);
+  font-size: 20px;
+  text-transform: uppercase;
+  color: #020002;
+}
+.slide.title-slide h1 {
+  position: absolute;
+  left: 101px; top: 190px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 62px;
+  line-height: 1.08;
+  color: var(--green-bright);
+}
+.slide.title-slide .subtitle {
+  position: absolute;
+  left: 101px; top: 348px;
+  width: 900px;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 27px;
+  line-height: 1.35;
+  color: var(--lavender);
+}
+.slide.title-slide .rule {
+  position: absolute;
+  left: 101px; top: 440px;
+  width: 512px; height: 4px;
+  background: var(--purple);
+  opacity: 0.7;
+}
+.slide.title-slide .speakers {
+  position: absolute;
+  left: 110px; top: 494px;
+  display: flex;
+  gap: 60px;
+}
+.slide.title-slide .speakers .who { max-width: 420px; }
+.slide.title-slide .speakers .name {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.slide.title-slide .speakers .role {
+  font-size: 17px;
+  font-weight: 300;
+  margin-top: 6px;
+  line-height: 1.3;
+}
+.slide.title-slide img.swoosh { left: 658px; top: 78px; width: 453px; }
+
+/* ---- content chrome ---- */
+.slide.content .tick {
+  position: absolute;
+  left: 101px; top: 98px;
+  width: 69px; height: 5px;
+  background: var(--purple);
+  opacity: 0.7;
+}
+.slide.content h2 {
+  position: absolute;
+  left: 101px; top: 56px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--accent);
+}
+.slide.content img.logo {
+  position: absolute;
+  top: 63px; right: 21px;
+  width: 192px;
+}
+.slide.content img.corner-swoosh {
+  position: absolute;
+  top: 9px; right: 28px;
+  width: 195px;
+  opacity: 0.79;
+}
+.slide.content .body {
+  position: absolute;
+  top: 120px; left: 101px; right: 100px; bottom: 60px;
+}
+
+.slide.content .body ul.bullets {
+  margin: 26px 0 0 28px;
+  font-size: 27px;
+  line-height: 1.5;
+  color: var(--body-c);
+}
+.slide.content .body ul.bullets li { margin-bottom: 16px; }
+.slide.content .body ul.bullets li::marker { color: var(--accent); }
+.slide.content .body ul.bullets li li { font-size: 0.82em; margin: 8px 0 0 0; }
+
+.label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.cols { display: flex; gap: 40px; }
+.cols > div { flex: 1; min-width: 0; }
+
+pre.code {
+  background: var(--surface-2);
+  color: var(--body-c2);
+  border-left: 5px solid var(--accent);
+  border-radius: 8px;
+  padding: 18px 22px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+.slide.dark pre.code { background: var(--surface-2); color: #E6E0F5; }
+
+/* ---- speaker profile ---- */
+.speaker-photo {
+  position: absolute;
+  left: 0; top: 84px;
+  width: 329px; height: 371px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--accent);
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+}
+.speaker-info { position: absolute; left: 364px; top: 88px; right: 0; }
+.speaker-info .name { font-size: 34px; font-weight: 700; color: var(--ink); }
+.speaker-info .role {
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 8px;
+}
+.speaker-info ul.bio {
+  font-size: 24px;
+  line-height: 1.45;
+  color: var(--body-c);
+  margin-top: 24px;
+}
+.speaker-info ul.bio li {
+  list-style: none;
+  padding-left: 34px;
+  position: relative;
+  margin-bottom: 16px;
+}
+.speaker-info ul.bio li::before {
+  content: "▸";
+  position: absolute; left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+.speaker-info ul.bio b { color: var(--accent); }
+.chips { display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
+.chip {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 4px 16px;
+}
+
+/* ---- metrics ---- */
+.stats { display: flex; gap: 21px; margin-top: 70px; }
+.stat-card {
+  width: 241px; height: 213px;
+  background: var(--surface);
+  border: 1px solid var(--purple);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 18px;
+}
+.stat-card .num { font-size: 53px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.stat-card .lbl { font-size: 15px; color: var(--body-c2); margin-top: 10px; }
+.stat-card::after {
+  content: "";
+  width: 70px; height: 6px;
+  border-radius: 3px;
+  background: var(--accent);
+  margin-top: 16px;
+}
+.footnote { font-size: 12px; color: var(--muted); margin-top: 28px; }
+
+/* ---- components ---- */
+.card {
+  width: 490px;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 24px 28px;
+}
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 5px 14px;
+}
+.card h3 { font-size: 17px; font-weight: 700; color: var(--ink); margin-top: 14px; }
+.card p { font-size: 13px; line-height: 1.45; color: var(--body-c); margin-top: 6px; }
+
+.alert {
+  background: var(--surface-2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 0;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.alert::before {
+  content: "";
+  align-self: stretch;
+  width: 8px;
+  border-radius: 4px;
+  background: var(--alert-c);
+  flex: none;
+}
+.alert .dot {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: var(--alert-c);
+  flex: none;
+  margin-left: 8px;
+}
+.alert .a-text .a-label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: var(--alert-c);
+}
+.alert .a-text p { font-size: 13px; color: var(--body-c2); margin-top: 2px; }
+.alert.success { --alert-c: var(--accent); }
+.alert.info    { --alert-c: var(--purple); }
+.slide.dark .alert.info { --alert-c: #A793FF; }
+.alert.warn    { --alert-c: var(--gold); }
+.alert.error   { --alert-c: var(--red); }
+
+.pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  border-radius: 999px;
+  padding: 5px 16px;
+  margin-right: 10px;
+}
+.pill.tag       { background: #E7E0FA; color: #6B51EF; }
+.pill.open      { background: #DBF1D0; color: #4E9E3C; }
+.pill.live      { background: #120826; color: #93E279; }
+.pill.neutral   { background: #FBFAF3; color: #2A2440; border: 1px solid #D8D2C2; }
+
+.callout {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 12px;
+  padding: 14px 24px 14px 0;
+  overflow: hidden;
+}
+.callout::before {
+  content: "";
+  align-self: stretch;
+  width: 8px;
+  border-radius: 12px 0 0 12px;
+  background: var(--accent);
+  flex: none;
+}
+.callout .co-title { font-size: 16px; font-weight: 700; color: var(--accent); }
+.callout p { font-size: 12.5px; color: var(--ink); margin-top: 4px; }
+.callout p .co-link { font-family: var(--font-mono); font-weight: 700; color: var(--accent); }
+
+/* ---- closing ---- */
+.slide.closing { text-align: center; }
+.slide.closing img.swoosh { left: 30px; top: 22px; width: 393px; }
+.slide.closing h1 {
+  position: absolute;
+  left: 0; right: 0; top: 92px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 82px;
+  line-height: 1.15;
+  color: var(--green-bright);
+}
+.slide.closing h1 .line2 { display: block; color: var(--lavender); }
+.slide.closing .contact-row {
+  position: absolute;
+  left: 245px; top: 371px;
+  display: flex;
+  gap: 12px;
+  text-align: left;
+}
+.contact-card {
+  width: 455px; height: 258px;
+  background: rgba(255,255,255,0.10);
+  border-radius: 18px;
+  padding: 32px 26px;
+}
+.contact-card .c-title {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 17px;
+  color: var(--green-bright);
+}
+.contact-card ul { list-style: none; margin-top: 22px; }
+.contact-card li {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+}
+
+/* ============================================================
+   DECK-SPECIFIC ADDITIONS (this talk)
+   ============================================================ */
+
+/* smaller bullet size for denser slides */
+.slide.content .body ul.bullets.small { font-size: 21px; }
+.slide.content .body ul.bullets.small li { margin-bottom: 12px; }
+
+/* chat mockup (slide: OpenClaw dream) — Slack palette:
+   aubergine #4A154B · mention blue #1264A3 · green #007A5A */
+.chat {
+  width: 470px;
+  background: #FFFFFF;
+  border: 1px solid #D8D8D8;
+  border-radius: 16px;
+  padding: 0 18px 16px;
+  overflow: hidden;
+}
+.chat .ch-head {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #FFFFFF;
+  background: #4A154B;
+  margin: 0 -18px;
+  padding: 12px 18px;
+}
+.chat .msg {
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: #1D1C1D;
+}
+.chat .msg .who { display: block; font-weight: 700; font-size: 12.5px; margin-bottom: 2px; }
+.chat .msg.user { background: #FFFFFF; border: 1px solid #E0E0E0; }
+.chat .msg.user .who { color: #1264A3; }
+.chat .msg.bot { background: rgba(0, 122, 90, 0.10); }
+.chat .msg.bot .who { color: #007A5A; }
+
+/* fear cards (threat slide) */
+.fears { display: flex; gap: 21px; margin-top: 22px; }
+.fear {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--purple);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.fear img {
+  width: 100%; height: 148px;
+  object-fit: contain;
+  display: block;
+  padding: 14px 0 4px;
+}
+.fear .f-body { padding: 12px 16px 14px; }
+.fear .f-name { font-size: 17px; font-weight: 700; color: var(--ink); margin-top: 4px; }
+.fear .f-desc { font-size: 12.5px; line-height: 1.4; color: var(--muted); margin-top: 4px; }
+
+/* full-height centered body, for divider-style slides */
+.divider-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 120px;
+  gap: 34px;
+}
+.thesis-line { font-size: 38px; font-weight: 300; line-height: 1.4; color: var(--ink); }
+.thesis-line b { font-weight: 700; color: var(--accent); }
+.thesis-line .alt { font-weight: 700; color: var(--lavender); }
+.divider-rule { width: 220px; height: 4px; background: var(--purple); opacity: 0.7; border-radius: 2px; }
+
+/* architecture / GitOps flow strips */
+.flow { display: flex; align-items: stretch; gap: 6px; }
+.flow .node {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--purple);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.flow .node b { display: block; font-size: 13.5px; color: var(--ink); line-height: 1.2; }
+.flow .node span { display: block; font-size: 10.5px; line-height: 1.3; color: var(--muted); margin-top: 5px; }
+.flow .node.argo { border-color: var(--accent); }
+.flow .node.human { border-color: var(--gold); }
+.flow .node.human b { color: var(--gold); }
+.flow .arr {
+  align-self: center;
+  flex: none;
+  color: var(--accent);
+  font-size: 15px;
+  font-family: var(--font-mono);
+}
+.mesh-bar {
+  margin-top: 14px;
+  border: 1.5px dashed var(--purple);
+  border-radius: 10px;
+  padding: 8px 14px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.gitops-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0 14px;
+}
+.gitops-divider::before, .gitops-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1.5px dashed var(--muted);
+}
+.gitops-divider span {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+/* sequence timeline (one order, end to end) */
+.timeline { margin-top: 18px; }
+.tl-step { display: flex; gap: 16px; align-items: flex-start; padding: 7px 0; }
+.tl-step .n {
+  flex: none;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.slide.dark .tl-step .n { color: var(--ink-dark); }
+.tl-step p { font-size: 18.5px; line-height: 1.4; color: var(--body-c); }
+.tl-step p b { color: var(--ink); }
+.jwt-band {
+  border-left: 5px solid var(--gold);
+  border-radius: 3px;
+  padding-left: 18px;
+  margin-left: -23px;
+  position: relative;
+}
+.jwt-band .jwt-tag {
+  position: absolute;
+  right: 0; bottom: 14px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+/* two identity rails */
+.rails { display: flex; gap: 21px; margin-top: 18px; }
+.rail {
+  flex: 1;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 18px 22px;
+}
+.rail.workload { border: 1.5px solid var(--purple); }
+.rail.human { border: 1.5px solid var(--gold); }
+.rail .r-label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+.rail.workload .r-label { color: #A793FF; }
+.rail.human .r-label { color: var(--gold); }
+.rail h3 { font-size: 19px; font-weight: 700; color: var(--ink); margin-top: 8px; }
+.rail p { font-size: 14px; line-height: 1.45; color: var(--body-c); margin-top: 8px; }
+.rail-join {
+  text-align: center;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 18px;
+  margin: 8px 0;
+}
+.gateway-box {
+  background: var(--surface-2);
+  border: 1.5px solid var(--accent);
+  border-radius: 16px;
+  padding: 14px 22px;
+  text-align: center;
+}
+.gateway-box b { font-size: 19px; color: var(--accent); }
+.gateway-box p { font-size: 14.5px; color: var(--body-c); margin-top: 4px; }
+
+/* the wall (compromised agent) */
+.no-can { list-style: none; margin-top: 14px; }
+.no-can li {
+  font-size: 18.5px;
+  line-height: 1.4;
+  color: var(--body-c);
+  margin-bottom: 12px;
+  padding-left: 34px;
+  position: relative;
+}
+.no-can li::before {
+  content: "✗";
+  position: absolute;
+  left: 4px;
+  color: var(--red);
+  font-weight: 700;
+}
+.no-can li b { color: var(--ink); }
+
+/* principle → mechanism table */
+table.map { width: 100%; border-collapse: collapse; margin-top: 22px; }
+.map th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 10px 16px;
+  border-bottom: 2.5px solid var(--accent);
+}
+.map td {
+  padding: 16px;
+  border-bottom: 1px solid #D8D2E8;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--body-c);
+  vertical-align: top;
+}
+.map td:first-child { font-weight: 700; color: var(--ink); width: 290px; }
+
+/* demo chain */
+.demo-chain {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--green-bright);
+  letter-spacing: 0.02em;
+}
+.demo-sub { font-size: 19px; font-weight: 300; color: var(--body-c); }
+
+@media print {
+  html, body { background: #fff; overflow: visible; }
+  #counter, #notesPanel { display: none !important; }
+  #deck { position: static; transform: none; width: auto; height: auto; }
+  .slide {
+    display: block !important;
+    position: relative;
+    page-break-after: always;
+    margin: 0;
+  }
+  @page { size: 1280px 720px; margin: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+  <!-- ========== 1 · PORTADA ========== -->
+  <section class="slide hero title-slide active">
+    <div class="glow green"></div>
+    <div class="glow blue"></div>
+    <img class="swoosh" src="assets/infinity-swoosh.png" alt="">
+    <div class="eyebrow">Platform Engineering</div>
+    <h1>De OpenClaw<br>a EnterpriseClaw</h1>
+    <div class="subtitle">Evolución del Platform Engineering hacia la
+    Orquestación de Agentes</div>
+    <div class="rule"></div>
+    <div class="speakers">
+      <div class="who">
+        <div class="name">Juan David Argüello</div>
+        <div class="role">InnerSource Program Lead · Credicorp</div>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span>27 - 28 AGO 2026</span></div>
+    <aside class="notes">El título debe coincidir con el programa — la gente
+    eligió esta sesión por ese título. One-liner de apertura: "todos queremos un
+    Jarvis en el trabajo; hoy vemos qué pasa cuando se lo damos a una empresa de
+    miles de empleados — y cómo la plataforma, no el modelo, es lo que nos
+    salva."</aside>
+  </section>
+
+  <!-- ========== 2 · SOBRE MÍ ========== -->
+  <section class="slide content light">
+    <h2>Sobre mí</h2>
+    <div class="tick"></div>
+    <img class="logo" src="assets/devopsdays-lima-2026-logo.png" alt="DevOpsDays Lima 2026">
+    <div class="body">
+      <div class="speaker-photo" style="background-image: url(assets/speaker.jpeg);"></div>
+      <div class="speaker-info">
+        <div class="name">Juan David Argüello</div>
+        <div class="role">InnerSource Program Lead · Credicorp</div>
+        <ul class="bio">
+          <li><b>MSc in Computer Science</b> — University of Bath, UK</li>
+          <li><b>Postgrado en AI &amp; ML</b> — The University of Texas at Austin</li>
+          <li><b>Kubestronaut</b> — en camino al Golden Kubestronaut</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">KUBESTRONAUT</span>
+          <span class="chip">INNERSOURCE</span>
+          <span class="chip">PLATFORM ENG</span>
+          <span class="chip">/in/jdarp</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">30 segundos. Credicorp es un holding financiero — ese
+    dato no es decoración: es la razón por la que el marco de amenaza de esta
+    charla es mi realidad diaria. Sembrarlo aquí para cosecharlo en el slide de
+    la amenaza. Mencionar de palabra el camino al Golden Kubestronaut.</aside>
+  </section>
+
+  <!-- ========== 3 · ACTO 1: EL SUEÑO ========== -->
+  <section class="slide content light">
+    <h2>Acto 1: 2026, el año de los agentes</h2>
+    <div class="tick"></div>
+    <img class="logo" src="assets/devopsdays-lima-2026-logo.png" alt="DevOpsDays Lima 2026">
+    <div class="body">
+      <div class="cols" style="height: 100%; align-items: center;">
+        <div>
+          <div class="label">El sueño</div>
+          <div class="chat" style="margin-top: 14px;">
+            <div class="ch-head">#EQUIPO-PLATAFORMA · SLACK</div>
+            <div class="msg user"><span class="who">@ana</span>
+              Configúrame el servicio nuevo… agenda el deploy… y de paso
+              responde mis correos 😅</div>
+            <div class="msg bot"><span class="who">🤖 Jarvis</span>
+              ¡Listo! Desplegando a prod ✨</div>
+            <div class="msg user"><span class="who">@ana</span>
+              …espera, ¿a prod?</div>
+          </div>
+        </div>
+        <div>
+          <p style="font-size: 25px; line-height: 1.5; color: var(--body-c);">
+            <b style="color: var(--ink);">OpenClaw</b> — el framework open
+            source de agentes personales que se volvió viral: de chats que
+            <i>responden</i> a agentes que <i>actúan</i> a nombre del usuario.
+            Tanto, que ya se le considera <b style="color: var(--ink);">«el
+            Linux del mundo agéntico»</b>.
+          </p>
+          <p style="font-size: 23px; line-height: 1.5; color: var(--purple); font-style: italic; margin-top: 36px;">
+            Todos queremos nuestro propio Jarvis.<br>
+            Y ahora todos lo quieren… <b>en la oficina.</b>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Contarlo como historia, no como definición. Dato
+    verificado (prep de ArgoCon): OpenClaw se lanzó a finales de 2025 y se
+    viralizó a inicios de 2026 — decir "finales del año pasado". Este slide es
+    la mitad "OpenClaw" del arco del título; el resto de la charla es la mitad
+    "EnterpriseClaw".</aside>
+  </section>
+
+  <!-- ========== 4 · EL GAP / LA AMENAZA ========== -->
+  <section class="slide content dark">
+    <h2>El gap: de tu laptop a la empresa</h2>
+    <div class="tick"></div>
+    <img class="corner-swoosh" src="assets/infinity-swoosh.png" alt="">
+    <div class="body">
+      <p style="font-size: 21px; line-height: 1.5; color: var(--body-c);">
+        En tu máquina personal, un agente comprometido es <i>tu</i> problema.
+        En una empresa: <b>miles de empleados · datos regulados · acceso a
+        producción · auditores.</b></p>
+      <div class="alert error" style="margin-top: 18px; width: 100%;">
+        <span class="dot"></span>
+        <div class="a-text">
+          <div class="a-label">ESCENARIO</div>
+          <p style="font-size: 16px;">"Solo basta con que <b>uno</b> de los miles de empleados abra
+          un email indebido en el momento incorrecto…" — un agente con acceso
+          amplio, secuestrado por instrucciones de un atacante.</p>
+        </div>
+      </div>
+      <div class="fears">
+        <div class="fear">
+          <img src="assets/risk-prompt-injection.png" alt="">
+          <div class="f-body">
+            <span class="label">Miedo 01</span>
+            <div class="f-name">Prompt injection</div>
+            <div class="f-desc">Una instrucción hostil escondida en el contenido
+            secuestra el razonamiento del agente.</div>
+          </div>
+        </div>
+        <div class="fear">
+          <img src="assets/risk-user-impersonation.png" alt="">
+          <div class="f-body">
+            <span class="label">Miedo 02</span>
+            <div class="f-name">Suplantación de usuario</div>
+            <div class="f-desc">¿Quién pidió esto — el humano, o un bot con
+            permisos de superusuario?</div>
+          </div>
+        </div>
+        <div class="fear">
+          <img src="assets/risk-secrets-leakage.png" alt="">
+          <div class="f-body">
+            <span class="label">Miedo 03</span>
+            <div class="f-name">Fuga de secretos</div>
+            <div class="f-desc">El agente ve credenciales y datos que nunca
+            debió poder ver.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Este es EL slide de amenaza — en Lima el agente
+    comprometido es el titular, no una idea de soporte (al revés que en
+    ArgoCon). No resolver nada todavía: dejar el miedo en el aire y pasar a la
+    tesis. Cierre hablado: "¿y entonces? ¿prohibimos los agentes en la empresa?
+    Hay otra salida."</aside>
+  </section>
+
+  <!-- ========== 5 · TESIS ========== -->
+  <section class="slide content dark">
+    <h2>Tesis</h2>
+    <div class="tick"></div>
+    <img class="corner-swoosh" src="assets/infinity-swoosh.png" alt="">
+    <div class="divider-body">
+      <p class="thesis-line">La frontera de seguridad es el <b>mesh</b> —
+      <span class="alt">nunca el modelo.</span></p>
+      <div class="divider-rule"></div>
+      <p class="thesis-line">La <b>IA propone</b>; un pipeline gobernado y
+      auditable <b>dispone</b>.</p>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Toda la charla en dos líneas. Primera línea = respuesta
+    al slide anterior (asuman que el agente ya está comprometido; el diseño debe
+    aguantarlo). Segunda línea = cómo se ve eso en la práctica. Todo lo que
+    sigue son estas dos ideas hechas mecanismo.</aside>
+  </section>
+
+  <!-- ========== 6 · GOLDEN PATH CONVERSACIONAL ========== -->
+  <section class="slide content light">
+    <h2>La evolución del Golden Path: del portal al chat</h2>
+    <div class="tick"></div>
+    <img class="logo" src="assets/devopsdays-lima-2026-logo.png" alt="DevOpsDays Lima 2026">
+    <div class="body">
+      <div class="label">Platform Engineering</div>
+      <div class="flow" style="margin-top: 16px;">
+        <div class="node"><b>Ticket + humano de guardia</b>
+          <span>ayer — colas y espera</span></div>
+        <div class="arr">→</div>
+        <div class="node"><b>Portal IDP · CLI</b>
+          <span>hoy — golden paths self-service</span></div>
+        <div class="arr">→</div>
+        <div class="node argo"><b>Chat: el golden path conversacional</b>
+          <span>siguiente — la plataforma responde, gobernada de punta a punta</span></div>
+      </div>
+      <pre class="code" style="margin-top: 26px;">@EnterpriseClaw créame el servicio payments-api con su base de datos
+→ el agente razona → abre un PR → un humano hace merge → infraestructura viva</pre>
+      <ul class="bullets small" style="margin-top: 24px;">
+        <li>Pides un servicio nuevo en Slack y la <b>plataforma</b> (no un
+        humano de guardia) lo hace realidad.</li>
+        <li>El agente no reemplaza la plataforma: <b>es su nueva interfaz.</b></li>
+      </ul>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Este slide es el foco de Platform Engineering que
+    queremos en Lima: la orquestación de agentes como evolución natural del IDP,
+    no como juguete aparte. Dejar clara la restricción antes del diagrama: el
+    agente <i>propone</i> (un PR); la plataforma <i>dispone</i>.</aside>
+  </section>
+
+  <!-- ========== 7 · ARQUITECTURA ========== -->
+  <section class="slide content dark">
+    <h2>EnterpriseClaw: la arquitectura en un vistazo</h2>
+    <div class="tick"></div>
+    <img class="corner-swoosh" src="assets/infinity-swoosh.png" alt="">
+    <div class="body">
+      <div class="label">El camino de un mensaje</div>
+      <div class="flow" style="margin-top: 16px;">
+        <div class="node"><b>Slack</b><span>la orden llega por chat</span></div>
+        <div class="arr">→</div>
+        <div class="node argo"><b>Argo Events</b><span>convierte el mensaje en evento</span></div>
+        <div class="arr">→</div>
+        <div class="node argo"><b>Argo Workflows</b><span>un run efímero por mensaje</span></div>
+        <div class="arr">→</div>
+        <div class="node human"><b>Session-Broker</b><span>¿qué humano pide?</span></div>
+        <div class="arr">→</div>
+        <div class="node"><b>agentgateway</b><span>peaje L7 del mesh</span></div>
+        <div class="arr">→</div>
+        <div class="node"><b>kagent</b><span>el agente razona (Claude · Bedrock)</span></div>
+        <div class="arr">→</div>
+        <div class="node"><b>MCP</b><span>herramientas declaradas</span></div>
+        <div class="arr">→</div>
+        <div class="node human"><b>PR en GitHub</b><span>la única salida de escritura</span></div>
+      </div>
+      <div class="mesh-bar">ISTIO AMBIENT — CADA WORKLOAD CON IDENTIDAD SPIFFE +
+      mTLS (ZTUNNEL) · AGENTGATEWAY = WAYPOINT L7</div>
+      <div class="gitops-divider"><span>después del merge — GitOps toma el control</span></div>
+      <div class="flow" style="margin: 0 120px;">
+        <div class="node human"><b>Merge humano</b><span>el gate de revisión que ya existe</span></div>
+        <div class="arr">→</div>
+        <div class="node argo"><b>Argo CD</b><span>GitOps: lo que está en git, está en el clúster</span></div>
+        <div class="arr">→</div>
+        <div class="node"><b>Crossplane</b><span>infraestructura como recursos K8s</span></div>
+        <div class="arr">→</div>
+        <div class="node"><b>Infra real</b><span>el servicio y su dependencia viven</span></div>
+      </div>
+      <p class="footnote" style="text-align: center;">Stack: Argo (CNCF
+      graduated) · kagent / kmcp / agentgateway (CNCF Sandbox, pre-1.0) · Istio
+      ambient · Crossplane · OpenTofu sobre AWS/EKS</p>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">60–90 segundos de orientación, más lento que en ArgoCon
+    porque aquí nadie tiene por qué conocer Argo. No profundizar: cada pieza
+    relevante reaparece bajo su principio. Nombrar el stack una sola vez y con
+    precisión: Argo (CNCF graduated), Istio ambient (no sidecar), OpenTofu, el
+    trío kagent/kmcp/agentgateway (CNCF Sandbox, pre-1.0 — decirlo
+    honesto).</aside>
+  </section>
+
+  <!-- ========== 8 · UNA ORDEN, DE PRINCIPIO A FIN ========== -->
+  <section class="slide content light">
+    <h2>Una orden, de principio a fin</h2>
+    <div class="tick"></div>
+    <img class="logo" src="assets/devopsdays-lima-2026-logo.png" alt="DevOpsDays Lima 2026">
+    <div class="body">
+      <div class="label">La vida de un mensaje</div>
+      <div class="timeline">
+        <div class="tl-step"><div class="n">1</div>
+          <p>Mención en Slack → <b>Argo Events</b> la convierte en un evento
+          (webhook verificado).</p></div>
+        <div class="tl-step"><div class="n">2</div>
+          <p>Nace <b>un Workflow efímero para ese mensaje</b> — nada corre en
+          reposo.</p></div>
+        <div class="jwt-band">
+          <span class="jwt-tag">JWT DEL USUARIO</span>
+          <div class="tl-step"><div class="n">3</div>
+            <p><b>Paso 0: ¿qué humano es?</b> — Session-Broker resuelve
+            <code>slack_user_id</code> → identidad corporativa real (Keycloak,
+            federado a Google Workspace) → un <b>JWT del usuario</b> que viaja
+            como parámetro por todos los pasos.</p></div>
+          <div class="tl-step"><div class="n">4</div>
+            <p>El agente razona (Claude vía Bedrock) y llama herramientas MCP —
+            <b>cada llamada cruza agentgateway con ese JWT</b>.</p></div>
+          <div class="tl-step"><div class="n">5</div>
+            <p>Única salida con permiso de escritura: <b>un PR</b> con un Claim
+            de Crossplane.</p></div>
+        </div>
+        <div class="tl-step"><div class="n">6</div>
+          <p>Un humano hace merge → <b>Argo CD</b> sincroniza →
+          <b>Crossplane</b> reconcilia → el servicio y su dependencia
+          existen.</p></div>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Caminar el cable una sola vez, señalando dónde vivirá
+    cada principio: efímero (aislamiento), JWT + peaje (mínimos privilegios),
+    archivo + PR + git (observabilidad). El gancho: "noten que la pregunta cero
+    no es '¿qué pidió?' sino '¿QUIÉN pide?'". La banda dorada es el JWT del
+    usuario viajando como parámetro.</aside>
+  </section>
+
+  <!-- ========== 9 · PRINCIPIO 1: AISLAMIENTO ========== -->
+  <section class="slide content dark">
+    <h2>Principio 1 — Aislamiento</h2>
+    <div class="tick"></div>
+    <img class="corner-swoosh" src="assets/infinity-swoosh.png" alt="">
+    <div class="body">
+      <div class="label">Principio → mecanismo</div>
+      <div class="cols" style="margin-top: 20px;">
+        <div>
+          <div class="card" style="width: 100%;">
+            <span class="badge">Argo Workflows</span>
+            <h3>Un run efímero por mensaje</h3>
+            <p>El cómputo del agente nace, ejecuta y muere con cada orden. Sin
+            proceso residente que secuestrar; el estado conversacional vive en
+            el hilo de Slack, no en memoria.</p>
+          </div>
+          <div class="card" style="width: 100%; margin-top: 18px;">
+            <span class="badge">Istio ambient</span>
+            <h3>Segmentación por mesh</h3>
+            <p>Agente, herramientas MCP y broker de identidad son workloads
+            distintos con identidades distintas — mTLS entre todos, política L4
+            en ztunnel.</p>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="width: 100%;">
+            <span class="badge">Puerta sin login</span>
+            <h3>La puerta sin autenticar llega a casi nada</h3>
+            <p>Un agente de triage <b>sin herramientas</b> y un MCP de GitHub
+            físicamente <code>--read-only</code>. Sin identidad humana no hay
+            camino de escritura.</p>
+          </div>
+          <div class="callout" style="margin-top: 18px;">
+            <div>
+              <div class="co-title">El blast radius se diseña, no se espera.</div>
+              <p>El mismo salto de "pet server" a contenedor efímero — aplicado
+              al agente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Primer principio prometido en el abstract. Comparación
+    que aterriza para DevOps: es el mismo salto de "pet server" a contenedor
+    efímero, aplicado al agente. [Antes de presentar: verificar estado real en
+    el skill enterpriseclaw — el run efímero por mensaje y la puerta read-only
+    están construidos; no sobre-afirmar lo demás.]</aside>
+  </section>
+
+  <!-- ========== 10 · PRINCIPIO 2: MÍNIMOS PRIVILEGIOS ========== -->
+  <section class="slide content dark">
+    <h2>Principio 2 — Mínimos privilegios: dos rieles de identidad</h2>
+    <div class="tick"></div>
+    <img class="corner-swoosh" src="assets/infinity-swoosh.png" alt="">
+    <div class="body">
+      <div class="rails">
+        <div class="rail workload">
+          <div class="r-label">RIEL 1 · WORKLOAD</div>
+          <h3>¿QUÉ está llamando?</h3>
+          <p>Istio ambient da a cada pod una identidad <b>SPIFFE</b>; ztunnel
+          impone mTLS entre todos los workloads.</p>
+        </div>
+        <div class="rail human">
+          <div class="r-label">RIEL 2 · HUMANO</div>
+          <h3>¿QUIÉN está pidiendo?</h3>
+          <p>El <b>JWT de Keycloak</b> resuelto en el Paso 0, propagado como
+          parámetro del Workflow hasta cada llamada de herramienta.</p>
+        </div>
+      </div>
+      <div class="rail-join">▼&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼</div>
+      <div class="gateway-box">
+        <b>agentgateway — el waypoint L7 del mesh</b>
+        <p>Toda llamada agente ↔ herramienta ↔ LLM cruza por aquí, y se
+        autoriza por <b>ambos rieles</b>: workload <i>y</i> claims del humano.</p>
+      </div>
+      <ul class="bullets small" style="margin-top: 20px;">
+        <li>Los claims de Keycloak deciden qué agentes, qué MCPs y qué
+        <b>herramientas</b> puede alcanzar ese humano.</li>
+        <li><b>Allow-list en configuración del mesh — no en el system
+        prompt.</b></li>
+      </ul>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Segundo principio y corazón técnico de la charla. La
+    frase para fotografiar: "el privilegio es del humano que pide, no del bot
+    que ejecuta — se acabó el service account todopoderoso". [Estado verificado
+    en la prep de ArgoCon: el forwarding del JWT por el mesh con gating por
+    claims está probado en dry-run — alice ruteada, bob 403, token forjado 401.
+    Seguro afirmarlo.]</aside>
+  </section>
+
+  <!-- ========== 11 · EL MURO ========== -->
+  <section class="slide content dark">
+    <h2>El agente comprometido choca contra un muro</h2>
+    <div class="tick"></div>
+    <img class="corner-swoosh" src="assets/infinity-swoosh.png" alt="">
+    <div class="body">
+      <div class="alert error" style="width: 100%;">
+        <span class="dot"></span>
+        <div class="a-text">
+          <div class="a-label">ASUMÁMOSLO</div>
+          <p style="font-size: 15.5px;">El email indebido llegó. La inyección funcionó:
+          <b>el atacante controla el razonamiento del agente.</b></p>
+        </div>
+      </div>
+      <div class="cols" style="margin-top: 12px;">
+        <div>
+          <div class="label">Lo que NO puede hacer</div>
+          <ul class="no-can">
+            <li>Acuñar una identidad <b>SPIFFE</b>.</li>
+            <li>Fabricar un <b>claim de Keycloak</b>.</li>
+            <li>Alcanzar una herramienta <b>fuera de su allow-list</b> — lo
+            impone el mesh, <b>y el mesh no lee prompts</b>.</li>
+            <li>Escribir sin login: la puerta anónima solo ve un agente
+            <b>sin herramientas</b> y un MCP <code>--read-only</code>.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="label">Blast radius del compromiso total</div>
+          <p style="font-size: 21px; line-height: 1.55; color: var(--body-c); margin-top: 14px;">
+            Lee lo que ese humano <b style="color: var(--ink);">ya podía
+            leer</b>, y propone un PR que
+            <b style="color: var(--ink);">alguien debe aprobar</b>.</p>
+          <div class="callout" style="margin-top: 22px;">
+            <div>
+              <div class="co-title">La frontera de seguridad es el mesh —
+              nunca el modelo.</div>
+              <p>La tesis, ahora demostrada.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">El slide que la gente de seguridad fotografía. Volver
+    explícitamente al email del slide de amenaza: "¿recuerdan al empleado del
+    correo? Esto es lo peor que puede pasar ahora." Es el titular de Lima —
+    darle aire, no correrlo.</aside>
+  </section>
+
+  <!-- ========== 12 · PRINCIPIO 3: OBSERVABILIDAD ========== -->
+  <section class="slide content light">
+    <h2>Principio 3 — Observabilidad (y auditabilidad)</h2>
+    <div class="tick"></div>
+    <img class="logo" src="assets/devopsdays-lima-2026-logo.png" alt="DevOpsDays Lima 2026">
+    <div class="body">
+      <div class="label">El rastro es nativo — sin tooling adicional</div>
+      <div class="fears" style="margin-top: 16px;">
+        <div class="fear" style="border-color: var(--green-deep);">
+          <div class="f-body">
+            <span class="label">Rastro 01</span>
+            <div class="f-name">El Workflow archivado</div>
+            <div class="f-desc" style="font-size: 14px;">Un run por mensaje:
+            quién lo pidió, cuándo, qué pasos corrieron y con qué
+            resultado.</div>
+          </div>
+        </div>
+        <div class="fear" style="border-color: var(--green-deep);">
+          <div class="f-body">
+            <span class="label">Rastro 02</span>
+            <div class="f-name">Los artefactos del run</div>
+            <div class="f-desc" style="font-size: 14px;">Prompt, respuesta y
+            manifiestos generados, guardados como artefactos en S3.</div>
+          </div>
+        </div>
+        <div class="fear" style="border-color: var(--green-deep);">
+          <div class="f-body">
+            <span class="label">Rastro 03</span>
+            <div class="f-name">El PR + la historia de git</div>
+            <div class="f-desc" style="font-size: 14px;">El cambio mismo es un
+            diff con autor, revisión y merge — la evidencia que ya
+            auditas.</div>
+          </div>
+        </div>
+      </div>
+      <ul class="bullets small" style="margin-top: 26px;">
+        <li>El auditor lee <b>git y la UI de Argo</b> — no logs de chat.</li>
+        <li>Cada acción tiene un humano, un run y un diff con nombre.</li>
+      </ul>
+      <div class="callout" style="margin-top: 10px;">
+        <div>
+          <div class="co-title">Se acabó la era de «fue culpa del agente».</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Tercer principio prometido. Para el público DevOps: es
+    la misma observabilidad que ya exigen a un pipeline de CI — el agente no
+    pidió excepción. [Honestidad: archive + artifacts son parte del target de
+    producción; verificar en el skill qué está verde antes de afirmar "hoy" —
+    si hace falta, decir "por diseño" en vez de "en la demo".]</aside>
+  </section>
+
+  <!-- ========== 13 · LA IA PROPONE, GITOPS DISPONE ========== -->
+  <section class="slide content light">
+    <h2>La IA propone, GitOps dispone</h2>
+    <div class="tick"></div>
+    <img class="logo" src="assets/devopsdays-lima-2026-logo.png" alt="DevOpsDays Lima 2026">
+    <div class="body">
+      <div class="label">La segunda línea de la tesis, hecha mecanismo</div>
+      <div class="flow" style="margin-top: 18px;">
+        <div class="node"><b>El agente escribe…</b><span>su única herramienta de
+        escritura: un PR con un Claim de Crossplane</span></div>
+        <div class="arr">→</div>
+        <div class="node human"><b>Merge humano</b><span>el gate de revisión que
+        YA existe — no uno nuevo para la IA</span></div>
+        <div class="arr">→</div>
+        <div class="node argo"><b>Argo CD</b><span>sincroniza: git = clúster</span></div>
+        <div class="arr">→</div>
+        <div class="node"><b>Crossplane</b><span>reconcilia el Claim</span></div>
+        <div class="arr">→</div>
+        <div class="node"><b>Servicio vivo</b><span>la app y su base de datos,
+        por el camino GitOps de siempre</span></div>
+      </div>
+      <ul class="bullets" style="margin-top: 34px;">
+        <li>El agente <b>propone infraestructura — no la toca.</b></li>
+        <li>El razonamiento de la IA queda <i>dentro</i> del pipeline
+        gobernado, no alrededor.</li>
+        <li>No construimos un gate nuevo para la IA: la encajamos en los gates
+        que la empresa <b>ya confía</b>.</li>
+      </ul>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Segunda línea de la tesis, hecha mecanismo, y el cierre
+    del golden path conversacional. Recalcar la idea reutilizable: no
+    construimos un gate nuevo para la IA — la encajamos en los gates que la
+    empresa ya confía.</aside>
+  </section>
+
+  <!-- ========== 14 · DEMO ========== -->
+  <section class="slide content dark">
+    <h2>Demo</h2>
+    <div class="tick"></div>
+    <img class="corner-swoosh" src="assets/infinity-swoosh.png" alt="">
+    <div class="divider-body">
+      <span class="pill live" style="font-size: 15px; padding: 8px 22px;">● EN VIVO</span>
+      <p class="demo-chain">Slack → agente → PR → merge<br>→ Argo CD → servicio vivo</p>
+      <div class="divider-rule"></div>
+      <p class="demo-sub">Guiado por las UIs: el hilo de Slack · kagent ·
+      agentgateway · Argo CD</p>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Guiar con UIs, no con terminal: hilo de Slack en vivo,
+    dashboard de kagent, vista de agentgateway, árbol de Argo CD poniéndose
+    verde. Fallback pre-grabado listo. [Decisión pendiente: para la fecha de
+    Lima, verificar contra el skill enterpriseclaw qué tramo está verde — hoy el
+    tramo Slack→agente→muro de login está vivo; el tramo Crossplane/write es
+    net-new. Peor caso: demo en vivo hasta el PR + reconcile pre-grabado.]
+    (~5 min)</aside>
+  </section>
+
+  <!-- ========== 15 · EL PATRÓN, PARA LLEVAR ========== -->
+  <section class="slide content light">
+    <h2>El patrón, para llevar</h2>
+    <div class="tick"></div>
+    <img class="logo" src="assets/devopsdays-lima-2026-logo.png" alt="DevOpsDays Lima 2026">
+    <div class="body">
+      <table class="map">
+        <tr><th>Principio (ya lo aplicas)</th><th>En orquestación de agentes</th></tr>
+        <tr>
+          <td>Aislamiento</td>
+          <td>Un run efímero por mensaje + segmentación del mesh.</td>
+        </tr>
+        <tr>
+          <td>Mínimos privilegios</td>
+          <td>Dos rieles de identidad (humano + workload) + allow-lists de
+          herramientas impuestas en L7.</td>
+        </tr>
+        <tr>
+          <td>Observabilidad</td>
+          <td>Workflows archivados + artefactos + PR e historia de git como
+          audit trail.</td>
+        </tr>
+      </table>
+      <ul class="bullets small" style="margin-top: 28px;">
+        <li>Nada de esto es un producto: es un <b>patrón</b> sobre proyectos
+        CNCF que probablemente ya corres (Argo, Istio, Crossplane…).</li>
+        <li>Tu estrategia de Platform Engineering no se reemplaza —
+        <b>evoluciona</b>: los agentes son la siguiente clase de workload de tu
+        plataforma, y su nueva interfaz.</li>
+      </ul>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">El takeaway accionable — la tabla ES el abstract
+    cumplido. Cierre hablado: "el lunes no necesitan comprar nada: necesitan
+    preguntarse qué identidad, qué aislamiento y qué rastro tendría un agente si
+    viviera en SU plataforma."</aside>
+  </section>
+
+  <!-- ========== 16 · GRACIAS ========== -->
+  <section class="slide hero closing">
+    <div class="glow green"></div>
+    <div class="glow blue"></div>
+    <img class="swoosh" src="assets/infinity-swoosh.png" alt="">
+    <h1>Gracias
+      <span class="line2">Conectemos</span>
+    </h1>
+    <div class="contact-row">
+      <div class="contact-card">
+        <div class="c-title">Información de contacto</div>
+        <ul>
+          <li>LinkedIn: /in/jdarp</li>
+          <li>Juan David Argüello</li>
+          <li>InnerSource Program Lead · Credicorp</li>
+        </ul>
+      </div>
+      <div class="contact-card">
+        <div class="c-title">Recursos</div>
+        <ul>
+          <li>Repos: EnterpriseClaw · Session-Broker</li>
+          <li>Slides: (link por definir)</li>
+          <li>#DODLima #DevOpsDaysLima</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Cierre: QR/links pendientes de definir (repos públicos
+    + link a slides). Agradecer y abrir preguntas.</aside>
+  </section>
+
+</div>
+
+<div id="counter">1 / 16</div>
+<div id="notesPanel"></div>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const notesPanel = document.getElementById('notesPanel');
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+
+  slides.forEach((s, k) => {
+    const p = s.querySelector('.page');
+    if (p && !p.textContent.trim()) {
+      p.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    }
+  });
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+    const notes = slides[i].querySelector('.notes');
+    notesPanel.innerHTML = notes ? notes.innerHTML : '<em>No notes.</em>';
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    document.getElementById('deck').style.setProperty('--scale', s * 0.985);
+  }
+
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { show(i + 1); e.preventDefault(); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key))    { show(i - 1); e.preventDefault(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End')  show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') document.body.classList.toggle('show-notes');
+  });
+  addEventListener('click', (e) => {
+    if (e.target.closest('a, button, input, #notesPanel')) return;
+    show(i + 1);
+  });
+  addEventListener('resize', fit);
+
+  fit();
+  show(i);
+})();
+</script>
+</body>
+</html>

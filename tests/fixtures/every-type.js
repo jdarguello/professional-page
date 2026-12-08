@@ -72,8 +72,10 @@ export default {
           country: "PT",
           coords: [38.72, -9.14],
           desc: both("What it covered.", "De qué trató."),
+          /* Slides as a deck: an HTML file under slides/, beside this file,
+             shown on the page. "next-door" below has slides as a link. */
           links: {
-            slides: "https://example.com/slides",
+            slides: "slides/sample-deck/index.html",
             talk: "https://example.com/conf/talk",
             video: "https://example.com/video",
             event: "https://example.com/conf",
@@ -100,6 +102,7 @@ export default {
           city: "Aberdeen",
           country: "GB",
           coords: [57.15, -2.09],
+          links: { slides: "https://example.com/slides" },
         },
         { id: "online", event: "Webinar", title: "An online talk", date: "2024", category: "interview" },
         {

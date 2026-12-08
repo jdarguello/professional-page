@@ -1,0 +1,51 @@
+<svg class="dia" viewBox="0 0 740 198" role="img" aria-label="Two agents reach the wire: the L4 AuthorizationPolicy stops the toolless triage agent; platform-agent continues over two routes, each behind its own L7 waypoint policy, to github-issues and infra-provisioning.">
+  <g class="piece" id="f08-agent">
+    <rect class="box k" x="0" y="42" width="184" height="50" rx="10"/>
+    <text class="ttl w" x="92" y="72" text-anchor="middle">platform-agent</text>
+  </g>
+  <g class="piece" id="f08-triage">
+    <rect class="box g" x="0" y="131" width="184" height="50" rx="10"/>
+    <text class="ttl g" x="92" y="152" text-anchor="middle">general-classifier</text>
+    <text class="txt i" x="92" y="170" text-anchor="middle">toolless triage</text>
+  </g>
+  <g class="piece" id="f08-issues">
+    <rect class="box b" x="548" y="42" width="192" height="50" rx="10"/>
+    <text class="ttl" x="644" y="72" text-anchor="middle">github-issues</text>
+  </g>
+  <g class="piece" id="f08-provisioning">
+    <rect class="box b" x="548" y="131" width="192" height="50" rx="10"/>
+    <text class="ttl" x="644" y="161" text-anchor="middle">infra-provisioning</text>
+  </g>
+  <path class="ln wire" d="M184,67 H546" marker-end="url(#ar-blue)"/>
+  <path class="ln wire" d="M330,67 Q346,67 346,83 V140 Q346,156 362,156 H546" marker-end="url(#ar-blue)"/>
+  <path class="ln g wire" d="M184,156 H226"/>
+  <g class="piece" id="f08-gate-l4">
+    <line class="gate ok" data-lit-at="1" x1="232" y1="48" x2="232" y2="174"/>
+    <text class="lab" x="198" y="12">L4 · which agent</text>
+    <text class="txt k" x="198" y="29">AuthorizationPolicy · ztunnel</text>
+  </g>
+  <g class="piece" id="f08-gate-issues">
+    <line class="gate ok" data-lit-at="2" x1="498" y1="51" x2="498" y2="83"/>
+    <text class="txt k mono" x="488" y="58" text-anchor="end">/issues · issue:create</text>
+  </g>
+  <g class="piece" id="f08-gate-provisioning">
+    <line class="gate ok" data-lit-at="2" x1="498" y1="140" x2="498" y2="172"/>
+    <text class="txt k mono" x="488" y="190" text-anchor="end">/provisioning · db:provision:dev</text>
+  </g>
+  <text class="lab" x="498" y="12" text-anchor="middle" data-step="2" data-effect="fade">L7 · which tool, for which human</text>
+  <g data-step="1" data-effect="flow">
+    <g class="piece badge id-w" data-delay="0"><rect x="244" y="76" width="64" height="20" rx="10"/><text x="276" y="90.5" text-anchor="middle">SPIFFE</text></g>
+    <path class="ln tr" d="M184,67 H330"/>
+    <path class="ln tr g" d="M184,156 H346" data-stop="0.26"/>
+  </g>
+  <g class="badge id-h" data-step="2" data-effect="drop"><rect x="244" y="38" width="48" height="20" rx="10"/><text x="268" y="52.5" text-anchor="middle">JWT</text></g>
+  <g data-step="3" data-effect="flow">
+    <g class="piece" data-delay="1500"><text class="res ok" x="511" y="58">200</text></g>
+    <g class="piece" data-delay="1950"><text class="res bad" x="511" y="148">403</text></g>
+    <g class="piece" data-delay="1950"><line class="gate bad lit" x1="498" y1="140" x2="498" y2="172"/></g>
+    <g class="piece" data-delay="2050"><text class="res bad" x="511" y="88">401</text></g>
+    <path class="ln tr" d="M184,67 H546" data-to="f08-issues"/>
+    <path class="ln tr" d="M184,67 H330 Q346,67 346,83 V140 Q346,156 362,156 H498" data-stop="0.98"/>
+    <path class="ln tr" d="M184,67 H498" data-stop="0.975"/>
+  </g>
+</svg>

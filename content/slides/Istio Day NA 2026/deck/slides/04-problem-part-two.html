@@ -1,0 +1,101 @@
+<!-- ══════════════ 04 · THE PROBLEM, PART TWO ══════════════ -->
+<section class="slide content p04" data-title="The problem, part two" data-time="45 s">
+  <style>
+    .p04 .body { display: grid; grid-template-columns: 740px 420px; column-gap: 24px; align-items: start; }
+    .p04 .left { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .p04 .clip { position: relative; width: 740px; height: 416px; border: 1.5px solid var(--grey-line); border-radius: 12px; background: var(--white); overflow: hidden; flex: none; }
+    .p04 .clip video, .p04 .clip img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .p04 svg.dia { flex: none; display: block; }
+    .p04 .right { display: flex; flex-direction: column; gap: 10px; height: 584px; min-width: 0; }
+    .p04 .audit { display: flex; flex-direction: column; gap: 10px; }
+    .p04 .audit .tile { padding: 9px 16px; }
+    .p04 .audit .tile .a { font-size: 22px; }
+    .p04 .audit .tile .a code { font-family: var(--mono); font-size: 20px; }
+    .p04 .audit .tile.bad .a code { background: var(--bad-pill); border-radius: 6px; padding: 1px 9px; }
+    .p04 .audit .tile .a .none { margin-right: 8px; }
+    .p04 .audit .sum { margin-top: 4px; font-size: 18px; line-height: 1.3; color: var(--ink-soft); }
+    .p04 .audit .sum b { color: var(--bad); }
+    .p04 .cons { margin-top: auto; padding-left: 16px; border-left: 4px solid var(--bad); text-align: left; font-size: 21px; line-height: 1.28; }
+    .p04 .cons p { margin: 0 0 10px; }
+    .p04 .cons p:last-child { margin-bottom: 0; }
+    .p04 .cons b { color: var(--bad); }
+  </style>
+  <h2><span class="k">The agentic identity problem:</span><span class="t">3rd-party platform AuthN</span></h2>
+  <div class="body">
+    <div class="left">
+      <div class="clip">
+        <video class="screen-only" src="assets/problem-v5.mp4" muted playsinline preload="auto" data-rate="0.75" data-loop-start="0" data-loop-end="9.2" data-reveal-at="8.6"></video>
+        <img class="print-only" src="assets/problem-v5-hold.png" alt="One request, three platforms: the Slack message, the agent and the MCP lanes; every platform recorded a bot as the actor.">
+      </div>
+      <svg class="dia" viewBox="0 0 740 150" role="img" aria-label="A wire from Slack to the agent, then three MCP lanes to Outlook, Confluence and GitHub, with no gates. A bot badge sits under each lane (outlook-bot, rovo-bot, github-bot) and the place for a human identity above the wire is empty: no human on the wire.">
+        <!-- step 0: the wire is drawn without gates; the clip is the moving focus, so no dot -->
+        <g data-step="0" data-effect="dia">
+          <path class="ln wire" d="M100 66 H300" marker-end="url(#ar-blue)"/>
+          <g class="piece" id="f04-slack">
+            <rect class="box g" x="0" y="44" width="100" height="44" rx="12"/>
+            <text class="ttl g" x="50" y="71" text-anchor="middle">Slack</text>
+          </g>
+          <g class="piece" id="f04-agent">
+            <rect class="box b" x="300" y="44" width="100" height="44" rx="12"/>
+            <text class="ttl" x="350" y="71" text-anchor="middle">agent</text>
+          </g>
+          <path class="ln wire" d="M400 66 H430 V20 H620" marker-end="url(#ar-blue)"/>
+          <path class="ln wire" d="M400 66 H620" marker-end="url(#ar-blue)"/>
+          <path class="ln wire" d="M400 66 H430 V112 H620" marker-end="url(#ar-blue)"/>
+          <g class="piece" id="f04-outlook">
+            <rect class="box g dash" x="620" y="4" width="120" height="32" rx="12"/>
+            <text class="ttl g" x="680" y="26" text-anchor="middle">Outlook</text>
+          </g>
+          <g class="piece" id="f04-confluence">
+            <rect class="box g dash" x="620" y="50" width="120" height="32" rx="12"/>
+            <text class="ttl g" x="680" y="72" text-anchor="middle">Confluence</text>
+          </g>
+          <g class="piece" id="f04-github">
+            <rect class="box g" x="620" y="96" width="120" height="32" rx="12"/>
+            <text class="ttl g" x="680" y="118" text-anchor="middle">GitHub</text>
+          </g>
+        </g>
+        <!-- step 1 (with the audit triad, auto): the bot badges land under each lane, the human's place lights red -->
+        <g data-step="1" data-auto data-effect="pop">
+          <g class="badge bad" id="f04-bot-outlook"><rect x="470" y="26" width="112" height="24" rx="12"/><text x="526" y="43" text-anchor="middle">outlook-bot</text></g>
+        </g>
+        <g data-step="1" data-auto data-effect="pop">
+          <g class="badge bad" id="f04-bot-rovo"><rect x="470" y="72" width="112" height="24" rx="12"/><text x="526" y="89" text-anchor="middle">rovo-bot</text></g>
+        </g>
+        <g data-step="1" data-auto data-effect="pop">
+          <g class="badge bad" id="f04-bot-github"><rect x="470" y="118" width="112" height="24" rx="12"/><text x="526" y="135" text-anchor="middle">github-bot</text></g>
+        </g>
+        <!-- step 0, last: the human's place above the wire is empty and grey; it lights red at step 1 -->
+        <g data-step="0" data-effect="fade" data-delay="900">
+          <g class="hole" id="f04-hole-human" data-lit-at="1">
+            <line class="gate dsh bad" data-lit-at="1" x1="200" y1="50" x2="200" y2="82"/>
+            <rect x="148" y="20" width="104" height="24" rx="12"/>
+            <text x="200" y="37" text-anchor="middle">for whom?</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="right">
+      <div class="audit" data-step="1" data-auto data-effect="stagger" data-delay="400">
+        <div class="hdr">What the 3rd-party platform’s audit log can answer</div>
+        <div class="tile bad"><div class="q">who acted?</div><div class="a"><code>rovo-bot</code></div></div>
+        <div class="tile bad"><div class="q">for whom?</div><div class="a">—<small>the platform has no idea</small></div></div>
+        <div class="tile"><div class="q">on what?</div><div class="a"><code>confluence/bank-transactions#4127</code></div></div>
+        <div class="sum">Complete, and useless: thousands of employees, <b>one actor in every log</b>.</div>
+      </div>
+      <div class="tagline cons" data-step="2" data-effect="fade">
+        <p>You loose traceability every time your patform integrates with third-party tools.</p>
+        <p><b>It cannot track which person initiated a request</b>.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">45 s · The problem, part two.</span></p>
+    <p>Everyone is building this. An agent picks its own tools and calls real systems through MCP. One Slack message, three platforms. <em>(the clip runs under this)</em></p>
+    <p>Watch the right side. Every call lights up an actor, and none of them is Juan.</p>
+    <p><em>(→ step 1 — auto on the clip's final caption, or press →: the bot badges land on the wire, the human's place lights red, the audit triad appears)</em> That bot is now the audit trail. Ask GitHub who opened the issue: the bot. Ask for whom: it cannot know. Thousands of employees, one actor in every log. Only your own pipeline knows who asked, if it kept a record. </p>
+    <p><em>(→ step 2)</em> Worse: the agent's reach is the union of three bot permissions. Offboard Juan, the bot keeps working. </p>
+    <p>Istio exists to create trust between workloads that don't deserve the benefit of the doubt. Let's stretch it over this. <em>(next: the fix)</em></p>
+    <p class="warn">⚠ Scenario, not a claim about the repos: EnterpriseClaw ships GitHub MCPs only (<code>github-issues</code>, <code>infra-provisioning</code>, <code>github-readonly</code>); the Outlook and Confluence lanes are illustrative (dashed on the wire, no label on screen) and will not be claimed later. The GitHub lane and the triad are literally true today: the kmcp <code>github-issues</code> MCP calls GitHub with an App installation token swapped in per request by the <code>gh-token-proxy</code> sidecar, so the issue author and the GitHub audit-log actor are the App. "For whom" exists only in the Argo Workflow archive and the agentgateway trace. Cut first if long: reveal 2's "bot keeps working" beat, then "union"; keep the audit beat. Known defects in the clip's hold frame: the third lane is labelled Confluence but prints github-bot, and Juan's message carries a garbled extra sentence; if the clip is re-generated, re-check <code>data-loop-end</code>. The PDF shows a still of the clip's final hold (<code>assets/problem-v5-hold.png</code>).</p>
+  </aside>
+</section>

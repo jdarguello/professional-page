@@ -1,0 +1,263 @@
+<!-- ══════════════ 09b · TRANSLATION · ONE REQUEST, END TO END (sequence) ══════════════ -->
+<section class="slide content p09b" data-title="Translation · sequence" data-time="60 s">
+  <style>
+    /* the design of slide 7 as a sequence diagram (assets/sequence.jpeg, 25 Oct 2026): eight actors, dashed lifelines,
+       the waypoint as the hinge (solid blue lifeline, hit twice), numbered requests top to bottom, the identity that
+       travels drawn as a badge on the arrow, a LINK ONCE band above and the non-MCP last hops below */
+    .p09b .fig { position: relative; width: 1184px; }
+    .p09b .fig svg.dia { width: 1184px; height: auto; }
+    .p09b .tl { position: absolute; display: block; width: auto; pointer-events: none; }   /* tool marks: <img> from assets/logos/ (brief §4) */
+    .p09b .tl.slack     { left: 53px;   top: 6px;   height: 18px; }
+    .p09b .tl.argo      { left: 196px;  top: 5px;   height: 20px; }
+    .p09b .tl.keycloak  { left: 491px;  top: 6px;   height: 18px; }
+    .p09b .tl.agw       { left: 643px;  top: 5px;   height: 20px; }
+    .p09b .tl.istio     { left: 667px;  top: 5px;   height: 20px; }
+    .p09b .tl.kagent    { left: 813px;  top: 5px;   height: 20px; }
+    .p09b .tl.kmcp      { left: 959px;  top: 4px;   height: 22px; }
+    .p09b .tl.github    { left: 1107px; top: 6px;   height: 18px; }
+    .p09b .tl.b-github  { left: 521px;  top: 90px;  height: 20px; }
+    .p09b .tl.b-ms      { left: 545px;  top: 90px;  height: 20px; }
+    .p09b .tl.b-atl     { left: 569px;  top: 90px;  height: 20px; }
+    .p09b .tl.f-kmcp    { left: 20px;   top: 499px; height: 24px; }
+    .p09b .tl.f-ms      { left: 413px;  top: 500px; height: 20px; }
+    .p09b .tl.f-atl     { left: 804px;  top: 500px; height: 20px; }
+    /* figure vocabulary of this slide (tokens only) */
+    .p09b svg.dia rect.bandbg { fill: var(--grey-tint); }
+    .p09b svg.dia .ln.life { stroke: var(--grey-line); stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .p09b svg.dia .ln.life.wp { stroke: var(--blue); stroke-width: 4; stroke-dasharray: none; }
+    .p09b svg.dia .ln.gd { stroke: var(--grey); }
+    .p09b svg.dia .box.hinge { stroke: var(--blue-deep); stroke-width: 2.5; }
+    .p09b svg.dia .cell { fill: var(--white); stroke: var(--grey-line); stroke-width: 1.2; }
+    .p09b svg.dia .note { fill: var(--white); stroke: var(--blue-deep); stroke-width: 1.5; }
+    .p09b svg.dia .key { fill: none; stroke: var(--blue-deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .p09b svg.dia .msg { font-size: 13.5px; fill: var(--ink-soft); paint-order: stroke; stroke: var(--white); stroke-width: 5px; stroke-linejoin: round; }
+    .p09b svg.dia .msg.band { stroke: var(--grey-tint); }
+    .p09b svg.dia .msg.b { font-weight: 700; fill: var(--blue-deep); }
+    .p09b svg.dia .msg.s { font-weight: 700; fill: var(--ink); }
+    .p09b svg.dia .msg.ok { font-weight: 700; fill: var(--ok); font-size: 15px; }
+    .p09b svg.dia .lab.halo { paint-order: stroke; stroke: var(--white); stroke-width: 6px; stroke-linejoin: round; }
+    .p09b svg.dia .lab.halo.band { stroke: var(--grey-tint); }
+    .p09b svg.dia .hd { font-size: 15px; font-weight: 700; fill: var(--ink); }
+    .p09b svg.dia .num circle { fill: var(--blue-deep); }
+    .p09b svg.dia .num text { fill: var(--white); font-size: 12.5px; font-weight: 700; }
+    .p09b svg.dia .tick { fill: none; stroke: var(--ok); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .p09b .tagline { font-size: 20px; margin-top: 6px; }
+    .p09b .tagline .h { color: var(--ok); }
+  </style>
+  <h2><span class="k">Translation:</span><span class="t">mesh identity → MCP impersonation</span></h2>
+  <div class="body">
+    <div class="fig">
+      <svg class="dia" viewBox="0 0 1184 544" role="img" aria-label="Sequence diagram of the design: the human links GitHub, Microsoft and Atlassian once in Keycloak; on every request the Workflow resolves the human, the A2A call carries the Keycloak JWT and the platform headers to the agentgateway waypoint, which authorizes the agent route and later the tool route, consumes the JWT at the MCP boundary and forwards only that route's GitHub credential, so the issue is authored by the human. Below: the same translation for a REST API and a CLI step.">
+  <!-- the LINK ONCE band sits under everything, so the lifelines show through it -->
+  <rect class="bandbg" data-step="1" data-effect="fade" x="0" y="68" width="1184" height="64" rx="8"/>
+
+  <!-- step 0 · the actors and their lifelines -->
+  <g data-step="0" data-effect="dia">
+    <g class="piece" id="f09b-slack">
+      <rect class="box" x="0" y="0" width="124" height="60" rx="10"/>
+      <text class="ttl" x="62" y="41" text-anchor="middle">Slack</text>
+      <text class="txt" x="62" y="55" text-anchor="middle">the human asks</text>
+    </g>
+    <g class="piece" id="f09b-argo">
+      <rect class="box" x="135" y="0" width="136" height="60" rx="10"/>
+      <text class="ttl" x="203" y="41" text-anchor="middle">Argo Workflow</text>
+      <text class="txt" x="203" y="55" text-anchor="middle">one run per message</text>
+    </g>
+    <g class="piece" id="f09b-broker">
+      <rect class="box" x="282" y="0" width="136" height="60" rx="10"/>
+      <g class="key"><circle cx="342" cy="15" r="5"/><path d="M347 15 H362 M357 15 V19 M362 15 V19"/></g>
+      <text class="ttl" x="350" y="41" text-anchor="middle">Session-Broker</text>
+      <text class="txt" x="350" y="55" text-anchor="middle">identity bundle</text>
+    </g>
+    <g class="piece" id="f09b-keycloak">
+      <rect class="box" x="429" y="0" width="144" height="60" rx="10"/>
+      <text class="ttl" x="501" y="41" text-anchor="middle">Keycloak</text>
+      <text class="txt" x="501" y="55" text-anchor="middle">identity hub · brokering</text>
+    </g>
+    <g class="piece" id="f09b-waypoint">
+      <rect class="box m hinge" x="584" y="0" width="160" height="60" rx="10"/>
+      <text class="ttl" x="664" y="41" text-anchor="middle">agentgateway</text>
+      <text class="txt" x="664" y="55" text-anchor="middle">Istio ambient waypoint</text>
+    </g>
+    <g class="piece" id="f09b-kagent">
+      <rect class="box" x="755" y="0" width="136" height="60" rx="10"/>
+      <text class="ttl" x="823" y="41" text-anchor="middle">kagent</text>
+      <text class="txt" x="823" y="55" text-anchor="middle">the agent</text>
+    </g>
+    <g class="piece" id="f09b-mcp">
+      <rect class="box" x="902" y="0" width="136" height="60" rx="10"/>
+      <text class="ttl" x="970" y="41" text-anchor="middle">GitHub MCP</text>
+      <text class="txt" x="970" y="55" text-anchor="middle">kmcp · tool server</text>
+    </g>
+    <g class="piece" id="f09b-github">
+      <rect class="box" x="1048" y="0" width="136" height="60" rx="10"/>
+      <text class="ttl" x="1116" y="41" text-anchor="middle">GitHub</text>
+      <text class="txt" x="1116" y="55" text-anchor="middle">third-party platform</text>
+    </g>
+    <path class="ln life" d="M62 60 V454"/>
+    <path class="ln life" d="M203 60 V454"/>
+    <path class="ln life" d="M350 60 V454"/>
+    <path class="ln life" d="M501 60 V454"/>
+    <path class="ln life wp" d="M664 60 V454"/>
+    <path class="ln life" d="M823 60 V454"/>
+    <path class="ln life" d="M970 60 V454"/>
+    <path class="ln life" d="M1116 60 V454"/>
+  </g>
+
+  <!-- step 1 · LINK ONCE: one brokered identity provider per platform -->
+  <g data-step="1" data-effect="flow">
+    <g class="piece" id="f09b-lab-once">
+      <text class="lab g halo band" x="8" y="81">Link once</text>
+    </g>
+    <g class="piece" id="f09b-link-lab">
+      <text class="msg band" x="282" y="95" text-anchor="middle">link GitHub · Microsoft · Atlassian once at the login wall</text>
+    </g>
+    <path class="ln gd" d="M62 103 H501" marker-end="url(#ar-dark)" data-dot="g" data-to="f09b-keycloak"/>
+    <g class="piece" id="f09b-tile">
+      <rect class="cell" x="515" y="80" width="80" height="40" rx="8"/>
+    </g>
+    <g class="piece" id="f09b-idp-note">
+      <rect class="cell" x="607" y="78" width="517" height="46" rx="8"/>
+      <text class="msg" x="619" y="96">one brokered identity provider per platform · tokens stored</text>
+      <text class="txt" x="619" y="114">SCIM in from the corporate directory · deactivate the person once</text>
+    </g>
+    <g class="piece" id="f09b-cache-lab">
+      <text class="msg band" x="495" y="117" text-anchor="end">per-platform credentials · cached next to the JWT</text>
+    </g>
+    <path class="ln gd d" d="M501 125 H350" marker-end="url(#ar-dark)" data-nodot=""/>
+  </g>
+
+  <!-- step 2 · every request: message, step 0, the A2A call with the human JWT -->
+  <g data-step="2" data-effect="flow">
+    <g class="piece" id="f09b-lab-every">
+      <text class="lab g halo" x="14" y="272" text-anchor="middle" transform="rotate(-90 14 272)">Every request</text>
+    </g>
+    <g class="piece" id="f09b-r1">
+      <g class="num"><circle cx="62" cy="154" r="10"/><text x="62" y="158.5" text-anchor="middle">1</text></g>
+      <text class="msg" x="137" y="146" text-anchor="middle">message</text>
+    </g>
+    <path class="ln" d="M72 154 H203" marker-end="url(#ar-blue)" data-to="f09b-argo"/>
+    <g class="piece" id="f09b-r2">
+      <g class="num"><circle cx="203" cy="186" r="10"/><text x="203" y="190.5" text-anchor="middle">2</text></g>
+      <text class="msg" x="218" y="178">step 0 · resolve identity</text>
+    </g>
+    <path class="ln" d="M213 186 H350" marker-end="url(#ar-blue)" data-to="f09b-broker"/>
+    <g class="piece" id="f09b-r2-reply">
+      <text class="msg b" x="283" y="206" text-anchor="middle">Keycloak JWT + per-platform credentials</text>
+    </g>
+    <path class="ln d" d="M350 214 H213" marker-end="url(#ar-blue)" data-nodot=""/>
+    <g class="piece" id="f09b-r3">
+      <g class="num"><circle cx="203" cy="248" r="10"/><text x="203" y="252.5" text-anchor="middle">3</text></g>
+      <text class="msg" x="218" y="240">A2A call · Bearer JWT + platform headers</text>
+    </g>
+    <path class="ln" d="M213 248 H664" marker-end="url(#ar-blue)" data-to="f09b-waypoint"/>
+    <g class="piece" id="f09b-id-h-1" data-delay="2300">
+      <g class="badge id-h"><rect x="554" y="254" width="104" height="22" rx="11"/><text x="606" y="269.5" text-anchor="middle">human · JWT</text></g>
+    </g>
+  </g>
+
+  <!-- step 3 · the agent route, the tool call back to the waypoint, the gate: the JWT stops here -->
+  <g data-step="3" data-effect="flow">
+    <g class="piece" id="f09b-r4">
+      <g class="num"><circle cx="664" cy="284" r="10"/><text x="664" y="288.5" text-anchor="middle">4</text></g>
+      <text class="msg" x="677" y="263">agent route authorized</text>
+      <text class="msg" x="677" y="277">headers forwarded</text>
+    </g>
+    <path class="ln" d="M674 284 H823" marker-end="url(#ar-blue)" data-to="f09b-kagent"/>
+    <g class="piece" id="f09b-r5">
+      <g class="num"><circle cx="823" cy="320" r="10"/><text x="823" y="324.5" text-anchor="middle">5</text></g>
+      <text class="msg" x="808" y="299" text-anchor="end">MCP tools/call</text>
+      <text class="msg" x="808" y="313" text-anchor="end">allow-listed headers only</text>
+    </g>
+    <path class="ln" d="M813 320 H674" marker-end="url(#ar-blue)" data-to="f09b-waypoint"/>
+    <g class="piece" id="f09b-id-h-2" data-delay="1700">
+      <g class="badge id-h"><rect x="691" y="326" width="104" height="22" rx="11"/><text x="743" y="341.5" text-anchor="middle">human · JWT</text></g>
+    </g>
+    <g class="piece" id="f09b-gate-note" data-delay="2200">
+      <rect class="note" x="200" y="290" width="412" height="62" rx="8"/>
+      <text class="msg" x="212" y="309">authenticates the JWT · signature, issuer, audience</text>
+      <text class="msg" x="212" y="326">authorizes the route · SPIFFE principal + JWT claims</text>
+      <text class="msg s" x="212" y="343">OAuth 2.1 at the MCP boundary · the JWT stops here</text>
+    </g>
+    <g class="piece" id="f09b-tick" data-delay="2600">
+      <path class="tick" d="M653 338 l9 9 l16 -18"/>
+    </g>
+  </g>
+
+  <!-- step 4 · the tool route: only this route's credential goes on; the issue is the human's -->
+  <g data-step="4" data-effect="flow">
+    <g class="piece" id="f09b-r6">
+      <g class="num"><circle cx="664" cy="356" r="10"/><text x="664" y="360.5" text-anchor="middle">6</text></g>
+      <text class="msg" x="838" y="335">tool route authorized</text>
+      <text class="msg" x="838" y="349">only this route's credential</text>
+    </g>
+    <path class="ln" d="M674 356 H970" marker-end="url(#ar-blue)" data-to="f09b-mcp"/>
+    <g class="piece" id="f09b-id-p" data-delay="400">
+      <g class="badge id-p"><rect x="846" y="362" width="116" height="22" rx="11"/><text x="904" y="377.5" text-anchor="middle">GitHub credential</text></g>
+    </g>
+    <g class="piece" id="f09b-r7">
+      <g class="num"><circle cx="970" cy="392" r="10"/><text x="970" y="396.5" text-anchor="middle">7</text></g>
+      <text class="msg" x="984" y="371">sidecar prefers</text>
+      <text class="msg" x="984" y="385">the human's credential</text>
+    </g>
+    <path class="ln ok" d="M980 392 H1116" marker-end="url(#ar-ok)" data-to="f09b-issue"/>
+    <g class="piece" id="f09b-issue" data-delay="2000">
+      <rect class="box ok" x="1024" y="404" width="160" height="44" rx="8"/>
+      <text class="txt k" x="1104" y="422" text-anchor="middle">issue opened</text>
+      <text class="msg ok" x="1104" y="441" text-anchor="middle">author = the person</text>
+    </g>
+  </g>
+
+  <!-- step 5 · not every platform speaks MCP: same translation, different last hop -->
+  <g data-step="5" data-effect="dia">
+    <g class="piece" id="f09b-foot">
+      <rect class="box g dash" x="0" y="460" width="1184" height="82" rx="10"/>
+      <text class="ttl g" x="12" y="478">not every platform speaks MCP · same translation, different last hop</text>
+    </g>
+    <g class="piece" id="f09b-cell-mcp">
+      <rect class="cell" x="12" y="486" width="378" height="50" rx="8"/>
+      <text class="hd" x="50" y="504">MCP server</text>
+      <text class="msg" x="50" y="519">GitHub via kmcp · OAuth 2.1 at the boundary</text>
+      <text class="msg ok" x="50" y="532">author = the person who started the agent</text>
+    </g>
+    <g class="piece" id="f09b-cell-rest">
+      <rect class="cell" x="403" y="486" width="378" height="50" rx="8"/>
+      <text class="hd" x="441" y="504">REST API</text>
+      <text class="msg" x="441" y="519">Microsoft Graph · the user's own Graph token</text>
+      <text class="msg" x="441" y="532">reads only the mail the person may read</text>
+    </g>
+    <g class="piece" id="f09b-cell-cli">
+      <rect class="cell" x="794" y="486" width="378" height="50" rx="8"/>
+      <text class="hd" x="832" y="504">CLI in a Workflow step</text>
+      <text class="msg" x="832" y="519">Atlassian · the user's own token</text>
+      <text class="msg" x="832" y="532">reads only the pages the person has access to</text>
+    </g>
+  </g>
+</svg>
+      <!-- tool marks over the figure (1 viewBox unit = 1 px) -->
+      <img class="tl slack" src="assets/logos/slack.svg" alt="Slack" data-step="0" data-effect="fade" data-delay="700">
+      <img class="tl argo" src="assets/logos/argo.svg" alt="Argo" data-step="0" data-effect="fade" data-delay="760">
+      <img class="tl keycloak" src="assets/logos/keycloak.svg" alt="Keycloak" data-step="0" data-effect="fade" data-delay="880">
+      <img class="tl agw" src="assets/logos/agentgateway.svg" alt="agentgateway" data-step="0" data-effect="fade" data-delay="940">
+      <img class="tl istio" src="assets/logos/istio.svg" alt="Istio" data-step="0" data-effect="fade" data-delay="940">
+      <img class="tl kagent" src="assets/logos/kagent.svg" alt="kagent" data-step="0" data-effect="fade" data-delay="1000">
+      <img class="tl kmcp" src="assets/logos/kmcp.svg" alt="kmcp" data-step="0" data-effect="fade" data-delay="1060">
+      <img class="tl github" src="assets/logos/github.svg" alt="GitHub" data-step="0" data-effect="fade" data-delay="1120">
+      <img class="tl b-github" src="assets/logos/github.svg" alt="GitHub" data-step="1" data-effect="fade" data-delay="500">
+      <img class="tl b-ms" src="assets/logos/microsoft.svg" alt="Microsoft" data-step="1" data-effect="fade" data-delay="560">
+      <img class="tl b-atl" src="assets/logos/atlassian.svg" alt="Atlassian" data-step="1" data-effect="fade" data-delay="620">
+      <img class="tl f-kmcp" src="assets/logos/kmcp.svg" alt="kmcp" data-step="5" data-effect="fade" data-delay="500">
+      <img class="tl f-ms" src="assets/logos/microsoft.svg" alt="Microsoft" data-step="5" data-effect="fade" data-delay="560">
+      <img class="tl f-atl" src="assets/logos/atlassian.svg" alt="Atlassian" data-step="5" data-effect="fade" data-delay="620">
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">60 s · Translation · one request, end to end.</span></p>
+    <p>The same design, as one request. <em>(→ step 1: the LINK ONCE band)</em> The human links GitHub, Microsoft and Atlassian once, at the same login wall; Keycloak stores those tokens, one brokered identity provider per platform; the broker caches the per-platform credentials next to the JWT. Lifecycle comes in through SCIM: deactivate the person once.</p>
+    <p><em>(→ step 2: arrows 1–3, the human JWT reaches the waypoint)</em> Every request: one Workflow run per message. Step 0 resolves the human. The A2A call carries the Keycloak JWT and the platform headers to the waypoint.</p>
+    <p><em>(→ step 3: arrows 4–5, the gate note, the green tick)</em> The waypoint authorizes the agent route on the Keycloak claims and forwards the headers. kagent calls the tool through the same waypoint, allow-listed headers only. OAuth 2.1 semantics at the MCP boundary: audience-bound token, validated at the boundary, never passed through. The JWT stops here.</p>
+    <p><em>(→ step 4: arrows 6–7, the green credential, the issue)</em> Then the mesh does what it already does: the waypoint authorizes the tool route on the Keycloak claims first, and only then hands that MCP route its own platform credential, nothing else. The sidecar prefers the human's credential. The issue is authored by the person. Mesh authorization first, impersonation second.</p>
+    <p><em>(→ step 5: the footer and the result line)</em> Not every platform speaks MCP: same translation, different last hop. Graph as a REST call, Atlassian as a CLI step, each with the human's own token. The agent's reach becomes the intersection of the mesh catalog and the human's own permissions. Revoke the person, and the agent is revoked on every platform.</p>
+    <p class="warn">⚠ New slide (25 Oct 2026) built from assets/sequence.jpeg and prompts/image-translation-sequence.md; it took over the Translation slot (60 s of slides.md §5) when the block-diagram slide 7 was removed on 25 Oct 2026 (archived in deck/removed/09-translation.html). Everything here is the design decided 10 Oct 2026, not shipped: the removed slide carried the "Today" strip (App token, author = the App), so say it aloud here: today the MCP still talks to GitHub as an App and the issue author is a bot; nothing on screen now labels this as design. Say "OAuth 2.1 semantics at the MCP boundary" (audience-bound token, validated at the boundary, never passed through); do not say "spec-compliant MCP authorization flow": the RFC 9728 discovery dance is not used, the in-mesh client gets its token from the Session-Broker. Keycloak's SCIM API is a server (inbound provisioning into Keycloak, supported since 26.8): it never provisions GitHub/Atlassian/Microsoft accounts or yields a token. The footer's REST and CLI cells are illustrative last hops (CLAUDE.md §4 decides MCP routes only): what is true in every variant is that the credential is the human's own, from the same brokered bundle; a CLI inside a Workflow step never crosses L7, its gate is step 0 plus ztunnel at L4. Simplifications: arrow 4 "headers forwarded" = the allow-listed per-platform headers (working names X-GitHub-Token, X-Graph-Token, X-Atlassian-Token); the Keycloak → Session-Broker reply sits in LINK ONCE because the reader never calls Keycloak (bundle fetched on the write path, cached); the gh-token-proxy preferring the human's credential is the chosen mechanism, unverified on the kmcp stdio wrapper. Waypoint authz on the Keycloak JWT stays mandatory on every route: the impersonated credential never widens reach beyond the mesh catalog.</p>
+  </aside>
+</section>

@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "validate": "node scripts/validate-content.mjs",
-    "screens": "node scripts/list-screens.mjs"
+    "screens": "node scripts/list-screens.mjs",
+    "decks": "node scripts/list-decks.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",

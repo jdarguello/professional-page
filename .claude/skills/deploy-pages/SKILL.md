@@ -24,6 +24,12 @@ public before you do it.
 4. `git status` shows only what is meant to go out. Everything in
    `content/profile.js` and `public/` becomes public, including files nothing
    links to.
+5. If a talk opens a slide deck, `npm run decks` shows what each deck
+   publishes and how many other files sit in `content/slides/`. The site
+   needs the published files committed (the build fails without them). The
+   others are working files: they stay off the site, but a commit puts them in
+   this public repository, and GitHub refuses any file over 100 MB. Ask the
+   owner before committing any of them.
 
 ## First-time setup
 
@@ -67,9 +73,18 @@ repository's homepage: `gh repo edit --homepage <address>`.
 
    ```bash
    git status --short                   # read the list: all of it becomes public
-   git add -A
+   git add -A                           # with slide decks, see below instead
    git commit -m "<what changed>"
    git push origin main
+   ```
+
+   When `content/slides/` holds files no deck publishes, `git add -A` would
+   commit those too. Add the decks' own files by name and everything else
+   apart from that folder:
+
+   ```bash
+   npm run --silent decks -- --paths | git add --pathspec-from-file=-
+   git add -A -- . ':(exclude)content/slides'
    ```
 
 2. Watch the run to the end:

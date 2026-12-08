@@ -1,0 +1,64 @@
+<!-- ══════════════ 05 · THE FIX ══════════════ -->
+<section class="slide content p05" data-title="The fix in one slide" data-time="25 s">
+  <style>
+    .p05 .body { display: flex; flex-direction: column; gap: 10px; }
+    .p05 svg.dia { flex: none; }
+    .p05 svg.dia .gate.dsh { stroke-linecap: butt; }
+    .p05 .cols { flex: none; gap: 20px; align-items: stretch; }
+    .p05 .c { position: relative; overflow: visible; display: flex; flex-direction: column; gap: 9px; padding: 12px 15px 12px; }
+    .p05 .c .qh { display: flex; align-items: flex-start; gap: 10px; }
+    .p05 .c .q { display: block; font-size: 19px; font-weight: 700; line-height: 1.15; }
+    .p05 .c .s { display: block; font-size: 15px; color: var(--grey); margin-top: 2px; }
+    .p05 .c .td p { margin: 2px 0 0; font-size: 17px; line-height: 1.25; color: var(--bad); min-height: 40px; }
+    .p05 .c .wi p { margin: 2px 0 0; font-size: 17px; line-height: 1.26; color: var(--blue-deep); }
+    .p05 .c .wi b { font-weight: 700; }
+    .p05 .c .wi code { font-family: var(--mono); font-size: 15.5px; }
+    .p05 .c .pt { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+    .p05 .c.design > .tag { position: absolute; top: -13px; right: 16px; }
+    .p05 .tagline { margin-top: auto; margin-bottom: 12px; font-size: 22px; }
+  </style>
+  <h2><span class="k">The fix:</span><span class="t">three questions, answered on the wire, not in the model</span></h2>
+  <div class="body">
+    <!-- @figure: 05-the-fix-wire.svg -->
+    <div class="cols grid3" data-step="0" data-effect="stagger" data-delay="500">
+      <div class="c card">
+        <div class="qh"><i class="num">1</i><div><b class="q">Which agent is calling?</b><span class="s">L4 · workload identity</span></div></div>
+        <div class="td"><span class="hdr red">Today</span><p>a connection and a shared token</p></div>
+        <div class="wi" data-step="1" data-effect="enter">
+          <span class="hdr b">With Istio</span>
+          <p>Each agent is a <b>first-class SPIFFE principal</b>: its own ServiceAccount, ztunnel mTLS on every hop, agent → gateway → tool. An Istio <code>AuthorizationPolicy</code> names which principals may reach the tool catalog at all.</p>
+          <div class="pt"><span class="hdr">In this talk</span><span class="chip k">identities</span><span class="chip k">reach L4</span></div>
+        </div>
+      </div>
+      <div class="c card">
+        <div class="qh"><i class="num">2</i><div><b class="q">Which tool, for which human?</b><span class="s">L7 · human identity</span></div></div>
+        <div class="td"><span class="hdr red">Today</span><p>whatever the model decides, with the bot’s permissions</p></div>
+        <div class="wi" data-step="2" data-effect="enter">
+          <span class="hdr b">With Istio</span>
+          <p>The human’s <b>Keycloak JWT rides the request</b>. agentgateway, deployed as the ambient waypoint, authorizes <b>per route, per request</b> on the claims: one CEL line per tool route. The model is not consulted.</p>
+          <div class="pt"><span class="hdr">In this talk</span><span class="chip k">identities</span><span class="chip k">reach L7</span></div>
+        </div>
+      </div>
+      <div class="c card design">
+        <span class="tag">design</span>
+        <div class="qh"><i class="num">3</i><div><b class="q">Who acted, for whom, on what?</b><span class="s">the third-party platform</span></div></div>
+        <div class="td"><span class="hdr red">Today</span><p>the bot, on everything</p></div>
+        <div class="wi" data-step="3" data-effect="enter">
+          <span class="hdr b">With Istio</span>
+          <p>After both checks pass, the human identity is <b>translated into that platform’s own credential</b>. The issue is authored by the person; reach = mesh catalog ∩ the human’s own permissions; audit on the platform <i>and</i> in the Workflow archive.</p>
+          <div class="pt"><span class="hdr">In this talk</span><span class="chip k">translation</span><span class="chip k">proof</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tagline" data-step="4" data-effect="fade"><b>Mesh authorization first, impersonation second.</b> Both identities read on the wire; the model is never asked.</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">25 s · The fix in one slide.</span></p>
+    <p>Three questions, and the whole talk is making the mesh answer them before any tool is called. <em>(→ the wire is drawn with three gates, the three questions and what happens today)</em></p>
+    <p>Which agent: every agent gets its own SPIFFE identity, and an AuthorizationPolicy says which of them may reach the tools at all. <em>(→ step 1: gate 1 lights, workload identity under the wire)</em></p>
+    <p>Which tool, for whom: the human's token rides the request, and the waypoint decides per route, on the claims. The model is not consulted. <em>(→ step 2: gate 2 lights, human identity over the wire)</em></p>
+    <p>Who acted: once both checks pass, the human's identity is translated into the platform's own credential, so the issue is authored by the person. That part is design. <em>(→ step 3: the dashed gate 3 lights, the JWT dims and the platform credential appears)</em></p>
+    <p>Mesh authorization first, impersonation second. Here is the platform. <em>(→ step 4: the request runs the whole wire; caption; next: the platform)</em></p>
+    <p class="warn">⚠ Row 2 is proven (dry-runs 25–26 Jun 2026). Row 1's <code>AuthorizationPolicy</code> is net-new: author and verify before 11 Nov (open item 3). Row 3 is <b>design</b> (decided 10 Oct 2026, not shipped): the tag stays on the slide; say "design" once here or on the translation slide, never "we ship". Cut first if long: read the three questions aloud and let the "with Istio" column carry itself.</p>
+  </aside>
+</section>

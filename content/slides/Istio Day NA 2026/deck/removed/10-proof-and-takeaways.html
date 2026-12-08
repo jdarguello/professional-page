@@ -1,0 +1,67 @@
+<!-- ══════════════ 10 · PROOF + THE THREE TAKEAWAYS ══════════════ -->
+<section class="slide content p10" data-title="Proof + the three takeaways" data-time="35 s">
+  <style>
+    .p10 .body { display: flex; flex-direction: column; }
+    .p10 .panels { flex: none; gap: 20px; }
+    .p10 .panel { height: 244px; }
+    .p10 .panel .ph { padding: 10px 6px; font-size: 13.5px; text-wrap: balance; }
+    .p10 .panel .ph b { font-size: 18px; margin-bottom: 4px; }
+    .p10 .panel .ph .path { margin-top: 6px; }
+    .p10 .panel .ph pre.code { margin: 8px 0 0; padding: 0; font-size: 12.5px; line-height: 1.4; text-align: left; white-space: pre; background: none; border: 0; color: var(--ink-soft); }
+    .p10 .pend { color: var(--grey); font-style: italic; }
+    .p10 .panel > .tag { position: absolute; top: 14px; right: 16px; z-index: 2; }
+    .p10 .pcaps { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 8px; }
+    .p10 .pcaps div { font-size: 13.5px; white-space: nowrap; line-height: 1.3; color: var(--ink-soft); text-align: center; }
+    .p10 .pcaps b { color: var(--blue-deep); }
+    .p10 .take { flex: none; margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .p10 .take > .r { display: flex; gap: 16px; align-items: flex-start; font-size: 21px; line-height: 1.25; }
+    .p10 .take > .r .num { margin-top: -1px; }
+    .p10 .take .r b { font-weight: 700; }
+    .p10 .take .r span { color: var(--ink-soft); }
+    .p10 .close { flex: none; margin-top: auto; margin-bottom: 8px; padding-top: 14px; border-top: 1.5px solid var(--blue-line); text-align: center; }
+    .p10 .close .tagline { font-size: 36px; line-height: 1.2; }
+    .p10 .close .sub { margin-top: 6px; font-size: 17px; }
+  </style>
+  <h2><span class="k">Proof:</span><span class="t">three things to take home</span></h2>
+  <div class="body">
+    <div class="panels" data-step="0" data-effect="stagger" data-dim-at="1">
+      <div class="panel">
+        <div class="ph"><b>Slack thread</b>The Slack message that asked for the issue (thread view)<span class="path">assets/proof-slack.png · from a real run</span></div>
+        <img src="assets/proof-slack.png" alt="" data-optional>
+      </div>
+      <div class="panel">
+        <span class="tag">design</span>
+        <div class="ph"><b>GitHub issue</b>The GitHub issue with the human’s account as author<span class="path">assets/proof-issue.png · only a real impersonated run</span></div>
+        <img src="assets/proof-issue.png" alt="" data-optional>
+      </div>
+      <div class="panel">
+        <div class="ph"><b>agentgateway access log</b>The log line for the call<pre class="code">protocol=mcp mcp.method.name=tools/call
+gen_ai.tool.name=issue_write
+jwt.sub=alice
+<span class="pend">source.principal=…/ns/kagent/sa/platform-agent</span></pre><span class="path">assets/proof-log.png · ⚠ principal to confirm</span></div>
+        <img src="assets/proof-log.png" alt="" data-optional>
+      </div>
+    </div>
+    <div class="pcaps" data-step="0" data-effect="stagger" data-delay="350" data-dim-at="1">
+      <div>The Slack message.</div>
+      <div>The GitHub issue, authored by the person who asked.</div>
+      <div>The waypoint log line: which agent, which tool, for whom.</div>
+    </div>
+    <div class="take" data-step="1" data-effect="stagger">
+      <div class="r"><i class="num">1</i><div><b>Agents are workload identities, not API-key holders.</b></div></div>
+      <div class="r"><i class="num">2</i><div><b>One policy pattern:</b> <span>SPIFFE decides which agent, claims decide which tool for which human, per request.</span></div></div>
+      <div class="r"><i class="num">3</i><div><b>Audit answers “who acted, for whom, on what”:</b> <span>on the platform itself <i class="blue">and</i> in the Workflow archive. Both, not either.</span></div></div>
+    </div>
+    <div class="close" data-step="2" data-effect="fade">
+      <div class="tagline">The model is not the security boundary. <b>The mesh is.</b></div>
+      <div class="sub">Thank you · Juan David Argüello · Credicorp</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">35 s · Proof + the three takeaways.</span></p>
+    <p>Here is what it looks like. The Slack message. The GitHub issue, authored by the person who asked. And the waypoint log line that proves it: which agent, which tool, for whom. <em>(→ the three panels and their captions assemble in that order)</em></p>
+    <p>Three things to take home. Agents are workload identities, not API-key holders. One policy pattern: SPIFFE decides which agent, claims decide which tool for which human. And audit answers who acted, for whom, on what, on the platform and in the pipeline. <em>(→ step 1: the three takeaways enter one by one)</em></p>
+    <p>The model is not the security boundary. The mesh is. Thank you. <em>(→ step 2: the closing line, alone in focus)</em></p>
+    <p class="warn">⚠ Panels 1 and 3 can come from the live Slack → agent → GitHub path today; panel 2 <b>only from a real impersonated run</b>. If the design is not green by 11 Nov, replace panel 2 with the slide-8 result table and keep the DESIGN label from slide 5 visible; say “today the author is still the App”. Never present a mock-up as a real run. The log line fields shown are the ones agentgateway 1.3.1 actually emits (<code>protocol=mcp</code>, <code>mcp.method.name</code>, <code>gen_ai.tool.name</code>, verified 25 Jun 2026); <code>source.principal</code> in the log is to confirm once the proxy is ambient-enrolled. Drop the real captures at assets/proof-slack.png, proof-issue.png, proof-log.png: the dashed markers disappear when the files exist (and then remove the DESIGN tag only if panel 2 is a real run).</p>
+  </aside>
+</section>

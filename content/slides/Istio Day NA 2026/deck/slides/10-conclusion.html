@@ -1,0 +1,35 @@
+<!-- ══════════════ 10 · CONCLUSION ══════════════ -->
+<section class="slide gradient title-slide p10" data-title="Conclusion" data-time="10 s">
+  <style>
+    /* the closer bookends the cover: same canvas, logo and type; one message (user's decision, 2026-10-23)
+       plus, since 2026-11-07 (user's request), the speaker's LinkedIn as a QR in the lower right, where the cover carries the speaker line */
+    .p10.slide.title-slide h1 { top: 232px; }
+    .p10 h1 .l1 { display: block; }
+    .p10 h1 .l2 { display: block; margin-top: 22px; font-size: 80px; color: var(--blue-deep); }
+    .p10 .connect { position: absolute; right: 74px; bottom: 76px; display: flex; align-items: flex-end; gap: 28px; }
+    .p10 .connect .who { text-align: right; padding-bottom: 8px; line-height: 1.3; }
+    .p10 .connect .who .hint { display: block; font-size: 17px; font-style: italic; color: var(--grey-dark); margin-bottom: 8px; }
+    .p10 .connect .who .nm { display: block; font-size: 26px; font-weight: 700; color: var(--ink); }
+    .p10 .connect .who .li { display: block; font-size: 22px; font-weight: 700; color: var(--blue-deep); text-decoration: none; }
+    /* white card = the QR's quiet zone: 29 modules × 6 px = 174 px, 24 px (4 modules) of padding on every side */
+    .p10 .connect .qr-card { display: block; width: 174px; height: 174px; padding: 24px; background: var(--white); border: 1.5px solid var(--blue-line); border-radius: 12px; }
+    .p10 .connect svg.qr { display: block; width: 100%; height: 100%; color: var(--ink); }
+  </style>
+  <img class="logo" src="assets/istio-day-na-logo.png" alt="Istio Day North America — Cloud Native Theater">
+  <h1><span class="l1" data-step="0" data-effect="enter">The model is not<br>the security boundary</span><span class="l2" data-step="1" data-effect="enter">The mesh is</span></h1>
+  <div class="connect" data-step="1" data-effect="fade" data-delay="400">
+    <div class="who">
+      <span class="hint">Found this interesting? Let's connect</span>
+      <span class="nm">Juan David Argüello</span>
+      <a class="li" href="https://www.linkedin.com/in/jdarp/">linkedin.com/in/jdarp</a>
+    </div>
+    <a class="qr-card" href="https://www.linkedin.com/in/jdarp/" aria-label="QR code: linkedin.com/in/jdarp">
+      <!-- @figure: 10-conclusion-linkedin-qr.svg -->
+    </a>
+  </div>
+  <aside class="notes">
+    <p><span class="t">10 s · Conclusion.</span></p>
+    <p>The model is not the security boundary. <em>(→ step 1: “The mesh is.” enters; the LinkedIn QR fades in right after it)</em> The mesh is. Thank you — and if any of this was useful to you, that QR is my LinkedIn.</p>
+    <p class="warn">⚠ Replaced the former slide 10 (the three proof panels + the three takeaways) on 2026-10-23 by the user's decision, together with the removal of slides 05 (the fix in one slide) and 07 (two identities on every request); the three fragments are archived in deck/removed/. CLAUDE.md §1 asks for the three takeaways to be named explicitly on the closing slide and §5 for the proof shots: neither is on screen any more, so say the three takeaways aloud before this line or restore the archived slide. slides.md §6 and CLAUDE.md §5 still describe the 10-slide running order. QR added 2026-11-07 (user's request): encodes https://www.linkedin.com/in/jdarp/ (version 3, error correction M, 29 × 29 modules), generated with segno and verified by decoding the rendered slide; figure deck/figures/10-conclusion-linkedin-qr.svg.</p>
+  </aside>
+</section>

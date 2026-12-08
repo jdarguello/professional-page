@@ -1,7 +1,8 @@
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { deckMiddleware, publishDecks } from "./scripts/slide-decks.mjs";
 import { DEFAULT_HUE, oklchToHex } from "./src/lib/color.js";
 import { fullName, monogramOf, tr } from "./src/lib/text.js";
 
@@ -100,8 +101,29 @@ function profileHead() {
   };
 }
 
+/* Slide decks live beside the profile file, in slides/, each in a folder that
+   also holds whatever else the talk needed. The build copies only the decks
+   the talks open and the files those decks show, to the same paths; the dev
+   server serves the same list and nothing more. */
+function slideDecks() {
+  let outDir;
+  return {
+    name: "slide-decks",
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
+    configureServer(server) {
+      server.middlewares.use(deckMiddleware(profilePath));
+    },
+    writeBundle() {
+      const { decks, files, bytes } = publishDecks(profile, dirname(profilePath), outDir);
+      if (decks > 0) this.info(`slides: ${decks} deck(s), ${files} files, ${(bytes / 1048576).toFixed(1)} MB`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), profileHead()],
+  plugins: [react(), profileHead(), slideDecks()],
   /* Relative URLs: the same build works at https://you.github.io/repo/,
      at a custom domain, and from a local file server. */
   base: "./",

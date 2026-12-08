@@ -28,6 +28,7 @@ means editing that file and nothing else.
 - **Talks as a console.** Each talk is international, local or an interview,
   and visitors can filter by that. The selected talk shows its slides, talk
   page, recording and event links, and a globe turns to where it was given.
+  Slides written as a web page open on the page itself, in a viewer.
 - **Your CV, for people who prefer a PDF.** Point `links.cv` at a file and it
   becomes the main button on the first screen, saved under your name.
 - **Your colour.** One number (`site.theme.hue`) sets the palette for both
@@ -80,12 +81,14 @@ anything else you would not print on a poster.
 | `npm test` | Content, rendering in every language, colour contrast, template rules |
 | `npm run build` | Production build in `dist/` |
 | `npm run preview` | Serves the production build locally |
+| `npm run decks` | Lists the slide decks and the files each one publishes |
 
 ## How it is organised
 
 ```
 content/profile.js     your content: the only file you need to edit
 content/README.md      every field, explained
+content/slides/        slide decks your talks open on the page (optional)
 public/                your photo, logos and CV, published as-is
 src/                   the template: shell, one component per section type, styles
 tests/                 rules that keep the template reusable

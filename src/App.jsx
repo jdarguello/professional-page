@@ -93,7 +93,7 @@ export default function App({ profile }) {
   useEffect(() => {
     const onKey = (event) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (event.target.closest?.("input, textarea, select, [contenteditable]")) return;
+      if (event.target.closest?.("input, textarea, select, [contenteditable], dialog")) return;
       const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
       if (step === 0 || screens.length < 2) return;
       go(screens[(index + step + screens.length) % screens.length].id, step);

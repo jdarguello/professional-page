@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Istio Day North America 2026 — Slide Template</title>
+<style>
+/* ============================================================
+   Istio Day North America 2026 — Cloud Native Theater
+   HTML slide template
+
+   Faithful conversion of the committee's "template.pptx"
+   (received 2026-10-06, a Google-Slides export, 8 slides):
+   - 16:9, 1280×720 logical px (PPTX slide = 10in × 5.625in,
+     so 1pt = 1.778px — every size below is converted 1:1)
+   - Font: Arial throughout (theme major + minor font). No
+     webfont needed; Helvetica/Liberation Sans fall back.
+   - Colors: the whole deck is ONE blue, #66A9E2 at 76.5%
+     alpha (≈ #8ABDE9 over white), fading to white. Text is
+     black (dk1); the laptop-instructions body copy is #262626.
+   - Backgrounds, straight from the master/layouts:
+       · "gradient" canvas (cover, title, speaker slides):
+         PPTX lin ang 270° → CSS "to top": blue at the bottom,
+         white at the top
+       · "content" canvas: white page + a 98px header bar
+         filled with the same gradient at 315° (bottom-left
+         blue → top-right white), event logo in the bar's
+         right end
+   - Layouts, in the PPTX order:
+       1–2  content (laptop-connection instructions from the
+            committee; two-column, bold subheads + ● bullets —
+            the only evidence of body typography in the deck)
+       3    cover: gradient + centered event logo
+       4    title: gradient, logo top-right, Title 56pt bold,
+            Speaker Name 27pt italic
+       5    content: gradient header bar, Title 24pt bold,
+            Content 18pt
+       6–8  speakers: gradient, Title 36pt bold top-left, big
+            logo bottom-left, photo cards (2 / 1 / 5 speakers)
+   - Assets (extracted from ppt/media, md5-identical):
+       assets/istio-day-na-logo.png   1667×1021 (ratio 1.633)
+       assets/photo-placeholder.png   376×376 "PHOTO" tile
+     Swap the placeholder for assets/headshot.jpg on the real
+     speaker slide; the frame is object-fit: cover.
+
+   Navigation: → / ← / Space / PgUp / PgDn / Home / End, click
+   to advance, N toggles presenter notes (<aside class="notes">),
+   #n in the URL jumps to slide n.
+   ============================================================ */
+
+:root {
+  --blue: #66A9E2;
+  --blue-a: rgba(102, 169, 226, 0.765);     /* PPTX alpha 76471 */
+  --blue-flat: #8ABDE9;                     /* --blue-a composited on white */
+  --ink: #000000;                           /* theme dk1 */
+  --ink-soft: #262626;                      /* instructions intro copy */
+  --white: #FFFFFF;
+
+  /* PPTX ang 270° (16200038) → CSS "to top" */
+  --grad-page: linear-gradient(to top, var(--blue-a) 0%, var(--white) 100%);
+  /* PPTX ang 315° (18900044) → CSS 45deg */
+  --grad-bar: linear-gradient(45deg, var(--blue-a) 0%, var(--white) 100%);
+
+  --font: Arial, Helvetica, 'Liberation Sans', sans-serif;
+
+  --slide-w: 1280px;
+  --slide-h: 720px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: #111;
+  font-family: var(--font);
+  overflow: hidden;
+}
+
+/* ---------- deck scaffolding (scaling + navigation) ---------- */
+#deck {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  overflow: hidden;
+  display: none;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font);
+}
+.slide.active { display: block; }
+
+#counter {
+  position: fixed;
+  bottom: 14px; right: 18px;
+  color: #888;
+  font-size: 14px;
+  font-family: var(--font);
+  z-index: 10;
+  user-select: none;
+}
+
+/* presenter notes (press N) */
+.notes { display: none; }
+#notesPanel {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  max-height: 30%;
+  overflow-y: auto;
+  background: rgba(0,0,0,0.88);
+  color: #eee;
+  font-size: 16px;
+  line-height: 1.45;
+  padding: 14px 22px;
+  z-index: 20;
+  display: none;
+  border-top: 2px solid var(--blue);
+}
+body.show-notes #notesPanel { display: block; }
+
+/* ============================================================
+   CANVAS 1 — "gradient" (master background; layouts 2, 3, 4)
+   ============================================================ */
+.slide.gradient {                         /* rgba stop must composite over white, not the page */
+  background-color: var(--white);
+  background-image: var(--grad-page);
+}
+
+/* ============================================================
+   CANVAS 2 — "content" (layout 1: Title and Content)
+   white page, 98px gradient header bar, logo in the bar
+   ============================================================ */
+.slide.content { background: var(--white); }
+.slide.content .bar {
+  position: absolute;
+  left: 0; top: 0;
+  width: 1280px; height: 98px;             /* PPTX 9144000 × 701700 EMU */
+  background-color: var(--white);
+  background-image: var(--grad-bar);
+}
+.slide.content .bar img {                  /* PPTX pic @ (1089.8, 1.7) 152 × 93 */
+  position: absolute;
+  left: 1089.8px; top: 1.7px;
+  width: 152px;
+  height: auto;
+}
+.slide.content h2 {                        /* PPTX title box 24pt bold, anchor ctr → center y≈50 */
+  position: absolute;
+  left: 48px; top: 0;
+  height: 98px;
+  width: 1000px;
+  display: flex;
+  align-items: center;
+  font-size: 42.7px;                       /* 24pt */
+  font-weight: 700;
+  line-height: 0.9;                        /* PPTX lnSpc 90% */
+}
+.slide.content .body {                     /* PPTX "Content" box @ (38.7, 85.8) 1104 wide, 18pt */
+  position: absolute;
+  left: 48px; top: 120px;
+  width: 1184px;
+  font-size: 32px;                         /* 18pt */
+  line-height: 1.2;
+}
+
+/* --- body typography, lifted from the committee's instruction
+       slides (the only styled body text in the PPTX) --- */
+.slide .block {                            /* a free-positioned text box; set left/top/width inline */
+  position: absolute;
+  font-size: 22px;                         /* 12.35pt */
+  line-height: 1.15;                       /* PPTX lnSpc 115% */
+  color: var(--ink);
+}
+.slide .block.intro { color: var(--ink-soft); }
+.slide .block h3 {                         /* "Before Connecting" — 11.66pt bold */
+  font-size: 20.7px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.slide .block h3.u, .slide .block h4.u { text-decoration: underline; }
+.slide .block h4 {                         /* "USE EXTENDED DISPLAY MODE" — 13.72pt bold */
+  font-size: 24.4px;
+  font-weight: 700;
+}
+.slide .bullets {                          /* PPTX marL 43.9px, indent −32.9px, ● bullet */
+  list-style: none;
+}
+.slide .bullets li {
+  position: relative;
+  padding-left: 44px;
+  margin-bottom: 11px;                     /* PPTX spcBef ≈ 6.9–8.2pt */
+}
+.slide .bullets li::before {
+  content: '●';
+  position: absolute;
+  left: 11px;
+  font-size: 0.85em;
+}
+.slide .block a { color: inherit; font-weight: 700; text-decoration: none; }
+
+/* ============================================================
+   LAYOUT "cover" (PPTX layout 2 / slide 3) — logo only
+   ============================================================ */
+.slide.cover img.logo {                    /* PPTX pic @ (201.5, 76.6) 855.7 × 524.1 */
+  position: absolute;
+  left: 201.5px; top: 76.6px;
+  width: 855.7px;
+  height: auto;
+}
+
+/* ============================================================
+   LAYOUT "title" (PPTX layout 3 / slide 4)
+   logo top-right, Title 56pt bold, Speaker Name 27pt italic
+   ============================================================ */
+.slide.title-slide img.logo {              /* PPTX pic @ (989.7, −8.1) 278.7 × 170.7 */
+  position: absolute;
+  left: 989.7px; top: -8.1px;
+  width: 278.7px;
+  height: auto;
+}
+.slide.title-slide h1 {                    /* PPTX box @ (65.9, 220.3) 1104 × 139.2, anchor ctr, lIns 9.6 */
+  position: absolute;
+  left: 75.5px; top: 220.3px;
+  width: 1085px; height: 139.2px;
+  display: flex;
+  align-items: center;
+  font-size: 99.6px;                       /* 56pt */
+  font-weight: 700;
+  line-height: 0.9;
+}
+.slide.title-slide .speaker {              /* PPTX box @ (76.5, 316.8) 1104 × 139.2, anchor ctr */
+  position: absolute;
+  left: 86px; top: 316.8px;
+  width: 1085px; height: 139.2px;
+  display: flex;
+  align-items: center;
+  font-size: 48px;                         /* 27pt */
+  font-style: italic;
+  line-height: 0.9;
+}
+
+/* ============================================================
+   LAYOUT "speakers" (PPTX layout 4 / slides 6–8)
+   gradient canvas, Title 36pt bold, big logo, photo cards
+   ============================================================ */
+.slide.speakers h2 {                       /* PPTX box @ (36.4, 34.6) 792 × 81, anchor ctr, lIns 12.8 */
+  position: absolute;
+  left: 49px; top: 34.6px;
+  width: 780px; height: 81px;
+  display: flex;
+  align-items: center;
+  font-size: 64px;                         /* 36pt */
+  font-weight: 700;
+  line-height: 1;
+}
+.slide.speakers img.logo { position: absolute; height: auto; }
+.slide.speakers .card { position: absolute; text-align: center; }
+.slide.speakers .card img.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #2B2B2B;
+}
+.slide.speakers .card .who {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 32px;                         /* 18pt */
+  line-height: 1.15;
+}
+.slide.speakers .card .name { font-weight: 700; }
+.slide.speakers .card .company { font-style: italic; }
+
+/* two speakers (slide 6) — staggered, as in the PPTX */
+.slide.speakers.two img.logo { left: 47.1px; top: 289.9px; width: 482.4px; }
+.slide.speakers.two .card.s1 { left: 596.7px; top: 129.5px; width: 264.3px; }
+.slide.speakers.two .card.s1 .who { margin-top: 27.7px; height: 138.1px; }      /* text box y=423.2 */
+.slide.speakers.two .card.s2 { left: 920.9px; top: 177.5px; width: 264.3px; }
+.slide.speakers.two .card.s2 .who { margin: 24px 0 0 -26px; width: 316.3px; height: 138.1px; } /* text box @ (894.9, 467.5) */
+
+/* one speaker (slide 7) */
+.slide.speakers.one img.logo { left: 46.8px; top: 251.4px; width: 587.7px; }
+.slide.speakers.one .card { left: 780.6px; top: 71.7px; width: 396.9px; }
+.slide.speakers.one .card .who { margin: -15px 0 0 -66px; width: 529.1px; height: 231px; } /* text box @ (714.5, 456.1) */
+
+/* five speakers (slide 8) — 3 + 2, 12pt captions */
+.slide.speakers.five img.logo { left: 52.2px; top: 302.2px; width: 487.4px; }
+.slide.speakers.five .card { width: 182.5px; }
+.slide.speakers.five .card .who {
+  margin: -6px 0 0 -22.6px;                /* caption box 227.8 wide, centered under the 182.5 tile */
+  width: 227.8px; height: 119.1px;
+  font-size: 21.3px;                       /* 12pt */
+}
+.slide.speakers.five .card.s1 { left: 608.3px;  top: 69.3px; }
+.slide.speakers.five .card.s2 { left: 813.4px;  top: 69.3px; }
+.slide.speakers.five .card.s3 { left: 1017.4px; top: 69.3px; }
+.slide.speakers.five .card.s4 { left: 699.5px;  top: 382.7px; }
+.slide.speakers.five .card.s5 { left: 903.5px;  top: 382.7px; }
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+  <!-- ========== PPTX slide 1 — committee instructions (content canvas, two columns) ========== -->
+  <section class="slide content active">
+    <div class="bar"><img src="assets/istio-day-na-logo.png" alt="Istio Day North America — Cloud Native Theater"></div>
+    <h2>Connecting Your Laptop to Present</h2>
+
+    <div class="block intro" style="left:31px; top:150px; width:1080px;">
+      If you plan to use speaker notes, please follow the steps below to ensure your laptop is set up correctly. This will allow you to view your notes while the audience sees only your slides.
+    </div>
+
+    <div class="block" style="left:31px; top:236px; width:510px;">
+      <h3>Before Connecting</h3>
+      <ul class="bullets">
+        <li>Close all unnecessary apps &amp; tabs</li>
+        <li>Turn off notifications</li>
+        <li>Disable Night Mode / TrueTone</li>
+        <li>Don’t enter full-screen presentation mode yet</li>
+      </ul>
+    </div>
+
+    <div class="block" style="left:578px; top:236px; width:560px;">
+      <h3>At the podium</h3>
+      <ul class="bullets">
+        <li>Plug in the HDMI cable</li>
+        <li>If needed, use your USB-C to HDMI adapter</li>
+        <li>On Mac, click “Allow” if prompted</li>
+      </ul>
+    </div>
+
+    <div class="block" style="left:42px; top:446px; width:940px;">
+      <h4 class="u">USE “EXTENDED DISPLAY” MODE (NOT MIRRORED)</h4>
+    </div>
+
+    <div class="block" style="left:42px; top:497px; width:510px;">
+      <h3 class="u">Using MAC</h3>
+      <ul class="bullets">
+        <li>Go to System Settings &gt; Displays</li>
+        <li>Click the “Arrangement” tab</li>
+        <li>Make sure “Mirror Displays” is unchecked</li>
+      </ul>
+    </div>
+
+    <div class="block" style="left:591px; top:497px; width:545px;">
+      <h3 class="u">Using PC</h3>
+      <ul class="bullets">
+        <li>Press ⊞Win + P, then select “Extend”</li>
+        <li>Or: Right-click on the Desktop &gt; Display Settings</li>
+        <li>Under Multiple Displays, select “Extend these displays”</li>
+      </ul>
+    </div>
+    <aside class="notes">Committee instructions (PPTX slide 1) — kept as the showcase of the template's body typography: 11.66pt bold subheads, 12.35pt Arial body, ● bullets with a 44px hanging indent. Delete before presenting.</aside>
+  </section>
+
+  <!-- ========== PPTX slide 2 — committee instructions, part 2 ========== -->
+  <section class="slide content">
+    <div class="bar"><img src="assets/istio-day-na-logo.png" alt="Istio Day North America — Cloud Native Theater"></div>
+    <h2>Connecting Your Laptop to Present</h2>
+
+    <div class="block" style="left:88px; top:168px; width:505px;">
+      <h3>When Using PowerPoint</h3>
+      <ul class="bullets">
+        <li>Start slideshow: ⌘Cmd + Enter (Mac) or F5 (PC)</li>
+        <li>Or: Click Slide Show &gt; Play from Start</li>
+        <li>If notes show on the wrong screen, click “Swap Displays”</li>
+        <li><a href="https://www.youtube.com/watch?v=gQ3D4m-5pww">https://www.youtube.com/watch?v=gQ3D4m-5pww</a></li>
+      </ul>
+    </div>
+
+    <div class="block" style="left:680px; top:168px; width:505px;">
+      <h3>Google Slides</h3>
+      <ul class="bullets">
+        <li>Use Google Chrome as your browser</li>
+        <li>Click the dropdown next to ‘Slideshow’ &gt; select Presentation Display Options</li>
+        <li>Check “Presenter View” and “Full Screen”</li>
+        <li>If prompted, select "Allow"</li>
+        <li>Choose the external display (may have a strange name like PanasonicXYZ)</li>
+        <li>Click Start Slideshow</li>
+        <li><a href="https://www.youtube.com/watch?v=-GT7WCvPcys">https://www.youtube.com/watch?v=-GT7WCvPcys</a></li>
+      </ul>
+    </div>
+    <aside class="notes">Committee instructions (PPTX slide 2). This HTML deck has its own presenter view: press N for notes. Delete before presenting.</aside>
+  </section>
+
+  <!-- ========== PPTX slide 3 — cover (layout "2_Title Slide": logo only) ========== -->
+  <section class="slide gradient cover">
+    <img class="logo" src="assets/istio-day-na-logo.png" alt="Istio Day North America — Cloud Native Theater">
+    <aside class="notes">Cover — vertical gradient (white top → blue bottom) with the event logo centered. Use as the holding slide before the talk starts.</aside>
+  </section>
+
+  <!-- ========== PPTX slide 4 — title (layout "Title Slide") ========== -->
+  <section class="slide gradient title-slide">
+    <img class="logo" src="assets/istio-day-na-logo.png" alt="Istio Day North America — Cloud Native Theater">
+    <h1>Title</h1>
+    <div class="speaker">Speaker Name</div>
+    <aside class="notes">Title slide — Title 56pt Arial bold, Speaker Name 27pt italic, logo top-right. A two-line talk title needs the font dropped to ~64px to clear the speaker line.</aside>
+  </section>
+
+  <!-- ========== PPTX slide 5 — content (layout "Title and Content") ========== -->
+  <section class="slide content">
+    <div class="bar"><img src="assets/istio-day-na-logo.png" alt="Istio Day North America — Cloud Native Theater"></div>
+    <h2>Title</h2>
+    <div class="body">Content</div>
+    <aside class="notes">Content slide — white page, 98px gradient header bar with the logo, Title 24pt bold, Content 18pt. Diagrams, screenshots and the one-claim slides of the lightning talk go in .body.</aside>
+  </section>
+
+  <!-- ========== PPTX slide 6 — two speakers (layout "1_Title Slide") ========== -->
+  <section class="slide gradient speakers two">
+    <h2>Title</h2>
+    <img class="logo" src="assets/istio-day-na-logo.png" alt="Istio Day North America — Cloud Native Theater">
+    <div class="card s1">
+      <img class="photo" src="assets/photo-placeholder.png" alt="">
+      <div class="who"><span class="name">Speaker Name</span><span class="role">Job Title</span><span class="company">Company</span></div>
+    </div>
+    <div class="card s2">
+      <img class="photo" src="assets/photo-placeholder.png" alt="">
+      <div class="who"><span class="name">Speaker Name</span><span class="role">Job Title</span><span class="company">Company</span></div>
+    </div>
+    <aside class="notes">Speakers, two — staggered photo cards as in the PPTX, 18pt captions (name bold, job title, company italic), big logo bottom-left.</aside>
+  </section>
+
+  <!-- ========== PPTX slide 7 — one speaker ========== -->
+  <section class="slide gradient speakers one">
+    <h2>Title</h2>
+    <img class="logo" src="assets/istio-day-na-logo.png" alt="Istio Day North America — Cloud Native Theater">
+    <div class="card">
+      <img class="photo" src="assets/photo-placeholder.png" alt="">
+      <div class="who"><span class="name">Speaker Name</span><span class="role">Job Title</span><span class="company">Company</span></div>
+    </div>
+    <aside class="notes">Speaker, one — the layout for this talk. Swap the placeholder for assets/headshot.jpg (object-fit: cover keeps the square frame).</aside>
+  </section>
+
+  <!-- ========== PPTX slide 8 — five speakers ========== -->
+  <section class="slide gradient speakers five">
+    <h2>Title</h2>
+    <img class="logo" src="assets/istio-day-na-logo.png" alt="Istio Day North America — Cloud Native Theater">
+    <div class="card s1"><img class="photo" src="assets/photo-placeholder.png" alt=""><div class="who"><span class="name">Speaker Name</span><span class="role">Job Title</span><span class="company">Company</span></div></div>
+    <div class="card s2"><img class="photo" src="assets/photo-placeholder.png" alt=""><div class="who"><span class="name">Speaker Name</span><span class="role">Job Title</span><span class="company">Company</span></div></div>
+    <div class="card s3"><img class="photo" src="assets/photo-placeholder.png" alt=""><div class="who"><span class="name">Speaker Name</span><span class="role">Job Title</span><span class="company">Company</span></div></div>
+    <div class="card s4"><img class="photo" src="assets/photo-placeholder.png" alt=""><div class="who"><span class="name">Speaker Name</span><span class="role">Job Title</span><span class="company">Company</span></div></div>
+    <div class="card s5"><img class="photo" src="assets/photo-placeholder.png" alt=""><div class="who"><span class="name">Speaker Name</span><span class="role">Job Title</span><span class="company">Company</span></div></div>
+    <aside class="notes">Speakers, five — 3 + 2 grid of 182px tiles with 12pt captions.</aside>
+  </section>
+
+</div>
+
+<div id="counter"></div>
+<div id="notesPanel"></div>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const notesPanel = document.getElementById('notesPanel');
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+    const notes = slides[i].querySelector('.notes');
+    notesPanel.innerHTML = notes ? notes.innerHTML : '<em>No notes.</em>';
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    document.getElementById('deck').style.setProperty('--scale', s * 0.985);
+  }
+
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { show(i + 1); e.preventDefault(); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key))    { show(i - 1); e.preventDefault(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End')  show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') document.body.classList.toggle('show-notes');
+  });
+  addEventListener('click', (e) => {
+    if (e.target.closest('a, button, input, #notesPanel')) return;
+    show(i + 1);
+  });
+  addEventListener('resize', fit);
+
+  fit();
+  show(i);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!-- ══════════════ 08 · REACH ══════════════ -->
+<section class="slide content p08" data-title="Reach" data-time="45 s" data-hidden>
+  <style>
+    .p08 .band { display: grid; grid-template-columns: 740px 1fr; gap: 24px; align-items: start; height: 198px; }
+    .p08 .fig { position: relative; }                        /* the figure at 1 unit = 1 px, so the logos below sit on viewBox coordinates */
+    .p08 .tl { position: absolute; display: block; width: auto; pointer-events: none; }   /* tool logos: <img> from assets/logos/ (brief §4) */
+    .p08 .tl.github     { left: 558px; top: 57px;  height: 20px; }
+    .p08 .tl.crossplane { left: 562px; top: 144px; height: 24px; }
+    .p08 svg.dia .ln.tr { stroke: none; }
+    .p08 svg.dia .res { font-size: 14px; font-weight: 700; }
+    .p08 svg.dia .res.ok { fill: var(--ok); }
+    .p08 svg.dia .res.bad { fill: var(--bad); }
+    .p08 .tbl th, .p08 .tbl td { padding: 3px 10px; vertical-align: top; line-height: 1.15; }
+    .p08 .tbl th { padding-bottom: 5px; vertical-align: bottom; }
+    .p08 .tbl th code { display: block; font-size: 12.8px; line-height: 1.25; }
+    .p08 .tbl th code + code { color: var(--blue-deep); }
+    .p08 .tbl td code { display: block; font-size: 12.8px; line-height: 1.2; }
+    .p08 .tbl td.n { font-size: 17px; }
+    .p08 .cards { display: grid; grid-template-columns: 566px 1fr; gap: 12px; margin-top: 14px; }
+    .p08 .card { display: flex; flex-direction: column; }
+    .p08 .card > .cap { margin-top: auto; }
+    /* the YAML on a black block (user's request, 2026-10-23): white text, the template blue for keys, a light grey comment;
+       the highlighter keeps --mark with ink text so the mark sweep still reads on black */
+    .p08 .card pre.code { margin: 0; background: var(--ink); color: var(--white); }
+    .p08 pre.code .k { color: var(--blue); }
+    .p08 pre.code .c { color: var(--grey-line); }
+    .p08 pre.code .hl { color: var(--ink); }
+    .p08 .tagline { margin-top: 14px; }
+    .p08 .card > .hd code { font-size: 13.5px; }
+  </style>
+  <h2><span class="k">Reach:</span><span class="t">which agent, which tool, for which human</span></h2>
+  <div class="body">
+    <div class="band">
+      <div class="fig">
+        <div data-step="0" data-effect="dia">
+        <svg class="dia" viewBox="0 0 740 198" role="img" aria-label="Two agents reach the wire: the L4 AuthorizationPolicy stops the toolless triage agent; platform-agent continues over two routes, each behind its own L7 waypoint policy, to github-issues and infra-provisioning.">
+  <g class="piece" id="f08-agent">
+    <rect class="box k" x="0" y="42" width="184" height="50" rx="10"/>
+    <text class="ttl w" x="92" y="72" text-anchor="middle">platform-agent</text>
+  </g>
+  <g class="piece" id="f08-triage">
+    <rect class="box g" x="0" y="131" width="184" height="50" rx="10"/>
+    <text class="ttl g" x="92" y="152" text-anchor="middle">general-classifier</text>
+    <text class="txt i" x="92" y="170" text-anchor="middle">toolless triage</text>
+  </g>
+  <g class="piece" id="f08-issues">
+    <rect class="box b" x="548" y="42" width="192" height="50" rx="10"/>
+    <text class="ttl" x="586" y="72">github-issues</text>
+  </g>
+  <g class="piece" id="f08-provisioning">
+    <rect class="box b" x="548" y="131" width="192" height="50" rx="10"/>
+    <text class="ttl" x="586" y="161">infra-provisioning</text>
+  </g>
+  <path class="ln wire" d="M184,67 H546" marker-end="url(#ar-blue)"/>
+  <path class="ln wire" d="M330,67 Q346,67 346,83 V140 Q346,156 362,156 H546" marker-end="url(#ar-blue)"/>
+  <path class="ln g wire" d="M184,156 H226"/>
+  <g class="piece" id="f08-gate-l4">
+    <line class="gate ok" data-lit-at="1" x1="232" y1="48" x2="232" y2="174"/>
+    <text class="lab" x="198" y="12">L4 · which agent</text>
+    <text class="txt k" x="198" y="29">AuthorizationPolicy · ztunnel</text>
+  </g>
+  <g class="piece" id="f08-gate-issues">
+    <line class="gate ok" data-lit-at="2" x1="498" y1="51" x2="498" y2="83"/>
+    <text class="txt k mono" x="488" y="58" text-anchor="end">/issues · issue:create</text>
+  </g>
+  <g class="piece" id="f08-gate-provisioning">
+    <line class="gate ok" data-lit-at="2" x1="498" y1="140" x2="498" y2="172"/>
+    <text class="txt k mono" x="488" y="190" text-anchor="end">/provisioning · db:provision:dev</text>
+  </g>
+  <text class="lab" x="498" y="12" text-anchor="middle" data-step="2" data-effect="fade">L7 · which tool, for which human</text>
+  <g data-step="1" data-effect="flow">
+    <g class="piece badge id-w" data-delay="0"><rect x="244" y="76" width="64" height="20" rx="10"/><text x="276" y="90.5" text-anchor="middle">SPIFFE</text></g>
+    <path class="ln tr" d="M184,67 H330"/>
+    <path class="ln tr g" d="M184,156 H346" data-stop="0.26"/>
+  </g>
+  <g class="badge id-h" data-step="2" data-effect="drop"><rect x="244" y="38" width="48" height="20" rx="10"/><text x="268" y="52.5" text-anchor="middle">JWT</text></g>
+  <g data-step="3" data-effect="flow">
+    <g class="piece" data-delay="1500"><text class="res ok" x="511" y="58">200</text></g>
+    <g class="piece" data-delay="1950"><text class="res bad" x="511" y="148">403</text></g>
+    <g class="piece" data-delay="1950"><line class="gate bad lit" x1="498" y1="140" x2="498" y2="172"/></g>
+    <g class="piece" data-delay="2050"><text class="res bad" x="511" y="88">401</text></g>
+    <path class="ln tr" d="M184,67 H546" data-to="f08-issues"/>
+    <path class="ln tr" d="M184,67 H330 Q346,67 346,83 V140 Q346,156 362,156 H498" data-stop="0.98"/>
+    <path class="ln tr" d="M184,67 H498" data-stop="0.975"/>
+  </g>
+</svg>
+        </div>
+        <img class="tl github" src="assets/logos/github.svg" alt="GitHub" data-step="0" data-effect="fade" data-delay="450">
+        <img class="tl crossplane" src="assets/logos/crossplane.svg" alt="Crossplane" data-step="0" data-effect="fade" data-delay="540">
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" data-step="3" data-effect="rows" data-delay="2300">
+          <tr><th>caller</th><th><code>/issues</code><code>issue:create</code></th><th><code>/provisioning</code><code>db:provision:dev</code></th></tr>
+          <tr><td class="n">alice<code>agent-user</code></td><td class="ok">200</td><td class="bad">403</td></tr>
+          <tr><td class="n">juan<code>senior-engineer</code></td><td class="ok">200</td><td class="ok">200</td></tr>
+          <tr><td class="n">no token</td><td class="bad">401</td><td class="bad">401</td></tr>
+          <tr><td class="n">forged signature</td><td class="bad">401</td><td class="bad">401</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card g" data-step="0" data-delay="500">
+        <div class="hd"><b>L4 · Istio AuthorizationPolicy</b><span>workload rail · enforced by ztunnel</span></div>
+        <pre class="code" data-step="1" data-effect="mark"><span class="k">apiVersion:</span> security.istio.io/v1
+<span class="k">kind:</span> AuthorizationPolicy
+<span class="k">metadata:</span> { name: mcp-catalog-callers, namespace: kagent }
+<span class="k">spec:</span>
+  <span class="k">selector:</span>
+    <span class="k">matchLabels:</span>
+      gateway.networking.k8s.io/gateway-name: agentic-mcp-gw
+  <span class="k">action:</span> ALLOW
+  <span class="k">rules:</span>
+    - <span class="k">from:</span>
+        - <span class="k">source:</span>
+            <span class="k">principals:</span> [<span class="hl">"cluster.local/ns/kagent/sa/platform-agent"</span>]</pre>
+        <div class="cap" data-step="1" data-effect="fade">Only this SPIFFE principal may open a connection to the tool catalog. The triage agent is not listed, so even fully prompt-injected it cannot reach a tool.</div>
+      </div>
+
+      <div class="card" data-step="0" data-delay="600">
+        <div class="hd"><b>L7 · agentgateway waypoint policy</b><span>human rail · route <code>/issues</code></span></div>
+        <pre class="code" data-step="2" data-effect="mark"><span class="k">traffic:</span>
+  <span class="k">jwtAuthentication:</span>
+    <span class="k">mode:</span> Strict        <span class="c"># 401 tokenless / forged; jwt.* exposed to CEL</span>
+    <span class="k">providers:</span> [ … Keycloak realm, aud issue-tracker, remote JWKS … ]
+  <span class="k">authorization:</span>
+    <span class="k">action:</span> Allow
+    <span class="k">policy:</span>
+      <span class="k">matchExpressions:</span>
+        - <span class="hl">'has(jwt.resource_access)</span>
+           <span class="hl">&amp;&amp; "issue-tracker" in jwt.resource_access</span>
+           <span class="hl">&amp;&amp; "issue:create" in jwt.resource_access["issue-tracker"].roles'</span></pre>
+        <div class="cap" data-step="2" data-effect="fade">One route per MCP, one required capability per route. Claims are authored in Keycloak, enforced by the mesh.</div>
+      </div>
+    </div>
+
+    <div class="tagline" data-step="4" data-effect="fade"><b>SPIFFE</b> decides which agent, <b>claims</b> decide which tool for which human</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">45 s · Reach.</span></p>
+    <p>Now reach. Two policies, one request.</p>
+    <p><em>(→ step 1: the L4 card; the triage agent stops at the first gate)</em> Layer 4, Istio: an AuthorizationPolicy says which SPIFFE principals may even open a connection to the tool catalog. The triage agent is not on the list. Prompt-inject it all you want; there is no tool on the other side.</p>
+    <p><em>(→ step 2: the L7 card; the two route gates light up, the JWT rides the wire)</em> Layer 7, the waypoint: one route per MCP, one required capability per route, read straight from the JWT claims.</p>
+    <p><em>(→ step 3: the requests run the wire and the table fills in)</em> alice can file an issue. alice cannot provision a database: 403. No token, 401. Forged token, 401.</p>
+    <p><em>(→ step 4: the tagline)</em> Same agent, same prompt, two humans, two outcomes. The LLM was not consulted. That is the reusable pattern: SPIFFE decides which agent, claims decide which tool for which human, and it is one CEL line per route.</p>
+    <p class="warn">⚠ The right card and the table are real (dry-run 25–26 Jun 2026; catalog outcomes alice/juan per policies.yaml). Keep the CEL verbatim. The left card is net-new: no AuthorizationPolicy or PeerAuthentication is authored in the repo today (the a2a-gateway README calls source.principal gating "future hardening"); author and verify it before 11 Nov. ⚠ Verify the proxy pod label the selector keys on (agentgateway proxies may not carry the Gateway-API label shown). ⚠ Adding source.principal to the waypoint CEL (so one expression names agent AND human) is unconfirmed on agentgateway 1.3.1: if it works, show it as a second line in the right card; if not, the two-card layout already tells the truth. The tokenless door (toolless general-classifier, --read-only github-readonly) is real; say it in one breath, not as a slide.</p>
+  </aside>
+</section>

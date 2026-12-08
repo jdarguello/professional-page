@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOpsDays Lima 2026 — Slide Template</title>
+<style>
+/* ============================================================
+   DevOpsDays Lima 2026 — HTML slide template
+   Faithful conversion of the OFFICIAL "Speaker - presentacion
+   .pptx" speaker template (received 2026-08-16):
+   - 16:9, 1280×720 logical px (PPTX slide = 20in × 11.25in,
+     so 1pt ≈ 0.889px at this scale — sizes below are 1:1)
+   - Fonts: Orbitron (display / footer / contact), Poppins
+     (body; Light=300, ExtraLight=200), Consolas (labels,
+     badges, code). Loaded from Google Fonts; system fallbacks
+     apply offline. (The PPTX embeds them only as EOT.)
+   - THREE canvases, straight from the PPTX:
+       · "hero"  (title + closing): horizontal gradient
+         #030366 → #53099E → #6B51EF, green/blue glow circles,
+         white infinity swoosh
+       · "light" content: white bg, dark-green accent #2E7D22
+       · "dark"  content: horizontal gradient #1E0C3A → #2A1060,
+         bright-green accent #93E279
+     Light/dark content slides share markup — swap the class.
+   - Content slides: green Poppins eyebrow title + thick purple
+     tick at top-left, Orbitron footer (DEVOPSDAYS.PE left, page
+     number right). Top-right corner art differs by canvas:
+       · light slides → the Lima logo (full opacity)
+       · dark slides  → the white swoosh at 79% opacity
+   - Components copied 1:1 from the PPTX showcase slides:
+     stat cards, cards + badge + button, alerts (éxito / info /
+     advertencia / error), status pills, chips
+   Title eyebrow ("TEMATICA"): near-black #020002 text sitting on
+   a green rounded highlight bar (PPTX group shape, 428×44 px,
+   r≈7) — reproduced 1:1 from the official slide 1.
+   Assets: assets/devopsdays-lima-2026-logo.png and
+   assets/infinity-swoosh.png come from the PPTX media. The glow
+   circles are rebuilt in CSS (the PPTX ships them as 2.6MB PNGs).
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Poppins:ital,wght@0,200;0,300;0,400;0,600;0,700;1,300;1,400&display=swap');
+
+:root {
+  /* hero (title / closing) canvas */
+  --hero-grad: linear-gradient(90deg, #030366 0%, #53099E 50%, #6B51EF 100%);
+  --purple: #6B51EF;            /* brand purple — ticks, strokes, INFO */
+  --green-bright: #93E279;      /* green accent on dark bg */
+  --green-deep: #2E7D22;        /* green accent on light bg */
+  --lavender: #C4B0FF;          /* second display color on hero */
+  --ink-dark: #1E0C3A;          /* brand ink (text on light, btn text) */
+  --gold: #E0B84D;              /* alert: advertencia */
+  --red: #E27979;               /* alert: error */
+
+  --font-display: 'Orbitron', 'Avenir Next Condensed', sans-serif;
+  --font-body: 'Poppins', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-mono: Consolas, 'JetBrains Mono', Menlo, monospace;
+
+  --slide-w: 1280px;
+  --slide-h: 720px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: #111;
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+/* ---------- deck scaffolding (scaling + navigation) ---------- */
+#deck {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  overflow: hidden;
+  display: none;
+  background: #FFFFFF;
+  color: var(--ink-dark);
+}
+.slide.active { display: block; }
+
+#counter {
+  position: fixed;
+  bottom: 14px; right: 18px;
+  color: #888;
+  font-size: 14px;
+  font-family: var(--font-mono);
+  z-index: 10;
+  user-select: none;
+}
+
+/* presenter notes (press N) */
+.notes { display: none; }
+#notesPanel {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  max-height: 30%;
+  overflow-y: auto;
+  background: rgba(0,0,0,0.88);
+  color: #eee;
+  font-size: 16px;
+  line-height: 1.45;
+  padding: 14px 22px;
+  z-index: 20;
+  display: none;
+  border-top: 2px solid var(--green-bright);
+}
+body.show-notes #notesPanel { display: block; }
+
+/* ============================================================
+   THEME VARS — .light / .dark swap the whole content palette
+   (values lifted from the PPTX light/dark slide pairs)
+   ============================================================ */
+.slide.light {
+  --accent: var(--green-deep);   /* eyebrow, numbers, strokes */
+  --ink: #1E0C3A;                /* headings, footer */
+  --body-c: #3A3358;             /* body copy */
+  --body-c2: #2A2440;            /* alert copy / stat labels */
+  --muted: #6E6690;              /* footnotes, placeholders */
+  --surface: #F1EEFA;           /* cards, chips */
+  --surface-2: #EAE6F7;         /* photo frame, badges, alerts */
+  background: #FFFFFF;
+}
+.slide.dark {
+  --accent: var(--green-bright);
+  --ink: #FFFFFF;
+  --body-c: #E6E0F5;
+  --body-c2: #E6E0F5;
+  --muted: #9C93C4;
+  --surface: #33206B;
+  --surface-2: #2A1A55;
+  background: linear-gradient(90deg, #1E0C3A 0%, #2A1060 100%);
+  color: #FFFFFF;
+}
+
+/* ============================================================
+   HERO CANVAS — shared by the title and closing slides:
+   tri-color gradient + glow circles + white infinity swoosh
+   (glow geometry from PPTX slide 1 / slide 10)
+   ============================================================ */
+.slide.hero {
+  background: var(--hero-grad);
+  color: #FFFFFF;
+}
+.slide.hero .glow {
+  position: absolute;
+  border-radius: 50%;
+}
+.slide.hero .glow.green {           /* top-right; PPTX alpha 7% — a faint tint */
+  top: -62px; left: 999px;
+  width: 318px; height: 318px;
+  background: linear-gradient(90deg, #76EE4E 0%, #5CD435 100%);
+  opacity: 0.07;
+}
+.slide.hero .glow.blue {            /* under the speakers; PPTX alpha 5% */
+  top: 489px; left: 88px;
+  width: 307px; height: 307px;
+  background: linear-gradient(90deg, #3F8CFA 0%, #2270E8 100%);
+  opacity: 0.05;
+}
+.slide.hero img.swoosh { position: absolute; pointer-events: none; }
+
+/* Orbitron footer line, used on every canvas */
+.footer {
+  position: absolute;
+  left: 116px; right: 100px; bottom: 21px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 17px;                  /* PPTX 19pt */
+  letter-spacing: 0.06em;
+  color: #FFFFFF;
+}
+.slide.light .footer { color: var(--ink); }
+.slide.dark .footer { color: #FFFFFF; }
+
+/* ============================================================
+   LAYOUT 1 — "title" (official slide 1)
+   eyebrow / two-line Orbitron Black display / purple rule /
+   speaker blocks over the blue glow / footer with event date
+   ============================================================ */
+.slide.title-slide .eyebrow {
+  position: absolute;
+  left: 88px; top: 144px;           /* PPTX highlight group @ (87.7, 144.3) */
+  width: 428px; height: 44px;       /* PPTX 428.3×44.2 */
+  display: flex;
+  align-items: center;
+  padding-left: 14px;               /* text starts at x≈101, as in the PPTX */
+  background: var(--green-bright);  /* the green highlight bar */
+  border-radius: 7px;
+  font-family: var(--font-body);
+  font-size: 20px;                  /* PPTX 22.5pt, no tracking */
+  text-transform: uppercase;
+  color: #020002;                   /* PPTX near-black, on the green bar */
+}
+.slide.title-slide h1 {
+  position: absolute;
+  left: 101px; top: 196px;          /* PPTX y≈195.5 — clears the highlight bar */
+  font-family: var(--font-display);
+  font-weight: 900;                 /* "Orbitron Black" */
+  font-size: 82px;                  /* PPTX 92pt */
+  line-height: 1.0;
+  color: var(--green-bright);
+}
+.slide.title-slide h1 .line2 {
+  display: block;
+  font-size: 69px;                  /* PPTX 78pt */
+  margin-top: 10px;
+  color: var(--lavender);
+}
+.slide.title-slide .rule {
+  position: absolute;
+  left: 101px; top: 377px;
+  width: 512px; height: 4px;
+  background: var(--purple);
+  opacity: 0.7;
+}
+.slide.title-slide .speakers {
+  position: absolute;
+  left: 110px; top: 484px;
+  display: flex;
+  gap: 60px;
+}
+.slide.title-slide .speakers .who { max-width: 240px; }
+.slide.title-slide .speakers .name {
+  font-size: 23px;                  /* PPTX 26pt Poppins bold */
+  font-weight: 700;
+  line-height: 1.25;
+}
+.slide.title-slide .speakers .role {
+  font-size: 17px;                  /* PPTX 19pt Poppins Light */
+  font-weight: 300;
+  margin-top: 6px;
+  line-height: 1.3;
+}
+.slide.title-slide img.swoosh {     /* right of center, faint */
+  left: 658px; top: 78px; width: 453px;
+}
+
+/* ============================================================
+   LAYOUT 2 — "content" (official slides 2–9 chrome)
+   green eyebrow title + thick purple tick, Orbitron footer with
+   page number. Add .light or .dark. Corner art: light → logo,
+   dark → white swoosh @ 79% (as in the PPTX pairs).
+   ============================================================ */
+.slide.content .tick {
+  position: absolute;
+  left: 101px; top: 98px;
+  width: 69px; height: 5px;
+  background: var(--purple);
+  opacity: 0.7;                     /* PPTX purple @ 70% alpha */
+}
+.slide.content h2 {
+  position: absolute;
+  left: 101px; top: 56px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 20px;                  /* PPTX 22.5pt */
+  color: var(--accent);
+}
+.slide.content img.logo {           /* light slides only — dark ones use .corner-swoosh */
+  position: absolute;
+  top: 63px; right: 21px;
+  width: 192px;                     /* PPTX 192×147 box */
+}
+.slide.content img.corner-swoosh {  /* dark slides: white swoosh, PPTX 79% alpha */
+  position: absolute;
+  top: 9px; right: 28px;
+  width: 195px;
+  opacity: 0.79;
+}
+.slide.content .body {
+  position: absolute;
+  top: 120px; left: 101px; right: 100px; bottom: 60px;
+}
+
+/* generic bullets for content slides (not in the PPTX showcase;
+   sized to match its body copy) */
+.slide.content .body ul.bullets {
+  margin: 26px 0 0 28px;
+  font-size: 27px;                  /* PPTX description copy 30pt */
+  line-height: 1.5;
+  color: var(--body-c);
+}
+.slide.content .body ul.bullets li { margin-bottom: 16px; }
+.slide.content .body ul.bullets li::marker { color: var(--accent); }
+.slide.content .body ul.bullets li li { font-size: 0.82em; margin: 8px 0 0 0; }
+
+/* section label — Consolas, bold, letterspaced (PPTX 12pt) */
+.label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+/* two columns helper */
+.cols { display: flex; gap: 40px; }
+.cols > div { flex: 1; min-width: 0; }
+
+/* code block (Consolas everywhere in the PPTX) */
+pre.code {
+  background: var(--surface-2);
+  color: var(--body-c2);
+  border-left: 5px solid var(--accent);
+  border-radius: 8px;
+  padding: 18px 22px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+.slide.dark pre.code { background: var(--surface-2); color: #E6E0F5; }
+
+/* ============================================================
+   LAYOUT 3 — "speaker profile" (official slides 2 & 3)
+   photo card left, name / role / bio / chips right
+   ============================================================ */
+.speaker-photo {
+  position: absolute;
+  left: 0; top: 44px;               /* PPTX (101,164) inside .body */
+  width: 329px; height: 371px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--accent);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background-size: cover;
+  background-position: center;
+}
+.speaker-photo .avatar {
+  width: 63px; height: 63px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+}
+.speaker-photo .ph-label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+.speaker-info { position: absolute; left: 364px; top: 48px; right: 0; }
+.speaker-info .name {
+  font-size: 34px;                  /* PPTX 38pt bold */
+  font-weight: 700;
+  color: var(--ink);
+}
+.speaker-info .role {
+  font-size: 23px;                  /* PPTX 26pt bold */
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 8px;
+}
+.speaker-info .bio {
+  font-size: 27px;                  /* PPTX 30pt */
+  line-height: 1.4;
+  color: var(--body-c);
+  margin-top: 26px;
+}
+.chips { display: flex; gap: 18px; margin-top: 36px; }
+.chip {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 24px;                  /* PPTX 27.5pt */
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 2px 18px;
+}
+.slide.dark .chip { background: var(--surface); }
+
+/* ============================================================
+   LAYOUT 4 — "metrics" (official slides 4 & 5)
+   row of stat cards: big green number, label, green underline
+   ============================================================ */
+.stats { display: flex; gap: 21px; margin-top: 70px; }
+.stat-card {
+  width: 241px; height: 213px;      /* PPTX 241.5×213.5 */
+  background: var(--surface);
+  border: 1px solid var(--purple);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 18px;
+}
+.stat-card .num {
+  font-size: 53px;                  /* PPTX 60pt bold */
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.stat-card .lbl {
+  font-size: 15px;                  /* PPTX 14pt (readable bump) */
+  color: var(--body-c2);
+  margin-top: 10px;
+}
+.stat-card::after {                 /* PPTX 70×5.6 green bar */
+  content: "";
+  width: 70px; height: 6px;
+  border-radius: 3px;
+  background: var(--accent);
+  margin-top: 16px;
+}
+.footnote {
+  font-size: 12px;                  /* PPTX 11pt */
+  color: var(--muted);
+  margin-top: 28px;
+}
+
+/* ============================================================
+   LAYOUT 5 — components (official slides 6–9)
+   cards + badge + button · alerts · status pills
+   ============================================================ */
+.card {
+  width: 490px;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 24px 28px;
+}
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;                  /* PPTX 10pt (readable bump) */
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 5px 14px;
+}
+.card h3 {
+  font-size: 17px;                  /* PPTX 17pt bold */
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 14px;
+}
+.card p {
+  font-size: 13px;                  /* PPTX 12pt */
+  line-height: 1.45;
+  color: var(--body-c);
+  margin-top: 6px;
+}
+.btn {
+  display: inline-block;
+  font-size: 12px;                  /* PPTX 11pt bold */
+  font-weight: 700;
+  color: var(--ink-dark);
+  background: var(--accent);
+  border-radius: 9px;
+  padding: 8px 22px;
+  margin-top: 16px;
+}
+.slide.light .btn { background: var(--green-deep); color: #FFFFFF; }
+
+/* alerts — left color bar + dot + Consolas label (PPTX 1:1) */
+.alert {
+  width: 476px;
+  background: var(--surface-2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 0;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.alert::before {                    /* PPTX 8.4×44.8 bar */
+  content: "";
+  align-self: stretch;
+  width: 8px;
+  border-radius: 4px;
+  background: var(--alert-c);
+  flex: none;
+}
+.alert .dot {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: var(--alert-c);
+  flex: none;
+  margin-left: 8px;
+}
+.alert .a-text .a-label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: var(--alert-c);
+}
+.alert .a-text p {
+  font-size: 13px;
+  color: var(--body-c2);
+  margin-top: 2px;
+}
+.alert.success { --alert-c: var(--accent); }
+.alert.info    { --alert-c: var(--purple); }
+.slide.dark .alert.info { --alert-c: #A793FF; } /* purple bar legible on dark */
+.alert.warn    { --alert-c: var(--gold); }
+.alert.error   { --alert-c: var(--red); }
+
+/* tags & status pills (official slides 6/7 color pairs, 1:1) */
+.pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  border-radius: 999px;
+  padding: 5px 16px;
+  margin-right: 10px;
+}
+.pill.tag       { background: #E7E0FA; color: #6B51EF; }  /* PLATFORM */
+.pill.open      { background: #DBF1D0; color: #4E9E3C; }  /* CFP OPEN */
+.pill.live      { background: #120826; color: #93E279; }  /* ● LIVE — dark, green text */
+.pill.neutral   { background: #FBFAF3; color: #2A2440; border: 1px solid #D8D2C2; }
+.pill.confirmed { background: #D3EDE3; color: #3C9E7E; }
+.pill.pending   { background: #F5E9C6; color: #B08A3D; }
+.pill.closed    { background: #F3D9D5; color: #C25B4E; }
+
+/* callout panel (official slides 6/7): surface panel, translucent
+   green border, solid green cap-bar, green title + Consolas link.
+   Light mode follows the same green normalization as the rest. */
+.callout {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 105px;                /* PPTX 879×105 */
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 12px;
+  padding: 14px 24px 14px 0;
+  overflow: hidden;
+}
+.callout::before {                  /* PPTX 8.4px bar, rounded left side */
+  content: "";
+  align-self: stretch;
+  width: 8px;
+  border-radius: 12px 0 0 12px;
+  background: var(--accent);
+  flex: none;
+}
+.callout .co-title {
+  font-size: 16px;                  /* PPTX 18pt bold Poppins */
+  font-weight: 700;
+  color: var(--accent);
+}
+.callout p {
+  font-size: 12.5px;                /* PPTX 14pt */
+  color: var(--ink);
+  margin-top: 4px;
+}
+.callout p .co-link {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ============================================================
+   LAYOUT 6 — "closing" (official slide 10)
+   Gracias / Conectemos + two glass contact cards
+   ============================================================ */
+.slide.closing { text-align: center; }
+.slide.closing img.swoosh { left: 30px; top: 22px; width: 393px; }
+.slide.closing h1 {
+  position: absolute;
+  left: 0; right: 0; top: 92px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 82px;                  /* PPTX 92pt */
+  line-height: 1.15;
+  color: var(--green-bright);
+}
+.slide.closing h1 .line2 { display: block; color: var(--lavender); }
+.slide.closing .contact-row {
+  position: absolute;
+  left: 245px; top: 371px;
+  display: flex;
+  gap: 12px;
+  text-align: left;
+}
+.contact-card {
+  width: 455px; height: 258px;      /* PPTX glass cards */
+  background: rgba(255,255,255,0.10);
+  border-radius: 18px;
+  padding: 32px 26px;
+}
+.contact-card .c-title {
+  font-family: var(--font-body);
+  font-weight: 300;                 /* PPTX "Poppins ExtraLight"; 300 for legibility */
+  font-size: 17px;
+  color: var(--green-bright);
+}
+.contact-card ul {
+  list-style: none;
+  margin-top: 22px;
+}
+.contact-card li {
+  font-family: var(--font-display);
+  font-size: 12.5px;                /* PPTX 14pt Orbitron */
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+}
+
+/* ---------- print / PDF export: one slide per page ---------- */
+@media print {
+  html, body { background: #fff; overflow: visible; }
+  #counter, #notesPanel { display: none !important; }
+  #deck { position: static; transform: none; width: auto; height: auto; }
+  .slide {
+    display: block !important;
+    position: relative;
+    page-break-after: always;
+    margin: 0;
+  }
+  @page { size: 1280px 720px; margin: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+  <!-- ========== LAYOUT: title (official slide 1) ========== -->
+  <section class="slide hero title-slide active">
+    <div class="glow green"></div>
+    <div class="glow blue"></div>
+    <img class="swoosh" src="assets/infinity-swoosh.png" alt="">
+    <div class="eyebrow">Tematica</div>
+    <h1>Título
+      <span class="line2">Presentación</span>
+    </h1>
+    <div class="rule"></div>
+    <div class="speakers">
+      <div class="who">
+        <div class="name">Nombre de speaker</div>
+        <div class="role">Información adicional</div>
+      </div>
+      <div class="who">
+        <div class="name">Nombre de speaker</div>
+        <div class="role">Información adicional</div>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span>27 - 28 AGO 2026</span></div>
+    <aside class="notes">Title slide — Orbitron Black display in green + lavender on the tri-color purple gradient, glow circles and infinity swoosh, up to two speakers over the blue glow, event date bottom-right.</aside>
+  </section>
+
+  <!-- ========== LAYOUT: content, light ========== -->
+  <section class="slide content light">
+    <h2>Título del slide</h2>
+    <div class="tick"></div>
+    <img class="logo" src="assets/devopsdays-lima-2026-logo.png" alt="DevOpsDays Lima 2026">
+    <div class="body">
+      <div class="label">Sección</div>
+      <ul class="bullets">
+        <li>Primera idea en Poppins sobre fondo blanco.</li>
+        <li>Segunda idea
+          <ul><li>Detalle anidado.</li></ul>
+        </li>
+        <li>Verde profundo <b>#2E7D22</b> como acento en modo claro.</li>
+      </ul>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Light content canvas: white body, green Poppins eyebrow + purple tick, logo top-right, Orbitron footer. The .page span auto-fills.</aside>
+  </section>
+
+  <!-- ========== LAYOUT: content, dark + columns + code ========== -->
+  <section class="slide content dark">
+    <h2>Título del slide</h2>
+    <div class="tick"></div>
+    <img class="corner-swoosh" src="assets/infinity-swoosh.png" alt="">
+    <div class="body">
+      <div class="label">Sección</div>
+      <div class="cols" style="margin-top: 26px;">
+        <div>
+          <ul class="bullets" style="margin-top: 0;">
+            <li>Mismo markup, clase <b>.dark</b>.</li>
+            <li>Verde brillante #93E279 como acento.</li>
+          </ul>
+        </div>
+        <div>
+<pre class="code">$ kubectl get pods -n devopsdays
+NAME        READY   STATUS    AGE
+lima-2026   1/1     Running   27d</pre>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Dark content canvas: #1E0C3A→#2A1060 gradient. Columns + Consolas code block helpers.</aside>
+  </section>
+
+  <!-- ========== LAYOUT: speaker profile, light (official slide 2) ========== -->
+  <section class="slide content light">
+    <h2>Perfil del speaker</h2>
+    <div class="tick"></div>
+    <img class="logo" src="assets/devopsdays-lima-2026-logo.png" alt="DevOpsDays Lima 2026">
+    <div class="body">
+      <!-- photo: replace the inner divs with
+           style="background-image:url(...)" on .speaker-photo -->
+      <div class="speaker-photo">
+        <div class="avatar"></div>
+        <div class="ph-label">Foto del speaker</div>
+      </div>
+      <div class="speaker-info">
+        <div class="name">Nombre del Speaker</div>
+        <div class="role">Cargo · Empresa / Comunidad</div>
+        <p class="bio">Breve descripción del speaker: su trayectoria, áreas de
+        especialidad y qué aporta a la comunidad. Usa 2 o 3 líneas.</p>
+        <div class="chips">
+          <span class="chip">DEVOPS</span>
+          <span class="chip">CLOUD</span>
+          <span class="chip">SRE</span>
+          <span class="chip">CULTURA</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Speaker profile, light variant (official slide 2): photo card (green stroke) left; name / green role / bio / Consolas chips right.</aside>
+  </section>
+
+  <!-- ========== LAYOUT: speaker profile, dark (official slide 3) ========== -->
+  <section class="slide content dark">
+    <h2>Perfil del speaker</h2>
+    <div class="tick"></div>
+    <img class="corner-swoosh" src="assets/infinity-swoosh.png" alt="">
+    <div class="body">
+      <!-- photo: replace the inner divs with
+           style="background-image:url(...)" on .speaker-photo -->
+      <div class="speaker-photo">
+        <div class="avatar"></div>
+        <div class="ph-label">Foto del speaker</div>
+      </div>
+      <div class="speaker-info">
+        <div class="name">Nombre del Speaker</div>
+        <div class="role">Cargo · Empresa / Comunidad</div>
+        <p class="bio">Breve descripción del speaker: su trayectoria, áreas de
+        especialidad y qué aporta a la comunidad. Usa 2 o 3 líneas.</p>
+        <div class="chips">
+          <span class="chip">DEVOPS</span>
+          <span class="chip">CLOUD</span>
+          <span class="chip">SRE</span>
+          <span class="chip">CULTURA</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Speaker profile, dark variant (official slide 3): same markup on the purple gradient — photo card #2A1A55 with bright-green stroke, chips #33206B, white swoosh in the corner. Pick whichever variant fits the deck flow.</aside>
+  </section>
+
+  <!-- ========== LAYOUT: metrics, dark (official slide 5) ========== -->
+  <section class="slide content dark">
+    <h2>Métricas del speaker</h2>
+    <div class="tick"></div>
+    <img class="corner-swoosh" src="assets/infinity-swoosh.png" alt="">
+    <div class="body">
+      <div class="label">Impacto del speaker</div>
+      <div class="stats">
+        <div class="stat-card"><div class="num">+10</div><div class="lbl">Años de experiencia</div></div>
+        <div class="stat-card"><div class="num">50+</div><div class="lbl">Charlas dictadas</div></div>
+        <div class="stat-card"><div class="num">15</div><div class="lbl">Países visitados</div></div>
+        <div class="stat-card"><div class="num">1M+</div><div class="lbl">Personas alcanzadas</div></div>
+      </div>
+      <p class="footnote">* Reemplaza estas cifras con tus propios datos.</p>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Stat cards: purple stroke, big green Poppins number, green underline bar. Works on both canvases.</aside>
+  </section>
+
+  <!-- ========== LAYOUT: components, light (official slides 6 & 8) ========== -->
+  <section class="slide content light">
+    <h2>Cards &amp; Alerts</h2>
+    <div class="tick"></div>
+    <!-- z-index: in the official light slide the logo is the topmost
+         shape — it overlaps the first alert card, not the reverse -->
+    <img class="logo" style="z-index: 1;" src="assets/devopsdays-lima-2026-logo.png" alt="DevOpsDays Lima 2026">
+    <div class="body">
+      <div class="cols">
+        <div>
+          <div class="label">Cards</div>
+          <div class="card" style="margin-top: 14px;">
+            <span class="badge">Platform</span>
+            <h3>Track principal</h3>
+            <p>Charlas y talleres sobre cultura DevOps, plataformas internas y
+            developer experience.</p>
+            <span class="btn">Ver agenda</span>
+          </div>
+          <div style="margin-top: 22px;">
+            <span class="pill tag">PLATFORM</span>
+            <span class="pill open">CFP OPEN</span>
+            <span class="pill live">● LIVE</span>
+            <span class="pill neutral">DEVSECOPS</span>
+          </div>
+          <div style="margin-top: 12px;">
+            <span class="pill confirmed">CONFIRMED</span>
+            <span class="pill pending">PENDING</span>
+            <span class="pill closed">CLOSED</span>
+          </div>
+        </div>
+        <div>
+          <div class="label" style="margin-bottom: 14px;">Alerts</div>
+          <div class="alert success"><span class="dot"></span><div class="a-text"><div class="a-label">ÉXITO</div><p>Tu registro se completó correctamente.</p></div></div>
+          <div class="alert info"><span class="dot"></span><div class="a-text"><div class="a-label">INFO</div><p>La próxima edición será del 27 al 28 de agosto.</p></div></div>
+          <div class="alert warn"><span class="dot"></span><div class="a-text"><div class="a-label">ADVERTENCIA</div><p>Los cupos para talleres son limitados.</p></div></div>
+          <div class="alert error"><span class="dot"></span><div class="a-text"><div class="a-label">ERROR</div><p>No se pudo procesar el pago, intenta de nuevo.</p></div></div>
+        </div>
+      </div>
+      <div class="callout" style="width: 879px; margin-top: 30px;">
+        <div>
+          <div class="co-title">¿Necesitas más inspiración?</div>
+          <p>Usa estos componentes listos desde la web:
+             <span class="co-link">design-system.devopsdays.pe</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Component reference, light variant, 1:1 with the PPTX showcase: card + Consolas badge + green button, four alert styles, the official tag/status pill palette, and the green callout panel. The logo sits in front of the alerts, as in the official slide.</aside>
+  </section>
+
+  <!-- ========== LAYOUT: components, dark (official slides 7 & 9) ========== -->
+  <section class="slide content dark">
+    <h2>Cards &amp; Alerts</h2>
+    <div class="tick"></div>
+    <!-- unlike the light slide, the official dark slide keeps the
+         corner swoosh BEHIND the content — no z-index here -->
+    <img class="corner-swoosh" src="assets/infinity-swoosh.png" alt="">
+    <div class="body">
+      <div class="cols">
+        <div>
+          <div class="label">Cards</div>
+          <div class="card" style="margin-top: 14px;">
+            <span class="badge">Platform</span>
+            <h3>Track principal</h3>
+            <p>Charlas y talleres sobre cultura DevOps, plataformas internas y
+            developer experience.</p>
+            <span class="btn">Ver agenda</span>
+          </div>
+          <div style="margin-top: 22px;">
+            <span class="pill tag">PLATFORM</span>
+            <span class="pill open">CFP OPEN</span>
+            <span class="pill live">● LIVE</span>
+            <span class="pill neutral">DEVSECOPS</span>
+          </div>
+          <div style="margin-top: 12px;">
+            <span class="pill confirmed">CONFIRMED</span>
+            <span class="pill pending">PENDING</span>
+            <span class="pill closed">CLOSED</span>
+          </div>
+        </div>
+        <div>
+          <div class="label" style="margin-bottom: 14px;">Alerts</div>
+          <div class="alert success"><span class="dot"></span><div class="a-text"><div class="a-label">ÉXITO</div><p>Tu registro se completó correctamente.</p></div></div>
+          <div class="alert info"><span class="dot"></span><div class="a-text"><div class="a-label">INFO</div><p>La próxima edición será del 27 al 28 de agosto.</p></div></div>
+          <div class="alert warn"><span class="dot"></span><div class="a-text"><div class="a-label">ADVERTENCIA</div><p>Los cupos para talleres son limitados.</p></div></div>
+          <div class="alert error"><span class="dot"></span><div class="a-text"><div class="a-label">ERROR</div><p>No se pudo procesar el pago, intenta de nuevo.</p></div></div>
+        </div>
+      </div>
+      <div class="callout" style="width: 879px; margin-top: 30px;">
+        <div>
+          <div class="co-title">¿Necesitas más inspiración?</div>
+          <p>Usa estos componentes listos desde la web:
+             <span class="co-link">design-system.devopsdays.pe</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Component reference, dark variant (official slides 7 &amp; 9): cards #33206B, badges/alerts #2A1A55, same pill palette as light (the PPTX keeps those colors identical on both canvases), swoosh behind the content.</aside>
+  </section>
+
+  <!-- ========== LAYOUT: closing (official slide 10) ========== -->
+  <section class="slide hero closing">
+    <div class="glow green"></div>
+    <div class="glow blue"></div>
+    <img class="swoosh" src="assets/infinity-swoosh.png" alt="">
+    <h1>Gracias
+      <span class="line2">Conectemos</span>
+    </h1>
+    <div class="contact-row">
+      <div class="contact-card">
+        <div class="c-title">Información de contacto</div>
+        <ul>
+          <li>Email: hola@ejemplo.pe</li>
+          <li>Twitter: @speaker</li>
+          <li>LinkedIn: /in/devops-speaker</li>
+        </ul>
+      </div>
+      <div class="contact-card">
+        <div class="c-title">Recursos</div>
+        <ul>
+          <li>Slides: ejemplo.pe/slides</li>
+          <li>Code: github.com/devops-speaker</li>
+          <li>#DODLima #DevOpsDaysLima</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>DEVOPSDAYS.PE</span><span class="page"></span></div>
+    <aside class="notes">Closing: Gracias / Conectemos in Orbitron Black + two frosted-glass contact cards (white @ 10%).</aside>
+  </section>
+
+</div>
+
+<div id="counter">1 / 9</div>
+<div id="notesPanel"></div>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const notesPanel = document.getElementById('notesPanel');
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+
+  // auto-fill empty ".page" footer spans with "NN / NN"
+  slides.forEach((s, k) => {
+    const p = s.querySelector('.page');
+    if (p && !p.textContent.trim()) {
+      p.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    }
+  });
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+    const notes = slides[i].querySelector('.notes');
+    notesPanel.innerHTML = notes ? notes.innerHTML : '<em>No notes.</em>';
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    document.getElementById('deck').style.setProperty('--scale', s * 0.985);
+  }
+
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { show(i + 1); e.preventDefault(); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key))    { show(i - 1); e.preventDefault(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End')  show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') document.body.classList.toggle('show-notes');
+  });
+  addEventListener('click', (e) => {
+    if (e.target.closest('a, button, input, #notesPanel')) return;
+    show(i + 1);
+  });
+  addEventListener('resize', fit);
+
+  fit();
+  show(i);
+})();
+</script>
+</body>
+</html>

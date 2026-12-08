@@ -1,0 +1,63 @@
+<svg class="dia" viewBox="0 0 1184 182" role="img" aria-label="One wire from the agent to the third-party platform with three gates: L4 which agent, L7 which tool for which human, and a dashed design gate for translation; the workload identity rides under the wire, the human identity over it, the platform credential after the third gate.">
+  <!-- step 0: the wire is drawn with the three gates still off -->
+  <g data-step="0" data-effect="dia">
+    <path class="ln wire" d="M120 100 H1064" marker-end="url(#ar-blue)"/>
+    <g class="piece" id="f05-agent">
+      <rect class="box b" x="0" y="64" width="120" height="72" rx="12"/>
+      <text class="ttl" x="60" y="94" text-anchor="middle">agent</text>
+      <text class="txt" x="60" y="116" text-anchor="middle">kagent</text>
+    </g>
+    <g class="piece" id="f05-gate1">
+      <text class="lab" x="308" y="18" text-anchor="middle">L4 · which agent</text>
+      <text class="txt" x="308" y="38" text-anchor="middle">AuthorizationPolicy · ztunnel</text>
+      <line class="gate ok" data-lit-at="1" x1="308" y1="56" x2="308" y2="144"/>
+      <circle cx="308" cy="166" r="13" fill="var(--blue-deep)"/>
+      <text class="ttl w" x="308" y="172" text-anchor="middle">1</text>
+    </g>
+    <g class="piece" id="f05-gate2">
+      <text class="lab" x="592" y="18" text-anchor="middle">L7 · which tool, for which human</text>
+      <text class="txt" x="592" y="38" text-anchor="middle">waypoint · agentgateway</text>
+      <line class="gate ok" data-lit-at="2" x1="592" y1="56" x2="592" y2="144"/>
+      <circle cx="592" cy="166" r="13" fill="var(--blue-deep)"/>
+      <text class="ttl w" x="592" y="172" text-anchor="middle">2</text>
+    </g>
+    <g class="piece" id="f05-gate3">
+      <text class="lab" x="876" y="18" text-anchor="middle">translation</text>
+      <text class="txt" x="876" y="38" text-anchor="middle">who acted, for whom, on what</text>
+      <line class="gate ok dsh" data-lit-at="3" x1="876" y1="56" x2="876" y2="144" stroke-dasharray="10 8"/>
+      <circle cx="876" cy="166" r="13" fill="var(--blue-deep)"/>
+      <text class="ttl w" x="876" y="172" text-anchor="middle">3</text>
+    </g>
+    <g class="piece" id="f05-platform">
+      <rect class="box g" x="1064" y="64" width="120" height="72" rx="12"/>
+      <text class="ttl g" x="1124" y="94" text-anchor="middle">platform</text>
+      <text class="txt" x="1124" y="116" text-anchor="middle">MCP → GitHub</text>
+    </g>
+  </g>
+  <!-- step 1: the workload identity (SPIFFE) rides under the wire -->
+  <g data-step="1" data-effect="enter">
+    <g class="badge id-w" id="f05-id-w">
+      <rect x="141" y="110" width="146" height="24" rx="12"/>
+      <text x="214" y="127" text-anchor="middle">workload · SPIFFE</text>
+    </g>
+  </g>
+  <!-- step 2: the human identity (JWT) rides over the wire; it is spent at gate 3 -->
+  <g data-step="2" data-effect="drop">
+    <g class="badge id-h" id="f05-id-h" data-dim-at="3">
+      <rect x="398" y="68" width="104" height="24" rx="12"/>
+      <text x="450" y="85" text-anchor="middle">human · JWT</text>
+    </g>
+  </g>
+  <!-- step 3: translated, the platform credential appears after gate 3 -->
+  <g data-step="3" data-effect="pop">
+    <g class="badge id-p" id="f05-id-p">
+      <rect x="890" y="68" width="160" height="24" rx="12"/>
+      <text x="970" y="85" text-anchor="middle">platform credential</text>
+    </g>
+  </g>
+  <!-- step 4: the request runs the whole wire and passes the three gates -->
+  <g data-step="4" data-effect="flow">
+    <g class="piece"></g>
+    <path class="ln wire" data-dot="ok" d="M120 100 H1064"/>
+  </g>
+</svg>

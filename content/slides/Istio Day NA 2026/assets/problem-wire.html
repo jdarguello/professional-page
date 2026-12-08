@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Problem wire</title>
+<meta name="viewport" content="width=1280">
+<!--
+  Slide 3 clip — "One request, three platforms, no human on the wire".
+  Two scenes in parallel: LEFT = the Slack channel, RIGHT = what the platform does
+  behind that message (architecture of ArgoCon slides 7 + 10): Slack webhook →
+  Argo Events (EventSource → EventBus → Sensor) → one Argo Workflow per message
+  (triage → resolve → act) → Istio ambient mesh (agentgateway → kagent) → three
+  MCP servers, each reaching its platform as a BOT: outlook-bot, rovo-bot,
+  github-bot. Scenario: Outlook + Confluence lanes are illustrative; GitHub is
+  literally true today (App installation token via gh-token-proxy).
+
+  Everything is a pure function of time t (seconds), so the clip is frame-exact:
+    problem-wire.html             autoplay, loops (space = pause, ←/→ = ±0.5 s, Home = 0)
+    problem-wire.html?t=7.25      render the frame at t = 7.25 s and stop (used by make-problem-wire.sh)
+  Output rendered by make-problem-wire.sh → assets/problem-wire.mp4 (1280×720, 30 fps, 16 s).
+-->
+<style>
+:root {
+  --font: Arial, Helvetica, 'Liberation Sans', sans-serif;
+  --mono: Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --blue: #66A9E2; --blue-deep: #2F6FA8; --blue-tint: #EAF3FB; --blue-line: #9CC7EC;
+  --ink: #1B1B1B; --ink-soft: #3A3A3A; --grey: #6B7280; --grey-line: #C9C9C9; --ghost: #B8C1CC;
+  --red: #C62828; --slack: #3F0E40; --slack-active: #1164A3;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; transition: none !important; animation: none !important; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: #fff; font-family: var(--font); color: var(--ink); }
+#stage { position: relative; width: 1280px; height: 720px; display: flex; }
+
+/* ---------------- LEFT · Slack ---------------- */
+#slack { position: relative; width: 440px; height: 720px; display: flex; border-right: 1px solid #E3E6EA; background: #fff; }
+#side { width: 122px; height: 100%; background: var(--slack); color: rgba(255,255,255,.72); font-size: 12.5px; padding: 14px 0; }
+#side .ws { color: #fff; font-weight: 700; font-size: 14px; padding: 0 12px 14px; border-bottom: 1px solid rgba(255,255,255,.12); white-space: nowrap; }
+#side .sec { padding: 12px 12px 4px; font-size: 11px; letter-spacing: .04em; opacity: .7; }
+#side .ch { padding: 4px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#side .ch.active { background: var(--slack-active); color: #fff; font-weight: 700; }
+#side .ch .dm { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2BAC76; margin-right: 6px; }
+#main { position: relative; flex: 1; display: flex; flex-direction: column; min-width: 0; }
+#chead { height: 46px; border-bottom: 1px solid #E3E6EA; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 15px; }
+#chead small { font-weight: 400; color: var(--grey); font-size: 12px; }
+#msgs { flex: 1; padding: 10px 14px 0; overflow: hidden; }
+.msg { display: flex; gap: 9px; margin-bottom: 14px; }
+.av { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 6px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.av.ana { background: #7C5CBF; } .av.juan { background: var(--blue-deep); } .av.app { background: #1B1B1B; }
+.msg .b { min-width: 0; }
+.msg .nm { font-weight: 700; font-size: 13.5px; }
+.msg .nm .app { display: inline-block; font-size: 9.5px; font-weight: 700; color: #616061; background: #E8E8E8; border-radius: 3px; padding: 1px 4px; margin-left: 4px; vertical-align: 1px; }
+.msg .nm time { font-weight: 400; color: var(--grey); font-size: 11.5px; margin-left: 6px; }
+.msg .tx { font-size: 13.5px; line-height: 1.38; margin-top: 2px; }
+.msg .tx .mention { background: #E8F0FA; color: var(--slack-active); border-radius: 3px; padding: 0 3px; font-weight: 700; }
+.msg .tx code { font-family: var(--mono); font-size: 12px; background: #F3F3F3; border: 1px solid #E3E6EA; border-radius: 3px; padding: 0 3px; color: #B0231E; }
+.react { display: inline-flex; gap: 4px; margin-top: 6px; }
+.react span { font-size: 11.5px; border: 1px solid #DDE1E6; background: #F6F7F9; border-radius: 12px; padding: 1px 7px; color: var(--ink-soft); }
+.thread { margin-top: 8px; padding-left: 10px; border-left: 2px solid #E3E6EA; }
+.thread .msg { margin-bottom: 10px; }
+.thread .av { flex-basis: 26px; width: 26px; height: 26px; font-size: 10px; }
+.thread .tx { font-size: 13px; }
+.unfurl { margin-top: 6px; border-left: 4px solid #D0D7DE; padding: 6px 10px; background: #F8FAFC; border-radius: 0 6px 6px 0; }
+.unfurl .rp { font-size: 11.5px; color: var(--grey); }
+.unfurl .ti { font-size: 13px; font-weight: 700; color: var(--slack-active); margin-top: 1px; }
+.unfurl .by { font-size: 11.5px; color: var(--grey); margin-top: 3px; }
+.unfurl .by b { font-family: var(--mono); font-weight: 700; color: var(--red); background: rgba(198,40,40,.10); border-radius: 3px; padding: 0 3px; }
+.unfurl .oc { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #1A7F37; margin-right: 5px; vertical-align: -1px; }
+#composer { margin: 0 14px 14px; border: 1px solid #BBBFC4; border-radius: 8px; min-height: 64px; padding: 9px 12px 30px; font-size: 13.5px; line-height: 1.38; position: relative; }
+#composer .ph { color: #9AA0A6; }
+#composer .caret { display: inline-block; width: 1.5px; height: 15px; background: var(--ink); vertical-align: -3px; margin-left: 1px; }
+#composer .tools { position: absolute; left: 12px; bottom: 7px; display: flex; gap: 10px; }
+#composer .tools i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #D9DCE0; }
+#composer .send { position: absolute; right: 8px; bottom: 7px; width: 26px; height: 22px; border-radius: 4px; background: #D9DCE0; }
+#composer .send.hot { background: #007A5A; }
+#composer .send::after { content: ""; position: absolute; left: 9px; top: 6px; width: 8px; height: 8px; border-top: 2px solid #fff; border-right: 2px solid #fff; transform: rotate(45deg); }
+
+/* ---------------- RIGHT · the wire ---------------- */
+#wire { position: relative; width: 840px; height: 720px; background: #FBFCFD; }
+#wire svg { display: block; width: 840px; height: 720px; font-family: var(--font); }
+.eyebrow { font-size: 11.5px; letter-spacing: .14em; fill: var(--grey); font-weight: 700; }
+.grp { fill: none; stroke: var(--ghost); stroke-width: 1.2; stroke-dasharray: 6 5; }
+.gtitle { font-size: 13.5px; font-weight: 700; fill: #9AA3AD; }
+.gtitle .sub { font-weight: 400; fill: #AEB6BF; }
+.gsub { font-size: 11.5px; fill: #AEB6BF; }
+.node rect { fill: #fff; stroke: var(--ghost); stroke-width: 1.3; }
+.node .nm { font-size: 15px; font-weight: 700; fill: #9AA3AD; text-anchor: middle; }
+.node .sb { font-size: 11.5px; fill: #AEB6BF; text-anchor: middle; }
+.node .cd { font-family: var(--mono); font-size: 11.5px; fill: #AEB6BF; text-anchor: middle; }
+.node.lit rect { stroke: var(--blue-deep); fill: var(--blue-tint); stroke-width: 1.8; }
+.node.lit .nm { fill: var(--ink); }
+.node.lit .sb { fill: var(--grey); }
+.node.lit .cd { fill: var(--blue-deep); }
+.node.dark.lit rect { fill: var(--blue-deep); stroke: var(--blue-deep); }
+.node.dark.lit .nm { fill: #fff; } .node.dark.lit .sb { fill: #E3EEF8; }
+.lbl { font-size: 11.5px; fill: #AEB6BF; text-anchor: middle; }
+.lbl.lit { fill: var(--grey); }
+.wire-ghost { fill: none; stroke: var(--ghost); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.wire { fill: none; stroke: var(--blue-deep); stroke-width: 2; }
+.pulse { fill: var(--blue); stroke: #fff; stroke-width: 2; }
+.log { font-family: var(--mono); font-size: 10.5px; fill: var(--grey); }
+.actor { font-family: var(--mono); font-size: 15px; font-weight: 700; fill: var(--red); }
+.actor-bg { fill: var(--red); }
+.jwt rect { fill: #fff; stroke: var(--blue); stroke-width: 1.5; }
+.jwt text { font-family: var(--mono); font-size: 11px; font-weight: 700; fill: var(--blue-deep); text-anchor: middle; }
+.stop { stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 4; fill: none; }
+.stoplbl { font-size: 12px; font-weight: 700; fill: var(--red); text-anchor: middle; letter-spacing: .02em; }
+.banner { font-size: 24px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+.banner2 { font-size: 15px; fill: var(--grey); text-anchor: middle; }
+.runname { font-family: var(--mono); font-size: 11px; fill: var(--grey); text-anchor: middle; }
+#fade { position: absolute; inset: 0; background: #fff; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ============================ LEFT · Slack ============================ -->
+<div id="slack">
+  <div id="side">
+    <div class="ws">enterpriseclaw ▾</div>
+    <div class="sec">Channels</div>
+    <div class="ch"># incidents</div>
+    <div class="ch active"># platform-requests</div>
+    <div class="ch"># platform-team</div>
+    <div class="ch"># random</div>
+    <div class="sec">Direct messages</div>
+    <div class="ch"><span class="dm"></span>Ana R.</div>
+    <div class="ch"><span class="dm"></span>EnterpriseClaw</div>
+  </div>
+  <div id="main">
+    <div id="chead"><span># platform-requests</span><small>⌂ 14</small></div>
+    <div id="msgs">
+      <div class="msg">
+        <div class="av ana">AR</div>
+        <div class="b">
+          <div class="nm">Ana R.<time>10:31</time></div>
+          <div class="tx">Heads-up: EU customers are getting 502s on checkout since 10:15. I sent the details to the platform mailbox.</div>
+          <div class="react"><span>👀 2</span></div>
+        </div>
+      </div>
+      <div class="msg" id="m-juan">
+        <div class="av juan">JA</div>
+        <div class="b">
+          <div class="nm">Juan<time>10:42</time></div>
+          <div class="tx"><span class="mention">@EnterpriseClaw</span> Open a GitHub issue for the outage Ana reported by email, and link the runbook from Confluence.</div>
+          <div class="thread" id="thread">
+            <div class="msg" id="r-ack">
+              <div class="av app">EC</div>
+              <div class="b">
+                <div class="nm">EnterpriseClaw<span class="app">APP</span><time>10:42</time></div>
+                <div class="tx">On it — reading Ana's email, pulling the runbook, drafting the issue…</div>
+              </div>
+            </div>
+            <div class="msg" id="r-done">
+              <div class="av app">EC</div>
+              <div class="b">
+                <div class="nm">EnterpriseClaw<span class="app">APP</span><time>10:43</time></div>
+                <div class="tx">Done ✅ Opened <code>acme/platform#4127</code> and linked the runbook <code>RUNBOOK-OUTAGE</code>.</div>
+                <div class="unfurl">
+                  <div class="rp">acme/platform · Issue #4127</div>
+                  <div class="ti">[Outage] EU checkout 502s since 10:15</div>
+                  <div class="by"><span class="oc"></span>Opened just now by <b>github-bot</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="composer">
+      <span id="typed"></span><span class="ph" id="ph">Message #platform-requests</span><span class="caret" id="caret"></span>
+      <div class="tools"><i></i><i></i><i></i><i></i></div>
+      <div class="send" id="send"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ RIGHT · the wire ============================ -->
+<div id="wire">
+<svg viewBox="0 0 840 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B8C1CC"/></marker>
+    <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2F6FA8"/></marker>
+  </defs>
+
+  <text class="eyebrow" x="20" y="30">BEHIND THE MESSAGE</text>
+
+  <!-- ---- Row 1 · Argo Events → Argo Workflows ---- -->
+  <g class="grpbox" data-in="3.0">
+    <rect class="grp" x="20" y="58" width="470" height="100" rx="8"/>
+    <text class="gtitle" x="28" y="52">Argo Events <tspan class="sub">· event-driven gateway</tspan></text>
+    <rect class="grp" x="540" y="58" width="280" height="100" rx="8"/>
+    <text class="gtitle" x="548" y="52">Argo Workflows <tspan class="sub">· AI orchestrator</tspan></text>
+  </g>
+
+  <path class="wire" id="w-hook" data-in="2.95" data-dur="0.35" d="M0 104 H40"/>
+  <text class="lbl" data-in="3.0" x="3" y="92" style="text-anchor:start">webhook</text>
+
+  <g class="node" id="n-es" data-in="3.3">
+    <rect x="40" y="78" width="120" height="56" rx="7"/>
+    <text class="nm" x="100" y="101">EventSource</text>
+    <text class="sb" x="100" y="120">slack</text>
+  </g>
+  <path class="wire" id="w-es-bus" data-in="3.4" data-dur="0.3" d="M160 106 H200"/>
+  <g class="node" id="n-bus" data-in="3.7">
+    <rect x="200" y="78" width="100" height="56" rx="7"/>
+    <text class="nm" x="250" y="101">EventBus</text>
+    <text class="sb" x="250" y="120">Kafka</text>
+  </g>
+  <path class="wire" id="w-bus-sensor" data-in="3.8" data-dur="0.3" d="M300 106 H340"/>
+  <g class="node" id="n-sensor" data-in="4.1">
+    <rect x="340" y="78" width="140" height="56" rx="7"/>
+    <text class="nm" x="410" y="101">Sensor</text>
+    <text class="cd" x="410" y="120">type == app_mention</text>
+  </g>
+  <path class="wire" id="w-sensor-wf" data-in="4.2" data-dur="0.4" d="M480 106 H560"/>
+  <text class="lbl" data-in="4.3" x="520" y="92">one run</text>
+  <text class="lbl" data-in="4.3" x="520" y="126">per message</text>
+  <g class="node dark" id="n-wf" data-in="4.6">
+    <rect x="560" y="78" width="240" height="56" rx="7"/>
+    <text class="nm" x="680" y="101">Workflow</text>
+    <text class="sb" x="680" y="120">triage-first branching DAG</text>
+  </g>
+  <text class="runname" id="runname" data-in="4.8" x="680" y="150">enterpriseclaw-run-k7f2q · Running</text>
+
+  <!-- ---- Row 2 · the DAG (slide 10) ---- -->
+  <path class="wire" id="w-wf-triage" data-in="4.7" data-dur="0.35" d="M680 134 V170 H130 V190"/>
+  <g class="node" id="n-triage" data-in="5.0">
+    <rect x="60" y="190" width="140" height="52" rx="7"/>
+    <text class="nm" x="130" y="212">triage</text>
+    <text class="sb" x="130" y="230">toolless classifier · A2A</text>
+  </g>
+  <path class="wire" id="w-triage-resolve" data-in="5.1" data-dur="0.4" d="M200 216 H300"/>
+  <text class="lbl" data-in="5.2" x="250" y="207">"action"</text>
+  <g class="node" id="n-resolve" data-in="5.5">
+    <rect x="300" y="190" width="200" height="52" rx="7"/>
+    <text class="nm" x="400" y="212">resolve · step 0</text>
+    <text class="cd" x="400" y="230">slack_user_id → user JWT</text>
+  </g>
+  <path class="wire" id="w-resolve-act" data-in="5.9" data-dur="0.4" d="M500 216 H600"/>
+  <g class="node" id="n-act" data-in="6.3">
+    <rect x="600" y="190" width="200" height="52" rx="7"/>
+    <text class="nm" x="700" y="212">act</text>
+    <text class="sb" x="700" y="230">A2A call + user JWT</text>
+  </g>
+
+  <!-- ---- Row 3 · Istio ambient mesh + AI platform ---- -->
+  <g class="grpbox" data-in="6.6">
+    <rect class="grp" x="20" y="290" width="800" height="360" rx="8"/>
+    <text class="gtitle" x="28" y="284">Istio ambient mesh <tspan class="sub">+ AI platform</tspan></text>
+    <text class="gsub" x="812" y="284" text-anchor="end">ztunnel · mTLS · SPIFFE</text>
+  </g>
+  <path class="wire" id="w-act-agw" data-in="6.4" data-dur="0.6" d="M700 242 V268 H115 V330"/>
+  <g class="node" id="n-agw" data-in="7.0">
+    <rect x="40" y="330" width="150" height="64" rx="7"/>
+    <text class="nm" x="115" y="353">agentgateway</text>
+    <text class="sb" x="115" y="370">L7 waypoint · authz:</text>
+    <text class="cd" x="115" y="385">SPIFFE ∧ JWT claims</text>
+  </g>
+  <path class="wire" id="w-agw-kagent" data-in="7.1" data-dur="0.3" d="M190 362 H240"/>
+  <g class="node" id="n-kagent" data-in="7.4">
+    <rect x="240" y="330" width="120" height="64" rx="7"/>
+    <text class="nm" x="300" y="357">kagent</text>
+    <text class="sb" x="300" y="376">the agent</text>
+  </g>
+  <path class="wire" id="w-kagent-llm" data-in="7.5" data-dur="0.3" d="M300 394 V430"/>
+  <text class="lbl" id="l-llm" data-in="7.6" x="300" y="447">reasons via the LLM gateway</text>
+  <text class="lbl" id="l-llm2" data-in="7.6" x="300" y="462">Claude · AWS Bedrock</text>
+
+  <!-- MCP lanes (kagent → MCP → platform) -->
+  <path class="wire" id="w-k-mcp0" data-in="7.8" data-dur="0.35" d="M360 350 H390 V350 H420"/>
+  <g class="node" id="n-mcp0" data-in="8.15">
+    <rect x="420" y="324" width="160" height="52" rx="7"/>
+    <text class="nm" x="500" y="346">Outlook MCP</text>
+    <text class="cd" x="500" y="364">tools/call read_mail</text>
+  </g>
+  <path class="wire" id="w-mcp-plat0" data-in="8.2" data-dur="0.4" d="M580 350 H640"/>
+  <g class="node" id="n-plat0" data-in="8.6">
+    <rect x="640" y="324" width="170" height="52" rx="7"/>
+    <text class="nm" x="725" y="346">Microsoft Graph</text>
+    <text class="sb" x="725" y="364">Outlook · mail</text>
+  </g>
+  <text class="log" id="log0" data-in="8.65" x="618" y="394"></text>
+  <rect class="actor-bg" id="abg0" x="612" y="402" width="212" height="22" rx="4"/>
+  <text class="actor" id="act0" data-in="9.1" x="618" y="418">actor: outlook-bot</text>
+
+  <path class="wire" id="w-k-mcp1" data-in="9.3" data-dur="0.35" d="M360 362 H390 V460 H420"/>
+  <g class="node" id="n-mcp1" data-in="9.65">
+    <rect x="420" y="434" width="160" height="52" rx="7"/>
+    <text class="nm" x="500" y="456">Confluence MCP</text>
+    <text class="cd" x="500" y="474">tools/call read_page</text>
+  </g>
+  <path class="wire" id="w-mcp-plat1" data-in="9.7" data-dur="0.4" d="M580 460 H640"/>
+  <g class="node" id="n-plat1" data-in="10.1">
+    <rect x="640" y="434" width="170" height="52" rx="7"/>
+    <text class="nm" x="725" y="456">Atlassian</text>
+    <text class="sb" x="725" y="474">Confluence · wiki</text>
+  </g>
+  <text class="log" id="log1" data-in="10.15" x="618" y="504"></text>
+  <rect class="actor-bg" id="abg1" x="612" y="512" width="212" height="22" rx="4"/>
+  <text class="actor" id="act1" data-in="10.6" x="618" y="528">actor: rovo-bot</text>
+
+  <path class="wire" id="w-k-mcp2" data-in="10.8" data-dur="0.35" d="M360 374 H390 V570 H420"/>
+  <g class="node" id="n-mcp2" data-in="11.15">
+    <rect x="420" y="544" width="160" height="52" rx="7"/>
+    <text class="nm" x="500" y="566">GitHub MCP</text>
+    <text class="cd" x="500" y="584">tools/call issue_write</text>
+  </g>
+  <text class="lbl" id="l-kmcp" data-in="11.15" x="500" y="612">kmcp · scoped tools</text>
+  <path class="wire" id="w-mcp-plat2" data-in="11.2" data-dur="0.4" d="M580 570 H640"/>
+  <g class="node" id="n-plat2" data-in="11.6">
+    <rect x="640" y="544" width="170" height="52" rx="7"/>
+    <text class="nm" x="725" y="566">GitHub</text>
+    <text class="sb" x="725" y="584">acme/platform</text>
+  </g>
+  <text class="log" id="log2" data-in="11.65" x="618" y="614"></text>
+  <rect class="actor-bg" id="abg2" x="612" y="622" width="212" height="22" rx="4"/>
+  <text class="actor" id="act2" data-in="12.1" x="618" y="638">actor: github-bot[bot]</text>
+
+  <!-- the pulse that rides every wire while it is drawn -->
+  <circle class="pulse" id="pulse" r="5" cx="0" cy="0" style="opacity:0"/>
+
+  <!-- the human's JWT: minted at resolve, rides to act, docks at agentgateway -->
+  <g class="jwt" id="jwt">
+    <rect x="-42" y="-10" width="84" height="20" rx="10"/>
+    <text x="0" y="4">JWT · juan</text>
+  </g>
+
+  <!-- reveal -->
+  <g id="stop">
+    <line class="stop" x1="612" y1="316" x2="612" y2="646"/>
+    <text class="stoplbl" x="612" y="308">identity stops here</text>
+  </g>
+  <g id="banner">
+    <text class="banner" x="420" y="684">One request. Three platforms. No human on the wire.</text>
+    <text class="banner2" x="420" y="707">the mesh knew it was Juan · every platform saw a bot</text>
+  </g>
+</svg>
+</div>
+
+<div id="fade"></div>
+</div>
+
+<script>
+(() => {
+  // ---------------- timeline (seconds) ----------------
+  const END = 16.0;
+  const T = {
+    type0: 0.5, type1: 2.6, post: 2.8,
+    ack: 7.6, done: 12.3,
+    jwtMint: 5.75, jwtRide1: [5.9, 6.3], jwtRide2: [6.4, 7.0],
+    reveal: 12.9, fadeOut: 15.55,
+  };
+  const MESSAGE = '@EnterpriseClaw Open a GitHub issue for the outage Ana reported by email, and link the runbook from Confluence.';
+  const LOGS = [
+    'GET  /users/ana@…/messages',
+    'GET  /wiki/…/RUNBOOK-OUTAGE',
+    'POST /repos/acme/platform/issues',
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const ease = (p) => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+  const ramp = (t, t0, dur = 0.3) => clamp((t - t0) / dur);
+
+  // ghost copy of every wire (blueprint underneath)
+  const wires = Array.from(document.querySelectorAll('path.wire'));
+  const svg = document.querySelector('#wire svg');
+  wires.forEach((w) => {
+    const g = w.cloneNode(false);
+    g.removeAttribute('id'); g.removeAttribute('data-in'); g.removeAttribute('data-dur');
+    g.setAttribute('class', 'wire-ghost'); g.setAttribute('marker-end', 'url(#mg)');
+    svg.insertBefore(g, svg.firstChild.nextSibling);
+    w._len = w.getTotalLength();
+    w.setAttribute('stroke-dasharray', w._len);
+  });
+  const nodes = Array.from(document.querySelectorAll('.node, .grpbox, .lbl[data-in], .runname'));
+  const pulse = $('pulse'), jwt = $('jwt');
+
+  function placeAlong(el, path, p) {
+    const pt = path.getPointAtLength(clamp(p) * path._len);
+    el.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
+  }
+
+  function render(t) {
+    // ---- Slack: composer typing → post ----
+    const typed = $('typed'), ph = $('ph'), caret = $('caret'), send = $('send');
+    const tp = ramp(t, T.type0, T.type1 - T.type0);
+    const n = t < T.post ? Math.round(tp * MESSAGE.length) : 0;
+    typed.textContent = MESSAGE.slice(0, n);
+    ph.style.display = n === 0 ? '' : 'none';
+    caret.style.visibility = (t >= T.post || Math.floor(t * 2.2) % 2 === 0) ? 'visible' : 'hidden';
+    send.classList.toggle('hot', n > 0 && t < T.post);
+    const mj = $('m-juan');
+    const kp = ramp(t, T.post, 0.3);
+    mj.style.opacity = kp; mj.style.transform = `translateY(${(1 - ease(kp)) * 10}px)`;
+    const ack = $('r-ack'), done = $('r-done'), thread = $('thread');
+    const ka = ramp(t, T.ack, 0.3), kd = ramp(t, T.done, 0.35);
+    thread.style.display = ka > 0 ? '' : 'none';
+    ack.style.opacity = ka; ack.style.transform = `translateY(${(1 - ease(ka)) * 8}px)`;
+    done.style.display = kd > 0 ? '' : 'none';
+    done.style.opacity = kd; done.style.transform = `translateY(${(1 - ease(kd)) * 8}px)`;
+
+    // ---- wire: nodes, labels, groups ----
+    nodes.forEach((el) => {
+      const t0 = parseFloat(el.dataset.in);
+      const k = ramp(t, t0, 0.35);
+      el.classList.toggle('lit', k >= 0.5);
+      el.style.opacity = el.classList.contains('grpbox') ? String(0.55 + 0.45 * k) : String(0.6 + 0.4 * k);
+    });
+    // ---- wires draw with a pulse at the head ----
+    let pulseAt = null;
+    wires.forEach((w) => {
+      const t0 = parseFloat(w.dataset.in), d = parseFloat(w.dataset.dur);
+      const k = ease(ramp(t, t0, d));
+      w.setAttribute('stroke-dashoffset', String(w._len * (1 - k)));
+      w.style.opacity = k > 0 ? '1' : '0';
+      if (k >= 1) w.setAttribute('marker-end', 'url(#mb)'); else w.removeAttribute('marker-end');
+      if (k > 0 && k < 1) pulseAt = [w, k];
+    });
+    if (pulseAt) { placeAlong(pulse, pulseAt[0], pulseAt[1]); pulse.style.opacity = '1'; }
+    else pulse.style.opacity = '0';
+
+    // ---- MCP log lines: type, then the actor flashes red ----
+    for (let i = 0; i < 3; i++) {
+      const log = $('log' + i), act = $('act' + i), bg = $('abg' + i);
+      const l0 = parseFloat(log.dataset.in), a0 = parseFloat(act.dataset.in);
+      const kl = ramp(t, l0, 0.4);
+      log.textContent = LOGS[i].slice(0, Math.round(kl * LOGS[i].length));
+      const ka = ramp(t, a0, 0.25);
+      act.style.opacity = ka;
+      let bgo = ka > 0 ? 0.32 - 0.20 * ramp(t, a0 + 0.25, 0.6) : 0;   // flash → settle on a faint highlight
+      if (t >= T.reveal) bgo = 0.12 + 0.16 * (0.5 + 0.5 * Math.sin((t - T.reveal) * 5.5 + i * 0.9)); // pulse together
+      bg.style.opacity = String(bgo);
+    }
+
+    // ---- the JWT chip ----
+    let jo = 0, jx = 400, jy = 254;
+    if (t >= T.jwtMint) {
+      jo = ramp(t, T.jwtMint, 0.25);
+      if (t < T.jwtRide1[0]) { jx = 400; jy = 254; }
+      else if (t <= T.jwtRide1[1]) { const p = ease(ramp(t, T.jwtRide1[0], T.jwtRide1[1] - T.jwtRide1[0])); jx = 400 + 300 * p; jy = 254; }
+      else if (t < T.jwtRide2[0]) { jx = 700; jy = 254; }
+      else if (t <= T.jwtRide2[1]) {
+        const path = $('w-act-agw'); const pt = path.getPointAtLength(ease(ramp(t, T.jwtRide2[0], T.jwtRide2[1] - T.jwtRide2[0])) * path._len);
+        jx = pt.x + 48; jy = pt.y - 2;
+      } else { jx = 115; jy = 318; }   // docked above agentgateway
+    }
+    jwt.style.opacity = String(jo);
+    jwt.setAttribute('transform', `translate(${jx} ${jy})`);
+
+    // ---- reveal ----
+    const kr = ramp(t, T.reveal, 0.5);
+    $('stop').style.opacity = String(kr);
+    const kb = ramp(t, T.reveal + 0.3, 0.5);
+    $('banner').style.opacity = String(kb);
+    $('banner').setAttribute('transform', `translate(0 ${(1 - ease(kb)) * 12})`);
+
+    // ---- loop fade ----
+    const f = t < 0.25 ? 1 - t / 0.25 : t > T.fadeOut ? (t - T.fadeOut) / (END - T.fadeOut) : 0;
+    $('fade').style.opacity = String(clamp(f));
+  }
+
+  // ---------------- driver ----------------
+  window.__render = render;   // used by make-problem-wire.mjs (CDP frame capture)
+  const q = new URLSearchParams(location.search);
+  if (q.has('t')) { render(parseFloat(q.get('t')) || 0); document.title = 'Problem wire · t=' + q.get('t'); return; }
+
+  let t0 = performance.now(), offset = 0, paused = false, cur = 0;
+  const now = () => paused ? cur : (((performance.now() - t0) / 1000 + offset) % END);
+  function frame() { cur = now(); render(cur); requestAnimationFrame(frame); }
+  addEventListener('keydown', (e) => {
+    if (e.key === ' ') { if (paused) { t0 = performance.now(); offset = cur; } paused = !paused; e.preventDefault(); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const d = e.key === 'ArrowRight' ? 0.5 : -0.5; offset = ((cur + d) % END + END) % END; t0 = performance.now(); if (paused) cur = offset; }
+    else if (e.key === 'Home') { offset = 0; t0 = performance.now(); cur = 0; }
+  });
+  frame();
+})();
+</script>
+</body>
+</html>

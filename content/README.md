@@ -13,6 +13,7 @@ field when something is missing or misspelled.
 | **Period** | `start` and `end` dates. `end: null` means it is still going. |
 | **File** | A path under `public/`, without a leading slash: `"assets/profile.jpg"`. A full `https://` URL also works. The file must exist. |
 | **Link** | A full URL starting with `https://`, `http://` or `mailto:`. |
+| **Deck** | Slides written as a web page and kept beside this file: `"slides/my-talk/index.html"`. See [Slide decks](#slide-decks). |
 | **Id** | Lowercase words joined by hyphens: `"data-platform"`. Unique within its list. Section ids appear in the address bar (`#/career`). |
 
 Anything marked *optional* can be left out; the page simply does not show it.
@@ -117,8 +118,44 @@ three to one category.
 | `items[].country` | two-letter code | Optional. `"CO"`, `"MX"`. The name and the flag come from it. Leave city and country out for online talks. |
 | `items[].coords` | `[latitude, longitude]` | Optional. `[4.71, -74.07]`, in degrees, south and west negative. Puts the talk on the globe; talks in the same place share one marker. Leave it out for online talks. With no coordinates on any talk, the globe is not drawn. |
 | `items[].desc` | text | Optional. One or two sentences. |
-| `items[].image` | file | Optional. A photo, landscape. Generated artwork is drawn without it. |
-| `items[].links` | object | Optional. Any of `slides`, `talk` (the talk's own page in the programme), `video` and `event` (the event's site), each a link. They become buttons on the talk, in that order. |
+| `items[].image` | file | Optional. A photo, landscape. Generated artwork is drawn without it. The card shows a wide strip cut from the middle of it, taller when the talk has little text, so keep what matters away from all four edges. |
+| `items[].links` | object | Optional. Any of `slides`, `talk` (the talk's own page in the programme), `video` and `event` (the event's site), each a link. They become buttons on the talk, in that order, and open in a new tab. |
+| `items[].links.slides` | link or deck | A link opens in a new tab like the others. A deck opens on the page, in a viewer; see below. |
+
+#### Slide decks
+
+Slides written as a web page can be shown on the page itself. Put the deck's
+folder in `content/slides/` and give the talk the path of its `.html` file,
+starting at `slides/`:
+
+```js
+links: { slides: "slides/my-talk-2026/index.html" }
+```
+
+- **What is published.** The deck, and the files it names: its pictures,
+  fonts, styles and scripts, and whatever those name in turn. They go to the
+  same path on the site. Everything else in the folder (drafts, notes,
+  recordings, exports) is left off the site. `npm run decks` lists what each
+  deck publishes and how much is left out.
+- **How files are found.** By their names as written in the deck's HTML, CSS
+  and JavaScript, relative to the file that names them, with capital letters
+  matching exactly. A name a script puts together while it runs cannot be
+  found: mention that file in the HTML as well. `npm run validate` warns when
+  a picture or script the deck asks for is not there.
+- **In the viewer.** A visitor steps through the deck with its own controls
+  and keys. The viewer's previous and next buttons press ← and → in the deck,
+  so the deck has to answer to those, as most do. It can also fill the screen
+  or open in a tab of its own.
+- **A deck is published as it is.** Presenter notes, rehearsal timers and
+  anything it loads from other sites come with it, and it runs as a page of
+  your site. Publish only decks you wrote or trust, and go through each one
+  once as a visitor would.
+- **The repository.** The published site is built from what is committed, so
+  commit the files a deck publishes (`npm run --silent decks -- --paths`
+  prints them). The other files in the folder are not on the site, but if you
+  commit them they are in the repository, which is public when the site is on
+  GitHub Pages' free plan. Keep working files elsewhere, or leave them
+  uncommitted.
 
 ### `type: "projects"` — things you built
 
@@ -195,6 +232,7 @@ All optional. The Contact screen also shows `links.email`, `links.cv` and
 | Portrait | `public/assets/profile.jpg` | Remove location data from the photo before adding it. |
 | Organisation logos | `public/assets/orgs/<name>.svg` | SVG or PNG. Shown on a white tile in both themes. |
 | Talk photos | `public/assets/talks/<id>.jpg` | Landscape, about 1600px wide. |
+| Slide decks | `content/slides/<talk>/<deck>.html` | Not under `public/`: only the deck and the files it names are published. |
 | Project images | `public/assets/projects/<id>.jpg` | Landscape. |
 | CV | `public/assets/cv.pdf` or `cv-en.pdf`, `cv-es.pdf` | Everything in `public/` is published. |
 

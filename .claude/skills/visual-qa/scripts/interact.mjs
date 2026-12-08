@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* Drives the built site in a real headless browser and checks that it
    behaves: the menu, arrow keys, pager and deep links, the language and
-   theme switches, every button on every screen, and the phone menu.
+   theme switches, every button on every screen, every slide deck in its
+   viewer, and the phone menu.
 
    Nothing here names a screen or a language. Everything is read from the
    page, so the checks keep working when the content changes.
@@ -165,6 +166,120 @@ let failures = 0;
 function check(name, passed, detail = "") {
   if (!passed) failures += 1;
   console.log(`${passed ? "ok   " : "FAIL "} ${name}${passed || !detail ? "" : `  (${detail})`}`);
+}
+
+/* ---------- slide decks ---------- */
+
+/* A deck's link is marked data-deck, and shows only once its item is picked.
+   The viewer is the page's one open dialog, with the deck in a frame. */
+const deckLinks = `[...document.querySelectorAll("main a[data-deck]")]`;
+const deckLink = (href) => `${deckLinks}.find((a) => a.getAttribute("href") === ${quote(href)})`;
+const viewer = `document.querySelector("dialog[open]")`;
+const deckFrame = `document.querySelector("dialog[open] iframe")`;
+const viewerFits = `(() => {
+  const box = ${viewer}.getBoundingClientRect(), frame = ${deckFrame}.getBoundingClientRect();
+  return frame.width > 0 && frame.height > 0 && box.left >= -1 && box.top >= -1
+    && box.right <= innerWidth + 1 && box.bottom <= innerHeight + 1;
+})()`;
+
+async function reopen(id, away) {
+  await click(`.nav a[href="#/${away}"]`);
+  await until(onScreen(away));
+  await click(`.nav a[href="#/${id}"]`);
+  return until(onScreen(id));
+}
+
+/** Presses the buttons of screen `id` until none is left untried, calling
+    `visit` when the screen opens and after every press; it stops as soon as
+    `visit` answers true. A press can hide buttons not yet tried (a filter
+    does), so when none is left the screen is opened afresh and looked at
+    again, until a fresh screen has nothing new. */
+async function walkButtons(id, away, visit) {
+  const tried = [];
+  let fresh = await reopen(id, away);
+  if (await visit()) return;
+  for (let presses = 0; presses < 600; presses += 1) {
+    const pressed = await page(`(() => {
+      const tried = new Set(${quote(tried)});
+      const buttons = [...document.querySelectorAll("main button")];
+      const texts = buttons.map((b) => b.innerText.trim().replace(/\s+/g, " "));
+      /* A button is known by its text, and by its turn among those that share it. */
+      const names = texts.map((text, i) => text + " #" + texts.slice(0, i).filter((other) => other === text).length);
+      const at = names.findIndex((name) => !tried.has(name));
+      if (at === -1) return null;
+      buttons[at].click();
+      return names[at];
+    })()`);
+    if (pressed === null) {
+      if (fresh) return;
+      fresh = await reopen(id, away);
+    } else {
+      tried.push(pressed);
+      fresh = false;
+      await sleep(60);
+      if (!(await page(onScreen(id)))) fresh = await reopen(id, away);
+    }
+    if (await visit()) return;
+  }
+}
+
+async function openDeck(href) {
+  await page(`(() => { const link = ${deckLink(href)}; link.focus(); link.click(); })()`);
+  return until(`!!${deckFrame}`);
+}
+
+const closeDeck = async () => {
+  await page(`[...document.querySelectorAll("dialog[open] button")].at(-1)?.click()`);
+  return until(`!${viewer}`);
+};
+
+/** Opens the deck behind the link `href` on screen `id` and tries it.
+    Answers what went wrong, or "" when nothing did. */
+async function tryDeck(href, id) {
+  if (!(await openDeck(href))) return "the viewer did not open";
+  const loaded = await until(`(() => {
+    try {
+      const view = ${deckFrame}.contentWindow;
+      return view.document.readyState === "complete" && view.document.body.childElementCount > 0
+        && view.location.pathname === new URL(${deckLink(href)}.href).pathname;
+    } catch { return false; }
+  })()`, 20000);
+  if (!loaded) return "the deck did not load in the viewer";
+  if (!(await page(viewerFits))) return "the viewer does not fit in the window";
+
+  /* Keys reach the deck, from inside it and from the viewer's bar, and the
+     page behind stays on its screen. A deck that answered a key by loading
+     another page has lost the list of keys; that counts as having heard it. */
+  const listen = `(() => {
+    const view = ${deckFrame}.contentWindow;
+    view.qaKeys = [];
+    view.addEventListener("keydown", (event) => view.qaKeys.push(event.key), true);
+  })()`;
+  const heard = `(() => { const keys = ${deckFrame}?.contentWindow.qaKeys; return !keys || keys.includes("ArrowRight"); })()`;
+  const still = `!!${viewer} && ${onScreen(id)}`;
+
+  await page(listen);
+  await press("ArrowRight", 39);
+  if (!(await until(heard, 1000))) return "an arrow key pressed in the deck did not reach it";
+  if (!(await page(still))) return "an arrow key pressed in the deck moved the page behind it";
+
+  await page(`(() => { ${listen}; document.querySelector("dialog[open] button").focus(); })()`);
+  await press("ArrowRight", 39);
+  if (!(await until(heard, 1000))) return "an arrow key pressed on the viewer's bar was not passed to the deck";
+  if (!(await page(still))) return "an arrow key pressed on the viewer's bar moved the page behind it";
+
+  /* Escape closes it from inside the deck, and so does the last button of the
+     bar; both put the focus back on the link that opened it. */
+  const focusBack = `document.activeElement === ${deckLink(href)}`;
+  await page(`${deckFrame}.contentWindow.focus()`);
+  await press("Escape", 27);
+  if (!(await until(`!${viewer}`))) return "Escape did not close the viewer";
+  if (!(await until(focusBack, 1000))) return "the focus did not return to the link after Escape";
+
+  if (!(await openDeck(href))) return "the viewer did not open a second time";
+  if (!(await closeDeck())) return "the close button did not close the viewer";
+  if (!(await until(focusBack, 1000))) return "the focus did not return to the link after closing";
+  return "";
 }
 
 /* ---------- checks ---------- */
@@ -348,6 +463,23 @@ try {
     check(`controls on ${id} (${count} button${count === 1 ? "" : "s"})`, wrong.length === 0, wrong.slice(0, 3).join("; "));
   }
 
+  /* Slide decks kept beside the profile open over the page, in a viewer. */
+  const decks = new Map();
+  for (const id of ids) {
+    const away = ids.find((other) => other !== id);
+    await walkButtons(id, away, async () => {
+      for (const href of await page(`${deckLinks}.map((a) => a.getAttribute("href"))`)) {
+        if (decks.has(href)) continue;
+        decks.set(href, id);
+        const wrong = await tryDeck(href, id);
+        check(`slides open on the page: ${decodeURIComponent(href)}`, wrong === "", wrong);
+        if (wrong !== "") await load(`#/${id}`);
+      }
+      return false;
+    });
+  }
+  if (decks.size === 0) check("no slide decks to open", true);
+
   /* Phone width: nothing spills sideways and the menu keeps the current item in view. */
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await load();
@@ -368,6 +500,26 @@ try {
     if (!state.fits) narrow.push(`${id} is wider than the phone`);
   }
   check("phone width: every screen fits and the menu follows", narrow.length === 0, narrow.slice(0, 3).join("; "));
+
+  /* …and so does a deck's viewer, with the page behind it still fitting. */
+  if (decks.size > 0) {
+    const [href, id] = decks.entries().next().value;
+    let wrong = "its link could not be reached";
+    await walkButtons(id, ids.find((other) => other !== id), async () => {
+      if (!(await page(`!!${deckLink(href)}`))) return false;
+      wrong = !(await openDeck(href))
+        ? "the viewer did not open"
+        : !(await page(viewerFits))
+          ? "the viewer is larger than the phone"
+          : !(await page(fitsWidth))
+            ? "the page behind the viewer is wider than the phone"
+            : !(await closeDeck())
+              ? "the close button did not close the viewer"
+              : "";
+      return true;
+    });
+    check("phone width: the slides viewer fits", wrong === "", wrong);
+  }
 
   const unique = [...new Set(problems)];
   check("no errors in the browser console", unique.length === 0, unique.slice(0, 3).join(" | "));

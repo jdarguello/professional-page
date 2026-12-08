@@ -6,8 +6,10 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { UI_LANGUAGES } from "../src/i18n/ui.js";
+import { decksOf } from "../src/lib/decks.js";
 import { validateProfile } from "../src/lib/schema.js";
 import { publicFileChecks } from "./public-files.mjs";
+import { deckLibrary } from "./slide-decks.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 /* content/profile.js, or the file named by PROFILE (relative to where you run this). */
@@ -17,7 +19,27 @@ const { default: profile } = await import(pathToFileURL(profilePath).href);
 const shown = process.env.PROFILE ?? "content/profile.js";
 
 const { files, assetExists, nearestAsset } = publicFileChecks(root);
-const { errors, warnings } = validateProfile(profile, { uiLanguages: UI_LANGUAGES, assetExists, nearestAsset });
+const decks = deckLibrary(dirname(profilePath));
+const { errors, warnings } = validateProfile(profile, {
+  uiLanguages: UI_LANGUAGES,
+  assetExists,
+  nearestAsset,
+  deckExists: decks.exists,
+  nearestDeck: decks.nearest,
+});
+
+/* A deck is published with the files its HTML names. One that is not there
+   leaves a gap on a slide. */
+for (const deck of decksOf(profile)) {
+  for (const { from, name, near } of decks.files(deck).missing) {
+    warnings.push({
+      path: from,
+      message: near
+        ? `shows ${name}, but the file is ${near}; capital letters must match once published`
+        : `shows ${name}, which is not in the deck's folder`,
+    });
+  }
+}
 
 /* Everything under public/ is published, linked or not. Point out files the
    profile never mentions: a forgotten CV or scan would be public too.

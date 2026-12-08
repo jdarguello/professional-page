@@ -8,7 +8,7 @@ import App from "../src/App.jsx";
 import { Pager } from "../src/components/bits.jsx";
 import { buildScreens, SECTION_TYPES } from "../src/lib/screens.js";
 import { SiteContext, makeSite } from "../src/lib/site.jsx";
-import { fullName } from "../src/lib/text.js";
+import { asset, fullName } from "../src/lib/text.js";
 import { SCREEN_COMPONENTS } from "../src/screens/index.js";
 import everyType from "./fixtures/every-type.js";
 import minimal from "./fixtures/minimal.js";
@@ -79,6 +79,19 @@ describe("languages and links", () => {
     const html = renderScreen(everyType, "en", "profile");
     expect(html.match(/<a class="btn primary"[^>]*>/g)).toEqual(['<a class="btn primary" href="#/contact">']);
     expect(html).not.toContain("download=");
+  });
+
+  it("shows a deck on the page, and opens slides kept elsewhere in a new tab", () => {
+    const html = renderScreen(everyType, "en", "talks");
+    const deck = html.match(/<a [^>]*data-deck[^>]*>/)?.[0] ?? "";
+    // A deck is a file of this site: addressed like its pictures, and no new tab.
+    expect(deck).toContain(`href="${asset("slides/sample-deck/index.html")}"`);
+    expect(deck).not.toContain("target=");
+    // The viewer is drawn only once a visitor opens it.
+    expect(html).not.toContain("<dialog");
+    expect(html).not.toContain("<iframe");
+    // The talk's other links still lead outside.
+    expect(html).toContain('href="https://example.com/conf/talk" target="_blank"');
   });
 
   it("opens outside links safely", () => {
