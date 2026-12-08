@@ -369,8 +369,8 @@ export default {
           country: "JP",
           coords: [35.46, 139.64],
           desc: {
-            en: "In this talk, pre-recorded for the first ArgoCon held in Asia, I argued that the Argo tools a platform team already runs can be the gateway for AI agents. Argo Events turns each Slack mention into its own Argo Workflow, and the agent's only way to change anything is a pull request, which Argo CD deploys once a human has merged it. AI proposes; a governed, auditable GitOps pipeline disposes.",
-            es: "En esta charla, pregrabada para la primera ArgoCon celebrada en Asia, defendí que las herramientas de Argo que un equipo de plataforma ya opera pueden ser la puerta de entrada de los agentes de IA. Argo Events convierte cada mención en Slack en su propio Argo Workflow, y la única vía que tiene el agente para cambiar algo es un pull request, que Argo CD despliega una vez que una persona le hace merge. La IA propone; un pipeline GitOps gobernado y auditable dispone.",
+            en: "Pre-recorded for the first ArgoCon held in Asia, my talk wires AI agents into the Argo tools already in the cluster: Argo Events turns each Slack mention into its own Argo Workflow, and the agent's only path to a running service is a pull request that a human must merge before Argo CD deploys anything. AI proposes; a governed, auditable GitOps pipeline disposes.",
+            es: "Pregrabada para la primera ArgoCon celebrada en Asia, mi charla conecta agentes de IA con las herramientas de Argo ya instaladas en el clúster: Argo Events convierte en un Argo Workflow propio cada mención al bot en Slack, y el único camino del agente hacia un servicio en marcha es un pull request; mientras una persona no lo fusione, Argo CD no despliega nada. La IA propone; un pipeline GitOps gobernado y auditable dispone.",
           },
           links: {
             video: "https://drive.google.com/file/d/1I3IyNBpbn-vzL7yiE8fOkQ35Ha7Iz-qy/view",
