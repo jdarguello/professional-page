@@ -360,6 +360,24 @@ export default {
           },
         },
         {
+          id: "argocon-japan-2026",
+          event: "ArgoCon Japan · KubeCon + CloudNativeCon Japan 2026",
+          title: "Teaching Argo to Talk: An Event-Driven Gateway for AI Agent Orchestration",
+          date: "2026-07",
+          category: "international",
+          city: "Yokohama",
+          country: "JP",
+          coords: [35.46, 139.64],
+          desc: {
+            en: "Pre-recorded for the first ArgoCon held in Asia, my talk wires AI agents into the Argo tools already in the cluster: Argo Events turns each Slack mention into its own Argo Workflow, and the agent's only path to a running service is a pull request that a human must merge before Argo CD deploys anything. AI proposes; a governed, auditable GitOps pipeline disposes.",
+            es: "Pregrabada para la primera ArgoCon celebrada en Asia, mi charla conecta agentes de IA con las herramientas de Argo ya instaladas en el clúster: Argo Events convierte en un Argo Workflow propio cada mención al bot en Slack, y el único camino del agente hacia un servicio en marcha es un pull request; mientras una persona no lo fusione, Argo CD no despliega nada. La IA propone; un pipeline GitOps gobernado y auditable dispone.",
+          },
+          links: {
+            video: "https://drive.google.com/file/d/1I3IyNBpbn-vzL7yiE8fOkQ35Ha7Iz-qy/view",
+            event: "https://events.linuxfoundation.org/archive/2026/kubecon-cloudnativecon-japan/co-located-events/argocon/",
+          },
+        },
+        {
           id: "devopsdays-lima-2025-workshop",
           event: "DevOpsDays Lima 2025",
           title: {
