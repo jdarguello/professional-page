@@ -310,7 +310,7 @@ export default {
           },
           image: "assets/talks/innersource-summit-2026.jpg",
           links: {
-            slides: "https://jdarguello.github.io/innersource-summit-2026/",
+            slides: "slides/InnerSource Summit 2026/presentation-final.html",
             event: "https://innersourcecommons.org/list-events/innersource-summit-2026/",
           },
         },
