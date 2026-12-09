@@ -1,0 +1,371 @@
+<!-- ══════════════ 08c · THE AGENTIC MARKETPLACE ══════════════ -->
+<section class="slide content light p08c" data-title="The agentic marketplace: agents, skills and MCP servers published by teams, kept by Trusted Committers; the platform pins them through an approved pull request; Argo CD syncs them onto the cluster" data-time="1:20">
+  <style>
+    .p08c .body { display: flex; flex-direction: column; }
+    .p08c .fig { position: relative; width: 1184px; height: 400px; }
+    .p08c .callout { margin-top: 10px; padding: 10px 22px; }
+    /* the street as a scene (as 05a): walls and cornices teal-700, a striped awning, shelves, keepers behind their counters */
+    .p08c svg.dia .wall { stroke: var(--teal-700); stroke-width: 3; }
+    .p08c svg.dia .cornice, .p08c svg.dia .rim { fill: var(--teal-700); }
+    .p08c svg.dia .handle { fill: none; stroke: var(--teal-700); stroke-width: 3; }
+    .p08c svg.dia .aw-a { fill: var(--teal-600); }
+    .p08c svg.dia .aw-b { fill: var(--teal-100); }
+    .p08c svg.dia .shelf { stroke: var(--teal-700); stroke-width: 2; }
+    .p08c svg.dia .head { fill: var(--teal-600); }
+    .p08c svg.dia .shine { fill: var(--teal-200); }
+    .p08c svg.dia .shoulders { fill: var(--teal-700); }
+    .p08c svg.dia .door-g { fill: none; stroke: var(--white); stroke-width: 1.6; }
+    .p08c svg.dia .knob { fill: var(--white); }
+    .p08c svg.dia .sign { font-size: 26px; }
+    .p08c svg.dia .pin { font-size: 15px; }
+    .p08c svg.dia .fn { font-size: 15px; }
+    .p08c svg.dia .b, .p08c svg.dia .tb { font-weight: 800; }
+    .p08c svg.dia .okp { fill: var(--ok); }
+    .p08c svg.dia .edge-lab.ok { fill: var(--ok); }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px), never an SVG image element */
+    .p08c .lg { position: absolute; display: block; box-sizing: border-box; object-fit: contain; }
+    .p08c .lg.isc { left: 29px; top: 20px; width: 30px; height: 35px; }   /* on the yellow hexagon, as on 03, 07 and 08a */
+    .p08c .lg.agents { left: 156px; top: 158px; width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }   /* the user's illustration, standing on shelf A */
+    .p08c .lg.argo { left: 916px; top: 55px; width: 44px; height: 44px; padding: 4px; background: var(--white); border-radius: 10px; }
+    .p08c .lg.k8s { left: 908px; top: 9px; width: 28px; height: 28px; }
+    .p08c .lg.kagent { left: 898px; top: 135px; width: 84px; height: 84px; }   /* the icon's artboard has ≈ 17 % side margin: 56 px visible */
+    .p08c .lg.gw { left: 917px; top: 221px; width: 49px; height: 56px; }
+    .p08c .lg.kmcp { left: 910px; top: 293px; width: 60px; height: 56px; object-fit: cover; object-position: left center; }   /* crops the wordmark to its mark */
+    /* ── hover preview (brief §7.2, as on 08): data-pick on the three stalls → data-show on the slide; a click pins, keys 1–3 pin.
+       Each stall's item → its bus line → its receipt line (agents, MCP servers) → the stamp → its basket line → reads → Argo CD → its room, in sync.
+       Cascade ≈ 1.5 s by transition-delay; release is instant. The g.hov layer is gated by the step groups already .on (sibling combinator). */
+    .p08c .lg.agents { pointer-events: none; }
+    .p08c svg.dia g.hov, .p08c svg.dia g.hov * { pointer-events: none; }
+    .p08c svg.dia g.hov .h { visibility: hidden; opacity: 0; transition: none; }
+    .p08c svg.dia g.hov .t500 { transition-delay: 500ms; }
+    .p08c svg.dia g.hov .t650 { transition-delay: 650ms; }
+    .p08c svg.dia g.hov .t800 { transition-delay: 800ms; }
+    .p08c svg.dia g.hov .t1350 { transition-delay: 1350ms; }
+    .p08c svg.dia g.hov .t1500 { transition-delay: 1500ms; }
+    .p08c svg.dia g.hov .gl { fill: none; stroke: var(--isc-teal); stroke-width: 3; }
+    .p08c svg.dia g.hov .ln-hl { fill: var(--white); stroke: var(--isc-teal); stroke-width: 2; }
+    .p08c svg.dia g.hov .bk-hl { fill: var(--teal-700); stroke: var(--white); stroke-width: 1.5; }
+    .p08c svg.dia g.hov .ring { fill: none; stroke: var(--ok); stroke-width: 3; }
+    .p08c svg.dia g.hov .sy { font-size: 15px; }
+    .p08c[data-show="agents"] svg.dia [data-step="1"].on ~ g.hov .hov-agents .h.s1,
+    .p08c[data-show="agents"] svg.dia [data-step="2"].on ~ g.hov .hov-agents .h.s2,
+    .p08c[data-show="agents"] svg.dia [data-step="3"].on ~ g.hov .hov-agents .h.s3,
+    .p08c svg.dia [data-step="1"].on ~ g.hov .hov-skills .h.s1,
+    .p08c svg.dia [data-step="2"].on ~ g.hov .hov-skills .h.s2,
+    .p08c svg.dia [data-step="3"].on ~ g.hov .hov-skills .h.s3,
+    .p08c[data-show="mcp"] svg.dia [data-step="1"].on ~ g.hov .hov-mcp .h.s1,
+    .p08c[data-show="mcp"] svg.dia [data-step="2"].on ~ g.hov .hov-mcp .h.s2,
+    .p08c[data-show="mcp"] svg.dia [data-step="3"].on ~ g.hov .hov-mcp .h.s3
+      { visibility: visible; opacity: 1; transition-property: opacity, visibility; transition-duration: .34s, 0s; transition-timing-function: cubic-bezier(.16,1,.3,1), linear; }
+    .p08c svg.dia [id^="f08c-stall-"], .p08c .lg.agents { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 0ms; }
+    .p08c[data-show="agents"] svg.dia #f08c-stall-agents, .p08c[data-show="agents"] .lg.agents, .p08c svg.dia #f08c-stall-skills, .p08c[data-show="mcp"] svg.dia #f08c-stall-mcp { opacity: 1; }
+    .p08c[data-show="agents"] svg.dia #f08c-stall-agents > rect.box, .p08c svg.dia #f08c-stall-skills > rect.box, .p08c[data-show="mcp"] svg.dia #f08c-stall-mcp > rect.box { stroke: var(--isc-teal); stroke-width: 3; transition: stroke-width .34s cubic-bezier(.16,1,.3,1) 0ms; }
+    .p08c[data-show="agents"] svg.dia #f08c-bus-agents, .p08c svg.dia #f08c-bus-skills, .p08c[data-show="mcp"] svg.dia #f08c-bus-mcp { stroke: var(--teal-900); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 250ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 250ms; }
+    .p08c svg.dia #f08c-ln-reads { stroke: var(--teal-900); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 1000ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 1000ms; }
+    .p08c svg.dia #f08c-argo > rect.box { stroke: var(--isc-teal); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 1150ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 1150ms; }
+    .p08c[data-show="agents"] svg.dia #f08c-room-kagent > rect.box, .p08c svg.dia #f08c-room-kagent > rect.box, .p08c[data-show="mcp"] svg.dia #f08c-room-kmcp > rect.box { stroke: var(--isc-teal); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 1350ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 1350ms; }
+    .p08c:is(html.reduce-motion *) svg.dia *, .p08c:is(html.reduce-motion *) .lg,
+    .p08c:is(body.print-mode *) svg.dia *, .p08c:is(body.print-mode *) .lg { transition: none !important; animation: none !important; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>An agentic marketplace, with <em>GitOps behind it</em></h2>
+  <div class="body">
+    <div class="fig">
+      <img class="lg isc" src="assets/innersource-commons-logo.png" alt="InnerSource Commons" data-step="0" data-effect="pop" data-delay="400">
+      <img class="lg agents" src="assets/coding-agents-logo-crop.png" alt="coding agents" data-step="1" data-effect="pop" data-delay="300">
+      <img class="lg k8s" src="assets/logos/kubernetes-icon-color.svg" alt="Kubernetes" data-step="3" data-effect="pop" data-delay="600">
+      <img class="lg argo" src="assets/logos/argo-icon-color.svg" alt="Argo CD" data-step="3" data-effect="pop" data-delay="800">
+      <img class="lg kagent" src="assets/logos/kagent-icon-color.svg" alt="kagent" data-step="3" data-effect="pop" data-delay="1600">
+      <img class="lg gw" src="assets/logos/agentgateway-icon.svg" alt="agentgateway" data-step="3" data-effect="pop" data-delay="1750">
+      <img class="lg kmcp" src="assets/logos/kmcp-logo-dark.svg" alt="kmcp" data-step="3" data-effect="pop" data-delay="1900">
+      <svg class="dia" viewBox="0 0 1184 400" role="img" aria-label="A street scene standing on one floor. Left, a covered market, the agentic marketplace, an InnerSource project kept by Trusted Committers: under a striped awning, teams across the holding publish through the back door, and three stalls, agents, skills and MCP servers, show their goods with a pinned version (reviewer-agent v0.3, golden-path-service v1.1, github-mcp v2.0, cloud-mcp v0.9), each with a keeper behind a counter carrying the owner's handle. A rail, consume · pinned, carries the goods to the customer: a pull request receipt adding reviewer-agent v0.3 and bumping github-mcp from v1.9 to v2.0, approved by a Trusted Committer, stamped approved and merged, drops into the basket, the platform repo, with three pinned items; cloud-mcp stays on the shelf. Right, the cluster building, in sync: Argo CD reads the platform repo and reconciles; merged equals deployed into three rooms, kagent running agents and skills, agentgateway routing every call and checking who may reach what, kmcp running the MCP servers. Under everything, the floor: GitOps behind it, declared in the platform repo, approved in a pull request, reconciled by Argo CD, audited: in sync.">
+        <g data-step="0" data-effect="dia">
+          <g class="piece" id="f08c-market">
+            <rect class="box wall" x="4" y="4" width="610" height="358" rx="6"/>
+            <rect class="cornice" x="0" y="0" width="618" height="7"/>
+          </g>
+          <g class="piece" id="f08c-sign">
+            <polygon class="hex y" points="44,10 68.25,24 68.25,52 44,66 19.75,52 19.75,24"/>
+            <text class="ttl lg sign" x="84" y="47">the agentic marketplace</text>
+            <text class="txt lg i" x="602" y="33" text-anchor="end">an InnerSource project</text>
+            <text class="txt lg i" x="602" y="56" text-anchor="end">kept by Trusted Committers</text>
+          </g>
+          <g class="piece" id="f08c-awning">
+            <rect class="aw-a" x="4" y="70" width="38.13" height="22"/>
+            <polygon class="aw-a" points="4,92 42.13,92 23.06,100"/>
+            <rect class="aw-b" x="42.13" y="70" width="38.13" height="22"/>
+            <polygon class="aw-b" points="42.13,92 80.25,92 61.19,100"/>
+            <rect class="aw-a" x="80.25" y="70" width="38.13" height="22"/>
+            <polygon class="aw-a" points="80.25,92 118.38,92 99.31,100"/>
+            <rect class="aw-b" x="118.38" y="70" width="38.13" height="22"/>
+            <polygon class="aw-b" points="118.38,92 156.5,92 137.44,100"/>
+            <rect class="aw-a" x="156.5" y="70" width="38.13" height="22"/>
+            <polygon class="aw-a" points="156.5,92 194.63,92 175.56,100"/>
+            <rect class="aw-b" x="194.63" y="70" width="38.13" height="22"/>
+            <polygon class="aw-b" points="194.63,92 232.75,92 213.69,100"/>
+            <rect class="aw-a" x="232.75" y="70" width="38.13" height="22"/>
+            <polygon class="aw-a" points="232.75,92 270.88,92 251.81,100"/>
+            <rect class="aw-b" x="270.88" y="70" width="38.13" height="22"/>
+            <polygon class="aw-b" points="270.88,92 309,92 289.94,100"/>
+            <rect class="aw-a" x="309" y="70" width="38.13" height="22"/>
+            <polygon class="aw-a" points="309,92 347.13,92 328.06,100"/>
+            <rect class="aw-b" x="347.13" y="70" width="38.13" height="22"/>
+            <polygon class="aw-b" points="347.13,92 385.25,92 366.19,100"/>
+            <rect class="aw-a" x="385.25" y="70" width="38.13" height="22"/>
+            <polygon class="aw-a" points="385.25,92 423.38,92 404.31,100"/>
+            <rect class="aw-b" x="423.38" y="70" width="38.13" height="22"/>
+            <polygon class="aw-b" points="423.38,92 461.5,92 442.44,100"/>
+            <rect class="aw-a" x="461.5" y="70" width="38.13" height="22"/>
+            <polygon class="aw-a" points="461.5,92 499.63,92 480.56,100"/>
+            <rect class="aw-b" x="499.63" y="70" width="38.13" height="22"/>
+            <polygon class="aw-b" points="499.63,92 537.75,92 518.69,100"/>
+            <rect class="aw-a" x="537.75" y="70" width="38.13" height="22"/>
+            <polygon class="aw-a" points="537.75,92 575.88,92 556.81,100"/>
+            <rect class="aw-b" x="575.88" y="70" width="38.13" height="22"/>
+            <polygon class="aw-b" points="575.88,92 614,92 594.94,100"/>
+            <line class="shelf" x1="4" y1="70" x2="614" y2="70"/>
+          </g>
+        </g>
+
+        <g data-step="1" data-effect="stagger">
+          <g class="piece" id="f08c-stall-agents" data-pick="agents">
+            <rect class="box w" x="12" y="142" width="192" height="164" rx="10"/>
+            <text class="ttl lg" x="24" y="168">agents</text>
+            <polygon class="hex t" points="34,178 42.66,183 42.66,193 34,198 25.34,193 25.34,183"/>
+            <text class="txt k mono pin" x="50" y="193">v0.3</text>
+            <line class="shelf" x1="20" y1="200" x2="196" y2="200"/>
+            <text class="txt k mono pin" x="24" y="219">reviewer-agent</text>
+            <polygon class="hex t" points="34,228 42.66,233 42.66,243 34,248 25.34,243 25.34,233"/>
+            <text class="txt k pin" x="50" y="243">…</text>
+            <line class="shelf" x1="20" y1="250" x2="196" y2="250"/>
+            <rect class="shoulders" x="167" y="267" width="26" height="14" rx="5"/>
+            <circle class="head" cx="180" cy="261" r="8"/>
+            <circle class="shine" cx="177" cy="258" r="2.6"/>
+            <g id="f08c-counter-agents"><rect class="box k" x="10" y="276" width="196" height="30" rx="6"/>
+            <text class="txt w mono" x="108" y="296" text-anchor="middle">@holding/ai-platform-tc</text></g>
+          </g>
+          <g class="piece" id="f08c-stall-skills" data-pick="skills">
+            <rect class="box w" x="212" y="142" width="192" height="164" rx="10"/>
+            <text class="ttl lg" x="224" y="168">skills</text>
+            <polygon class="hex t" points="234,178 242.66,183 242.66,193 234,198 225.34,193 225.34,183"/>
+            <text class="txt k mono pin" x="250" y="193">v1.1</text>
+            <line class="shelf" x1="220" y1="200" x2="396" y2="200"/>
+            <text class="txt k mono pin" x="224" y="219">golden-path-service</text>
+            <polygon class="hex t" points="234,228 242.66,233 242.66,243 234,248 225.34,243 225.34,233"/>
+            <text class="txt k pin" x="250" y="243">…</text>
+            <line class="shelf" x1="220" y1="250" x2="396" y2="250"/>
+            <rect class="shoulders" x="367" y="267" width="26" height="14" rx="5"/>
+            <circle class="head" cx="380" cy="261" r="8"/>
+            <circle class="shine" cx="377" cy="258" r="2.6"/>
+            <g id="f08c-counter-skills"><rect class="box k" x="210" y="276" width="196" height="30" rx="6"/>
+            <text class="txt w mono" x="308" y="296" text-anchor="middle">@holding/ai-platform-tc</text></g>
+          </g>
+          <g class="piece" id="f08c-stall-mcp" data-pick="mcp">
+            <rect class="box w" x="412" y="142" width="192" height="164" rx="10"/>
+            <text class="ttl lg" x="424" y="168">MCP servers</text>
+            <polygon class="hex t" points="434,178 442.66,183 442.66,193 434,198 425.34,193 425.34,183"/>
+            <text class="txt k mono pin" x="450" y="193">v2.0</text>
+            <line class="shelf" x1="420" y1="200" x2="596" y2="200"/>
+            <text class="txt k mono pin" x="424" y="219">github-mcp</text>
+            <polygon class="hex t" points="434,228 442.66,233 442.66,243 434,248 425.34,243 425.34,233"/>
+            <text class="txt k mono pin" x="450" y="243">v0.9</text>
+            <line class="shelf" x1="420" y1="250" x2="596" y2="250"/>
+            <text class="txt k mono pin" x="424" y="269">cloud-mcp</text>
+            <rect class="shoulders" x="567" y="267" width="26" height="14" rx="5"/>
+            <circle class="head" cx="580" cy="261" r="8"/>
+            <circle class="shine" cx="577" cy="258" r="2.6"/>
+            <g id="f08c-counter-mcp"><rect class="box k" x="410" y="276" width="196" height="30" rx="6"/>
+            <text class="txt w mono" x="508" y="296" text-anchor="middle">@holding/governance-tc</text></g>
+          </g>
+        </g>
+        <g data-step="1" data-effect="flow" data-delay="900">
+          <g class="piece" id="f08c-teams">
+            <rect class="box dash" x="12" y="106" width="200" height="28" rx="8"/>
+            <text class="txt lg i" x="112" y="125.5" text-anchor="middle">teams across the holding</text>
+          </g>
+          <g class="piece" id="f08c-door">
+            <rect class="box k" x="324" y="106" width="182" height="28" rx="8"/>
+            <rect class="door-g" x="335" y="110" width="13" height="20" rx="2"/>
+            <circle class="knob" cx="344.5" cy="121" r="1.6"/>
+            <text class="txt w lg" x="358" y="125.5">teams publish here</text>
+          </g>
+          <path class="ln" id="f08c-ln-publish" d="M212,120 H322" marker-end="url(#ar-teal)" data-to="f08c-door"/>
+          <g class="piece" id="f08c-lab-publish" data-delay="300"><text class="edge-lab" x="262" y="126" text-anchor="middle">publish</text></g>
+        </g>
+
+        <g data-step="2" data-effect="flow">
+          <g class="piece" id="f08c-basket">
+            <rect class="handle" x="700" y="206" width="114" height="30" rx="4"/>
+            <polygon class="box k" points="632,236 882,236 874,362 640,362"/>
+            <rect class="rim" x="626" y="226" width="262" height="12" rx="3"/>
+            <text class="ttl w lg" x="650" y="260">platform repo</text>
+            <text class="txt w lg i" x="650" y="282">the basket · pinned</text>
+            <text class="txt w mono pin" x="650" y="306">reviewer-agent v0.3</text>
+            <text class="txt w mono pin" x="650" y="328">golden-path-service v1.1</text>
+            <text class="txt w mono pin" x="650" y="350">github-mcp v2.0</text>
+          </g>
+          <g class="piece" id="f08c-lab-consume" data-delay="500"><text class="edge-lab" x="408" y="353" text-anchor="middle">consume · pinned</text></g>
+          <path class="ln" id="f08c-bus-agents" d="M108,306 V330 H636" marker-end="url(#ar-teal)" data-to="f08c-basket"/>
+        </g>
+        <g data-step="2" data-effect="flow" data-delay="120">
+          <path class="ln" id="f08c-bus-skills" d="M308,306 V330 H636" marker-end="url(#ar-teal)" data-to="f08c-basket"/>
+        </g>
+        <g data-step="2" data-effect="flow" data-delay="240">
+          <path class="ln" id="f08c-bus-mcp" d="M508,306 V330 H636" marker-end="url(#ar-teal)" data-to="f08c-basket"/>
+        </g>
+        <g data-step="2" data-effect="enter" data-delay="1200">
+          <g class="piece" id="f08c-receipt">
+            <path class="box w" d="M648,0 H866 Q876,0 876,10 V188 L867.5,196 L859,188 L850.5,196 L842,188 L833.5,196 L825,188 L816.5,196 L808,188 L799.5,196 L791,188 L782.5,196 L774,188 L765.5,196 L757,188 L748.5,196 L740,188 L731.5,196 L723,188 L714.5,196 L706,188 L697.5,196 L689,188 L680.5,196 L672,188 L663.5,196 L655,188 L646.5,196 L638,188 V10 Q638,0 648,0 Z"/>
+            <text class="ttl lg" x="650" y="30">pull request</text>
+            <text class="txt k mono pin" x="650" y="60">+ reviewer-agent v0.3</text>
+            <text class="txt k mono pin" x="650" y="84">github-mcp v1.9 → v2.0</text>
+            <text class="txt k lg" x="650" y="114">approved by</text>
+            <text class="txt k lg b" x="650" y="136">a Trusted Committer</text>
+          </g>
+        </g>
+        <g data-step="2" data-effect="pop" data-delay="1700">
+          <g id="f08c-stamp"><g transform="rotate(-8 818 160)">
+            <rect class="okp" x="770" y="144" width="96" height="32" rx="6"/>
+            <text class="ttl w" x="818" y="166" text-anchor="middle">approved</text></g>
+          </g>
+        </g>
+        <g data-step="2" data-effect="pop" data-delay="2000">
+          <g id="f08c-merged">
+            <rect class="okp" x="650" y="150" width="84" height="26" rx="13"/>
+            <text class="txt w lg b" x="692" y="168.5" text-anchor="middle">merged</text>
+          </g>
+        </g>
+        <g data-step="2" data-effect="flow" data-delay="2200">
+          <path class="ln d" id="f08c-ln-pr" d="M757,198 V224" marker-end="url(#ar-teal)" data-to="f08c-basket"/>
+        </g>
+
+        <g data-step="3" data-effect="enter">
+          <g class="piece" id="f08c-floor">
+            <rect class="box k" x="0" y="362" width="1184" height="38" rx="8"/>
+            <text class="txt w lg" x="592" y="387" text-anchor="middle"><tspan class="ttl w">GitOps behind it:</tspan> declared in the platform repo · approved in a pull request · reconciled by Argo CD · audited: in sync</text>
+          </g>
+        </g>
+        <g data-step="3" data-effect="flow" data-delay="500">
+          <g class="piece" id="f08c-cluster" data-delay="0">
+            <rect class="box wall" x="900" y="4" width="280" height="358" rx="6"/>
+            <rect class="cornice" x="896" y="0" width="288" height="7"/>
+            <text class="ttl" x="944" y="30">the cluster</text>
+          </g>
+          <g class="piece" id="f08c-argo" data-delay="150">
+            <rect class="box k" x="908" y="44" width="264" height="68" rx="10"/>
+            <text class="ttl w lg" x="972" y="67">Argo CD</text>
+            <text class="txt w lg" x="972" y="87">reads the platform repo</text>
+            <text class="txt w lg" x="972" y="105">reconciles</text>
+          </g>
+          <path class="ln" id="f08c-ln-reads" d="M880,272 H886 V78 H906" marker-end="url(#ar-teal)" data-to="f08c-argo"/>
+          <path class="ln ok" id="f08c-ln-ok" d="M932,112 V142" marker-end="url(#ar-ok)" data-to="f08c-room-kagent"/>
+          <g class="piece" id="f08c-lab-ok" data-delay="700"><text class="edge-lab ok" x="944" y="134">merged = deployed</text></g>
+          <g class="piece" id="f08c-room-kagent" data-delay="1000">
+            <rect class="box w" x="908" y="144" width="264" height="66" rx="10"/>
+            <text class="ttl lg" x="974" y="167">kagent</text>
+            <text class="txt fn" x="974" y="185">runs agents and skills</text>
+            <polygon class="hex t" points="981,190 987.06,193.5 987.06,200.5 981,204 974.94,200.5 974.94,193.5"/>
+            <text class="txt k mono pin" x="992" y="202">v0.3</text>
+            <polygon class="hex t" points="1043,190 1049.06,193.5 1049.06,200.5 1043,204 1036.94,200.5 1036.94,193.5"/>
+            <text class="txt k mono pin" x="1054" y="202">v1.1</text>
+          </g>
+          <g class="piece" id="f08c-room-gw" data-delay="1150">
+            <rect class="box w" x="908" y="216" width="264" height="66" rx="10"/>
+            <text class="ttl lg" x="974" y="239">agentgateway</text>
+            <text class="txt fn" x="974" y="257">routes every call ·</text>
+            <text class="txt fn" x="974" y="274">checks who may reach what</text>
+          </g>
+          <g class="piece" id="f08c-room-kmcp" data-delay="1300">
+            <rect class="box w" x="908" y="288" width="264" height="66" rx="10"/>
+            <text class="ttl lg" x="974" y="311">kmcp</text>
+            <text class="txt fn" x="974" y="329">runs the MCP servers</text>
+            <polygon class="hex t" points="981,334 987.06,337.5 987.06,344.5 981,348 974.94,344.5 974.94,337.5"/>
+            <text class="txt k mono pin" x="992" y="346">v2.0</text>
+          </g>
+          <g class="piece" id="f08c-sync" data-delay="1800">
+            <rect class="okp" x="1100" y="13" width="72" height="24" rx="12"/>
+            <text class="txt w lg b" x="1136" y="30.5" text-anchor="middle">in sync</text>
+          </g>
+        </g>
+
+  <!-- hover preview layer (data-pick on the three stalls → data-show on the slide; keys 1–3): the item → its bus line → its receipt line → the stamp →
+       its basket line → reads → Argo CD → its room, in sync. Hidden by default; gated by the step groups already .on. Never a .piece nor a path.ln. -->
+  <g class="hov" aria-hidden="true">
+    <g class="hov-agents">
+      <g class="h s1">
+        <rect class="gl" x="16" y="173" width="144" height="51" rx="8"/>
+        <text class="txt k mono pin tb" x="50" y="193">v0.3</text>
+        <text class="txt k mono pin tb" x="24" y="219">reviewer-agent</text>
+      </g>
+      <g class="h s2 t500">
+        <rect class="ln-hl" x="644" y="43" width="206" height="23" rx="5"/>
+        <text class="txt k mono pin tb" x="650" y="60">+ reviewer-agent v0.3</text>
+      </g>
+      <g class="h s2 t650">
+        <g transform="rotate(-8 818 160)"><rect class="ring" x="762" y="138" width="112" height="44" rx="9"/></g>
+      </g>
+      <g class="h s2 t800">
+        <rect class="bk-hl" x="644" y="289" width="226" height="23" rx="5"/>
+        <text class="txt w mono pin tb" x="650" y="306">reviewer-agent v0.3</text>
+      </g>
+      <g class="h s3 t1350">
+        <text class="txt k mono pin tb" x="992" y="202">v0.3</text>
+      </g>
+      <g class="h s3 t1500">
+        <rect class="okp" x="1064" y="147" width="104" height="22" rx="11"/>
+        <text class="txt w tb sy" x="1116" y="163" text-anchor="middle">in sync · v0.3</text>
+      </g>
+    </g>
+    <g class="hov-skills">
+      <g class="h s1">
+        <rect class="gl" x="216" y="173" width="184" height="51" rx="8"/>
+        <text class="txt k mono pin tb" x="250" y="193">v1.1</text>
+        <text class="txt k mono pin tb" x="224" y="219">golden-path-service</text>
+      </g>
+      <g class="h s2 t800">
+        <rect class="bk-hl" x="644" y="311" width="226" height="23" rx="5"/>
+        <text class="txt w mono pin tb" x="650" y="328">golden-path-service v1.1</text>
+      </g>
+      <g class="h s3 t1350">
+        <text class="txt k mono pin tb" x="1054" y="202">v1.1</text>
+      </g>
+      <g class="h s3 t1500">
+        <rect class="okp" x="1064" y="147" width="104" height="22" rx="11"/>
+        <text class="txt w tb sy" x="1116" y="163" text-anchor="middle">in sync · v1.1</text>
+      </g>
+    </g>
+    <g class="hov-mcp">
+      <g class="h s1">
+        <rect class="gl" x="416" y="173" width="108" height="51" rx="8"/>
+        <text class="txt k mono pin tb" x="450" y="193">v2.0</text>
+        <text class="txt k mono pin tb" x="424" y="219">github-mcp</text>
+      </g>
+      <g class="h s2 t500">
+        <rect class="ln-hl" x="644" y="67" width="215" height="23" rx="5"/>
+        <text class="txt k mono pin tb" x="650" y="84">github-mcp v1.9 → v2.0</text>
+      </g>
+      <g class="h s2 t650">
+        <g transform="rotate(-8 818 160)"><rect class="ring" x="762" y="138" width="112" height="44" rx="9"/></g>
+      </g>
+      <g class="h s2 t800">
+        <rect class="bk-hl" x="644" y="333" width="226" height="23" rx="5"/>
+        <text class="txt w mono pin tb" x="650" y="350">github-mcp v2.0</text>
+      </g>
+      <g class="h s3 t1350">
+        <text class="txt k mono pin tb" x="992" y="346">v2.0</text>
+      </g>
+      <g class="h s3 t1500">
+        <rect class="okp" x="1064" y="291" width="104" height="22" rx="11"/>
+        <text class="txt w tb sy" x="1116" y="307" text-anchor="middle">in sync · v2.0</text>
+      </g>
+    </g>
+  </g>
+      </svg>
+    </div>
+    <div class="callout" data-step="3" data-effect="enter" data-delay="3000"><b>Built with InnerSource, used by the platform, governed by GitOps.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:20 · The agentic marketplace. · Oscar</span></p>
+    <p>One more building on the street: a market. The agentic marketplace, an InnerSource project. <em>(→ 1: the three stalls fill, left to right; then the back door: teams across the holding —publish→ teams publish here)</em> Three stalls: agents; skills; and MCP servers, Model Context Protocol, the servers that give agents their tools. Any team in the holding publishes here, through the back door; Trusted Committers keep each stall. A marketplace which, in InnerSource terms, is a shelf in the registry you already have. <em>(→ 2: the basket, the platform repo; a dot from each stall along “consume · pinned”; then the receipt, the “approved” stamp, “merged” and the dashed arrow into the basket)</em> The platform shops here. Its basket is the platform repo: a reviewer agent at 0.3, a golden-path skill at 1.1, the GitHub tool server at 2.0, each pinned. The receipt is a pull request: add an agent, bump a tool server from 1.9 to 2.0. A Trusted Committer approves; merged. <em>(→ 3: the floor band slides in under the whole street; basket → Argo CD → merged = deployed → kagent, agentgateway, kmcp; “in sync”; then the callout)</em> And GitOps sits behind the counter. Argo CD reads the platform repo and reconciles it onto the cluster, where three CNCF Sandbox projects, pinned together, run it: kagent runs the agents and their skills, agentgateway routes every call and checks who may reach what, kmcp runs the MCP servers. In sync: what runs is what was approved. Built with InnerSource, used by the platform, governed by GitOps. First, what exactly goes into a platform, and why every company builds its own.</p>
+    <p class="warn">⚠ Spoken text is the planner's draft (2 Nov 2026, afternoon), to be read and validated by Oscar; ≈ 193 words ≈ 1:17 (ceiling 1:20: trim “through the back door” first, then “an InnerSource project”, which the sign already says). · <b>Never “we run this”</b>: it is <i>the design</i>. In the reference repo the agentic workload exists in GitOps as an <code>agentic</code> Argo CD ApplicationSet pointing at a <code>repoURL</code> + <code>targetRevision</code> + <code>path</code> (agents · mcps · mcp-gateway · llm-gateway), dry-run proven on 26 Jun 2026; “pinned” is that mechanism. Today the four paths point at the same repository and <code>main</code>: “other repos”, “a skills repo” and the marketplace itself are the InnerSource reading of the design, not an inventory. · <b>The market, the stalls, the keepers, the basket, the receipt and the stamp are the metaphor</b>; underneath: a registry of versioned artifacts, <code>CODEOWNERS</code> / Trusted Committers, the platform repo with pins, an approved pull request, Argo CD, the cluster. · “A skills repo” is illustrative: each kagent <code>Agent</code> declares its skills in <code>a2aConfig.skills</code> of its own YAML; on screen skills get the same experience as agents and MCP servers because that is the model the talk proposes. · Item names, versions and owners are the placeholders of 18 (<code>reviewer-agent v0.3</code> · <code>golden-path-service v1.1</code> · <code>github-mcp v2.0</code> · <code>cloud-mcp v0.9</code>; <code>@holding/ai-platform-tc</code> · <code>@holding/governance-tc</code>); the PR bumps <code>github-mcp</code> v1.9 → v2.0 so that what runs matches 18's pin; <code>golden-path-service v1.1</code> was already in the basket (not in this PR, so the skills hover skips the receipt); <code>cloud-mcp v0.9</code> stays on the shelf and does not run (the platform did not buy it). · The agent's write path, archive, Crossplane and Kyverno are not green; check the enterpriseclaw skill's build status before November. · kagent, kmcp and agentgateway are CNCF Sandbox, pre-1.0, pinned as one set: say “pinned together”, no versions on screen or aloud. · MCP is introduced in the sentence that uses it; “CRD” is not spoken. · agentgateway validates the human's JWT and authorises on workload identity and claims; on screen and aloud only “checks who may reach what” (the two identity rails stay a sentence on 18). · Argo CD alone on screen (as 08 and 08a); Flux is the alternative engine, name it if asked. · No reference to 08b (removed 2 Nov). · Boundaries: 17 draws one agent's request path (AI proposes, GitOps disposes); 18 the marketplace as cards (version, owner, allow-list; <code>catalog/</code> → <code>components:</code>), and its spoken text says “not a store, a shelf in the registry you already have”: here the slide does draw the market, and the spoken text resolves it (“a shelf in the registry you already have”); 18 could open with “the marketplace you saw in Part 3” (18 not edited); 17 does not change. · This scene is the one conscious exception to brief §8.6 (the kagent trio on screen), here and only here. · Hover preview: point at a stall, or press 1–3, to follow its item along the real path (goods → its bus line → its receipt line → the stamp → its basket line → Argo CD → its room, <i>in sync · vX.Y</i>); it only shows as far as the current step has revealed; a click or the same key pins and releases it. · Logos: InnerSource Commons on the yellow hexagon, the coding-agents illustration (the user's own, as on 08), Argo CD, Kubernetes, kagent, agentgateway, and <code>kmcp-logo-dark.svg</code> cropped to its mark; all <code>&lt;img&gt;</code> overlays. · Optional step 4, not wired: the market clip (<code>prompts/08c-agentic-market-video.md</code>, 15 s) as the slide's last beat; if the user approves it, <code>assets/agentic-market.mp4</code> + <code>-last.png</code> and 1:35. The clip, if generated, is an AI-generated illustration of the metaphor, not an image of the group's systems. · Bridge: 09 opens with “When we say platform we mean a bundle”.</p>
+  </aside>
+</section>

@@ -1,0 +1,46 @@
+<svg class="dia" viewBox="0 0 1184 76" role="img" aria-label="Proposed implementation, nothing is provisioned: Git-host events, release/configuration records and operational evidence feed a scheduled aggregation, which writes a reporting database that Grafana reads into the dashboard above.">
+<g class="piece src" id="f08f-src-git">
+<rect class="box w" x="60" y="16" width="168" height="24" rx="8"/>
+<text class="ttl" x="144" y="34" text-anchor="middle">Git-host events</text>
+</g>
+<g class="piece" id="f08f-plus-1">
+<text class="ttl" x="327" y="34" text-anchor="middle">+</text>
+</g>
+<g class="piece src" id="f08f-src-rel">
+<rect class="box w" x="427" y="16" width="330" height="24" rx="8"/>
+<text class="ttl" x="592" y="34" text-anchor="middle">release/configuration records</text>
+</g>
+<g class="piece" id="f08f-plus-2">
+<text class="ttl" x="833" y="34" text-anchor="middle">+</text>
+</g>
+<g class="piece src" id="f08f-src-ops">
+<rect class="box w" x="910" y="16" width="216" height="24" rx="8"/>
+<text class="ttl" x="1018" y="34" text-anchor="middle">operational evidence</text>
+</g>
+<g class="piece" id="f08f-label">
+<text class="txt lg" x="22" y="68">Proposed implementation: nothing is provisioned</text>
+</g>
+<g class="piece" id="f08f-agg">
+<rect class="box w" x="480" y="50" width="200" height="24" rx="8"/>
+<text class="ttl" x="580" y="68" text-anchor="middle">scheduled aggregation</text>
+</g>
+<g class="piece" id="f08f-db">
+<rect class="box w" x="730" y="50" width="175" height="24" rx="8"/>
+<text class="ttl" x="817.5" y="68" text-anchor="middle">reporting database</text>
+</g>
+<g class="piece" id="f08f-grafana">
+<rect class="box w" x="951" y="50" width="139" height="24" rx="8"/>
+<text class="ttl" x="991" y="68">Grafana</text>
+</g>
+<path class="ln" id="f08f-bus" d="M144,40 V45 M592,40 V45 M1018,40 V45 M144,45 H1018"/>
+<path class="ln" id="f08f-into-agg" d="M456,45 V62 H479" marker-end="url(#ar-teal)"/>
+<path class="ln" id="f08f-agg-db" d="M680,62 H729" marker-end="url(#ar-teal)"/>
+<path class="ln" id="f08f-db-graf" d="M905,62 H950" marker-end="url(#ar-teal)"/>
+<path class="ln" id="f08f-return" d="M1090,62 H1164 V2" marker-end="url(#ar-teal)"/>
+<g id="f08f-ties" class="tie" data-step="2" data-effect="draw" data-delay="700">
+<path d="M155.5,-3 V16" fill="none" stroke="var(--teal-200)" stroke-width="2.5"/>
+<path d="M446.5,-3 V16" fill="none" stroke="var(--teal-200)" stroke-width="2.5"/>
+<path d="M737.5,-3 V16" fill="none" stroke="var(--teal-200)" stroke-width="2.5"/>
+<path d="M1028.5,-3 V16" fill="none" stroke="var(--teal-200)" stroke-width="2.5"/>
+</g>
+</svg>

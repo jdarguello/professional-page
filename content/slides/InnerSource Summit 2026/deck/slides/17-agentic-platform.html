@@ -1,0 +1,20 @@
+<!-- ══════════════ 17 · AGENTIC PLATFORM ══════════════ -->
+<section class="slide content dark p17" data-title="Agents as consumers and contributors: AI proposes, GitOps disposes" data-time="1:30">
+  <style>
+    .p17 .callout { margin-top: 28px; }
+    .p17 svg.dia #f17-deploy .box { fill: var(--surface-2); stroke-width: 3; }
+    .p17 svg.dia .txt.ex { font-size: 15px; }
+  </style>
+  <h2><span class="k">Part 5 · Agentic platforms</span>AI proposes; <em>GitOps</em> disposes</h2>
+  <div class="body">
+    <div class="fig">
+      <!-- @figure: 17-agentic-platform-path.svg -->
+    </div>
+    <div class="callout" data-step="3" data-delay="1250"><b>The agent contributes through a pull request like anyone else</b> and never touches the cluster.</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:30 · Agents as consumers and contributors. · Oscar</span></p>
+    <p>Now add an agent. Someone asks in chat for a service and a database. <em>(→ 1: the agent and its tools, the request travels)</em> The agent reasons, uses the tools its identity is allowed to reach, <em>(→ 2: the dashed arrow and the pull request, then the human merge)</em> and does the most boring thing possible: it opens a pull request. The same checks run, the same policies apply, a human merges, <em>(→ 3: Argo CD / Flux and Crossplane, the two labels and the callout)</em> and the GitOps loop and Crossplane do the rest. The agent never has cluster credentials, and the audit trail is the one we already had: a workflow run, a PR, a commit. AI proposes; GitOps disposes.</p>
+    <p class="warn">⚠ This is the design, not "we built this": the path is the EnterpriseClaw reference-repo demo spine in generic words, and as of October 2026 the agent write path (a PR carrying a Crossplane request) is not green. Before saying "we built this", check the enterpriseclaw skill for the November build status; on stage say "the design". EnterpriseClaw and the kagent trio (kagent, kmcp, agentgateway) stay in these notes, never on screen. The link to the public repos goes on 23.</p>
+  </aside>
+</section>

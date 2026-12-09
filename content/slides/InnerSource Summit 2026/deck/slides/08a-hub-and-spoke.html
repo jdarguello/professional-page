@@ -1,0 +1,141 @@
+<!-- ══════════════ 08a · HUB AND SPOKE ══════════════ -->
+<section class="slide content dark p08a" data-title="Hub-and-spoke governance: one versioned compliance repo, enforced by the hub under every company's apps, audited by every cluster's sync state, improved by pull request" data-time="1:15">
+  <style>
+    .p08a .body { display: flex; flex-direction: column; gap: 8px; }
+    .p08a .fig { position: relative; width: 1184px; height: 390px; }
+    .p08a .callout { padding: 10px 22px; }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px). Tool marks on white tiles so their colours read on the dark canvas;
+       the InnerSource Commons mark (alpha) sits directly on the yellow hexagon, as on 03 and 07 */
+    .p08a .lg { position: absolute; display: block; box-sizing: border-box; object-fit: contain; }
+    .p08a .lg.tile { width: 44px; height: 44px; padding: 4px; background: var(--white); border-radius: 10px; }
+    .p08a .lg.isc { left: 99px; top: 18px; width: 38px; height: 44px; }
+    .p08a .lg.istio { left: 214px; top: 198px; }
+    .p08a .lg.kyverno { left: 262px; top: 198px; }
+    .p08a .lg.prom { left: 214px; top: 268px; }
+    .p08a .lg.otel { left: 262px; top: 268px; }
+    .p08a .lg.helm { left: 262px; top: 316px; }
+    .p08a .lg.argo { width: 54px; height: 54px; padding: 5px; left: 410px; top: 78px; background: var(--white); border-radius: 10px; }
+    /* the company's apps (small windows standing on the governance band) and the audit pills: green = in sync, red = what broke */
+    .p08a svg.dia .app { fill: var(--teal-100); }
+    .p08a svg.dia .app-bar { fill: var(--teal-900); }
+    .p08a svg.dia .pill.ok { fill: var(--ok); }
+    .p08a svg.dia .pill.bad { fill: var(--bad); }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>GitOps enforces <em>compliance</em> in your company</h2>
+  <div class="body">
+    <div class="fig">
+      <img class="lg isc" src="assets/innersource-commons-logo.png" alt="InnerSource Commons" data-step="0" data-effect="pop" data-delay="400">
+      <img class="lg tile istio" src="assets/logos/istio-icon-color.svg" alt="Istio" data-step="0" data-effect="pop" data-delay="620">
+      <img class="lg tile kyverno" src="assets/logos/kyverno-icon-color.svg" alt="Kyverno" data-step="0" data-effect="pop" data-delay="700">
+      <img class="lg tile prom" src="assets/logos/prometheus-icon-color.svg" alt="Prometheus" data-step="0" data-effect="pop" data-delay="780">
+      <img class="lg tile otel" src="assets/logos/opentelemetry-icon-color.svg" alt="OpenTelemetry" data-step="0" data-effect="pop" data-delay="860">
+      <img class="lg tile helm" src="assets/helm_logo.svg" alt="Helm" data-step="0" data-effect="pop" data-delay="940">
+      <img class="lg argo" src="assets/logos/argo-icon-color.svg" alt="Argo CD" data-step="1" data-effect="pop" data-delay="300">
+      <svg class="dia" viewBox="0 0 1184 390" role="img" aria-label="One yellow hexagon, the compliance repo at v1.4.0, an InnerSource project owned by Trusted Committers, holds three shelves: security (Istio, Kyverno), observability (Prometheus, OpenTelemetry) and general packages (Helm charts), and one example rule, encrypt-traffic.yaml. The hub, a management cluster running Argo CD, consumes it pinned, reads one tag and deploys one Application per spoke, enforcing the same version remotely onto three business clusters, company A, B and C; in each one the company's own apps stand on the governance package delivered from the hub. An audit column reports every cluster at v1.4.0 and in sync; company B shows a drift at 03:12 restored at 03:13. A dashed pull request travels back from company C to the compliance repo: contribute back.">
+        <g data-step="0" data-effect="dia">
+          <g class="piece" id="f08a-repo">
+            <polygon class="hex y" points="118,4 185.5,43 185.5,121 118,160 50.5,121 50.5,43"/>
+            <text class="ttl d lg" text-anchor="middle"><tspan x="118" y="92">compliance</tspan><tspan x="118" y="114">repo</tspan></text>
+            <text class="txt d lg mono" x="118" y="136" text-anchor="middle">v1.4.0</text>
+          </g>
+          <g class="piece" id="f08a-owner"><text class="txt lg i" x="150" y="184" text-anchor="middle">owned by Trusted Committers</text></g>
+          <g class="piece" id="f08a-security"><text class="ttl lg" x="20" y="227">security</text></g>
+          <g class="piece" id="f08a-rule"><path class="ln g" d="M30,232 V253 H40"/><text class="txt lg i" x="46" y="258">rule:</text><text class="txt lg k mono" x="98" y="258">encrypt-traffic.yaml</text></g>
+          <g class="piece" id="f08a-observability"><text class="ttl lg" x="20" y="297">observability</text></g>
+          <g class="piece" id="f08a-packages"><text class="ttl lg" x="20" y="345">general packages</text></g>
+        </g>
+
+        <g data-step="1" data-effect="flow">
+          <g class="piece" id="f08a-lab-consume"><text class="edge-lab" text-anchor="middle"><tspan x="253" y="56">consume ·</tspan><tspan x="253" y="76">pinned</tspan></text></g>
+          <g class="piece" id="f08a-hub">
+            <rect class="box k" x="322" y="50" width="230" height="292" rx="14"/>
+            <text class="ttl w lg" x="437" y="166" text-anchor="middle">the hub</text>
+            <text class="txt w lg" x="437" y="190" text-anchor="middle">a management cluster</text>
+            <text class="ttl w lg" x="437" y="238" text-anchor="middle">Argo CD</text>
+            <text class="txt w lg" x="437" y="264" text-anchor="middle">reads one tag</text>
+            <text class="txt w lg" x="437" y="286" text-anchor="middle">one Application</text>
+            <text class="txt w lg" x="437" y="308" text-anchor="middle">per spoke, remotely</text>
+          </g>
+          <g class="piece" id="f08a-lab-enforce" data-delay="900"><text class="edge-lab" text-anchor="middle"><tspan x="600" y="104">enforces</tspan><tspan x="600" y="124">the same</tspan><tspan x="600" y="144">version</tspan></text></g>
+          <g class="piece" id="f08a-spoke-a" data-delay="940">
+            <rect class="box w" x="650" y="22" width="350" height="92" rx="12"/>
+            <text class="ttl lg" x="668" y="50">company A</text>
+            <text class="txt k lg" x="668" y="76">its own apps</text>
+            <rect class="app" x="790" y="56" width="26" height="22" rx="5"/><rect class="app-bar" x="790" y="56" width="26" height="5" rx="2"/>
+            <rect class="app" x="822" y="56" width="26" height="22" rx="5"/><rect class="app-bar" x="822" y="56" width="26" height="5" rx="2"/>
+            <rect class="app" x="854" y="56" width="26" height="22" rx="5"/><rect class="app-bar" x="854" y="56" width="26" height="5" rx="2"/>
+            <rect class="app" x="886" y="56" width="26" height="22" rx="5"/><rect class="app-bar" x="886" y="56" width="26" height="5" rx="2"/>
+          </g>
+          <g class="piece" id="f08a-band-a" data-delay="1300">
+            <rect class="box k" x="660" y="82" width="330" height="26" rx="8"/>
+            <text class="txt w lg" x="825" y="101" text-anchor="middle">governance package · from the hub</text>
+          </g>
+          <g class="piece" id="f08a-spoke-b" data-delay="1360">
+            <rect class="box w" x="650" y="150" width="350" height="92" rx="12"/>
+            <text class="ttl lg" x="668" y="178">company B</text>
+            <text class="txt k lg" x="668" y="204">its own apps</text>
+            <rect class="app" x="790" y="184" width="26" height="22" rx="5"/><rect class="app-bar" x="790" y="184" width="26" height="5" rx="2"/>
+            <rect class="app" x="822" y="184" width="26" height="22" rx="5"/><rect class="app-bar" x="822" y="184" width="26" height="5" rx="2"/>
+            <rect class="app" x="854" y="184" width="26" height="22" rx="5"/><rect class="app-bar" x="854" y="184" width="26" height="5" rx="2"/>
+            <rect class="app" x="886" y="184" width="26" height="22" rx="5"/><rect class="app-bar" x="886" y="184" width="26" height="5" rx="2"/>
+          </g>
+          <g class="piece" id="f08a-band-b" data-delay="1720">
+            <rect class="box k" x="660" y="210" width="330" height="26" rx="8"/>
+            <text class="txt w lg" x="825" y="229" text-anchor="middle">governance package · from the hub</text>
+          </g>
+          <g class="piece" id="f08a-spoke-c" data-delay="1780">
+            <rect class="box w" x="650" y="278" width="350" height="92" rx="12"/>
+            <text class="ttl lg" x="668" y="306">company C</text>
+            <text class="txt k lg" x="668" y="332">its own apps</text>
+            <rect class="app" x="790" y="312" width="26" height="22" rx="5"/><rect class="app-bar" x="790" y="312" width="26" height="5" rx="2"/>
+            <rect class="app" x="822" y="312" width="26" height="22" rx="5"/><rect class="app-bar" x="822" y="312" width="26" height="5" rx="2"/>
+            <rect class="app" x="854" y="312" width="26" height="22" rx="5"/><rect class="app-bar" x="854" y="312" width="26" height="5" rx="2"/>
+            <rect class="app" x="886" y="312" width="26" height="22" rx="5"/><rect class="app-bar" x="886" y="312" width="26" height="5" rx="2"/>
+          </g>
+          <g class="piece" id="f08a-band-c" data-delay="2140">
+            <rect class="box k" x="660" y="338" width="330" height="26" rx="8"/>
+            <text class="txt w lg" x="825" y="357" text-anchor="middle">governance package · from the hub</text>
+          </g>
+          <path class="ln" id="f08a-consume" d="M190,82 H316" marker-end="url(#ar-light)" data-to="f08a-hub"/>
+          <path class="ln" id="f08a-radius-a" d="M552,196 H600 V68 H644" marker-end="url(#ar-light)" data-to="f08a-spoke-a"/>
+          <path class="ln" id="f08a-radius-b" d="M552,196 H644" marker-end="url(#ar-light)" data-to="f08a-spoke-b"/>
+          <path class="ln" id="f08a-radius-c" d="M552,196 H600 V324 H644" marker-end="url(#ar-light)" data-to="f08a-spoke-c"/>
+        </g>
+
+        <g data-step="2" data-effect="flow">
+          <g class="piece" id="f08a-lab-audit"><text class="edge-lab" x="1020" y="12">the audit view</text></g>
+          <g class="piece" id="f08a-status-a" data-delay="90">
+            <text class="txt lg k mono" x="1024" y="60">v1.4.0</text>
+            <rect class="pill ok" x="1020" y="70" width="92" height="26" rx="13"/>
+            <text class="txt w lg" x="1066" y="88" text-anchor="middle">in sync</text>
+          </g>
+          <g class="piece" id="f08a-status-b" data-delay="180"><text class="txt lg k mono" x="1024" y="172">v1.4.0</text></g>
+          <g class="piece" id="f08a-status-c" data-delay="270">
+            <text class="txt lg k mono" x="1024" y="316">v1.4.0</text>
+            <rect class="pill ok" x="1020" y="326" width="92" height="26" rx="13"/>
+            <text class="txt w lg" x="1066" y="344" text-anchor="middle">in sync</text>
+          </g>
+          <g class="piece" id="f08a-status-b-drift" data-delay="1100">
+            <rect class="pill bad" x="1020" y="182" width="122" height="24" rx="12"/>
+            <text class="txt w lg" x="1081" y="199" text-anchor="middle">drift 03:12</text>
+          </g>
+          <g class="piece" id="f08a-status-b-restored" data-delay="2300">
+            <rect class="pill ok" x="1020" y="212" width="150" height="24" rx="12"/>
+            <text class="txt w lg" x="1095" y="229" text-anchor="middle">restored 03:13</text>
+          </g>
+        </g>
+
+        <g data-step="3" data-effect="flow">
+          <g class="piece" id="f08a-lab-contribute" data-delay="500"><text class="edge-lab" x="420" y="376" text-anchor="middle">contribute back (PR)</text></g>
+          <path class="ln d" id="f08a-contribute" d="M706,370 V386 H4 V82 H46" marker-end="url(#ar-light)" data-to="f08a-repo"/>
+        </g>
+      </svg>
+    </div>
+    <div class="callout" data-step="3" data-effect="enter" data-delay="1500"><b>GitOps brings governance to the table:</b> versioned, enforced everywhere, auditable.</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:15 · Hub and spoke: the compliance repo. · Oscar</span></p>
+    <p>Now the neighbourhood. In a holding each company runs its own cluster, and what must be identical everywhere would be N copies again. In this model it lives once, in a compliance repo: security, observability, the general packages every cluster needs, as Helm charts, at one version. It is an InnerSource project, owned by Trusted Committers. Take one rule: every connection between services is encrypted. It is a file on the security shelf. <em>(→ 1: the pinned consume arrow, the hub with Argo CD, then the three radii: each dot carries the package to its spoke and the band appears under the company's apps)</em> One management cluster, the hub, runs Argo CD, reads that repo at one tag and deploys one Application per spoke: the same package lands under every company's own applications, the floor they stand on, remotely, on every cluster. <em>(→ 2: the audit column: version and "in sync" on every spoke; then company B's drift and the restore)</em> And every cluster reports back: which version, and whether it is in sync. That is the audit. It stays in sync: if company B switches the rule off at 3:12 to debug something, at 3:13 the hub has put it back, and the event is on record. <em>(→ 3: the dashed pull request travels from company C back to the repo, then the callout)</em> And the rules are a repo: a company that needs a change opens a pull request; merged by the Trusted Committers, the hub rolls it out to everyone. GitOps brings governance to the table: versioned, enforced everywhere, auditable. <em>(→ 4, once the clip exists: the neighbourhood's building code, 15 s: "The management office writes one page; every building gets its lamp the same night; one is unscrewed and is back by morning; the inspector reads the book, never the buildings.")</em></p>
+    <p class="warn">⚠ Spoken text is the manager's draft (2 Nov 2026, after the user's reframing: hub-and-spoke is the answer to how governance travels through InnerSource; "GitOps brings governance to the table, versioned and auditable"), to be read and validated by Oscar; ≈ 190 words ≈ 1:16, so 1:15 is a proposal; with the step-4 clip (`prompts/08a-building-code-video.md`, 15 s) the slide becomes 1:30; with 08a1 the deck runs ≈ 30:45, ≈ 31:00 with the clip, so the pending cuts (16, then 21) apply. · Source: the user's PPTX *From DevOps to DevEx* slide 23, "Modelo de Gobierno GitOps" (hub = manager cluster with Flux reading the Cloud Manager repo; security = Istio + OPA, monitoring = Prometheus + Grafana, delivered as Helm charts; remote deploy onto one cluster per business line; each spoke with its own Flux, tools + apps, and a Crossplane controller provisioning databases, caches, queues). Here Argo CD alone on screen (user decision 1 Nov 2026 for 08: not both engines on one slide; Flux is the alternative, name it if asked; 08b and 08c still show both), and the spokes show *tools + apps* as the user's slide does: the governance package as the band, the company's apps standing on it; Crossplane and the cloud resources left this slide (08b: "cloud resources, through Crossplane"; 11 gives the mechanics). · Logos: Istio, Kyverno (no OPA asset; the deck names "Kyverno / OPA" on 15), Prometheus, OpenTelemetry (no Grafana asset; 05a names "OpenTelemetry &amp; Prometheus"), Helm (`assets/helm_logo.svg`, the user's file), Argo CD, InnerSource Commons nested in the hexagon as on 03 and 07; all `&lt;img&gt;` overlays. Kyverno is not spoken here ("the policy engine" is implied by "security"): 08a1 names it, 15 introduces policy-as-code. · The rule `encrypt-traffic.yaml` is illustrative (a mesh-wide strict mTLS policy, enforced by Istio); the drift times 03:12 / 03:13 are illustrative; `v1.4.0` is the deck's illustrative tag (03, 19). · Mechanism, for Q&amp;A: the hub registers every spoke as a cluster (its credentials live in the hub), an ApplicationSet with a cluster generator stamps one Application per spoke from the same source and tag, and sync corrects drift on the spoke; the audit column is what the hub's Argo CD shows (sync status and revision per cluster), plus the repo's git history (who, what, when, approved by whom), which 08b names. · "Compliance repo" is the user's term: in this model it is the governance package of the InnerSource platform repo (11, "a project of projects") or a repo of its own; 08b calls it "the platform repo": same repo, same mechanism, say it once. · 08a = across the holding's clusters (who enforces, where, with what proof); 08a1 = the view from one app; 08b = across platform kinds (what else the layer reaches): 08b's two "comes for free" lines (drift corrected · git history) now repeat this slide's beat 2; trim them there if it reads twice (not changed here). · "Cluster" was defined on 05a; "hub" and "spoke" are introduced in the sentence that uses them; "Application" is Argo CD's word for one deployment. · The model, never "we run this"; company A / B / C are drawing names, not subsidiaries. · The pull request as the unit of contribution and Trusted Committers in CODEOWNERS are Part 4 (13, 14): here only announced. · Tension with 09: 08a draws the target model (one repo enforced from the hub), 09 the starting point (N copies that drift): say "in this model" so 09 does not sound contradictory. · 11 also looks like a hub, but there the hub is the platform repo, not a cluster. · Bridge: 08a1 zooms into one of company B's apps ("Let's zoom in on one of company B's applications"); 08b then opens with "And the code is not written for one kind of building".</p>
+  </aside>
+</section>

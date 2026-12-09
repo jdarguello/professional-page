@@ -1,0 +1,61 @@
+<svg class="dia" viewBox="0 0 1184 354" role="img" aria-label="Two zones. The agent's side: a request in chat, an agent, its tools. The governed path: a pull request, a human merge, then Argo CD or Flux and Crossplane. Only the dashed pull request arrow crosses between them; the agent never holds cluster credentials and every run is archived.">
+<g data-step="0" data-effect="dia">
+<g class="piece" id="f17-request">
+<rect class="box w" x="0" y="76" width="132" height="216" rx="14"/>
+<text class="ttl lg" x="66" y="110" text-anchor="middle">A request</text>
+<text class="ttl lg" x="66" y="134" text-anchor="middle">in chat</text>
+<text class="txt lg i" x="66" y="168" text-anchor="middle"><tspan x="66" dy="0">“I need a</tspan><tspan x="66" dy="21">service with</tspan><tspan x="66" dy="21">a Postgres”</tspan></text>
+</g>
+<path class="ln g" d="M554 76 V292"/>
+</g>
+<g data-step="1" data-effect="flow">
+<g class="piece" id="f17-agent" data-delay="800">
+<rect class="box w" x="154" y="76" width="152" height="216" rx="14"/>
+<text class="ttl lg" x="230" y="110" text-anchor="middle">Agent</text>
+<text class="txt lg" x="230" y="144" text-anchor="middle"><tspan x="230" dy="0">reasons, with</tspan><tspan x="230" dy="21">the identity</tspan><tspan x="230" dy="21">of the human</tspan><tspan x="230" dy="21">who asked</tspan></text>
+</g>
+<g class="piece" id="f17-tools" data-delay="1450">
+<rect class="box w" x="328" y="76" width="200" height="216" rx="14"/>
+<text class="ttl lg" x="428" y="110" text-anchor="middle">Tools</text>
+<text class="txt lg" x="428" y="144" text-anchor="middle"><tspan x="428" dy="0">MCP servers, APIs,</tspan><tspan x="428" dy="21">CLIs the agent may</tspan><tspan x="428" dy="21">reach, scoped by</tspan><tspan x="428" dy="21">that identity</tspan></text>
+<text class="txt i ex" x="428" y="244" text-anchor="middle"><tspan x="428" dy="0">a GitHub tool,</tspan><tspan x="428" dy="18">a cloud tool,</tspan><tspan x="428" dy="18">the platform CLI</tspan></text>
+</g>
+<path class="ln" d="M134 178 H151" marker-end="url(#ar-light)"/>
+<path class="ln" d="M308 178 H325" marker-end="url(#ar-light)"/>
+</g>
+<g data-step="2" data-effect="flow">
+<g class="piece" id="f17-pr" data-delay="800">
+<rect class="box k" x="580" y="76" width="190" height="216" rx="14"/>
+<text class="ttl lg w" x="675" y="110" text-anchor="middle">Pull request</text>
+<text class="txt lg w" x="675" y="144" text-anchor="middle"><tspan x="675" dy="0">with a Crossplane</tspan><tspan x="675" dy="21">self-service request</tspan><tspan x="675" dy="21">inside; CI and policies</tspan><tspan x="675" dy="21">run exactly as</tspan><tspan x="675" dy="21">on 13 and 15</tspan></text>
+</g>
+<g class="piece" id="f17-merge" data-delay="1450">
+<rect class="box ok" x="792" y="76" width="160" height="216" rx="14"/>
+<text class="ttl lg" x="872" y="110" text-anchor="middle">Human merge</text>
+<text class="txt lg" x="872" y="144" text-anchor="middle"><tspan x="872" dy="0">a Trusted</tspan><tspan x="872" dy="21">Committer or</tspan><tspan x="872" dy="21">the requester's</tspan><tspan x="872" dy="21">lead</tspan></text>
+</g>
+<path class="ln d" d="M428 76 V58 Q428 50 436 50 H667 Q675 50 675 58 V73" marker-end="url(#ar-light)" data-to="f17-pr"/>
+<path class="ln" d="M772 178 H789" marker-end="url(#ar-light)"/>
+</g>
+<g data-step="2" data-effect="fade" data-delay="400">
+<text class="edge-lab" x="551.5" y="34" text-anchor="middle">contribute back (PR)</text>
+</g>
+<g data-step="3" data-effect="flow">
+<g class="piece" id="f17-deploy" data-delay="800">
+<rect class="box ok" x="974" y="76" width="210" height="216" rx="14"/>
+<text class="ttl lg" x="1079" y="110" text-anchor="middle">Argo CD / Flux</text>
+<text class="ttl lg" x="1079" y="134" text-anchor="middle">→ Crossplane</text>
+<text class="txt lg" x="1079" y="168" text-anchor="middle"><tspan x="1079" dy="0">the service and</tspan><tspan x="1079" dy="21">its database come</tspan><tspan x="1079" dy="21">to life</tspan></text>
+</g>
+<path class="ln" d="M872 76 V58 Q872 50 880 50 H1071 Q1079 50 1079 58 V73" marker-end="url(#ar-light)" data-to="f17-deploy"/>
+</g>
+<g data-step="3" data-effect="fade" data-delay="400">
+<text class="edge-lab" x="975.5" y="34" text-anchor="middle">merged = deployed</text>
+</g>
+<g data-step="3" data-effect="fade" data-delay="1250">
+<path class="ln g" d="M0 308 V316 H528 V308"/>
+<text class="ttl" x="264" y="344" text-anchor="middle">the agent never holds cluster credentials</text>
+<path class="ln g" d="M580 308 V316 H1184 V308"/>
+<text class="ttl" x="882" y="344" text-anchor="middle">every run is archived: workflow + PR + git history</text>
+</g>
+</svg>

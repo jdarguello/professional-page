@@ -1,0 +1,57 @@
+<!-- ══════════════ 07 · INFRASTRUCTURE HAS A REGISTRY TOO ══════════════ -->
+<section class="slide content dark p07" data-title="Infrastructure has a registry too" data-time="0:45">
+  <style>
+    .p07 .body { display: flex; flex-direction: column; gap: 18px; }
+    .p07 .fig { width: 1184px; }
+    .p07 .fig svg.dia { margin-bottom: -18px; }
+    .p07 .tiles { gap: 24px; }
+    .p07 .tile { padding: 18px 24px 20px; border: 2px solid transparent; }
+    .p07 .tile.next { border: 2px dashed var(--line); background: transparent; }
+    .p07 .tile .head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .p07 .tile .mini { flex: none; width: 26px; height: 30px; background: var(--isc-teal); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+    .p07 .tile h3 { font-family: var(--font-display); font-size: 27px; font-weight: 900; line-height: 1.1; margin: 0; }
+    .p07 .tile p { font-size: 19px; line-height: 1.35; }
+    .p07 .tags { justify-content: center; }
+    .p07 .tags .tag { font-size: 17px; padding: 8px 16px; }
+  </style>
+  <h2><span class="k">Part 2 · Infrastructure as artifacts</span>Infrastructure has a <em>registry too</em></h2>
+  <div class="body">
+    <div class="fig">
+      <svg class="dia" viewBox="0 0 1184 168" role="img" aria-label="Three shelves of infrastructure, modules, charts and images, and packages to come, are published into the same registry.">
+        <g data-step="0" data-effect="dia">
+          <g class="piece" id="f07-registry">
+            <polygon class="hex y" points="592,0 647.4,32 647.4,96 592,128 536.6,96 536.6,32"/>
+            <text class="ttl d lg" text-anchor="middle"><tspan x="592" y="60">the same</tspan><tspan x="592" y="84">registry</tspan></text>
+          </g>
+        </g>
+        <g data-step="1" data-effect="flow" data-delay="700">
+          <path class="ln" d="M189,168 V80 Q189,64 205,64 H530" marker-end="url(#ar-light)" data-to="f07-registry"/>
+          <path class="ln" d="M592,168 V132" marker-end="url(#ar-light)" data-to="f07-registry"/>
+          <path class="ln" d="M995,168 V80 Q995,64 979,64 H654" marker-end="url(#ar-light)" data-to="f07-registry"/>
+          <text class="edge-lab" x="370" y="54" text-anchor="middle">publish</text>
+        </g>
+      </svg>
+    </div>
+    <div class="cols3 tiles" data-step="1" data-effect="stagger">
+      <div class="card tile">
+        <div class="head"><span class="mini"></span><h3>Modules</h3></div>
+        <p>OpenTofu, in a module registry</p>
+      </div>
+      <div class="card tile">
+        <div class="head"><span class="mini"></span><h3>Charts and images</h3></div>
+        <p>Helm + containers, in an OCI registry</p>
+      </div>
+      <div class="card tile next">
+        <div class="head"><span class="mini"></span><h3>Packages to come</h3></div>
+        <p>Crossplane configurations, policy bundles, agents and tools — also OCI</p>
+      </div>
+    </div>
+    <div class="tags" data-step="2" data-effect="stagger"><span class="tag">semver</span><span class="tag">pinned refs</span><span class="tag">CODEOWNERS</span><span class="tag">CONTRIBUTING.md</span></div>
+    <div class="callout" data-step="3" data-effect="enter"><b>Single components already fit InnerSource.</b> The missing artifact is the whole platform.</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">0:45 · Infrastructure has a registry too. · Oscar</span></p>
+    <p>So modules, charts and images are already artifacts in a registry, <em>(→ 1: the three shelves and their publish arrows)</em> with versions, owners and a contributing guide. <em>(→ 2: the tags row)</em> Single components fit InnerSource today. <em>(→ 3: the callout)</em> What never got packaged is the thing on top of all of them: the platform as a whole. That is what GitOps lets us do.</p>
+    <p class="warn">⚠ Crossplane packages (providers, configurations, functions) and Kyverno/OPA bundles as OCI artifacts: true, but kept to one word on the tile ("also OCI"). This is a cut candidate: if the slide is cut, the callout's two sentences move to the start of 08.</p>
+  </aside>
+</section>

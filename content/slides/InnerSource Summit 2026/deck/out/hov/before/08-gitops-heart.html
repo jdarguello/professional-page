@@ -1,0 +1,50 @@
+<!-- ══════════════ 08 · GITOPS HEART ══════════════ -->
+<section class="slide content light p08" data-title="GitOps as the heart of platform engineering: every interface converges on one desired state" data-time="1:00">
+  <style>
+    .p08 .body { display: flex; flex-direction: column; }
+    .p08.slide.content .sub { margin-bottom: 4px; }
+    .p08 .fig { position: relative; width: 1184px; height: 370px; }
+    .p08 .callout { margin-top: 10px; padding: 10px 22px; }
+    .p08 svg.dia .edge-lab.ok { fill: var(--ok); }
+    .p08 svg.dia .edge-lab.bad { fill: var(--bad); }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px). Actor tiles 36 px (Backstage on a deep-teal tile, as on 07; the coding-agents illustration);
+       the controller's Argo CD chip and the outcome chips on white (pattern of 08a) */
+    .p08 .lg { position: absolute; display: block; object-fit: contain; box-sizing: border-box; }
+    .p08 .lg.door { width: 36px; height: 36px; left: 12px; }
+    .p08 .lg.door.deep { padding: 5px; background: var(--teal-900); border-radius: 8px; }
+    .p08 .lg.bs { top: 20px; }
+    .p08 .lg.agent { top: 314px; border-radius: 8px; object-fit: cover; }   /* the user's illustration, square crop of its icon (dark background kept) */
+    .p08 .lg.chip { padding: 4px; background: var(--white); border-radius: 10px; }
+    .p08 .lg.argo { width: 44px; height: 44px; left: 788px; top: 32px; }
+    .p08 .lg.out { width: 46px; height: 46px; top: 262px; }
+    .p08 .lg.out.wide { width: 54px; }   /* the three cloud marks share one tile: 54 × 46 chips, 8 px apart, centred on it */
+    .p08 .lg.aws { left: 506px; }
+    .p08 .lg.az { left: 568px; }
+    .p08 .lg.gcp { left: 630px; }
+    .p08 .lg.k8s2 { left: 804px; }
+    .p08 .lg.helm { left: 1009px; }
+    .p08 .lg.xp { left: 1063px; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>GitOps is the <em>heart</em> of the platform</h2>
+  <div class="body">
+    <div class="sub">from artifacts to a whole platform</div>
+    <div class="fig">
+<!-- @figure: 08-gitops-heart-pipeline.svg -->
+      <img class="lg door deep bs" src="assets/logos/backstage-icon-color.svg" alt="Backstage" data-step="0" data-effect="pop" data-delay="400">
+      <img class="lg door agent" src="assets/coding-agents-logo-crop.png" alt="coding agents" data-step="0" data-effect="pop" data-delay="700">
+      <img class="lg chip argo" src="assets/logos/argo-icon-color.svg" alt="Argo CD" data-step="2" data-effect="pop" data-delay="250">
+      <img class="lg chip out wide aws" src="assets/logos/aws-logo-color.svg" alt="AWS" data-step="2" data-effect="pop" data-delay="1600">
+      <img class="lg chip out wide az" src="assets/logos/azure-icon-color.svg" alt="Microsoft Azure" data-step="2" data-effect="pop" data-delay="1660">
+      <img class="lg chip out wide gcp" src="assets/logos/google-cloud-icon-color.png" alt="Google Cloud" data-step="2" data-effect="pop" data-delay="1720">
+      <img class="lg chip out k8s2" src="assets/logos/kubernetes-icon-color.svg" alt="Kubernetes" data-step="2" data-effect="pop" data-delay="1780">
+      <img class="lg chip out helm" src="assets/helm_logo.svg" alt="Helm" data-step="2" data-effect="pop" data-delay="1880">
+      <img class="lg chip out xp" src="assets/logos/crossplane-icon-color.svg" alt="Crossplane" data-step="2" data-effect="pop" data-delay="1940">
+    </div>
+    <div class="callout" data-step="3" data-effect="enter"><b>“Merged” means “deployed”.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:00 · GitOps as the heart of the platform. · Oscar</span></p>
+    <p>Here is that layer. A platform is a product, and people consume it at the level they choose: through a portal; through a CLI; by writing the YAML request themselves; and, increasingly, by asking a coding agent to draft it. <em>(→ 1: the four doors converge on the pull request; merged, it enters the desired state)</em> Whatever the door, it produces the same thing: a pull request. Merged, it becomes the desired state, kept in Git, and that is the only way the desired state changes. <em>(→ 2: Argo CD reads the desired state; the green arrow converges the actual state, the dashed red one brings drift back; then the three tiles of what runs)</em> At the heart sits a loop. A controller, Argo CD, runs inside the cluster, reads the desired state, compares it with what runs, and converges; if reality drifts, it corrects it. Nobody pushes to production, not even the agent. What the loop produces is the real thing: cloud infrastructure, the cluster, the applications. <em>(→ 3: the callout)</em> Merged means deployed. That one sentence is why InnerSource applies: if a merged pull request is how the platform changes, then who may open one, who may approve it and what checks it must pass is, by definition, the governance. Hold this picture: GitOps is the heart of the platform; by the end, of the holding.</p>
+    <p class="warn">⚠ Spoken text is the manager's draft (1 Nov 2026, after the user's redesign of the figure), to be read by Oscar; ≈ 175 words ≈ 1:10 (ceiling 1:15): trim “by the end, of the holding” first, then “not even the agent”. · The rhyme with 19 is deliberate: 08 plants “GitOps is the heart of the platform”, 19 scales it to “GitOps is the heart of the holding” (19 does not change). · Only Argo CD on screen and in the spoken text (user decision 1 Nov 2026: not both engines on one slide); Flux is the alternative engine, name it if asked; the examples in 10–12 stay with Argo CD. · Coding agents are the fourth door (user, 1 Nov 2026): on screen *propose, never push*; 17 develops it (“AI proposes, GitOps disposes”); the icon is the user's own illustration (`assets/coding-agents-logo.jpeg`, square crop of its icon in `assets/coding-agents-logo-crop.png`, original kept). · Outcome images: AWS · Azure · Google Cloud on *cloud infrastructure* (the production environment, user decision 1 Nov 2026; Google Cloud icon from the user's own PPTX, AWS and Azure marks from Wikimedia Commons), Kubernetes on *the cluster*, Helm and Crossplane on *applications* (Crossplane added 1 Nov 2026 at the user's request; 11 explains it). The desired-state glyph is a git fork drawn after the user's reference `assets/branches-logo.jpeg` (trunk between two ring nodes, a branch to a third), in the deck's ink. · The YAML door carries a drawn document glyph, not the Kubernetes logo (user, 1 Nov 2026: no repeated logo); “Kubernetes API + CRD” left the screen and is still spoken as “a YAML request” (11 picks it up with Crossplane). · Off screen, the four OpenGitOps v1.0 principles (Declarative · Versioned and immutable · Pulled automatically · Continuously reconciled): the figure already shows them; ⚠ verify the exact wording if quoted. · “A portal” is the InnerSource Portal / IdP of the user's deck (slide 14), drawn with the Backstage icon introduced on 07. · The model, never “we run this”. · Bridge to 08a: “Now the neighbourhood.”</p>
+  </aside>
+</section>

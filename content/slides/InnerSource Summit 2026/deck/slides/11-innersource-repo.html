@@ -1,0 +1,16 @@
+<!-- ══════════════ 11 · INSIDE THE INNERSOURCE REPO ══════════════ -->
+<section class="slide content dark p11" data-title="Inside the InnerSource repo: a project of projects" data-time="1:30">
+  <style>
+    .p11 .callout { margin-top: 10px; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>The platform repo is a <em>project of projects</em></h2>
+  <div class="body">
+    <!-- @figure: 11-innersource-repo-hub.svg -->
+    <div class="callout" data-step="3" data-effect="enter" data-delay="1400"><b>Each satellite is an InnerSource project in its own right;</b> the platform repo is the composition, and the composition is itself versioned.</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:30 · Inside the InnerSource repo. · Oscar</span></p>
+    <p>Open the InnerSource repo and you find it is a project of projects. <em>(→ 1: the Crossplane satellite and its pin)</em> It connects Crossplane artifacts, so a team can ask for a database by filing a short YAML instead of a ticket. <em>(→ 2: the compliance satellite and its pin)</em> It connects compliance repositories, where the security and risk teams are the Trusted Committers, so a control is a file with an owner, not a slide in an audit deck. <em>(→ 3: the agentic satellite, its pin and the callout)</em> And it connects the agentic catalog: the agents, skills and tools a company may enable. Every one of those is pinned to a version, the way a library pins its dependencies.</p>
+    <p class="warn">⚠ Crossplane vocabulary: in Crossplane 2.x composite resources can be namespaced and "Claims" are the legacy shape; the slide says "a short YAML request" and "Claim" stays in the notes, for the demo repo's vocabulary. Policy engines: name the one(s) the group uses; Kyverno and OPA are both fine as examples. The versions on the pins (v2.3, v1.9, v0.8) and v1.4.0 are illustrative. The agentic catalog is opened on 17-18; its state is still design. Crossplane card: on screen only the concrete example (a database or a bucket, a short YAML request); the rest of the §11 detail is for the notes: XRDs + Compositions published as Configuration packages, a ten-line YAML (in the demo repo vocabulary, a Claim).</p>
+  </aside>
+</section>

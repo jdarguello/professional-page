@@ -1,0 +1,39 @@
+<!-- ══════════════ 05 · IAC LAYERS ══════════════ -->
+<section class="slide content light p05" data-title="OpenTofu / Terraform: infrastructure in layers" data-time="1:15">
+  <style>
+    .p05 .grid { display: grid; grid-template-columns: 740px 1fr; gap: 32px; align-items: start; }
+    .p05 .fig { position: relative; width: 740px; height: 434px; overflow: hidden; margin-top: -4px; }
+    .p05 .clip { position: absolute; left: 0; top: 0; width: 740px; height: 434px; object-fit: fill; object-view-box: inset(0 77.7px 60.4px 77.7px); background: var(--white); }
+    .p05 .side { padding-top: 6px; }
+    .p05 .side .bullets li { font-size: 19px; line-height: 1.35; margin-bottom: 14px; }
+    .p05 .side .callout { margin-top: 18px; }
+    .p05 svg.dia .ttl.nm { font-size: 20px; }
+    .p05 svg.dia .dt { font-size: 17px; font-weight: 600; fill: var(--body-c); }
+    .p05 svg.dia .ver { font-size: 17px; fill: var(--body-c); }
+    .p05 svg.dia .ver .v { font-weight: 800; fill: var(--ink); }
+    .p05 svg.dia .cap { font-size: 17px; font-weight: 700; font-style: italic; fill: var(--body-c); }
+  </style>
+  <h2><span class="k">Part 2 · Infrastructure as artifacts</span>OpenTofu / Terraform: one module per layer</h2>
+  <div class="body">
+    <div class="grid">
+      <div class="fig">
+        <!-- @figure: 05-iac-layers-stack.svg -->
+        <video class="clip screen-only" src="assets/IaC-building.mp4" muted playsinline preload="auto" data-step="3" data-effect="fade" data-play-at="3"></video>
+        <img class="clip print-only" src="assets/IaC-building-last.png" alt="An open teal office building like a dollhouse, with the names of the OpenTofu modules painted on its floors and file cards inside each one (AI-generated illustration).">
+      </div>
+      <div class="side">
+        <ul class="bullets" data-step="3" data-effect="rows">
+          <li><b>One layer per concern</b>, each its own state: a DNS change never re-plans the network.</li>
+          <li><b>Each layer is a module</b> with inputs, outputs and a version; modules live in a module registry.</li>
+          <li><b>Outputs are the IDs</b> (VPC id, cluster name, role ARNs) that the company's repo will reference later (slide 12).</li>
+        </ul>
+        <div class="callout" data-step="3" data-effect="enter" data-delay="10000"><b>A layer is an InnerSource artifact:</b> published, versioned, pinned, contributed to.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:15 · OpenTofu: infrastructure in layers. · Oscar</span></p>
+    <p>Infrastructure as code starts with OpenTofu, or Terraform if you prefer the original name. The useful habit is to build in layers: <em>(→ step 1: the five layers stack up from the bottom)</em> networking at the bottom, identity, compute, the Kubernetes clusters, and at the top the entry points: load balancers, DNS, certificates. Each layer is a module with a version, <em>(→ step 2: the arrows up the left side)</em> and each layer's outputs are the inputs of the next. <em>(→ step 3: the stack becomes a building: the clip plays once (10 s), the three bullets, and the callout lands as the clip ends)</em> Those outputs, the VPC id, the cluster name, the role ARNs, are the IDs you will see again when we get to the company's repo.</p>
+    <p class="warn">⚠ Layer names and module versions on the figure (net v2.3, iam v1.8, compute v3.0, k8s v4.1, edge v1.2) are illustrative: use the real layer names of the group's modules if they can be shown. Say "OpenTofu / Terraform" once (the title) and "OpenTofu" afterwards. Remote state vs. data sources is a notes-level detail, not a slide line. The step-3 clip is an AI-generated illustration of the callout, not an image of the group's registry; the floor names and the <code>v3.0</code> plate are illustrative (the same as the stack; <code>v3.0</code> is <code>module compute</code>). The seven files are the conventional anatomy of a module (<code>main.tf</code> <code>variables.tf</code> <code>outputs.tf</code> <code>versions.tf</code> <code>README.md</code>) plus the two InnerSource files the deck already names (<code>CODEOWNERS</code>, <code>CONTRIBUTING.md</code>); <code>examples/</code> and <code>tests/</code> only if asked. Known defects of the asset's render: during the rise a floor label appears duplicated for an instant, and in the final frame (the one the audience and the PDF see) the Identity floor is missing and the back wall of the top floor shows an illegible word next to DNS. The clip is shown cropped (about 4% per side and 8% at the bottom, via <code>object-view-box</code>) precisely to hide a second "Networking" label at the base of that final frame; the missing Identity floor and the illegible word remain visible. Remedy: regenerate the clip from <code>prompts/05-module-building-video.md</code> (same mp4 file name; re-extract <code>IaC-building-last.png</code>) and then remove the crop if it is no longer needed. The slide does not depend on the clip: if it fails to load, the stack stays underneath. Never "we run this".</p>
+  </aside>
+</section>

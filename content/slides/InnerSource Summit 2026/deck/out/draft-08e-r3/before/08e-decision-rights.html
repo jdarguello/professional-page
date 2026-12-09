@@ -1,0 +1,65 @@
+<!-- ══════════════ 08e · ONE TABLE, THREE COMPANIES, WHO DECIDES WHAT ══════════════ -->
+<section class="slide content light p08e" data-title="The oval office: the holding's three companies at one table, each seat a person with two names (company A / B / C and platform role: maintainer · Trusted Committer · contributor), answering the management questions from the screen — who changes it, who answers for it, who do I call after an incident, what goes first on the shared backlog, which switch is on for whom" data-time="1:15">
+  <style>
+    .p08e .body { display: flex; flex-direction: column; }
+    .p08e .fig { position: relative; width: 1184px; height: 400px; }
+    .p08e .callout { margin-top: 10px; padding: 10px 22px; }
+    /* the only red text: "incident" (no shell class paints SVG text red) */
+    .p08e svg.dia .ttl.bad { fill: var(--bad); }
+    /* switches: the word at 14 px (the shape says on / off); off = outline teal-400, word teal-700 */
+    .p08e svg.dia .sw text { font-size: 14px; }
+    .p08e svg.dia .sw-off text { fill: var(--teal-700); }
+    /* step 4: the "on" switches light up after their row has entered (data-lit-at="4" + transition-delay); before that they read as off */
+    .p08e svg.dia g.sw-on rect, .p08e svg.dia g.sw-on text { transition: fill .32s cubic-bezier(.16,1,.3,1), stroke .32s cubic-bezier(.16,1,.3,1); }
+    .p08e svg.dia g.sw-on:not(.lit) rect { fill: var(--white); stroke: var(--teal-400); stroke-width: 1.5; }
+    .p08e svg.dia g.sw-on:not(.lit) text { fill: var(--teal-700); }
+    .p08e svg.dia g.sw-on.lit.d1 rect, .p08e svg.dia g.sw-on.lit.d1 text { transition-delay: 900ms; }
+    .p08e svg.dia g.sw-on.lit.d2 rect, .p08e svg.dia g.sw-on.lit.d2 text { transition-delay: 1050ms; }
+    .p08e svg.dia g.sw-on.lit.d3 rect, .p08e svg.dia g.sw-on.lit.d3 text { transition-delay: 1200ms; }
+    /* step 3: "the same letters rank the backlog": the A (Trusted Committers) and C (maintainers) badges pulse their outline once */
+    @keyframes p08e-pulse { 0% { stroke-width: 2.2; } 45% { stroke-width: 5.5; stroke: var(--teal-900); } 100% { stroke-width: 2.2; } }
+    .p08e svg.dia g.bdg.lit > circle { animation: p08e-pulse 600ms cubic-bezier(.16,1,.3,1) 200ms 1 both; }
+    .p08e:is(html.reduce-motion *) svg.dia g.bdg.lit > circle, .p08e:is(body.print-mode *) svg.dia g.bdg.lit > circle { animation: none; }
+    .p08e:is(html.reduce-motion *) svg.dia g.sw-on *, .p08e:is(body.print-mode *) svg.dia g.sw-on * { transition: none !important; }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px) */
+    .p08e .lg { position: absolute; display: block; box-sizing: border-box; object-fit: contain; pointer-events: none; }
+    .p08e .lg.isc { left: 680px; top: 20px; width: 24px; height: 28px; }   /* in the yellow header of the minutes: an InnerSource agreement */
+    .p08e .lg.kz { left: 266px; top: 156px; width: 22px; height: 22px; }   /* Kustomize, by "on for whom?": a switch is a line on a company's sheet */
+    /* ── hover preview (brief §7.2): data-pick on the five seats (keys 1–5 = head, A · TC, B · contributor, C · TC, B · maintainer).
+       Pointing at a seat opens its "decides / calls" card over the middle of the table (same footprint as the switchboard, which it covers);
+       the other four seats, their badges and the incident tag dim to .42. Gated by step 1 (nothing happens before the first question).
+       Optional, never printed, never needed: the final state already answers the five questions. */
+    .p08e svg.dia g.hov, .p08e svg.dia g.hov * { pointer-events: none; }
+    .p08e svg.dia g.hov > g { opacity: 0; transition: none; }
+    .p08e[data-show="hc"] svg.dia [data-step="1"].on ~ g.hov .hc-hc,
+    .p08e[data-show="atc"] svg.dia [data-step="1"].on ~ g.hov .hc-atc,
+    .p08e[data-show="bco"] svg.dia [data-step="1"].on ~ g.hov .hc-bco,
+    .p08e[data-show="ctc"] svg.dia [data-step="1"].on ~ g.hov .hc-ctc,
+    .p08e[data-show="bm"] svg.dia [data-step="1"].on ~ g.hov .hc-bm
+      { visibility: visible; opacity: 1; transition: opacity .34s cubic-bezier(.16,1,.3,1) 120ms; }
+    .p08e[data-show]:has(svg.dia [data-step="1"].on) svg.dia .se { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1); }
+    .p08e[data-show="hc"]:has(svg.dia [data-step="1"].on) svg.dia .se.s-hc,
+    .p08e[data-show="atc"]:has(svg.dia [data-step="1"].on) svg.dia .se.s-atc,
+    .p08e[data-show="bco"]:has(svg.dia [data-step="1"].on) svg.dia .se.s-bco,
+    .p08e[data-show="ctc"]:has(svg.dia [data-step="1"].on) svg.dia .se.s-ctc,
+    .p08e[data-show="bm"]:has(svg.dia [data-step="1"].on) svg.dia .se.s-bm { opacity: 1; }
+    .p08e[data-show]:has(svg.dia [data-step="1"].on) .lg.kz { visibility: hidden; }
+    .p08e:is(html.reduce-motion *) svg.dia g.hov > g, .p08e:is(html.reduce-motion *) svg.dia .se { transition: none !important; }
+    .p08e:is(body.print-mode *) svg.dia g.hov { display: none; }
+  </style>
+  <h2><span class="k">Part 4 · The platform as a framework</span>One table, three companies, <em>who decides what</em></h2>
+  <div class="body">
+    <div class="fig">
+      <!-- @figure: 08e-decision-rights-oval.svg -->
+      <img class="lg isc" src="assets/innersource-commons-logo.png" alt="InnerSource Commons" data-step="0" data-effect="pop" data-delay="1500">
+      <img class="lg kz" src="assets/logos/kustomize-icon-color.png" alt="Kustomize" data-step="4" data-effect="pop" data-delay="150">
+    </div>
+    <div class="callout" data-step="4" data-effect="enter" data-delay="1900"><b>Decide locally, improve together, and know who to call before you need to.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:15 · One table, three companies, who decides what. · Oscar ⚠</span></p>
+    <p>Now the people. Three companies of the holding at one table, and every seat has two names: the company, and the role on the shared platform: maintainer of a company's sheet, Trusted Committer of a path, contributor. This seat is you. On the right, the minutes: the proposed agreement. <em>(→ 1: the letters land on the seats; rows “your sheet” and “the base” are written)</em> Who changes it, who answers for it? On your own sheet, your maintainer is both. On the base, the contributor changes it, the Trusted Committer of that path answers for it, your maintainer is consulted, and the other companies are told by the release. <em>(→ 2: the red “incident” tag at the head of the table; the call runs 1 → 2 → 3)</em> Now the question every manager asks. Company C bumps to 1.5.0 and its gateway breaks. Who do I call? One: your own maintainer, who pins back on your sheet. Two: the Trusted Committer who merged it; CODEOWNERS names them. Three: the contributor who wrote it, who stays on for thirty days. <em>(→ 3: “what goes first?”; the A and C letters pulse; C · Trusted Committer gets its A)</em> What goes first on the shared backlog? A mandatory control. Then what two or more companies ask for. One company's need lives on its own sheet, or lands as optional. Trusted Committers rank it; maintainers are consulted. <em>(→ 4: the switchboard on the table; then the callout)</em> And optional means a switch. Autoscaling is critical for B and not yet for A, so it ships in the base behind a switch, and each company flips it on its own sheet: B and C did, A did not. Encryption in transit has no switch. Decide locally, improve together, and know who to call before you need to.</p>
+    <p class="warn">⚠ Spoken text is the planner's draft (4 Nov 2026, evening, r2), voice <b>proposed Oscar, to confirm</b> with the speakers (the case for Juan David is in the roadmap fiche); ≈ 205 words + the bridge (trim order: “and the other companies are told by the release” → “Trusted Committers rank it; maintainers are consulted” → “Encryption in transit has no switch”). Deck ≈ 33:20 unchanged. · <b>“The proposed agreement”, never “we run this”</b>: companies A / B / C, the seats, <code>base/**</code>, <code>policies/**</code>, <code>gateway autoscaling</code>, <code>reviewer agent</code>, <code>1.5.0</code> are illustrative; RASCI (Responsible · Accountable · Supportive · Consulted · Informed; the user wrote “RACSI”) is a management vocabulary applied to the InnerSource roles, not a new committee. · <b>Roles</b>: the deck's three InnerSource roles are Contributor · Trusted Committer · Consumer (03, “don't invent a fourth”); <b>maintainer</b> here is the company's own role on its own sheet (14 says it aloud: “a subsidiary stops being a consumer and becomes a maintainer”), i.e. the consumer seen from inside the company, not a fourth role on the shared platform. · <b>Who do I call</b>: another company's sheet cannot change your building; its change reaches you only through a release <i>you</i> bumped and a switch <i>you</i> turned on (12's <i>Pin</i> line; a pin-back is a PR of its own, reconciled after merge, not an instant rollback) or through a shared base resource, which is the Trusted Committers' domain anyway. The 1 · 2 · 3 order is the agreement, not an on-call rota: paging / incident tooling is not drawn. “Thirty days” is the <b>30 Day Warranty</b> pattern ⚠ verify name (13's note). · <code>CODEOWNERS</code> names owners and routes reviews; <b>the file alone enforces nothing</b>: required code-owner reviews need the host's branch protection / rulesets (name the host). · <b>The switches are deploy-time</b>: an optional component the company's overlay enables (Kustomize <code>components:</code> / a Helm value), composed at the pinned release; <b>Kustomize composes, it does not enforce</b>: <i>required · no switch</i> holds because mandatory controls live in protected policy sources (14's <code>/policies/**</code>, 08a's compliance repo) and are <b>checked on the result</b> before merge (OPA / conftest) and at admission (Kyverno / Gatekeeper), 15's tiles. Runtime feature flags (OpenFeature, the CNCF standard) are a separate option: say it only if asked. · <b>Encryption in transit</b> is a policy that requires TLS / mTLS and a check that refuses what lacks them; the agreement encrypts nothing and GitOps encrypts nothing. · GitOps does not remove regulatory approvals, does not make every proposed change acceptable (the letters are decision rights, not approvals; nothing here is merged: no green) and does not guarantee deployment success. · The <b>priority rule</b> is a proposal for the group to adopt; no backlog tool is implied. · <b>Exceptions</b>, when necessary, are explicit, approved, auditable and time-bounded — a PR with evidence and an expiry (15's line); hover card of C · Trusted Committer and notes only. · Argo CD not drawn; no other engine; no kagent · kmcp · agentgateway. · Pastel <code>--p1-*</code> on the people, chair backs, company dots is the illustration exception of brief §2, extended to people, tabletop and company dots on 4 Nov 2026 (user-approved). · Hover (optional, keys 1–5 = head of table, A · Trusted Committer, B · contributor, C · Trusted Committer, B · maintainer, from step 1): a <i>decides / calls</i> card over the table, the other seats dim; print and reduced motion show the complete final state. · Logos as <code>&lt;img&gt;</code> overlays: InnerSource Commons on the minutes, Kustomize by the switchboard.</p>
+    <p>That is the agreement between people. How would we know it is working?</p>
+  </aside>
+</section>

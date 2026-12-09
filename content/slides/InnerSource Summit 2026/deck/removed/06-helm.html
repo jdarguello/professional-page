@@ -1,0 +1,84 @@
+<!-- ══════════════ 06 · HELM ══════════════ -->
+<section class="slide content light p06" data-title="Helm: packaging applications and controllers" data-time="1:00">
+  <style>
+    .p06 .cols2 { gap: 32px; align-items: start; }
+    .p06 .card { padding: 20px 24px 22px; }
+    .p06 .card h3 { margin-bottom: 14px; }
+    .p06 svg.dia .nm { font-size: 20px; font-weight: 800; }
+    .p06 svg.dia .dt { font-size: 17px; font-weight: 600; fill: var(--body-c); }
+    .p06 svg.dia .dt.w { fill: var(--white); }
+    .p06 .pill.solid { background: var(--teal-700); color: var(--white); }
+    .p06 .shelf { margin-bottom: 26px; }
+    .p06 .shelf:last-child { margin-bottom: 0; }
+    .p06 .shelf .pill { margin-bottom: 18px; }
+    .p06 .shelf .bullets li { font-size: 22px; line-height: 1.3; margin-bottom: 12px; }
+    .p06 .shelf .bullets.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+    .p06 .shelf .bullets.two li.full { grid-column: 1 / -1; }
+    .p06 .callout { margin-top: 28px; font-size: 22px; }
+  </style>
+  <h2><span class="k">Part 2 · Infrastructure as artifacts</span>Helm: controllers make a cluster a <em>platform</em></h2>
+  <div class="body">
+    <div class="cols2">
+      <div class="card">
+        <h3>A chart is a package</h3>
+        <svg class="dia" viewBox="0 0 526 246" role="img" aria-label="A Helm chart is four pieces: Chart.yaml (name, version), templates (the Kubernetes manifests), values.yaml (the knobs) and charts (dependencies). The chart is pushed to an OCI registry.">
+          <g data-step="0" data-effect="dia">
+            <g class="piece" id="f06-chart-yaml">
+              <rect class="box w" x="0" y="0" width="270" height="54" rx="12"/>
+              <text class="ttl nm mono" x="16" y="24">Chart.yaml</text>
+              <text class="dt" x="16" y="44">name, version</text>
+            </g>
+            <g class="piece" id="f06-templates">
+              <rect class="box w" x="0" y="64" width="270" height="54" rx="12"/>
+              <text class="ttl nm mono" x="16" y="88">templates/</text>
+              <text class="dt" x="16" y="108">the Kubernetes manifests</text>
+            </g>
+            <g class="piece" id="f06-values">
+              <rect class="box k" x="0" y="128" width="270" height="54" rx="12"/>
+              <text class="ttl w nm mono" x="16" y="152">values.yaml</text>
+              <text class="dt w" x="16" y="172">the knobs</text>
+            </g>
+            <g class="piece" id="f06-charts">
+              <rect class="box w" x="0" y="192" width="270" height="54" rx="12"/>
+              <text class="ttl nm mono" x="16" y="216">charts/</text>
+              <text class="dt" x="16" y="236">dependencies</text>
+            </g>
+            <path class="ln g" d="M280 27 H292 V219 H280"/>
+            <path class="ln wire" id="f06-push" d="M292 123 H390" marker-end="url(#ar-teal)"/>
+            <text class="edge-lab" x="341" y="111" text-anchor="middle">push</text>
+            <g class="piece" id="f06-oci">
+              <polygon class="hex t" points="434,79 472.1,101 472.1,145 434,167 395.9,145 395.9,101"/>
+              <text class="ttl lg" x="434" y="198" text-anchor="middle">OCI registry</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="shelves">
+        <div class="shelf" data-step="1" data-effect="enter">
+          <div class="pill ghost">Applications</div>
+          <ul class="bullets">
+            <li><b>your services:</b> an API, a worker, a web app</li>
+          </ul>
+        </div>
+        <div class="shelf">
+          <div class="pill solid" data-step="2" data-effect="enter">Controllers</div>
+          <ul class="bullets two" data-step="2" data-effect="rows">
+            <li>ingress controller</li>
+            <li>cert-manager</li>
+            <li>external-dns</li>
+            <li>secrets operator</li>
+            <li>policy engine</li>
+            <li>Crossplane</li>
+            <li class="full">Argo CD / Flux themselves</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="callout" data-step="2" data-effect="enter" data-delay="800"><b>Applications are what the company ships;</b> controllers are what make the cluster a platform.</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:00 · Helm. · Oscar</span></p>
+    <p>Helm is to Kubernetes what a package is to a language. A chart bundles the manifests, exposes a values file as its knobs, and is pushed to the same kind of registry a container image goes to. We package two kinds of things: <em>(→ 1: the Applications shelf)</em> the applications a company ships, <em>(→ 2: the Controllers shelf and the callout)</em> and the controllers that make a cluster behave like a platform: ingress, certificates, DNS, secrets, policies, and the GitOps engines themselves. Values are how a consumer customizes without forking.</p>
+    <p class="warn">⚠ Helm charts as OCI artifacts are GA (Helm ≥ 3.8): "the same registry" is correct. · Keep the controller list to tools the group actually runs or plans to run: confirm it with the group before the talk. · Say "the model" / "the design", never "we run this".</p>
+  </aside>
+</section>

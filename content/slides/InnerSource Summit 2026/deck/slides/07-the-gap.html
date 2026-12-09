@@ -1,0 +1,136 @@
+<!-- ══════════════ 07 · THE GAP ══════════════ -->
+<section class="slide content dark p07" data-title="Parts are shared, the whole is not: no golden path for a product, no versioned strategy per company" data-time="1:00">
+  <style>
+    .p07 .body { display: flex; flex-direction: column; gap: 12px; }
+    .p07 .fig { position: relative; width: 1184px; height: 374px; }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px); tool logos on white tiles (pattern of 08a), Backstage (mint) on a deep-teal tile; brand chips as on 04 */
+    .p07 .lg { position: absolute; display: block; object-fit: contain; box-sizing: content-box; }
+    .p07 .lg.tile { width: 38px; height: 38px; padding: 4px; background: var(--white); border-radius: 10px; }
+    .p07 .lg.tile.deep { background: var(--teal-900); }
+    .p07 .lg.isc { left: 57px; top: 60px; width: 38px; height: 44px; }
+    .p07 .lg.tofu { left: 22px; top: 204px; }
+    .p07 .lg.helm { left: 22px; top: 260px; }
+    .p07 .lg.k8s { left: 416px; top: 64px; width: 44px; height: 44px; }
+    .p07 .lg.tk { left: 362px; top: 298px; }
+    .p07 .lg.bs { left: 710px; top: 298px; }
+    .p07 .mk { position: absolute; top: 272px; width: 52px; height: 52px; padding: 3px; box-sizing: border-box; background: var(--teal-800); border: 1.5px solid var(--ink); border-radius: 12px; }
+    .p07 .mk .logo { display: block; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; }
+    .p07 .mk .logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .p07 .mk .logo.bcp img { transform: scale(1.5); }
+    .p07 .mk.a { left: 996px; } .p07 .mk.b { left: 1054px; } .p07 .mk.c { left: 1112px; }
+    .p07 .callout { padding: 10px 22px; }
+    .p07.slide.content.dark svg.dia .box.dash.bad { fill: var(--bad); fill-opacity: .07; stroke-width: 3; }
+    .p07 svg.dia .chip { fill: var(--bad); }
+    .p07 svg.dia .badge { fill: var(--surface-2); }
+    .p07 svg.dia .pic { fill: none; stroke: var(--teal-100); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .p07 svg.dia .pic.f { fill: var(--teal-100); stroke: none; }
+  </style>
+  <h2><span class="k">Part 2 · Infrastructure as artifacts</span>Parts are shared; <em>the whole</em> is not</h2>
+  <div class="body">
+    <div class="fig">
+      <img class="lg isc" src="assets/innersource-commons-logo.png" alt="InnerSource Commons" data-step="0" data-effect="pop" data-delay="350">
+      <img class="lg tile tofu" src="assets/opentofu_logo.webp" alt="OpenTofu" data-step="0" data-effect="pop" data-delay="500">
+      <img class="lg tile helm" src="assets/helm_logo.svg" alt="Helm" data-step="0" data-effect="pop" data-delay="600">
+      <img class="lg k8s" src="assets/logos/kubernetes-icon-color.svg" alt="Kubernetes" data-step="1" data-effect="pop" data-delay="500">
+      <img class="lg tile tk" src="assets/logos/tekton-icon-color.png" alt="Tekton" data-step="2" data-effect="pop" data-delay="500">
+      <img class="lg tile deep bs" src="assets/logos/backstage-icon-color.svg" alt="Backstage" data-step="2" data-effect="pop" data-delay="600">
+      <div class="mk a" data-step="2" data-effect="pop" data-delay="800"><span class="logo"><img src="assets/yape-logo.png" alt="Yape"></span></div>
+      <div class="mk b" data-step="2" data-effect="pop" data-delay="900"><span class="logo bcp"><img src="assets/bcp-logo.png" alt="BCP"></span></div>
+      <div class="mk c" data-step="2" data-effect="pop" data-delay="1000"><span class="logo"><img src="assets/credicorp-logo.png" alt="Credicorp"></span></div>
+      <svg class="dia" viewBox="0 0 1184 374" role="img" aria-label="The same InnerSource registry holds OpenTofu modules and Helm charts, consumed pinned. Two things it does not hold, each in a red dashed frame: a whole product (a Kubernetes cluster, a static website, an event-driven backend: no self-service, assembled by hand) and a whole strategy (a DevOps strategy on Tekton, storey 0; a platform strategy with Backstage, storey 3: no version, assembled N times, once per company, each at its own pace).">
+        <g data-step="0" data-effect="dia">
+          <g class="piece" id="f07-registry">
+            <polygon class="hex y" points="76,49 130.6,80.5 130.6,143.5 76,175 21.4,143.5 21.4,80.5"/>
+            <text class="ttl d lg" text-anchor="middle"><tspan x="76" y="127">the same</tspan><tspan x="76" y="148">registry</tspan></text>
+          </g>
+          <g class="piece" id="f07-modules"><text class="txt lg" x="80" y="233">modules</text></g>
+          <g class="piece" id="f07-charts"><text class="txt lg" x="80" y="289">charts</text></g>
+        </g>
+
+        <g data-step="1" data-effect="flow">
+          <g class="piece" id="f07-lab-consume"><text class="edge-lab" x="209" y="100" text-anchor="middle">consume · pinned</text></g>
+          <g class="piece" id="f07-product">
+            <rect class="box dash bad" x="288" y="6" width="888" height="172" rx="14"/>
+            <text class="ttl lg" x="304" y="34">a whole product</text>
+            <text class="txt lg" x="494" y="34">— what a team asks for</text>
+          </g>
+          <g class="piece" id="f07-cluster">
+            <rect class="box w" x="300" y="52" width="276" height="118" rx="12"/>
+            <text class="ttl lg" x="438" y="134" text-anchor="middle">Kubernetes cluster</text>
+            <text class="txt lg" x="438" y="158" text-anchor="middle">network · compute · charts</text>
+          </g>
+          <g class="piece" id="f07-website">
+            <rect class="box w" x="594" y="52" width="276" height="118" rx="12"/>
+            <rect class="pic" x="710" y="66" width="44" height="34" rx="4"/>
+            <line class="pic" x1="710" y1="75" x2="754" y2="75"/>
+            <circle class="pic f" cx="715.5" cy="70.5" r="1.5"/><circle class="pic f" cx="720.5" cy="70.5" r="1.5"/><circle class="pic f" cx="725.5" cy="70.5" r="1.5"/>
+            <rect class="pic f" x="716" y="80" width="20" height="4" rx="1"/>
+            <line class="pic" x1="716" y1="90" x2="748" y2="90"/>
+            <line class="pic" x1="716" y1="95" x2="740" y2="95"/>
+            <text class="ttl lg" x="732" y="134" text-anchor="middle">static website</text>
+            <text class="txt lg" x="732" y="158" text-anchor="middle">bucket · CDN · certificate</text>
+          </g>
+          <g class="piece" id="f07-eda">
+            <rect class="box w" x="888" y="52" width="276" height="118" rx="12"/>
+            <circle class="pic" cx="992" cy="86" r="6"/>
+            <path class="pic" d="M1001 86 H1008 M1005 83 L1008 86 L1005 89"/>
+            <rect class="pic" x="1012" y="76" width="4" height="20" rx="1"/><rect class="pic" x="1019" y="76" width="4" height="20" rx="1"/><rect class="pic" x="1026" y="76" width="4" height="20" rx="1"/>
+            <path class="pic" d="M1034 86 H1041 M1038 83 L1041 86 L1038 89"/>
+            <rect class="pic" x="1045" y="75" width="22" height="22" rx="5"/>
+            <circle class="pic f" cx="1056" cy="86" r="3"/>
+            <text class="ttl lg" x="1026" y="134" text-anchor="middle">event-driven backend</text>
+            <text class="txt lg" x="1026" y="158" text-anchor="middle">queue · functions · storage</text>
+          </g>
+          <path class="ln" id="f07-consume-a" d="M131 112 H284" marker-end="url(#ar-light)" data-to="f07-product"/>
+        </g>
+        <g data-step="1" data-effect="dia" data-delay="1200">
+          <g class="piece" id="f07-verdict-product">
+            <rect class="chip" x="792" y="14" width="372" height="28" rx="8"/>
+            <text class="ttl w" x="978" y="33" text-anchor="middle">no self-service · assembled by hand</text>
+          </g>
+        </g>
+
+        <g data-step="2" data-effect="flow">
+          <g class="piece" id="f07-strategy">
+            <rect class="box dash bad" x="288" y="194" width="888" height="172" rx="14"/>
+            <text class="ttl lg" x="304" y="222">a whole strategy</text>
+            <text class="txt lg" x="506" y="222">— what a company asks for</text>
+          </g>
+          <g class="piece" id="f07-devops">
+            <rect class="box w" x="300" y="240" width="330" height="118" rx="12"/>
+            <polygon class="badge" points="330,254 347.3,264 347.3,284 330,294 312.7,284 312.7,264"/>
+            <text class="ttl lg" x="330" y="281" text-anchor="middle">0</text>
+            <text class="ttl lg" x="362" y="281">DevOps strategy</text>
+            <text class="ttl" x="420" y="316">Tekton</text>
+            <text class="txt lg" x="420" y="340">pipelines, per team</text>
+          </g>
+          <g class="piece" id="f07-platform">
+            <rect class="box w" x="648" y="240" width="330" height="118" rx="12"/>
+            <polygon class="badge" points="678,254 695.3,264 695.3,284 678,294 660.7,284 660.7,264"/>
+            <text class="ttl lg" x="678" y="281" text-anchor="middle">3</text>
+            <text class="ttl lg" x="710" y="281">platform strategy</text>
+            <text class="ttl" x="768" y="316">Backstage</text>
+            <text class="txt lg" x="768" y="340">portal · golden paths</text>
+          </g>
+          <g class="piece" id="f07-companies">
+            <text class="ttl" x="1080" y="262" text-anchor="middle">× every company</text>
+            <text class="txt lg" x="1080" y="348" text-anchor="middle">at its own pace</text>
+          </g>
+          <path class="ln" id="f07-consume-b" d="M236 112 V280 H284" marker-end="url(#ar-light)" data-to="f07-strategy"/>
+        </g>
+        <g data-step="2" data-effect="dia" data-delay="1300">
+          <g class="piece" id="f07-verdict-strategy">
+            <rect class="chip" x="834" y="202" width="330" height="28" rx="8"/>
+            <text class="ttl w" x="999" y="221" text-anchor="middle">no version · assembled N times</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="callout" data-step="3" data-effect="enter"><b>Share the whole, versioned:</b> a product any team can order, a strategy any company can adopt at its own pace, provisioned centrally. <b>That layer is what GitOps adds.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:00 · The gap. · Oscar</span></p>
+    <p>Modules and charts live where the code lives: in the same registry, published, versioned, pinned. <em>(→ 1: the consume · pinned arrow, the first red frame, the three products, then the red verdict)</em> Now take the seat of a team that builds a product. Nobody there asks for a module. They ask for a Kubernetes cluster, a static website, an event-driven backend to process what users do. Each one is several modules and charts, assembled, and the registry offers no such thing: there is no golden path to order it, so the team assembles it by hand. <em>(→ 2: the second frame, the two strategies with their storey numbers, the three companies, then the red verdict)</em> Now take the seat of a company. Remember the towers: each one climbs at its own pace. One wants its DevOps storey, on Tekton; another its platform storey, with Backstage, the developer portal. The parts are in the registry; the storey is not, so every company assembles it again. <em>(→ 3: the callout)</em> Parts are shared; the whole is not. What a holding needs to share is the whole, versioned: a product any team can order, a strategy any company can adopt at its own pace, provisioned centrally. That layer is what GitOps adds.</p>
+    <p class="warn">⚠ Spoken text is a draft (1 Nov 2026), to be validated by Oscar; ≈ 165 words ≈ 1:05 (ceiling 1:15): trim "to process what users do" and "the developer portal" first. · Say "the model" / "the design", never "we run this". · The three products (a Kubernetes cluster, a static website, an event-driven backend) and the two strategies (DevOps on Tekton, platform with Backstage) are the user's examples of 1 Nov 2026, illustrative of the pattern, not an inventory of the group; the parts lines under each product (network · compute · charts, bucket · CDN · certificate, queue · functions · storage) are illustrative too. · Storey numbers 0 and 3 are slide 04's levels (0 DevOps &amp; DORA · 3 Platform Engineering); "assembled N times" echoes 04's "rebuilt N times". · Backstage has not been introduced before this slide: the voice introduces it in one clause ("the developer portal"); Tekton was introduced on 05a. · The three brands are the illustration of the holding used on 03 and 04, not a claim about what each company assembles today. · GitOps appears once, in the callout, as the name of the layer, without Argo CD / Flux (the two-engine rule binds 08–12). · Bridge: 08 opens with "Here is that layer. A platform is a product, and people consume it at the level they choose". · 09 later defines the bundle and shows the drift; 07 is the unit that is missing, not the drift.</p>
+  </aside>
+</section>

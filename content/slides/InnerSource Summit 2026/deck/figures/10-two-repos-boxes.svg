@@ -1,0 +1,52 @@
+<svg class="dia" viewBox="0 0 1184 404" role="img" aria-label="Two boxes and three arrows: the generic InnerSource platform repo is consumed, pinned at v1.4.0, by the company's internal repo; the company repo contributes back to the platform by pull request; a merge in the internal repo is deployed to the company cluster.">
+<g data-step="0" data-effect="dia">
+<g class="piece" id="f10-platform">
+<rect class="box y" x="0" y="60" width="480" height="246" rx="12"/>
+<rect class="box k" x="16" y="74" width="448" height="30" rx="8"/>
+<text class="ttl w" x="240" y="95" text-anchor="middle">InnerSource repo · the generic platform</text>
+<text class="ttl d mono" x="24" y="134">base/</text>
+<text class="txt d" x="140" y="132">one folder per controller and tool,</text>
+<text class="txt d" x="140" y="150">each a Helm release or plain manifests</text>
+<text class="ttl d mono" x="24" y="182">policies/</text>
+<text class="ttl d mono" x="24" y="212">catalog/</text>
+<text class="txt d" x="140" y="211">compositions, agents, tools</text>
+<text class="ttl d mono" x="24" y="242">CODEOWNERS</text>
+<text class="ttl d mono" x="170" y="242">CONTRIBUTING.md</text>
+<rect class="box w" x="24" y="262" width="88" height="30" rx="8"/>
+<text class="txt d mono" x="68" y="282" text-anchor="middle">v1.3.0</text>
+<rect class="box k" x="124" y="262" width="88" height="30" rx="8"/>
+<text class="ttl w mono" x="168" y="282" text-anchor="middle">v1.4.0</text>
+</g>
+</g>
+<g data-step="1" data-effect="flow">
+<g class="piece" id="f10-company">
+<rect class="box w" x="704" y="60" width="480" height="246" rx="12"/>
+<rect class="box k" x="720" y="74" width="448" height="30" rx="8"/>
+<text class="ttl w" x="944" y="95" text-anchor="middle">Internal repo · one per company</text>
+<text class="ttl mono" x="724" y="134">kustomization.yaml</text>
+<text class="txt k" x="724" y="153">references the left box at a tag</text>
+<text class="ttl mono" x="724" y="180">patches/</text>
+<text class="txt k" x="724" y="199">domain, cluster name, VPC id, role ARNs</text>
+<text class="ttl mono" x="724" y="226">components/</text>
+<text class="txt k" x="724" y="245">the company's own projects</text>
+<text class="ttl mono" x="724" y="272">overlays/</text>
+<text class="txt k" x="724" y="291">dev · stg · prod</text>
+</g>
+<g class="piece" id="f10-lab-consume-a"><text class="edge-lab" x="592" y="112" text-anchor="middle">consume · pinned</text></g>
+<g class="piece" id="f10-lab-consume-b"><rect class="box k" x="524" y="138" width="136" height="30" rx="8"/><text class="ttl w mono" x="592" y="158" text-anchor="middle">ref v1.4.0</text></g>
+<path class="ln" id="f10-consume" d="M480 128 H704" marker-end="url(#ar-teal)" data-to="f10-company"/>
+</g>
+<g data-step="2" data-effect="flow">
+<g class="piece" id="f10-cluster">
+<rect class="box" x="704" y="346" width="480" height="54" rx="12"/>
+<text class="ttl" x="944" y="379" text-anchor="middle">company cluster · Argo CD / Flux</text>
+</g>
+<g class="piece" id="f10-lab-merged"><text class="edge-lab" x="930" y="331" text-anchor="end">merged = deployed</text></g>
+<path class="ln ok" id="f10-merged" d="M944 306 V346" marker-end="url(#ar-ok)" data-to="f10-cluster"/>
+</g>
+<g data-step="3" data-effect="flow">
+<g class="piece" id="f10-lab-contribute"><text class="edge-lab" x="592" y="15" text-anchor="middle">contribute back (PR)</text></g>
+<g class="piece" id="f10-lab-reviewed"><text class="lab" x="592" y="44" text-anchor="middle">reviewed by Trusted Committers</text></g>
+<path class="ln d" id="f10-contribute" d="M944 60 V24 H240 V58" marker-end="url(#ar-teal)" data-to="f10-platform"/>
+</g>
+</svg>

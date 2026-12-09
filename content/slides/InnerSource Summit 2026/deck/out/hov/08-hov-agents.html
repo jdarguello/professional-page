@@ -1,0 +1,106 @@
+<!-- ══════════════ 08 · GITOPS HEART ══════════════ -->
+<section class="slide content light p08" data-title="GitOps as the heart of platform engineering: every interface converges on one desired state" data-time="1:00">
+  <style>
+    .p08 .body { display: flex; flex-direction: column; }
+    .p08.slide.content .sub { margin-bottom: 4px; }
+    .p08 .fig { position: relative; width: 1184px; height: 370px; }
+    .p08 .callout { margin-top: 10px; padding: 10px 22px; }
+    .p08 svg.dia .edge-lab.ok { fill: var(--ok); }
+    .p08 svg.dia .edge-lab.bad { fill: var(--bad); }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px). Actor tiles 36 px (Backstage on a deep-teal tile, as on 07; the coding-agents illustration);
+       the controller's Argo CD chip and the outcome chips on white (pattern of 08a) */
+    .p08 .lg { position: absolute; display: block; object-fit: contain; box-sizing: border-box; }
+    .p08 .lg.door { width: 36px; height: 36px; left: 12px; }
+    .p08 .lg.door.deep { padding: 5px; background: var(--teal-900); border-radius: 8px; }
+    .p08 .lg.bs { top: 20px; }
+    .p08 .lg.agent { top: 314px; border-radius: 8px; object-fit: cover; }   /* the user's illustration, square crop of its icon (dark background kept) */
+    .p08 .lg.chip { padding: 4px; background: var(--white); border-radius: 10px; }
+    .p08 .lg.argo { width: 44px; height: 44px; left: 788px; top: 32px; }
+    .p08 .lg.out { width: 46px; height: 46px; top: 262px; }
+    .p08 .lg.out.wide { width: 54px; }   /* the three cloud marks share one tile: 54 × 46 chips, 8 px apart, centred on it */
+    .p08 .lg.aws { left: 506px; }
+    .p08 .lg.az { left: 568px; }
+    .p08 .lg.gcp { left: 630px; }
+    .p08 .lg.k8s2 { left: 804px; }
+    .p08 .lg.helm { left: 1009px; }
+    .p08 .lg.xp { left: 1063px; }
+    /* ── hover preview (2 Nov 2026; brief §7.2): data-pick on the four doors → data-show on the slide; a click pins, keys 1–4 pin.
+       Each actor's will → its branch of the bus → its PR card → +1 commit → Argo CD out of sync → in sync → the tile it produces.
+       Cascade ≈ 1.5 s by transition-delay (0 · 200 · 350 · 550 · 700 · 850 · 1250 · 1300 · 1350 · 1450 ms); release is instant
+       (the base state has no transition). The g.hov layer is gated by the step groups already .on (sibling combinator). */
+    .p08 .lg.door { pointer-events: none; }
+    .p08 svg.dia g.hov, .p08 svg.dia g.hov * { pointer-events: none; }
+    .p08 svg.dia g.hov .h { visibility: hidden; opacity: 0; transition: none; }
+    .p08 svg.dia g.hov .t350 { transition-delay: 350ms; }
+    .p08 svg.dia g.hov .t550 { transition-delay: 550ms; }
+    .p08 svg.dia g.hov .t700 { transition-delay: 700ms; }
+    .p08 svg.dia g.hov .t1250 { transition-delay: 1250ms; }
+    .p08 svg.dia g.hov .t1450 { transition-delay: 1450ms; }
+    .p08 svg.dia g.hov .b { font-weight: 800; }
+    .p08 svg.dia g.hov .will { font-weight: 700; }
+    .p08 svg.dia g.hov .okt { fill: var(--ok); }
+    .p08 svg.dia g.hov .field { fill: var(--white); stroke: var(--teal-400); stroke-width: 1.5; }
+    .p08 svg.dia g.hov .bubble { fill: var(--teal-050); stroke: var(--teal-200); stroke-width: 1.5; }
+    .p08 svg.dia g.hov .card { fill: var(--white); stroke: var(--isc-teal); stroke-width: 2; }
+    .p08 svg.dia g.hov .nub, .p08 svg.dia g.hov .tpill { fill: var(--isc-teal); }
+    .p08 svg.dia g.hov .ring { fill: var(--isc-teal); stroke: var(--teal-900); stroke-width: 3.2; }
+    .p08 svg.dia g.hov .pill-out { fill: var(--white); }
+    .p08 svg.dia g.hov .pill-in { fill: var(--ok); }
+    .p08 svg.dia #f08-argo-cmp, .p08 svg.dia #f08-argo-cnv { stroke: var(--white); stroke-width: 0; }
+    .p08[data-show="portal"] svg.dia g.hov .hov-portal .h.s0,
+    .p08[data-show="portal"] svg.dia [data-step="1"].on ~ g.hov .hov-portal .h.s1,
+    .p08[data-show="portal"] svg.dia [data-step="2"].on ~ g.hov .hov-portal .h.s2,
+    .p08[data-show="cli"] svg.dia g.hov .hov-cli .h.s0,
+    .p08[data-show="cli"] svg.dia [data-step="1"].on ~ g.hov .hov-cli .h.s1,
+    .p08[data-show="cli"] svg.dia [data-step="2"].on ~ g.hov .hov-cli .h.s2,
+    .p08[data-show="yaml"] svg.dia g.hov .hov-yaml .h.s0,
+    .p08[data-show="yaml"] svg.dia [data-step="1"].on ~ g.hov .hov-yaml .h.s1,
+    .p08[data-show="yaml"] svg.dia [data-step="2"].on ~ g.hov .hov-yaml .h.s2,
+    .p08[data-title] svg.dia g.hov .hov-agents .h.s0,
+    .p08[data-title] svg.dia [data-step="1"].on ~ g.hov .hov-agents .h.s1,
+    .p08[data-title] svg.dia [data-step="2"].on ~ g.hov .hov-agents .h.s2
+      { visibility: visible; opacity: 1; transition-property: opacity, visibility; transition-duration: .34s, 0s; transition-timing-function: cubic-bezier(.16,1,.3,1), linear; }
+    .p08[data-title] svg.dia [id^="f08-door-"], .p08[data-title] .lg.door { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 0ms; }
+    .p08[data-show="portal"] svg.dia #f08-door-portal, .p08[data-show="portal"] .lg.bs, .p08[data-show="cli"] svg.dia #f08-door-cli, .p08[data-show="yaml"] svg.dia #f08-door-yaml, .p08[data-title] svg.dia #f08-door-agents, .p08[data-title] .lg.agent { opacity: 1; }
+    .p08[data-show="portal"] svg.dia #f08-door-portal > rect.box, .p08[data-show="cli"] svg.dia #f08-door-cli > rect.box, .p08[data-show="yaml"] svg.dia #f08-door-yaml > rect.box, .p08[data-title] svg.dia #f08-door-agents > rect.box { stroke: var(--isc-teal); stroke-width: 3; transition: stroke-width .34s cubic-bezier(.16,1,.3,1) 0ms; }
+    .p08[data-show="portal"] svg.dia #f08-door-portal > text.txt, .p08[data-show="cli"] svg.dia #f08-door-cli > text.txt, .p08[data-show="yaml"] svg.dia #f08-door-yaml > text.txt, .p08[data-title] svg.dia #f08-door-agents > text.txt { opacity: 0; transition: opacity .2s ease; }
+    .p08[data-title] svg.dia [id^="f08-bus-"] { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 200ms; }
+    .p08[data-show="portal"] svg.dia #f08-bus-portal, .p08[data-show="cli"] svg.dia #f08-bus-cli, .p08[data-show="yaml"] svg.dia #f08-bus-yaml, .p08[data-title] svg.dia #f08-bus-agents { opacity: 1; stroke: var(--teal-900); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 200ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 200ms; }
+    .p08[data-title] svg.dia #f08-ln-merge { stroke: var(--teal-900); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 550ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 550ms; }
+    .p08[data-title] svg.dia #f08-ln-reads { stroke: var(--teal-900); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 700ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 700ms; }
+    .p08[data-title] svg.dia #f08-argo-role, .p08[data-title] svg.dia #f08-argo-fix { opacity: .5; transition: opacity .34s cubic-bezier(.16,1,.3,1) 700ms; }
+    .p08[data-title] svg.dia #f08-argo-cmp { stroke-width: .8px; transition: stroke-width .34s cubic-bezier(.16,1,.3,1) 700ms; }
+    .p08[data-title] svg.dia #f08-argo-cnv { stroke-width: .8px; transition: stroke-width .34s cubic-bezier(.16,1,.3,1) 850ms; }
+    .p08[data-title] svg.dia #f08-ln-drift, .p08[data-title] svg.dia #f08-lab-drift { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 700ms; }
+    .p08[data-title] svg.dia #f08-ln-ok { stroke-width: 3.4; transition: stroke-width .34s cubic-bezier(.16,1,.3,1) 1300ms; }
+    .p08[data-title] svg.dia [id^="f08-real-"], .p08[data-title] .lg.out { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 1350ms; }
+    .p08[data-show="portal"] svg.dia #f08-real-apps, .p08[data-show="portal"] .lg.helm, .p08[data-show="portal"] .lg.xp, .p08[data-show="cli"] svg.dia #f08-real-cluster, .p08[data-show="cli"] .lg.k8s2, .p08[data-show="yaml"] svg.dia #f08-real-cloud, .p08[data-show="yaml"] .lg.aws, .p08[data-show="yaml"] .lg.az, .p08[data-show="yaml"] .lg.gcp, .p08[data-title] svg.dia #f08-real-apps, .p08[data-title] .lg.helm, .p08[data-title] .lg.xp, .p08[data-title] svg.dia #f08-real-cloud, .p08[data-title] .lg.aws, .p08[data-title] .lg.az, .p08[data-title] .lg.gcp { opacity: 1; }
+    .p08[data-show="portal"] svg.dia #f08-real-apps > rect.box, .p08[data-show="cli"] svg.dia #f08-real-cluster > rect.box, .p08[data-show="yaml"] svg.dia #f08-real-cloud > rect.box, .p08[data-title] svg.dia #f08-real-apps > rect.box, .p08[data-title] svg.dia #f08-real-cloud > rect.box { stroke: var(--isc-teal); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 1350ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 1350ms; }
+    @keyframes p08-pop { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.16); } }
+    .p08[data-show="portal"] .lg.helm.on, .p08[data-show="cli"] .lg.k8s2.on, .p08[data-show="yaml"] .lg.aws.on, .p08[data-show="yaml"] .lg.az.on, .p08[data-show="yaml"] .lg.gcp.on, .p08[data-title] .lg.helm.on, .p08[data-title] .lg.aws.on, .p08[data-title] .lg.az.on, .p08[data-title] .lg.gcp.on { animation: p08-pop .5s cubic-bezier(.16,1,.3,1) 1450ms both; }
+    .p08:is(html.reduce-motion *) svg.dia *, .p08:is(html.reduce-motion *) .lg,
+    .p08:is(body.print-mode *) svg.dia *, .p08:is(body.print-mode *) .lg { transition: none !important; animation: none !important; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>GitOps is the <em>heart</em> of the platform</h2>
+  <div class="body">
+    <div class="sub">from artifacts to a whole platform</div>
+    <div class="fig">
+<!-- @figure: 08-gitops-heart-pipeline.svg -->
+      <img class="lg door deep bs" src="assets/logos/backstage-icon-color.svg" alt="Backstage" data-step="0" data-effect="pop" data-delay="400">
+      <img class="lg door agent" src="assets/coding-agents-logo-crop.png" alt="coding agents" data-step="0" data-effect="pop" data-delay="700">
+      <img class="lg chip argo" src="assets/logos/argo-icon-color.svg" alt="Argo CD" data-step="2" data-effect="pop" data-delay="250">
+      <img class="lg chip out wide aws" src="assets/logos/aws-logo-color.svg" alt="AWS" data-step="2" data-effect="pop" data-delay="1600">
+      <img class="lg chip out wide az" src="assets/logos/azure-icon-color.svg" alt="Microsoft Azure" data-step="2" data-effect="pop" data-delay="1660">
+      <img class="lg chip out wide gcp" src="assets/logos/google-cloud-icon-color.png" alt="Google Cloud" data-step="2" data-effect="pop" data-delay="1720">
+      <img class="lg chip out k8s2" src="assets/logos/kubernetes-icon-color.svg" alt="Kubernetes" data-step="2" data-effect="pop" data-delay="1780">
+      <img class="lg chip out helm" src="assets/helm_logo.svg" alt="Helm" data-step="2" data-effect="pop" data-delay="1880">
+      <img class="lg chip out xp" src="assets/logos/crossplane-icon-color.svg" alt="Crossplane" data-step="2" data-effect="pop" data-delay="1940">
+    </div>
+    <div class="callout" data-step="3" data-effect="enter"><b>“Merged” means “deployed”.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:00 · GitOps as the heart of the platform. · Oscar</span></p>
+    <p>Here is that layer. A platform is a product, and people consume it at the level they choose: through a portal; through a CLI; by writing the YAML request themselves; and, increasingly, by asking a coding agent to draft it. <em>(→ 1: the four doors converge on the pull request; merged, it enters the desired state)</em> Whatever the door, it produces the same thing: a pull request. Merged, it becomes the desired state, kept in Git, and that is the only way the desired state changes. <em>(→ 2: Argo CD reads the desired state; the green arrow converges the actual state, the dashed red one brings drift back; then the three tiles of what runs)</em> At the heart sits a loop. A controller, Argo CD, runs inside the cluster, reads the desired state, compares it with what runs, and converges; if reality drifts, it corrects it. Nobody pushes to production, not even the agent. What the loop produces is the real thing: cloud infrastructure, the cluster, the applications. <em>(→ 3: the callout)</em> Merged means deployed. That one sentence is why InnerSource applies: if a merged pull request is how the platform changes, then who may open one, who may approve it and what checks it must pass is, by definition, the governance. Hold this picture: GitOps is the heart of the platform; by the end, of the holding.</p>
+    <p class="warn">⚠ Spoken text is the manager's draft (1 Nov 2026, after the user's redesign of the figure), to be read by Oscar; ≈ 175 words ≈ 1:10 (ceiling 1:15): trim “by the end, of the holding” first, then “not even the agent”. · The rhyme with 19 is deliberate: 08 plants “GitOps is the heart of the platform”, 19 scales it to “GitOps is the heart of the holding” (19 does not change). · Only Argo CD on screen and in the spoken text (user decision 1 Nov 2026: not both engines on one slide); Flux is the alternative engine, name it if asked; the examples in 10–12 stay with Argo CD. · Coding agents are the fourth door (user, 1 Nov 2026): on screen *propose, never push*; 17 develops it (“AI proposes, GitOps disposes”); the icon is the user's own illustration (`assets/coding-agents-logo.jpeg`, square crop of its icon in `assets/coding-agents-logo-crop.png`, original kept). · Outcome images: AWS · Azure · Google Cloud on *cloud infrastructure* (the production environment, user decision 1 Nov 2026; Google Cloud icon from the user's own PPTX, AWS and Azure marks from Wikimedia Commons), Kubernetes on *the cluster*, Helm and Crossplane on *applications* (Crossplane added 1 Nov 2026 at the user's request; 11 explains it). The desired-state glyph is a git fork drawn after the user's reference `assets/branches-logo.jpeg` (trunk between two ring nodes, a branch to a third), in the deck's ink. · The YAML door carries a drawn document glyph, not the Kubernetes logo (user, 1 Nov 2026: no repeated logo); “Kubernetes API + CRD” left the screen and is still spoken as “a YAML request” (11 picks it up with Crossplane). · Off screen, the four OpenGitOps v1.0 principles (Declarative · Versioned and immutable · Pulled automatically · Continuously reconciled): the figure already shows them; ⚠ verify the exact wording if quoted. · “A portal” is the InnerSource Portal / IdP of the user's deck (slide 14), drawn with the Backstage icon introduced on 07. · The model, never “we run this”. · Bridge to 08a: “Now the neighbourhood.” · Hover preview (2 Nov 2026): hover a door, or press 1–4, to show that actor's request (a click or the same key pins and releases it; it only shows as far as the current step has revealed). Its examples (the <em>checkout</em> service, the <code>platform</code> CLI name, the <code>Database</code> claim kind, every file path, the PR titles) are illustrative, not a real repository; Argo CD's own labels for the pill are <em>OutOfSync</em> / <em>Synced</em>, shown here as <em>out of sync → in sync</em> to match 08a.</p>
+  </aside>
+</section>

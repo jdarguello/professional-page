@@ -1,0 +1,51 @@
+<!-- ══════════════ 09 · PLATFORM CONCEPT ══════════════ -->
+<section class="slide content light p09" data-title="What a platform is" data-time="1:00">
+  <style>
+    .p09 .compare { margin-top: 2px; gap: 28px; align-items: stretch; grid-template-columns: 1fr 1fr; }
+    .p09 .compare .col .bullets li { font-size: 22px; line-height: 1.35; margin-bottom: 12px; }
+    .p09 .compare .col .bullets li span { color: var(--body-c); font-weight: 600; }
+    .p09 .compare .col .nw { white-space: nowrap; }
+    .p09 .col.drift { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 10px; align-content: start; padding: 16px 20px 8px; }
+    .p09 .col.drift .pill { grid-column: 1 / -1; justify-self: start; margin-bottom: 10px; }
+    .p09 .tile { background: var(--surface-2); border-radius: 12px; padding: 10px 8px 8px; text-align: center; }
+    .p09 .tile .co { font-size: 17px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+    .p09 .tile .r { font-size: 15px; font-weight: 600; line-height: 22px; color: var(--body-c); border-top: 1px solid var(--line); }
+    .p09 .tile .dep { font-size: 15px; font-weight: 700; line-height: 20px; color: var(--ink); margin-top: 6px; }
+    .p09 .tile .ver { font-family: var(--font-mono); font-size: 34px; font-weight: 700; color: var(--bad); line-height: 1.1; }
+    .p09 .col.drift .bullets { grid-column: 1 / -1; margin-top: 10px; }
+    .p09 .col.drift .bullets li { font-size: 18px; margin-bottom: 2px; }
+    .p09 .col.drift .note { grid-column: 1 / -1; font-size: 17px; color: var(--muted); }
+    .p09 .callout { margin-top: 8px; font-size: 22px; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>A platform is a bundle, <em>rebuilt per company</em></h2>
+  <div class="body">
+    <div class="compare">
+      <div class="col" data-step="1" data-effect="rows">
+        <div class="pill">A platform is a bundle</div>
+        <ul class="bullets">
+          <li><b>controllers</b> <span>— ingress, certs, DNS, secrets</span></li>
+          <li><b>tools</b> <span>— observability, GitOps engine, <span class="nw">policy engine</span></span></li>
+          <li><b>golden paths</b> <span>— how you get a database, <span class="nw">a queue, a service</span></span></li>
+          <li><b>policies</b> <span>— what is allowed by default</span></li>
+        </ul>
+      </div>
+      <div class="col drift" data-step="2" data-effect="stagger">
+        <div class="pill ghost">…rebuilt per company</div>
+        <div class="tile"><div class="co">Company A</div><div class="r">controllers</div><div class="r">tools</div><div class="r">golden paths</div><div class="r">policies</div><div class="dep">cert-manager</div><div class="ver">1.14</div></div>
+        <div class="tile"><div class="co">Company B</div><div class="r">controllers</div><div class="r">tools</div><div class="r">golden paths</div><div class="r">policies</div><div class="dep">cert-manager</div><div class="ver">1.16</div></div>
+        <div class="tile"><div class="co">Company C</div><div class="r">controllers</div><div class="r">tools</div><div class="r">golden paths</div><div class="r">policies</div><div class="dep">cert-manager</div><div class="ver">1.12</div></div>
+        <ul class="bullets">
+          <li><b>The same audit finding,</b> three times</li>
+          <li><b>Three</b> onboarding guides</li>
+        </ul>
+        <div class="note">Versions are illustrative.</div>
+      </div>
+    </div>
+    <div class="callout" data-step="3"><b>Treat the platform as the framework:</b> one definition, many instances.</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:00 · What a platform is. · Oscar</span></p>
+    <p><em>(→ 1: the bundle column)</em> When we say platform we mean a bundle: the controllers, the tools, the golden paths and the default policies that every company in the group needs. Nothing in that list is company-specific, <em>(→ 2: the three company tiles with their version drift)</em> yet each company builds and maintains its own copy. The reusable framework InnerSource promised for code is exactly this bundle. <em>(→ 3: the callout)</em> One definition, instantiated per company.</p>
+    <p class="warn">⚠ The version numbers on the tiles (cert-manager 1.14 / 1.16 / 1.12) and "the same audit finding, three times" are illustrative, and the slide says so; replace with real, anonymised drift if available. · Say "the model" / "the design", never "we run this".</p>
+  </aside>
+</section>

@@ -1,0 +1,79 @@
+<!-- ══════════════ 08d · SHARE THE PLATFORM, KEEP YOUR DIFFERENCES ══════════════ -->
+<section class="slide content light p08d" data-title="Shared platform with custom config, the GitOps way: one pinned platform release (the blueprint), one Kustomize overlay per company (the tracing sheet), Argo CD reconciling each company's result; reusable improvements return upstream by pull request" data-time="1:20">
+  <style>
+    .p08d .body { display: flex; flex-direction: column; }
+    .p08d .fig { position: relative; width: 1184px; height: 400px; }
+    .p08d .callout { margin-top: 10px; padding: 10px 22px; }
+    /* scene-only text variants (the figure uses shell classes; these refine three of them) */
+    .p08d svg.dia .edge-lab.i { font-style: italic; font-weight: 700; }
+    /* the editor window (hover): tokens on a --night canvas (declared deviation, as 08's consoles: the user asked for a black window; keys yellow as the shell's .code, values in the window's accent, comments and gutter muted); inherited lines regular, what the sheet changes bold + white with a change bar in the gutter */
+    .p08d svg.dia text.cd { font-size: 12.5px; fill: var(--teal-050); }
+    .p08d svg.dia text.cd.b { font-weight: 800; fill: var(--white); }
+    .p08d svg.dia text.cd .k { fill: var(--yellow); font-weight: 700; }
+    .p08d svg.dia text.cd .s { fill: var(--isc-teal); }
+    .p08d svg.dia text.cd .c { fill: var(--teal-200); font-style: italic; }
+    .p08d svg.dia text.gut { font-family: var(--font-mono); font-size: 12.5px; fill: var(--teal-200); }
+    .p08d svg.dia text.tab { font-size: 13px; font-weight: 700; fill: var(--teal-100); }
+    .p08d svg.dia text.tab.on { fill: var(--white); }
+    .p08d svg.dia text.tab .dir { font-size: 12.5px; font-weight: 400; fill: var(--teal-400); }
+    .p08d svg.dia text.tab.on .dir { fill: var(--teal-100); }
+    /* step 2: Argo CD raises each building from the ground up over its dashed drawing (brief §7.2, custom animation with guards) */
+    @keyframes p08d-build { from { clip-path: inset(100% -8px -8px -8px); } to { clip-path: inset(-8px -8px -8px -8px); } }
+    .p08d svg.dia g.build.on > g { animation: p08d-build 1000ms cubic-bezier(.16,1,.3,1) 500ms both; }
+    .p08d svg.dia g.build.b.on > g { animation-delay: 650ms; }
+    .p08d:is(html.reduce-motion *) svg.dia g.build.on > g, .p08d:is(body.print-mode *) svg.dia g.build.on > g { animation: none; }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px), on the tiles the figure leaves free */
+    .p08d .lg { position: absolute; display: block; box-sizing: border-box; object-fit: contain; pointer-events: none; }
+    .p08d .lg.isc { left: 32px; top: 74px; width: 24px; height: 28px; }   /* on the yellow hexagon, as on 03, 07, 08a and 08c */
+    .p08d .lg.swan { left: 572px; top: 141px; width: 28px; height: 28px; }   /* 08c's coding-agent swan: company A enabled reviewer-agent */
+    .p08d .lg.argo { top: 296px; width: 36px; height: 36px; }   /* in each crane's white cabin */
+    .p08d .lg.argo.a { left: 446px; }
+    .p08d .lg.argo.b { left: 818px; }
+    .p08d .lg.kz { left: 11px; top: 371px; width: 22px; height: 22px; }   /* Kustomize, the key of the legend's second line */
+    /* ── hover preview (brief §7.2, as on 08c): data-pick on the two tracing sheets → data-show on the slide; a click pins, keys 1–2.
+       The sheet → its consume · pinned rail → its changed details → its in sync; for B also the PR rail; last, that company's kustomization.yaml
+       in an editor window over the table (tab bar: the other company's tab is a [data-pick] that opens its file; × is a [data-pick] of the same key,
+       so it releases the pin; data-ui on the window: clicks inside never advance; 420 wide so the A crane's caption stays whole). The other company dims to .42. Cascade ≈ 1.2 s by
+       transition-delay; release is instant. Gated by the step groups already .on. The window only takes the pointer while visible (visiblePainted). */
+    .p08d svg.dia g.hov, .p08d svg.dia g.hov * { pointer-events: none; }
+    .p08d svg.dia g.hov .win, .p08d svg.dia g.hov .win * { pointer-events: visiblePainted; }
+    .p08d svg.dia g.hov .win .tabx:hover text, .p08d svg.dia g.hov .win .tabx:hover text .dir { fill: var(--white); }
+    .p08d svg.dia g.hov .win .tabx:hover > rect, .p08d svg.dia g.hov .win .tabx:hover > path:first-child { fill: var(--teal-700); }
+    .p08d svg.dia g.hov .win .tabx:hover > path:last-child { stroke: var(--white); }
+    .p08d svg.dia g.hov .h { visibility: hidden; opacity: 0; transition: none; }
+    .p08d svg.dia g.hov .t500 { transition-delay: 500ms; }
+    .p08d svg.dia g.hov .t800 { transition-delay: 800ms; }
+    .p08d svg.dia g.hov .t1200 { transition-delay: 1200ms; }
+    .p08d svg.dia [data-step="1"].on ~ g.hov .hov-a .h.s1,
+    .p08d svg.dia [data-step="2"].on ~ g.hov .hov-a .h.s2,
+    .p08d[data-show="b"] svg.dia [data-step="1"].on ~ g.hov .hov-b .h.s1,
+    .p08d[data-show="b"] svg.dia [data-step="2"].on ~ g.hov .hov-b .h.s2
+      { visibility: visible; opacity: 1; transition-property: opacity, visibility; transition-duration: .34s, 0s; transition-timing-function: cubic-bezier(.16,1,.3,1), linear; }
+    .p08d svg.dia [id^="f08d-b-"], .p08d .lg.b,
+    .p08d[data-show="b"] svg.dia [id^="f08d-a-"], .p08d[data-show="b"] .lg.a { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 0ms; }
+    .p08d svg.dia #f08d-a-sheet > path.sheet, .p08d[data-show="b"] svg.dia #f08d-b-sheet > path.sheet { stroke: var(--isc-teal); stroke-width: 3; }
+    .p08d svg.dia #f08d-a-consume, .p08d[data-show="b"] svg.dia #f08d-b-consume { stroke: var(--teal-900); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 250ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 250ms; }
+    .p08d[data-pin] svg.dia g.hov .win.t1200 { transition-delay: 0ms; }   /* pinned (a click or a key asked for the file): the window opens at once; the hover keeps the cascade */
+    .p08d[data-show="b"] svg.dia #f08d-ln-pr { stroke: var(--teal-900); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 1000ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 1000ms; }
+    .p08d:is(html.reduce-motion *) svg.dia *, .p08d:is(html.reduce-motion *) .lg,
+    .p08d:is(body.print-mode *) svg.dia *, .p08d:is(body.print-mode *) .lg { transition: none !important; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>Share the platform, <em>keep your differences</em></h2>
+  <div class="body">
+    <div class="fig">
+      <!-- @figure: 08d-company-overlays-table.svg -->
+      <img class="lg isc" src="assets/innersource-commons-logo.png" alt="InnerSource Commons" data-step="0" data-effect="pop" data-delay="400">
+      <img class="lg swan a" src="assets/coding-agent-logo-crop.png" alt="coding agent" data-step="1" data-effect="pop" data-delay="1800">
+      <img class="lg kz" src="assets/logos/kustomize-icon-color.png" alt="Kustomize" data-step="1" data-effect="pop" data-delay="2300">
+      <img class="lg argo a" src="assets/logos/argo-icon-color.svg" alt="Argo CD" data-step="2" data-effect="pop" data-delay="200">
+      <img class="lg argo b" src="assets/logos/argo-icon-color.svg" alt="Argo CD" data-step="2" data-effect="pop" data-delay="350">
+    </div>
+    <div class="callout" data-step="3" data-effect="enter" data-delay="2900"><b>Customize locally; contribute reusable improvements upstream.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:20 · Share the platform, keep your differences. · Oscar ⚠</span></p>
+    <p>Back at the drawing table. One blueprint for the whole holding: the platform, release 1.4.0, kept by Trusted Committers. <em>(→ 1: a dot runs from the v1.4.0 stamp along “consume · pinned”; the two tracing sheets land, each pinned to v1.4.0 · base; under each, the inherited drawing in dashed lines with the changed details in bold; then the legend’s second line, “a Kustomize overlay”)</em> Nobody redraws it. Each company lays a tracing sheet over it and writes only what is its own. In Kubernetes terms, that sheet is a Kustomize overlay: the shared configuration underneath, the company's changes on top, nothing copied. Company A fills in its domain and enables the reviewer agent from the marketplace. Company B fills in its domain and asks for six gateways instead of two. Everything else shows through. <em>(→ 2: two Argo CD cranes; each building rises over its dashed drawing, same silhouette; “in sync” hangs from each hook)</em> Argo CD, one per company, reads the composed drawing and builds it. Two buildings, one silhouette, different details. In sync means what stands is what the sheets say; not that it is healthy, not that it is compliant. A sheet could redraw anything; what must not change is guarded by policy checks and by who may merge, not by the blueprint. <em>(→ 3: B’s note “+ gateway autoscaling”; a dot runs back along the dashed rail “contribute back (PR) · reviewed by Trusted Committers”; “merged”, “v1.5.0 next” on the blueprint; then the callout)</em> Then B's team writes autoscaling for the gateway. That is not a company difference, that is an improvement, so it goes the other way: a pull request to the blueprint, reviewed by Trusted Committers, merged into 1.5.0. A and B stay on 1.4.0 until they bump, on purpose. Customize locally; contribute reusable improvements upstream.</p>
+    <p class="warn">⚠ Spoken text is the planner's draft (2 Nov 2026, afternoon), to be read by Oscar (voice ⚠ to confirm, as all of Part 3); ≈ 204 words ≈ 1:22 (ceiling 1:20: trim “not by the blueprint” first, then “from the marketplace”, then “on purpose”). Deck ≈ 31:20 with this slide (≈ 31:35 with 08a's clip); cuts 16 → 21 remain the user's decision. · <b>Never “we run this”</b>: it is <i>the model</i>. The holding, company A / B, <code>holding/platform</code>, <code>v1.4.0</code> / <code>v1.5.0</code>, <code>ingress-gateway</code>, <code>*.company-a.example</code> / <code>*.company-b.example</code>, <code>gateway autoscaling</code> and <code>reviewer-agent v0.3</code> (08c's / 18's placeholder) are illustrative. · <b>The metaphor, mapped</b>: blueprint = the versioned platform base (10's InnerSource repo, pinned at a release); tracing sheet = the company's Kustomize overlay (10's / 12's internal repo); building = that company's desired configuration reconciled into its environment (its cluster); crane = Argo CD, one per company (10: “Argo CD or Flux in the company's cluster”; 08a's hub Argo CD applies the compliance package: two loops, no contradiction, say so if asked); dashed rail = the upstream pull request. · <b>Responsibilities</b>: Helm packages the rooms (charts in the base; 05a); Kustomize composes / customises Kubernetes manifests; Argo CD reconciles desired state; policy engines (15) and authorisation (<code>CODEOWNERS</code>, 14) enforce constraints. An inherited base cannot stop an overlay from changing it: mandatory controls are enforced separately (said aloud in step 2). · <b>Not implied</b>: that a merged PR guarantees a successful deployment (a sync can fail; <i>in sync</i> is the status Argo CD reports, nothing more); that synced proves health or compliance (said aloud); that publishing v1.5.0 upgrades pinned consumers (A and B stay on <code>v1.4.0 · base</code> until they bump in a PR of their own: 12's <i>Pin</i> line); that secrets belong in Git (domain and replica count are not secrets; secrets go to an external secret manager, not into the overlay); that this holding is in production. · <b>Kustomize syntax</b> ⚠ (the two hover windows, A's and B's files; the user asked for A's on 3 Nov 2026, so the “one excerpt” limit of the brief is lifted for this slide): remote base <code>github.com/org/repo//path?ref=tag</code> as on 12 (verify against the Kustomize version shown); A's <code>components:</code> line is 12's catalog path, <code>github.com/holding/platform//catalog/agents/reviewer?ref=v1.4.0</code>, soft-wrapped after <code>agents/</code> as an editor does (the continuation has no line number: one logical line, 66 characters, the window fits 51); B's <code>replicas:</code> (<code>name</code> + <code>count</code>) targets <code>ingress-gateway</code>, the room drawn in the scene; <code>patches:</code> with <code>path:</code> (the modern form; <code>patchesStrategicMerge</code> is deprecated): verify; one space before the inline comment so the line fits the window. <code>patches/domain.yaml</code> sets the hostnames the gateway serves, not the DNS zone (zone and IDs come from 05's OpenTofu layers, as 12 says): nothing here patches infrastructure. Flux users may prefer <code>OCIRepository</code> + <code>Kustomization</code>. · Argo CD alone on screen (as 08, 08a, 08c); Flux only if asked; no kagent · kmcp · agentgateway on screen or aloud. · On screen, inherited reads muted (pale windows, regular / italic) and what a sheet changed reads bold and dark: A changes domain and agents, B changes domain and capacity. · Hover: point at a sheet, or press 1–2, to follow that company's layer (sheet → its consume rail → its changed details → its in sync; for B also the PR rail; last, that company's <code>kustomization.yaml</code> opens in an editor window over the table: dark canvas, a tab bar with both files, the active tab underlined in teal, a × that closes it, line numbers and a change bar beside what the sheet changes); gated by step; a click or the same key pins and releases; once pinned, the other company's tab switches file and × closes; clicks inside the window never advance; not printed, not needed: optional. A's window is an <b>excerpt</b> of slide 12's file (there: 9 lines, <code>payments-operator</code> and <code>cluster-ids.yaml</code> included, the base on line 3; here: the lines the scene draws, numbered 1–6, the base on line 2); say “an excerpt” if asked. The window canvas is <code>--night</code> (brief §2 reserves it for the night canvas: declared deviation, as 08's consoles; the user asked for a black window). Once pinned, the window opens at once (no 1.2 s delay), so switching tabs is instant; the hover keeps the cascade. · Logos as <code>&lt;img&gt;</code> overlays, never inside the SVG: InnerSource Commons on the yellow hexagon; <code>argo-icon-color.svg</code> in both crane cabins; 08c's swan (<code>coding-agent-logo-crop.png</code>) in A's agents floor; the Kustomize mark (<code>assets/logos/kustomize-icon-color.png</code>, kustomize.io's favicon from the kubernetes-sigs/kustomize repository) as the legend's key. · <b>Overlap with 10 and 12</b> (reported, not edited): on 10, “it references the generic platform at a version; it patches what is specific to the company…”, “the arrow goes the other way: a pull request to the base” and the tagline <i>customize, never fork</i>; on 12, “This is a company's overlay”, “Line three references the generic platform at a tag” and “Bumping the platform version is a one-line pull request”. Suggested openings, not applied: 10 “You saw the drawing table; here are the two repositories behind it”; 12 “Company A's sheet, line by line”. Tension with 09 (“yet each company builds and maintains its own copy”) after 08a and 08d showed the target model: say “in this model”. · Bridges, not applied: 08c now ends “First, what exactly goes into a platform, and why every company builds its own”, which jumps over this slide → proposed “Shared, pinned, reconciled. But a holding is not one company: how do they share a platform without becoming identical?”; 09 fits unchanged (optional lead-in “What exactly is drawn on that blueprint?”).</p>
+    <p>Now let's change one company's configuration without rebuilding the platform.</p>
+  </aside>
+</section>

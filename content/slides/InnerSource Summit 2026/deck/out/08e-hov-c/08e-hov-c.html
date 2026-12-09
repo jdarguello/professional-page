@@ -1,0 +1,57 @@
+<!-- ══════════════ 08e · SHARED FOUNDATIONS, EXPLICIT DECISION RIGHTS ══════════════ -->
+<section class="slide content light p08e" data-title="Shared foundations, explicit decision rights: who may change what on the drawing table — company configuration decided on the sheet by company maintainers, a reusable capability proposed upstream to the platform's Trusted Committers, a mandatory control owned by control owners and checked on the result" data-time="1:15">
+  <style>
+    .p08e .body { display: flex; flex-direction: column; }
+    .p08e .fig { position: relative; width: 1184px; height: 400px; }
+    .p08e .callout { margin-top: 10px; padding: 10px 22px; }
+    /* scene-only refinements of shell classes (as 08d) */
+    .p08e svg.dia .edge-lab.i { font-style: italic; font-weight: 700; }
+    /* the two "who decides" leaders: thinner and lighter than a grammar arrow (they are annotations, not the deck's arrows) */
+    .p08e svg.dia .ln.lead { stroke: var(--teal-600); stroke-width: 1.8; }
+    /* a routed slip dims in the tray, but stays readable: "encryption in transit" is only written there (declared: .55, not the shell's .42) */
+    .p08e svg.dia .piece.dim { opacity: .55; }
+    /* logo: <img> overlay in figure coordinates (1 unit = 1 px) */
+    .p08e .lg { position: absolute; display: block; box-sizing: border-box; object-fit: contain; pointer-events: none; }
+    .p08e .lg.isc { left: 32px; top: 74px; width: 24px; height: 28px; }   /* on the yellow hexagon, as on 08d */
+    /* ── hover preview (brief §7.2, as on 08d): data-pick on the three tray slips (keys 1–3, top · middle · bottom) and on their
+       destinations → data-show on the slide. That route lights (its slip back to full strength, its leader / rail darker,
+       outlines on its slip and its stamp or foundation texts); the other two routes dim to .42. Gated by the step that routed it
+       (a route that has not been told yet does nothing). Optional, never printed, never needed. */
+    .p08e svg.dia g.hov, .p08e svg.dia g.hov * { pointer-events: none; }
+    .p08e svg.dia g.hov .h { visibility: hidden; opacity: 0; transition: none; }
+    .p08e svg.dia g.hov .t350 { transition-delay: 350ms; }
+    .p08e[data-show="a"] svg.dia [data-step="2"].on ~ g.hov .hov-a .h,
+    .p08e[data-show="b"] svg.dia [data-step="1"].on ~ g.hov .hov-b .h,
+    .p08e svg.dia [data-step="3"].on ~ g.hov .hov-c .h
+      { visibility: visible; opacity: 1; transition-property: opacity, visibility; transition-duration: .34s, 0s; transition-timing-function: cubic-bezier(.16,1,.3,1), linear; }
+    .p08e[data-show="a"]:has(svg.dia [data-step="2"].on) svg.dia [id^="f08e-r1-"],
+    .p08e[data-show="a"]:has(svg.dia [data-step="2"].on) svg.dia [id^="f08e-r3-"],
+    .p08e[data-show="b"]:has(svg.dia [data-step="1"].on) svg.dia [id^="f08e-r2-"],
+    .p08e[data-show="b"]:has(svg.dia [data-step="1"].on) svg.dia [id^="f08e-r3-"],
+    .p08e:has(svg.dia [data-step="3"].on) svg.dia [id^="f08e-r1-"],
+    .p08e:has(svg.dia [data-step="3"].on) svg.dia [id^="f08e-r2-"]
+      { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 0ms; }
+    .p08e[data-show="a"]:has(svg.dia [data-step="2"].on) svg.dia #f08e-r2-slip,
+    .p08e[data-show="b"]:has(svg.dia [data-step="1"].on) svg.dia #f08e-r1-slip,
+    .p08e:has(svg.dia [data-step="3"].on) svg.dia #f08e-r3-slip { opacity: 1; transition: opacity .34s cubic-bezier(.16,1,.3,1) 0ms; }
+    .p08e[data-show="a"]:has(svg.dia [data-step="2"].on) svg.dia #f08e-r2-rail,
+    .p08e[data-show="b"]:has(svg.dia [data-step="1"].on) svg.dia #f08e-r1-leader,
+    .p08e:has(svg.dia [data-step="3"].on) svg.dia #f08e-r3-leader
+      { stroke: var(--teal-900); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 150ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 150ms; }
+    .p08e:is(html.reduce-motion *) svg.dia *, .p08e:is(body.print-mode *) svg.dia * { transition: none !important; }
+  </style>
+  <h2><span class="k">Part 4 · The platform as a framework</span>Shared foundations, <em>explicit decision rights</em></h2>
+  <div class="body">
+    <div class="fig">
+      <!-- @figure: 08e-decision-rights-table.svg -->
+      <img class="lg isc" src="assets/innersource-commons-logo.png" alt="InnerSource Commons" data-step="0" data-effect="pop" data-delay="400">
+    </div>
+    <div class="callout" data-step="3" data-effect="enter" data-delay="2500"><b>Decide locally within the contract; improve the contract together.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:15 · Shared foundations, explicit decision rights. · Oscar ⚠</span></p>
+    <p>Same table, one more question: who may change what? Three change requests are waiting, and each one is a pull request. <em>(→ 1: the middle slip crosses to the sheet along “local review”; the stamp “company B maintainers” lands; the merge rule appears under the table)</em> Company B needs a new hostname and more gateway capacity. That is company configuration: it goes on the sheet. The company's maintainers own the sheet and approve it themselves, as long as it stays within the shared contract. <em>(→ 2: the top slip travels the dashed rail “contribute back (PR) · reviewed by Trusted Committers”; the stamp lands on the blueprint; “+ autoscaling”, “v1.5.0 · optional”; the sheet's pin gains “stays pinned”)</em> Then B's team writes gateway autoscaling. That is a reusable capability, not a company difference, so it goes the other way: a pull request to the blueprint, reviewed by the platform's Trusted Committers for shared use and maintainability. It ships as 1.5.0, optional. The sheet stays pinned to 1.4.0 until B decides to bump; a release upgrades nobody by surprise. <em>(→ 3: the bottom slip drops to the foundation; the boundary line draws across; “mandatory controls”, “control owners”; the red “refused” tag under the sheet; then the callout)</em> And encryption in transit? That is a mandatory control. It lives in a versioned policy, and only its control owners review changes to it. A sheet cannot waive it on its own: if a sheet tries, the policy check refuses the result, before merge and at admission. The drawing enforces nothing; the check does. Three paths, three owners, one rule: required reviews and policy checks govern the merge. They replace the routine approval-board handoff, not the accountable decision. Decide locally within the contract; improve the contract together.</p>
+    <p class="warn">⚠ Spoken text is the planner's draft (4 Nov 2026); voice <b>proposed Oscar, not confirmed</b> (same scene and narrator as 08d; the kicker is the framework's; the governance mechanics stay with Juan David in 13–15; the case for Juan David is in the roadmap fiche): confirm with the speakers. ≈ 205 words + the 16-word bridge ≈ 1:15–1:20 (trim order: “The drawing enforces nothing; the check does.” → “a release upgrades nobody by surprise” → “Three paths, three owners, one rule:”). Deck ≈ 33:20 with this slide (noted, nothing cut: the user's 3 Nov decision). · <b>The bridge</b> below is the brief's demo bridge; until a demo slide exists the slide that actually follows is <b>09</b> <i>What a platform is</i>: say instead “That is the agreement. Now, what exactly is drawn on that blueprint?” · <b><code>CODEOWNERS</code></b> identifies owners and routes reviews; the file alone enforces nothing: required code-owner reviews need the host's branch protection / rulesets (name the host the group uses). · <b>Kustomize composes, it does not enforce an unchangeable base</b>: a sheet can draw anything; mandatory controls need protected policy sources (14's <code>/policies/**</code>, 08a's compliance repo), authorization over who may change them, and <b>checks against the resulting configuration</b> — before merge (CI: OPA / conftest) and at admission (Kyverno / Gatekeeper), 15's tiles; the red tag shows enforcement, never an assumption that overlays are safe. · <b>Encryption in transit, mechanism named correctly</b>: the control is a policy that requires TLS / mTLS settings (a gateway listener without TLS, or a mesh without mTLS, is refused) and a check that refuses what lacks them; neither the review rule nor GitOps encrypts anything. · GitOps does not remove regulatory approvals, does not make every proposed change acceptable (the stamps are the right to decide, not approvals; nothing on this slide is merged — no green) and does not guarantee deployment success. · Publishing <code>v1.5.0</code> as optional upgrades no pinned consumer (the sheet stays <code>v1.4.0 · base</code> until B bumps in a PR of its own, 12's <i>Pin</i> line); a mandatory policy rollout may follow a separately governed process (notes only). · <b>Exceptions</b>, when necessary, are explicit, approved, auditable and time-bounded — a PR with evidence and an expiry, 15's line; notes only (no fourth branch on screen); the red tag is a <i>unilateral</i> waiver refused, not the exception process. · Never “we run this”: <i>the model</i> / <i>the proposed agreement</i>; company B, <code>company B maintainers</code>, <code>platform Trusted Committers</code>, <code>control owners</code>, <code>v1.4.0</code> / <code>v1.5.0</code>, <code>gateway autoscaling</code>, <code>ingress-gateway</code> and the hostnames are illustrative; an InnerSource operating agreement, not a Kubernetes permissions lecture nor a new committee. · Argo CD not drawn (no controller is needed; the admission check runs in the cluster, said aloud, 15 shows it); no other engine; no kagent · kmcp · agentgateway. · The leader lines (<i>local review</i>, the drop to the foundation) are <i>who decides</i> annotations, not the deck's arrows; the only grammar arrow is the dashed <i>contribute back (PR)</i>; no <i>consume · pinned</i> rail (the pin says it). · Hover (optional, keys 1–3 = the tray's top · middle · bottom slip, or point at a stamp): lights that route and dims the other two, only once the route has been told; print and reduced motion show the complete final state. · Logo as an <code>&lt;img&gt;</code> overlay: the InnerSource Commons mark on the yellow hexagon, as 08d.</p>
+    <p>Now let's test that agreement: two companies, one platform, and one improvement they can share.</p>
+  </aside>
+</section>

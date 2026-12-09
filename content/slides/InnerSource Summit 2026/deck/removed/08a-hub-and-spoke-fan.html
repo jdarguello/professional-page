@@ -1,0 +1,34 @@
+<!-- ══════════════ 08a · HUB AND SPOKE ══════════════ -->
+<section class="slide content dark p08a" data-title="Hub-and-spoke governance: one management cluster reconciles the governance package onto every business cluster" data-time="1:00">
+  <style>
+    .p08a .body { display: flex; flex-direction: column; gap: 14px; }
+    .p08a .fig { position: relative; width: 1184px; height: 384px; }
+    .p08a .callout { padding: 12px 22px; }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px) on a white tile so the colours read on the dark canvas */
+    .p08a .lg { position: absolute; display: block; box-sizing: border-box; object-fit: contain; background: var(--white); border-radius: 10px; }
+    .p08a .lg.hub { width: 54px; height: 54px; padding: 5px; top: 84px; }
+    .p08a .lg.argo { left: 273px; }
+    .p08a .lg.flux { left: 339px; }
+    .p08a .lg.xp { width: 42px; height: 42px; padding: 4px; left: 807px; border-radius: 9px; }
+    .p08a .lg.xp.a { top: 14px; }
+    .p08a .lg.xp.b { top: 144px; }
+    .p08a .lg.xp.c { top: 274px; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>A hub reconciles governance onto <em>every spoke</em></h2>
+  <div class="body">
+    <div class="fig">
+      <!-- @figure: 08a-hub-and-spoke-fan.svg -->
+      <img class="lg hub argo" src="assets/logos/argo-icon-color.svg" alt="Argo CD" data-step="0" data-effect="pop" data-delay="800">
+      <img class="lg hub flux" src="assets/logos/flux-icon-color.svg" alt="Flux" data-step="0" data-effect="pop" data-delay="900">
+      <img class="lg xp a" src="assets/logos/crossplane-icon-color.svg" alt="Crossplane" data-step="2" data-effect="pop" data-delay="200">
+      <img class="lg xp b" src="assets/logos/crossplane-icon-color.svg" alt="Crossplane" data-step="2" data-effect="pop" data-delay="300">
+      <img class="lg xp c" src="assets/logos/crossplane-icon-color.svg" alt="Crossplane" data-step="2" data-effect="pop" data-delay="400">
+    </div>
+    <div class="callout" data-step="3" data-effect="enter"><b>Governance from the hub; autonomy on the spoke.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:00 · Hub and spoke. · Oscar</span></p>
+    <p>Now the neighbourhood. In a holding each company runs its own cluster: one building each. The things that must be identical everywhere, security, observability, the administration policies, would be N copies again. Hub and spoke. One management cluster, the hub, runs a GitOps engine, Argo CD or Flux, pointed at one desired state, <em>(→ 1: each radius carries the package to its spoke)</em> and reconciles the governance package onto every business cluster, the spokes: the same package, the same version, on every one of them, from one place. <em>(→ 2: the Crossplane logos and the cloud resources)</em> Each spoke keeps its own engine for its own applications and, with Crossplane, provisions its own cloud resources: databases, caches, queues. The hub does not run the business; it enforces the rules. <em>(→ 3: the callout)</em> Governance from the hub, autonomy on the spoke. The neighbourhood's management office writes one code, and every building follows it.</p>
+    <p class="warn">⚠ Spoken text is the planner's draft (29 Oct 2026), to be read and validated by Oscar; ≈ 130 words ≈ 0:55, so 1:00 is a proposal. · "Cluster" was defined on 05a (the penthouse); "hub" and "spoke" are introduced in the sentence that uses them. · This is the model, never "we run this": the user's PPTX slide 23 (From DevOps to DevEx, "Modelo de Gobierno GitOps") runs Flux + Helm; here it is Argo CD or Flux. Company A / B / C are drawing names, not subsidiaries. · The governance package is the one in that slide (Istio, OPA, Prometheus, Grafana in the original); the tools stay off screen and in the notes: Kyverno / OPA belong to 15, the observability names to 05a. · Crossplane is named without explaining its mechanics; 11 gives them ("ask for a database or a bucket with a short YAML request"). · Tension with 09: 08a draws the target model (one package reconciled from the hub), 09 the starting point (N copies that drift): say "in this model" so 09 does not sound contradictory. · 11 also looks like a hub, but there the hub is the platform repo, not a cluster, and 11 does not use the word on screen. · Bridge: 08b opens with "And the code is not written for one kind of building".</p>
+  </aside>
+</section>

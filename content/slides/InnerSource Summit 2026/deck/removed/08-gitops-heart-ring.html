@@ -1,0 +1,30 @@
+<!-- ══════════════ 08 · GITOPS HEART ══════════════ -->
+<section class="slide content light p08" data-title="GitOps as the heart of platform engineering: every interface converges on one desired state" data-time="1:00">
+  <style>
+    .p08 .body { display: flex; flex-direction: column; }
+    .p08.slide.content .sub { margin-bottom: 4px; }
+    .p08 .fig { position: relative; width: 1184px; height: 370px; }
+    .p08 .callout { margin-top: 10px; padding: 10px 22px; }
+    .p08 svg.dia .edge-lab.ok { fill: var(--ok); }
+    .p08 svg.dia .ttl.md { font-size: 18px; }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px), on white chips inside the controller box */
+    .p08 .lg { position: absolute; display: block; object-fit: contain; width: 28px; height: 28px; padding: 3px; box-sizing: content-box; background: var(--white); border-radius: 9px; top: 198px; }
+    .p08 .lg.argo { left: 848px; }
+    .p08 .lg.flux { left: 888px; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>GitOps is the <em>heart</em> of the platform</h2>
+  <div class="body">
+    <div class="sub">from artifacts to a whole platform</div>
+    <div class="fig">
+      <!-- @figure: 08-gitops-heart-loop.svg -->
+      <img class="lg argo" src="assets/logos/argo-icon-color.svg" alt="Argo CD" data-step="2" data-effect="pop" data-delay="900">
+      <img class="lg flux" src="assets/logos/flux-icon-color.svg" alt="Flux" data-step="2" data-effect="pop" data-delay="1000">
+    </div>
+    <div class="callout" data-step="3" data-effect="enter"><b>“Merged” means “deployed”.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:00 · GitOps as the heart of the platform. · Oscar</span></p>
+    <p>Here is that layer. A platform is a product, and people consume it at the level they choose: through a portal, never seeing Kubernetes; through a CLI; or by writing the YAML request themselves. <em>(→ 1: the three doors converge on the pull request; the dashed arrow, contribute back, reaches the repository)</em> Whatever the door, it produces the same thing: a declared desired state, kept in Git, and changed in one way only: by merging a pull request. <em>(→ 2: controller, actual state and reconcile; the dot runs the loop once; then the three tiles of what runs, merged = deployed)</em> At the heart sits a loop. A controller, Argo CD or Flux, runs inside the cluster, compares what should be with what is, and converges; nobody pushes to production. And what the loop produces is the real thing: cloud infrastructure, the cluster, the applications. <em>(→ 3: the callout)</em> Merged means deployed. That one sentence is why InnerSource applies: if a merged pull request is how the platform changes, then who may open one, who may approve it and what checks it must pass is, by definition, the governance. Hold this picture: GitOps is the heart of the platform; by the end, of the holding.</p>
+    <p class="warn">⚠ Spoken text is the planner's draft (29 Oct 2026), to be read by Oscar; ≈ 160 words ≈ 1:04 (ceiling 1:15): trim “never seeing Kubernetes” first and, if needed, “by the end, of the holding”. · The rhyme with 19 is deliberate: 08 plants “GitOps is the heart of the platform”, 19 scales it to “GitOps is the heart of the holding” (19 does not change). · Off screen, the four OpenGitOps v1.0 principles (Declarative · Versioned and immutable · Pulled automatically · Continuously reconciled): the figure already shows them; ⚠ verify the exact wording if quoted. · Name both engines, Argo CD and Flux, on every GitOps slide; the examples in 10–12 are written with Argo CD (decision 26 Oct 2026). · “A portal” is the InnerSource Portal / IdP of the user's deck (slide 14); “Kubernetes API + CRD” is spoken as “a YAML request” (11 picks it up with Crossplane). · The model, never “we run this”. · Bridge to 08a: “Now the neighbourhood.”</p>
+  </aside>
+</section>

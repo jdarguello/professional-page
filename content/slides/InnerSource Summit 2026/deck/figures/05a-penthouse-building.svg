@@ -1,0 +1,155 @@
+<svg class="dia" viewBox="0 0 740 434" role="img" aria-label="The penthouse, the top of the building seen from the street with the roof off, under a Helm rooftop sign (helm install). Inside, the Kubernetes core (API server, etcd, scheduler, controller manager, nodes with a kubelet on every node) and five rooms, each a Helm chart: Crossplane, Tekton, OpenCost, OpenTelemetry and Prometheus, and Istio. In front, a garden terrace with planters, shrubs and two small trees behind a railing; below it a closed floor with windows.">
+<g data-step="0" data-effect="dia">
+<g class="piece" id="f05a-building">
+<rect class="box wall" x="8" y="70" width="724" height="288" rx="6"/>
+<rect class="cornice" x="4" y="68" width="732" height="6"/>
+<text class="ttl lg" x="20" y="96">The penthouse</text>
+<text class="lab g" x="176" y="95">roof off</text>
+<polygon class="hex t" points="590,79.6 599,84.8 599,95.2 590,100.4 581,95.2 581,84.8"/>
+<text class="txt lg" x="722" y="96" text-anchor="end">= a Helm chart</text>
+</g>
+<g class="piece" id="f05a-terrace">
+<rect class="ground" x="8" y="358" width="724" height="40"/>
+<line class="rail" x1="14" y1="388" x2="14" y2="398"/>
+<line class="rail" x1="38" y1="388" x2="38" y2="398"/>
+<line class="rail" x1="62" y1="388" x2="62" y2="398"/>
+<line class="rail" x1="86" y1="388" x2="86" y2="398"/>
+<line class="rail" x1="110" y1="388" x2="110" y2="398"/>
+<line class="rail" x1="134" y1="388" x2="134" y2="398"/>
+<line class="rail" x1="158" y1="388" x2="158" y2="398"/>
+<line class="rail" x1="182" y1="388" x2="182" y2="398"/>
+<line class="rail" x1="206" y1="388" x2="206" y2="398"/>
+<line class="rail" x1="230" y1="388" x2="230" y2="398"/>
+<line class="rail" x1="254" y1="388" x2="254" y2="398"/>
+<line class="rail" x1="278" y1="388" x2="278" y2="398"/>
+<line class="rail" x1="302" y1="388" x2="302" y2="398"/>
+<line class="rail" x1="326" y1="388" x2="326" y2="398"/>
+<line class="rail" x1="350" y1="388" x2="350" y2="398"/>
+<line class="rail" x1="374" y1="388" x2="374" y2="398"/>
+<line class="rail" x1="398" y1="388" x2="398" y2="398"/>
+<line class="rail" x1="422" y1="388" x2="422" y2="398"/>
+<line class="rail" x1="446" y1="388" x2="446" y2="398"/>
+<line class="rail" x1="470" y1="388" x2="470" y2="398"/>
+<line class="rail" x1="494" y1="388" x2="494" y2="398"/>
+<line class="rail" x1="518" y1="388" x2="518" y2="398"/>
+<line class="rail" x1="542" y1="388" x2="542" y2="398"/>
+<line class="rail" x1="566" y1="388" x2="566" y2="398"/>
+<line class="rail" x1="590" y1="388" x2="590" y2="398"/>
+<line class="rail" x1="614" y1="388" x2="614" y2="398"/>
+<line class="rail" x1="638" y1="388" x2="638" y2="398"/>
+<line class="rail" x1="662" y1="388" x2="662" y2="398"/>
+<line class="rail" x1="686" y1="388" x2="686" y2="398"/>
+<line class="rail" x1="710" y1="388" x2="710" y2="398"/>
+<line class="rail" x1="734" y1="388" x2="734" y2="398"/>
+<line class="rail" x1="8" y1="388" x2="732" y2="388"/>
+<rect class="box k" x="112" y="374" width="76" height="14" rx="4"/>
+<circle cx="128" cy="372" r="9" fill="var(--teal-600)"/>
+<circle cx="125" cy="369" r="2.6" fill="var(--teal-200)"/>
+<circle cx="150" cy="370" r="11" fill="var(--teal-700)"/>
+<circle cx="147" cy="367" r="2.6" fill="var(--teal-200)"/>
+<circle cx="172" cy="372" r="9" fill="var(--teal-600)"/>
+<circle cx="169" cy="369" r="2.6" fill="var(--teal-200)"/>
+<rect class="box k" x="332" y="374" width="76" height="14" rx="4"/>
+<circle cx="348" cy="372" r="9" fill="var(--teal-600)"/>
+<circle cx="345" cy="369" r="2.6" fill="var(--teal-200)"/>
+<circle cx="370" cy="370" r="11" fill="var(--teal-700)"/>
+<circle cx="367" cy="367" r="2.6" fill="var(--teal-200)"/>
+<circle cx="392" cy="372" r="9" fill="var(--teal-600)"/>
+<circle cx="389" cy="369" r="2.6" fill="var(--teal-200)"/>
+<rect class="box k" x="552" y="374" width="76" height="14" rx="4"/>
+<circle cx="568" cy="372" r="9" fill="var(--teal-600)"/>
+<circle cx="565" cy="369" r="2.6" fill="var(--teal-200)"/>
+<circle cx="590" cy="370" r="11" fill="var(--teal-700)"/>
+<circle cx="587" cy="367" r="2.6" fill="var(--teal-200)"/>
+<circle cx="612" cy="372" r="9" fill="var(--teal-600)"/>
+<circle cx="609" cy="369" r="2.6" fill="var(--teal-200)"/>
+<rect x="36" y="372" width="4" height="16" fill="var(--teal-700)"/>
+<circle cx="38" cy="364" r="13" fill="var(--teal-600)"/>
+<circle cx="34" cy="360" r="3.4" fill="var(--teal-200)"/>
+<rect x="700" y="372" width="4" height="16" fill="var(--teal-700)"/>
+<circle cx="702" cy="364" r="13" fill="var(--teal-600)"/>
+<circle cx="698" cy="360" r="3.4" fill="var(--teal-200)"/>
+</g>
+<g class="piece" id="f05a-facade">
+<rect class="cornice" x="8" y="400" width="724" height="34"/>
+<rect x="28" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="68" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="108" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="148" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="188" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="228" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="268" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="308" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="348" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="388" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="428" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="468" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="508" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="548" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="588" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="628" y="412" width="28" height="9" fill="var(--teal-200)"/>
+<rect x="668" y="412" width="28" height="9" fill="var(--teal-200)"/>
+</g>
+</g>
+<g data-step="1" data-effect="dia">
+<g class="piece" id="f05a-core">
+<rect class="box w" x="254" y="104" width="232" height="204" rx="14"/>
+<rect class="box k" x="266" y="150" width="208" height="24" rx="7"/>
+<text class="ttl w" x="370" y="167" text-anchor="middle">API server</text>
+<rect class="box k" x="266" y="177" width="208" height="24" rx="7"/>
+<text class="ttl w" x="370" y="194" text-anchor="middle">etcd</text>
+<rect class="box k" x="266" y="204" width="208" height="24" rx="7"/>
+<text class="ttl w" x="370" y="221" text-anchor="middle">scheduler</text>
+<rect class="box k" x="266" y="231" width="208" height="24" rx="7"/>
+<text class="ttl w" x="370" y="248" text-anchor="middle">controller manager</text>
+<rect class="box k" x="266" y="260" width="62" height="22" rx="7"/>
+<text class="ttl w" x="297" y="276" text-anchor="middle">node</text>
+<rect class="box k" x="339" y="260" width="62" height="22" rx="7"/>
+<text class="ttl w" x="370" y="276" text-anchor="middle">node</text>
+<rect class="box k" x="412" y="260" width="62" height="22" rx="7"/>
+<text class="ttl w" x="443" y="276" text-anchor="middle">node</text>
+<text class="txt lg" x="370" y="299" text-anchor="middle">a kubelet on every node</text>
+</g></g>
+<g data-step="2" data-effect="dia">
+<g class="piece" id="f05a-helm">
+<rect class="leg" x="274" y="60" width="4" height="9"/>
+<rect class="leg" x="462" y="60" width="4" height="9"/>
+<rect class="box w" x="254" y="2" width="232" height="60" rx="10"/>
+<text class="ttl lg" x="330" y="30">Helm</text>
+<text class="edge-lab mono" x="330" y="52">helm install</text>
+</g></g>
+<g data-step="2" data-effect="stagger" data-delay="600">
+<g class="piece" id="f05a-crossplane">
+<rect class="box w" x="14" y="104" width="216" height="98" rx="12"/>
+<polygon class="hex t" points="42,114 52.4,120 52.4,132 42,138 31.6,132 31.6,120"/>
+<text class="ttl lg" x="60" y="132">Crossplane</text>
+<text class="txt lg" x="30" y="158">self-service</text>
+<text class="txt lg" x="30" y="180">provisioning</text>
+</g>
+<g class="piece" id="f05a-tekton">
+<rect class="box w" x="510" y="104" width="216" height="98" rx="12"/>
+<polygon class="hex t" points="538,114 548.4,120 548.4,132 538,138 527.6,132 527.6,120"/>
+<text class="ttl lg" x="556" y="132">Tekton</text>
+<text class="txt lg" x="526" y="158">governs the DevOps</text>
+<text class="txt lg" x="526" y="180">strategy</text>
+</g>
+<g class="piece" id="f05a-opencost">
+<rect class="box w" x="14" y="210" width="216" height="98" rx="12"/>
+<polygon class="hex t" points="42,220 52.4,226 52.4,238 42,244 31.6,238 31.6,226"/>
+<text class="ttl lg" x="60" y="238">OpenCost</text>
+<text class="txt lg" x="30" y="264">evaluates platform</text>
+<text class="txt lg" x="30" y="286">costs</text>
+</g>
+<g class="piece" id="f05a-otel-prom">
+<rect class="box w" x="510" y="210" width="216" height="98" rx="12"/>
+<polygon class="hex t" points="538,220 548.4,226 548.4,238 538,244 527.6,238 527.6,226"/>
+<text class="ttl lg" x="556" y="238">OpenTelemetry</text>
+<text class="ttl lg" x="556" y="260">&amp; Prometheus</text>
+<text class="txt lg" x="526" y="286">observability</text>
+</g>
+<g class="piece" id="f05a-istio">
+<rect class="box w" x="14" y="316" width="712" height="36" rx="12"/>
+<polygon class="hex t" points="38,322 48.4,328 48.4,340 38,346 27.6,340 27.6,328"/>
+<text class="ttl lg" x="60" y="340">Istio</text>
+<text class="txt lg" x="126" y="339">security, observability, resilience</text>
+</g></g></svg>

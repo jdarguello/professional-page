@@ -1,0 +1,81 @@
+<!-- ══════════════ 08f · MEASURE SHARED VALUE, NOT REPO ACTIVITY ══════════════ -->
+<section class="slide content light p08f" data-title="Measure shared value, not repo activity: one improvement travels from company B to the shared platform and on to company A (contribution, release, adoption evidence), and the four questions of the proposed scorecard are posted where that evidence would be observed: is it reused, do consumers contribute, can collaboration last, does reuse help delivery" data-time="1:40">
+  <style>
+    .p08f .body { display: flex; flex-direction: column; }
+    .p08f.slide.content .sub { line-height: 1.2; margin-bottom: 4px; }
+    .p08f .fig { position: relative; width: 1184px; height: 388px; }
+    .p08f .callout { margin-top: 6px; padding: 8px 22px; }
+    /* the only red text: the warning (no shell class paints SVG text red) */
+    .p08f svg.dia .ttl.bad { fill: var(--bad); }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px) */
+    .p08f .lg { position: absolute; display: block; box-sizing: border-box; object-fit: contain; pointer-events: none; }
+    .p08f .lg.isc { left: 102px; top: 135px; width: 24px; height: 28px; }   /* in the slot the yellow depot sign leaves free */
+    /* step 1: the crate travels — B's door → dashed rail → reception (into the depot) … pause … out of the loading dock → the street → A's door.
+       The DOM holds the final state (the crate on the sidewalk at A's door); this is a temporary layer timed to the step's score (rail drawn 240–890, post 1 at ≈ 1590,
+       release at ≈ 2180, route drawn 2300–2950, ref at ≈ 3150). Offsets are from the resting place: at the kerb in front of A's door, where the route ends, centre (740, 341). */
+    @keyframes p08f-crate {
+      0%     { transform: translate(200px, -30px); opacity: 0; }
+      12.26% { transform: translate(200px, -30px); opacity: 1; }
+      14.52% { transform: translate(200px, -30px); opacity: 1; }
+      17.68% { transform: translate(82px, -30px); opacity: 1; }
+      24.74% { transform: translate(82px, -293px); opacity: 1; }
+      43.90% { transform: translate(-633px, -293px); opacity: 1; }
+      50%    { transform: translate(-633px, -65px); opacity: 1; }
+      54.84% { transform: translate(-633px, -65px); opacity: 0; }
+      55%    { transform: translate(-380px, -60px); opacity: 0; }
+      72.58% { transform: translate(-380px, -60px); opacity: 0; }
+      77.42% { transform: translate(-380px, -60px); opacity: 1; }
+      79.03% { transform: translate(-380px, -60px); opacity: 1; }
+      81.90% { transform: translate(-380px, 0); opacity: 1; }
+      100%   { transform: translate(0, 0); opacity: 1; }
+    }
+    .p08f svg.dia #f08f-crate > g.mv { transform-box: view-box; transform-origin: 0 0; }
+    .p08f svg.dia #f08f-crate.on > g.mv { animation: p08f-crate 3100ms linear both; }
+    /* step 2: the two ends of the dashed rail (B's door, the reception) pulse once */
+    @keyframes p08f-pulse { 0% { r: 6px; stroke-width: 2.2px; } 45% { r: 11px; stroke-width: 4px; } 100% { r: 6px; stroke-width: 2.2px; } }
+    .p08f svg.dia circle.cap.lit { animation: p08f-pulse 600ms cubic-bezier(.16,1,.3,1) 300ms 1 both; }
+    /* step 3: the envelopes waiting in the reception tray turn to a red outline as the warning lands */
+    .p08f svg.dia #f08f-envelopes { transition: stroke .4s cubic-bezier(.16,1,.3,1); }
+    .p08f svg.dia #f08f-envelopes.lit { stroke: var(--bad); stroke-width: 2px; transition-delay: 900ms; }
+    .p08f:is(html.reduce-motion *) svg.dia #f08f-crate > g.mv { animation: none; }
+    .p08f:is(body.print-mode *) svg.dia #f08f-crate > g.mv { animation: none; }
+    .p08f:is(html.reduce-motion *) svg.dia circle.cap { animation: none; }
+    .p08f:is(body.print-mode *) svg.dia circle.cap { animation: none; }
+    .p08f:is(html.reduce-motion *) svg.dia #f08f-envelopes { transition: none; }
+    .p08f:is(body.print-mode *) svg.dia #f08f-envelopes { transition: none; }
+    /* ── hover preview (brief §7.2, as 08d / 08e): data-pick on the four boards (keys 1–4 = Q1 · Q2 · Q3 · Q4), each active from the step it enters.
+       Pointing at a board opens, over the middle of the street, its "where it would come from" card and dims the other boards to .42.
+       Optional, never printed, never needed: the final state already carries the four questions. Cards shifted right so the red warning stays readable. */
+    .p08f svg.dia g.hov { transform: translateX(96px); }
+    .p08f svg.dia g.hov, .p08f svg.dia g.hov * { pointer-events: none; }
+    .p08f svg.dia g.hov > g { visibility: hidden; opacity: 0; transition: none; }
+    .p08f[data-show="q1"] svg.dia #f08f-q1.on ~ g.hov .c-q1,
+    .p08f[data-show="q2"] svg.dia #f08f-q2.on ~ g.hov .c-q2,
+    .p08f svg.dia #f08f-q3.on ~ g.hov .c-q3,
+    .p08f[data-show="q4"] svg.dia #f08f-q4.on ~ g.hov .c-q4
+      { visibility: visible; opacity: 1; transition: opacity .34s cubic-bezier(.16,1,.3,1) 120ms; }
+    .p08f[data-show="q1"]:has(svg.dia #f08f-q1.on) svg.dia .qb:not(#f08f-q1),
+    .p08f[data-show="q2"]:has(svg.dia #f08f-q2.on) svg.dia .qb:not(#f08f-q2),
+    .p08f:has(svg.dia #f08f-q3.on) svg.dia .qb:not(#f08f-q3),
+    .p08f[data-show="q4"]:has(svg.dia #f08f-q4.on) svg.dia .qb:not(#f08f-q4) { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1); }
+    .p08f:is(html.reduce-motion *) svg.dia g.hov > g { transition: none !important; }
+    .p08f:is(html.reduce-motion *) svg.dia .qb { transition: none !important; }
+    .p08f:is(body.print-mode *) svg.dia g.hov { display: none; }
+  </style>
+  <h2><span class="k">Part 4 · The platform as a framework</span>Measure shared value, <em>not repo activity</em></h2>
+  <div class="body">
+    <div class="sub" data-step="0" data-effect="fade">How would an InnerSource program lead know the strategy is creating shared value?</div>
+    <div class="fig">
+      <!-- @figure: 08f-shared-value-route.svg -->
+      <img class="lg isc" src="assets/innersource-commons-logo.png" alt="InnerSource Commons" data-step="0" data-effect="pop" data-delay="400">
+    </div>
+    <div class="callout" data-step="3" data-effect="enter" data-delay="1900"><b>Measure whether improvements travel, not just whether repositories grow.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:40 · Measure shared value, not repo activity. · Juan David ⚠</span></p>
+    <p>How would a program lead know this is working? Not by counting repositories, commits or stars. The thing worth measuring is whether an improvement travels. Same street as before: company A, the shared platform, company B. <em>(→ 1: the crate leaves B, runs the dashed rail to the reception, leaves the dock as release 1.5.0, rides the street to A's door; the headline plate pops)</em> Follow one improvement. B's team writes gateway autoscaling and sends it to the shared platform as a pull request. That is a contribution. Trusted Committers merge it and it leaves the dock as release 1.5.0. That is a release, and it is not yet a result for anyone. At the table, A had not switched it on. One window later, A bumps its pin, flips the switch, and we can see it in use. That is adoption evidence. One improvement, contributed by one company and reused by another: that is the headline indicator. Everything else reads around that route. <em>(→ 2: the boards on B and on the reception)</em> Do consumers contribute? Teams outside the owning team, and teams that come back in a later window. Can collaboration last? How long until a first human reply, not a bot. Those are leading signals: you see them early. <em>(→ 3: the board under A; the red warning on the reception; the callout)</em> Does reuse help delivery? Compare the time to a comparable capability with your own baseline, and tell the story of the work you did not do twice. That one lags; it arrives later. And one warning: unanswered work, and review resting on one or two people. That is how a shared platform quietly turns back into a central team. So: a baseline, trends, and short conversations with maintainers and contributors to read them. This is the proposed scorecard, not a dashboard we run. Measure whether improvements travel, not just whether repositories grow.</p>
+    <p>That is what you would measure. Now, what exactly is the platform they share?</p>
+    <p><b>Definitions</b> (operational, what to answer if asked; all of them proposed, none implemented). <b>Window and unit</b>: one observation window (e.g. a quarter) and one unit per measure, stated with it: <i>company</i> for reuse and delivery, <i>team</i> for contribution and response; repository membership alone is not participation. · <b>Active consumer</b>: a company with confirmed use of a shared capability inside the window (its overlay pins a release that ships it <i>and</i> operational evidence that it runs), not a clone, star, download or stale dependency reference. · <b>Cross-company reuse</b>: one improvement counted once, linked as contribution → release → a <i>different</i> company's adoption evidence (its version-bump PR plus a deployment / use confirmation); the producer's own deployment is not reuse; the same improvement is not multiplied by its commit count. · <b>Release age / time to adoption</b>: recorded per release so a recent improvement without adopters yet is not read as failure (08e's switchboard is a snapshot: A was off; this slide's adoption is a later window). · <b>Contribution</b>: useful code, policy, documentation and review work; each measured in its own way (a docs or review contribution needs no release or runtime event). · <b>Return</b>: the same team contributes again in a later, defined window; one burst is not sustained participation. · <b>Response time</b>: from the moment a contribution or help request is ready for attention to the first <i>meaningful human</i> response (not a bot acknowledgement); surface open / unanswered work, not only merges; decision time and review load are supporting diagnostics. · <b>Delivery benefit</b>: time from a consistent request / readiness point to usable delivery, for similar capabilities, against a baseline with its context and a concrete account of duplicated work avoided; no experimental proof, no fabricated hours saved. · <b>Bottlenecks</b>: project-level review-load distribution and maintainer feedback; never individual rankings, contribution quotas or productivity scores. · <b>Evidence sources (proposed inputs, not an implemented dashboard)</b>: repository and review history, releases, consumer configuration and operational evidence, short contributor / maintainer interviews. · <b>Reading them</b>: baseline first, then trends, interpreted with qualitative feedback; responsiveness and participation lead, reuse and delivery benefit lag. · <b>Operational signals</b>: deployment frequency, sync status, health and compliance stay useful but none alone measures InnerSource success; <i>synced</i> proves neither adoption value nor health nor compliance.</p>
+    <p class="warn">⚠ Spoken text is the planner's draft (4 Nov 2026, night); the plan was <b>approved by the user with «Go!» on 4 Nov 2026 night; voice, adopter and canvas went with the planner's recommendation, unanswered</b>: voice <b>Juan David ⚠ proposed</b> (the slide's question is the InnerSource Program Lead's, the title 02 gives him; the hand-off from Oscar is a question; alternative <b>Oscar</b>, no one-slide cameo; to confirm with the speakers); adopter A one window later ⚠; canvas <code>content light</code> ⚠ (13–17 are five light slides in a row; <code>content dark</code> as on 12 was the alternative). ≈ 245 words ≈ 1:38 at 1:40 (trim order: “Not by counting repositories, commits or stars” → “Those are leading signals: you see them early” → “That is how a shared platform quietly turns back into a central team”); deck ≈ 33:20 → ≈ 35:00 with 30 slides. · <b>The talk's proposed scorecard, not a named industry standard</b>; nothing on this slide is a measured result: no numbers, percentages, targets, adoption counts, financial returns or production success story; the three posts are <i>what would be observed</i>, not proof stamps; “proposed inputs”, never “we run this” (the script says “not a dashboard we run”). · Companies A / B, <code>gateway autoscaling</code>, <code>v1.5.0</code>, <code>*.company-a/b.example</code> are illustrative (08d's and 08e's). <b>Consistency with 08e</b>: its switchboard shows autoscaling <b>A off</b>; here A adopts it <b>in a later window</b> (said aloud: “At the table, A had not switched it on. One window later…”): the time-to-adoption point, not a contradiction; alternative, unanswered: company C as the adopter (08e: C on) or another improvement. · <b>No causality claimed</b>: the delivery-time comparison is paired with a baseline, context and the account of duplicated work avoided; it is a lagging signal. · <b>“Synced” does not prove adoption</b> (nor health nor compliance): hence no Argo CD and no <i>in sync</i> pill on screen; adoption evidence = the consumer's version-bump PR + confirmation of use. · <b>No green</b>: the merge is the crate entering the depot, not a success marker. · <b>Contribution</b> includes docs / policy / review; the crate is one kind. · <b>External frameworks</b>: none is attributed; if asked about DORA (04 names “DevOps &amp; DORA” as a level) or InnerSource Commons metrics material, say “verify before citing”: the delivery-time comparison is not presented as a DORA metric and no InnerSource Commons metrics pattern is claimed. · <b>People</b>: no individual rankings, quotas or employee productivity scores; review concentration is a project-level diagnostic. · The red warning names a failure mode (unanswered work, review on one or two people), echoing 21's “No Trusted Committers from subsidiaries → a central team”, not an observed finding. · Pastel <code>--p1-*</code> on the façades (brief §2's illustration exception; A sky · B rose · depot cream; mint avoided); the one yellow is the depot's sign; the one red is the warning (and the waiting envelopes in step 3). · Hover optional (keys 1–4 = Q1 · Q2 · Q3 · Q4, each from the step its board enters; check the keys in rehearsal); print and reduced motion show the complete final state. · Logos as <code>&lt;img&gt;</code> overlays: InnerSource Commons only. · <b>Bridges</b>: <b>08e → 08f</b> (proposed, <b>not applied</b>; 08e is not touched): 08e's last line, “That is the agreement between people. Now, what exactly is the platform they share?”, points at 09 and is now out of date → proposed: “That is the agreement between people. How would you know it is working?” (with Juan David here: “…Juan David, how would a program lead know it is working?”, and he opens “Not by counting repositories…”). <b>08f → 09</b>: the paragraph above (09 unchanged). <b>08f → the future 18</b> (<code>prompts/18-slide-prompt.md</code>, adoption roadmap, not built; latent): “We do not need every company on the platform to start learning. We need one capability, two teams, and one complete contribution-and-reuse cycle.” (it could already be spoken as the penultimate sentence, before the bridge to 09, if the user wants it). · Sources: <code>slides.md</code> §08f; <code>prompts/17-slide-prompt.md</code>.</p>
+  </aside>
+</section>

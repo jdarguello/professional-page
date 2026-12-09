@@ -1,0 +1,55 @@
+<!-- ══════════════ 05a · PENTHOUSE ══════════════ -->
+<section class="slide content light p05a" data-title="The penthouse: Helm extends the cluster, and InnerSource with it" data-time="1:00">
+  <style>
+    .p05a .grid { display: grid; grid-template-columns: 740px 1fr; gap: 32px; align-items: start; }
+    .p05a .fig { position: relative; width: 740px; height: 434px; overflow: hidden; margin-top: -4px; }
+    .p05a .side { padding-top: 6px; }
+    .p05a .side .bullets li { font-size: 19px; line-height: 1.33; margin-bottom: 12px; }
+    .p05a .side .callout { margin-top: 12px; }
+    /* the building as a scene: walls, cornice, terrace rail and the closed floor below share teal-700 (the shell's .box stroke is overridden here) */
+    .p05a svg.dia .wall { stroke: var(--teal-700); stroke-width: 3; }
+    .p05a svg.dia .cornice { fill: var(--teal-700); }
+    .p05a svg.dia .ground { fill: var(--teal-100); }
+    .p05a svg.dia .leg { fill: var(--teal-700); }
+    .p05a svg.dia .rail { stroke: var(--teal-700); stroke-width: 2; }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px), in the free corners left by the figure */
+    .p05a .lg { position: absolute; display: block; object-fit: contain; width: 36px; height: 36px; }
+    .p05a .lg.helm { left: 264px; top: 5px; width: 54px; height: 54px; }
+    .p05a .lg.k8s { left: 350px; top: 108px; width: 40px; height: 40px; }
+    .p05a .lg.xp { left: 186px; top: 162px; }
+    .p05a .lg.tk { left: 682px; top: 162px; }
+    .p05a .lg.oc { left: 186px; top: 268px; }
+    .p05a .lg.ot { left: 642px; top: 268px; }
+    .p05a .lg.pm { left: 682px; top: 268px; }
+    .p05a .lg.is { left: 684px; top: 318px; width: 32px; height: 32px; }
+  </style>
+  <h2><span class="k">Part 2 · Infrastructure as artifacts</span>Helm extends <em>InnerSource</em> into the cluster</h2>
+  <div class="body">
+    <div class="grid">
+      <div class="fig">
+        <!-- @figure: 05a-penthouse-building.svg -->
+        <img class="lg k8s" src="assets/logos/kubernetes-icon-color.svg" alt="Kubernetes" data-step="1" data-effect="pop" data-delay="300">
+        <img class="lg helm" src="assets/logos/helm-icon-color.svg" alt="Helm" data-step="2" data-effect="pop">
+        <img class="lg xp" src="assets/logos/crossplane-icon-color.svg" alt="Crossplane" data-step="2" data-effect="pop" data-delay="700">
+        <img class="lg tk" src="assets/logos/tekton-icon-color.png" alt="Tekton" data-step="2" data-effect="pop" data-delay="800">
+        <img class="lg oc" src="assets/logos/opencost-icon-color.svg" alt="OpenCost" data-step="2" data-effect="pop" data-delay="900">
+        <img class="lg ot" src="assets/logos/opentelemetry-icon-color.svg" alt="OpenTelemetry" data-step="2" data-effect="pop" data-delay="1000">
+        <img class="lg pm" src="assets/logos/prometheus-icon-color.svg" alt="Prometheus" data-step="2" data-effect="pop" data-delay="1060">
+        <img class="lg is" src="assets/logos/istio-icon-color.svg" alt="Istio" data-step="2" data-effect="pop" data-delay="1120">
+      </div>
+      <div class="side">
+        <ul class="bullets" data-step="3" data-effect="rows">
+          <li><b>The core is what Kubernetes ships:</b> API server, etcd, scheduler, controller manager, a kubelet on every node. It runs containers, not a platform.</li>
+          <li><b>Helm adds the rest, room by room:</b> Crossplane, Tekton, OpenCost, OpenTelemetry &amp; Prometheus, Istio; each a named project, each a chart.</li>
+          <li><b>Each chart is an InnerSource artifact:</b> published to the registry, consumed by every cluster at a pinned version, contributed back with a pull request.</li>
+        </ul>
+        <div class="callout" data-step="3" data-effect="enter" data-delay="600"><b>Helm carries InnerSource into the cluster:</b> every chart is published, versioned, pinned, contributed to.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:00 · The penthouse. · Oscar</span></p>
+    <p>Now climb to the top of that building: the Kubernetes floor, the penthouse, with the roof off. <em>(→ step 1: the core, Kubernetes)</em> What Kubernetes itself ships is small: an API server, etcd to remember the state, a scheduler, a controller manager, and a kubelet on every node. That core runs containers; it does not run a platform. <em>(→ step 2: Helm's rooftop sign, then the five rooms in this order)</em> Helm is what adds the rest. Everything around the core came in through one door, helm install, room by room: Crossplane, so teams can provision what they need themselves; Tekton, to govern the DevOps strategy, the pipelines; OpenCost, to see what the platform costs; OpenTelemetry and Prometheus, for observability; and Istio, for security, observability and resilience across all of it. <em>(→ step 3: the bullets and the callout)</em> Each room is a Helm chart: a package with a name and a version. And a chart is an InnerSource artifact like the modules on the floors below: published to the registry, consumed by every cluster at a pinned version, contributed to with a pull request. That is how InnerSource reaches what runs inside the cluster. And where do modules and charts live? That is the next slide.</p>
+    <p class="warn">⚠ Spoken text = planner's draft (29 Oct 2026, round 1), still to be read by Oscar and Juan David; ≈ 165 words ≈ 1:05, so 1:00 is a proposal: trim "like the modules on the floors below" first (total ≈ 26:40). · The five projects are the user's list of 29 Oct and illustrative of the model: confirm them with the group. They are not the same list as the controllers of the removed slide 06 (only Crossplane was on both); both are examples, not an inventory. · Slide 06 (Helm: a chart is a package: Chart.yaml, templates/, values.yaml, charts/, pushed to an OCI registry; applications vs. controllers) was removed from the deck on 29 Oct 2026 at the user's request, so this is now the deck's only Helm slide: the one-sentence definition in the voice carries it, and the chart anatomy is answered from the removed slide's notes (deck/removed/06-helm.html) if asked. · "Published to the registry … pinned version … pull request" is the grammar fixed in 03 (publish · consume · pinned · contribute back) applied to charts; 07 repeats it for modules, charts and images. · In 05's stack the DNS layer sits above the K8s cluster: "the penthouse" is the name for the cluster floor and above it there is only Helm's rooftop sign (the edge layer would be the roof gear, not a floor); say nothing about it on screen. · Core component names are shortened on screen (kube-apiserver → API server, etc.). · Logos come from the CNCF artwork repo (assets/logos/) and are HTML overlays, never &lt;image&gt; in the SVG. · Never "we run this": it is the model, the design.</p>
+  </aside>
+</section>

@@ -1,0 +1,47 @@
+<!-- ══════════════ 03 · INNERSOURCE REGISTRY ══════════════ -->
+<section class="slide content light p03" data-title="InnerSource in one picture: the internal registry" data-time="1:30">
+  <style>
+    .p03 .grid { display: grid; grid-template-columns: 780px 1fr; gap: 40px; align-items: start; }
+    .p03 .fig { width: 780px; position: relative; }
+    /* logos ride over the figure as <img> (brief §6: no raster element inside an SVG); the viewBox is 780 wide, so 1 unit = 1 px and left/top are SVG coordinates */
+    .p03 .logo { position: absolute; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; }
+    .p03 .logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .p03 .logo:not(:has(img)) { border: 2px dashed var(--teal-200); }   /* dotted marker while a logo file is missing (img data-optional) */
+    .p03 .logo.isc { width: 52px; height: 60px; left: 364px; top: 54px; border-radius: 0; overflow: visible; }
+    .p03 .logo.isc img { object-fit: contain; }
+    .p03 .logo.a1 { left: 11px; top: 48px; }  .p03 .logo.a2 { left: 11px; top: 128px; }  .p03 .logo.a3 { left: 11px; top: 208px; }
+    .p03 .logo.b1 { left: 569px; top: 48px; } .p03 .logo.b2 { left: 569px; top: 128px; } .p03 .logo.b3 { left: 569px; top: 208px; }
+    .p03 .roles { padding-top: 34px; }
+    .p03 .roles .bullets li { font-size: 19px; line-height: 1.35; margin-bottom: 18px; }
+    .p03 .callout { margin-top: 10px; }
+  </style>
+  <h2><span class="k">Part 1 · The basics</span>Publish once, consume many, <em>contribute back</em></h2>
+  <div class="body">
+    <div class="sub">InnerSource in one picture: the internal registry</div>
+    <div class="grid">
+      <div class="fig">
+        <!-- @figure: 03-innersource-registry-hub.svg -->
+        <div class="logo isc" data-step="0" data-effect="rise"><img src="assets/innersource-commons-logo.png" alt="InnerSource Commons"></div>
+        <div class="logo a1" data-step="1" data-effect="rise"><img src="assets/library-logo-crop.png" alt=""></div>
+        <div class="logo a2" data-step="1" data-effect="rise"><img src="assets/template-logo-crop.png" alt=""></div>
+        <div class="logo a3" data-step="1" data-effect="rise"><img src="assets/service-logo-crop.png" alt="" data-optional></div>
+        <div class="logo b1" data-step="2" data-effect="rise"><img src="assets/yape-logo.png" alt="Yape"></div>
+        <div class="logo b2" data-step="2" data-effect="rise"><img src="assets/bcp-logo.png" alt="BCP"></div>
+        <div class="logo b3" data-step="2" data-effect="rise"><img src="assets/credicorp-logo.png" alt="Credicorp"></div>
+      </div>
+      <div class="roles" data-step="3" data-effect="rows" data-delay="1100">
+        <ul class="bullets">
+          <li><b>Contributor</b> opens a pull request instead of a ticket</li>
+          <li><b>Trusted Committer</b> reviews and merges the pull request</li>
+          <li><b>Consumer</b> pulls the artifact, pinned to a version</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout" data-step="3" data-effect="enter" data-delay="1500"><b>An artifact is packaged or containerized once;</b> whoever needs a change contributes it instead of waiting for it.</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:30 · InnerSource in one picture. · Juan David</span></p>
+    <p>InnerSource is open source practice inside the company walls. The part that makes it work is boring: a registry. <em>(→ step 0: the registry hexagon and its caption)</em> A team packages a framework, a template or a service, publishes it with a version, <em>(→ step 1: producers and the publish arrows)</em> and any other team pulls it. <em>(→ step 2: the consumers and the consume · pinned arrows)</em> When the consumer needs something the artifact doesn't do, they don't open a ticket: they open a pull request, and a Trusted Committer reviews it. <em>(→ step 3: the dashed contribute-back arrow, the three roles and the callout)</em> The registry is the InnerSource Portal made concrete. Keep this picture: the rest of the talk draws it again with different boxes.</p>
+    <p class="warn">⚠ "InnerSource Portal" and "Trusted Committer" are names of patterns in the InnerSource Commons patterns book: verify spelling and that the Portal pattern still exists under that name at patterns.innersourcecommons.org. The three roles are stated the way the audience uses them; don't invent a fourth. The one-line role descriptions and the pin v1.4.0 are illustrative wording for this slide, not from slides.md. The three consumers are brands of the Credicorp group (Yape · BCP · Credicorp, logos in assets/) as an illustration of the holding, not a claim about what they consume today. The producer logos are square crops of the illustrations in assets/ (*-logo-crop.png); the img keeps data-optional so a missing file degrades to a dotted marker.</p>
+  </aside>
+</section>

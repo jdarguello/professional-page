@@ -1,0 +1,55 @@
+<!-- ══════════════ 04 · THE PACE ══════════════ -->
+<section class="slide content dark p04" data-title="The pace: DevOps → Platform Engineering → Agentic Platforms" data-time="1:30">
+  <style>
+    /* the figure is 560 wide (1 unit = 1 px), anchored at the top-left of .body; every overlay below uses figure coordinates */
+    .p04 .fig { position: absolute; left: 0; top: 0; width: 560px; }
+    .p04 .mk { position: absolute; width: 180px; height: 56px; display: flex; justify-content: center; align-items: flex-end; }
+    .p04 .mk.a { left: -5px; top: 104px; }
+    .p04 .mk.b { left: 182px; top: 52px; }
+    .p04 .mk.c { left: 369px; top: 0px; }
+    .p04 .marker { display: flex; align-items: center; padding: 4px; background: var(--teal-800); border: 1.5px solid var(--ink); border-radius: 12px; }
+    .p04 .marker .logo { width: 44px; height: 44px; flex: none; border-radius: 10px; overflow: hidden; }
+    .p04 .marker .logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .p04 .marker .logo.bcp img { transform: scale(1.5); }   /* the wordmark sits small in a square PNG: crop in by 1.5x so it reads at 44 px (asset untouched) */
+    /* the five storeys, one stage per floor (centres y = 286, 234, 182, 130, 78); the level line is the ::before of each stage */
+    .p04 .stage { position: absolute; left: 604px; width: 580px; height: 52px; display: flex; align-items: center; gap: 12px; }
+    .p04 .stage.s0 { top: 260px; } .p04 .stage.s1 { top: 208px; } .p04 .stage.s2 { top: 156px; } .p04 .stage.s3 { top: 104px; } .p04 .stage.s4 { top: 52px; }
+    .p04 .stage::before { content: ''; position: absolute; left: -64px; width: 56px; top: 50%; border-top: 2px dashed var(--muted); }
+    .p04 .stage .no { width: 36px; height: 41px; flex: none; display: flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--ink); font-family: var(--font-display); font-weight: 900; font-size: 19px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+    .p04 .stage h3 { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.2; color: var(--ink); }
+    .p04 .stage p { margin: 0; font-size: 17px; line-height: 1.25; color: var(--body-c); hyphens: manual; }
+    .p04 .hold { position: absolute; left: 0; right: 0; top: 340px; display: flex; align-items: center; gap: 22px; }
+    .p04 .holding { margin: 0; font-size: 19px; line-height: 1.3; color: var(--body-c); white-space: nowrap; }
+    .p04 .holding b { color: var(--ink); font-weight: 800; }
+    .p04 .hold .tags { flex-wrap: nowrap; gap: 10px; }
+    .p04 .hold .tag { font-size: 17px; padding: 4px 14px 5px; white-space: nowrap; background: transparent; border: 1.5px solid var(--red); color: var(--ink); }
+    .p04 .callout { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 22px; }
+  </style>
+  <h2><span class="k">Part 1 · The basics</span>The pace keeps rising; the mistakes repeat</h2>
+  <div class="body">
+    <div class="fig">
+      <!-- @figure: 04-the-pace-towers.svg -->
+    </div>
+    <div class="mk a" data-step="2" data-effect="pop"><div class="marker"><span class="logo"><img src="assets/yape-logo.png" alt="Yape"></span></div></div>
+    <div class="mk b" data-step="2" data-effect="pop" data-delay="120"><div class="marker"><span class="logo bcp"><img src="assets/bcp-logo.png" alt="BCP"></span></div></div>
+    <div class="mk c" data-step="2" data-effect="pop" data-delay="240"><div class="marker"><span class="logo"><img src="assets/credicorp-logo.png" alt="Credicorp"></span></div></div>
+    <div data-step="1" data-effect="stagger">
+      <div class="stage s0"><div class="no">0</div><div><h3>DevOps &amp; DORA</h3><p>Every team runs its own pipeline and its own infrastructure code</p></div></div>
+      <div class="stage s1"><div class="no">1</div><div><h3>InnerSource</h3><p>One shared platform: PRs, Trusted Committers, guardrails</p></div></div>
+      <div class="stage s2"><div class="no">2</div><div><h3>GitOps &amp; releases</h3><p>Canary and blue-green releases; merged means deployed</p></div></div>
+      <div class="stage s3"><div class="no">3</div><div><h3>Platform Engineering</h3><p>A platform team offers golden paths and self-service</p></div></div>
+      <div class="stage s4"><div class="no">4</div><div><h3>Agentic Platforms</h3><p>Agents consume and change the platform through tools</p></div></div>
+    </div>
+    <div class="hold" data-step="2" data-effect="rows" data-delay="360">
+      <p class="holding"><b>In a holding:</b> N companies × the same platform, rebuilt N times</p>
+      <div class="tags"><span class="tag">same outage</span><span class="tag">same audit finding</span><span class="tag">same re-platforming</span></div>
+    </div>
+    <div class="callout" data-step="3" data-effect="enter"><b>What if infrastructure could be a reusable framework too?</b> Not single components: a whole suite, extensible and customizable to each company.</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:30 · The pace. · Juan David</span></p>
+    <p>Every company wants to keep its pace. <em>(→ 1: the five levels, bottom to top)</em> DevOps gave each team its pipeline; InnerSource gave the group one registry for code; GitOps gave it releases from git; Platform Engineering gave them golden paths; and now agents want to use those paths too. <em>(→ 2: the companies land on their cranes; the red ground floor; the shared incident labels)</em> From inside a holding you see the cost of that pace: each company builds its platform again, with slightly different versions, and hits the same outage and the same audit finding a few months apart. We already solved this for code with the registry. <em>(→ 3: the yellow question)</em> So: what if infrastructure could be an InnerSource project too? Not a module here and a component there, but the whole suite. That question is the rest of this talk: parts 2 and 3 are the artifacts, 4 is the governance, 5 is the agentic era.</p>
+    <p>For the speaker, not on screen: level 0 is measured with DORA; level 4 is a marketplace of agents, skills and MCP tools.</p>
+    <p class="warn">⚠ The five-level scale is this talk's own framing, not CMMI or any published model. The three brands are the ones from slide 03 (an illustration of the holding), and the height of each tower is illustrative, not a maturity assessment of Yape, BCP or Credicorp; with real logos the heights read as a ranking: confirm with Oscar / the brands before presenting it, or equalise the heights. The red storey and the incident labels (same outage · same audit finding · same re-platforming) are illustrative too. If a real, anonymised example from the group can be told in one sentence, use it here and mark it as real. Say "the model" / "the design", never "we run this". The red storey is level 0 by design (its own line: every team runs its own pipeline and its own infrastructure code), not InnerSource: InnerSource (storey 1) is the registry all three already share for code.</p>
+  </aside>
+</section>

@@ -1,0 +1,66 @@
+<!-- ══════════════ 15 · GUARDRAILS ══════════════ -->
+<section class="slide content light p15" data-title="Policy-as-code guardrails, not approval boards" data-time="1:30">
+  <style>
+    .p15 .compare { margin-top: 0; gap: 28px; align-items: stretch; }
+    .p15 .compare .col { padding: 14px 26px 8px; }
+    .p15 .compare .col .pill { margin-bottom: 12px; }
+    .p15 .compare .col .bullets li { font-size: 19px; line-height: 1.35; margin-bottom: 6px; }
+    .p15 .where { margin-top: 10px; }
+    .p15 .where .lab { font-size: 15px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .p15 .where .cols3 { grid-template-columns: 1fr 30px 1fr 30px 1fr; gap: 6px; align-items: stretch; }
+    .p15 .arr { align-self: center; position: relative; height: 3px; background: var(--teal-600); border-radius: 2px; margin-right: 6px; }
+    .p15 .arr::after { content: ""; position: absolute; right: -6px; top: -5.5px; border-left: 10px solid var(--teal-600); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+    .p15 .tagline { margin: 10px 0 8px; }
+    .p15 .where .card { padding: 10px 20px 11px; }
+    .p15 .where .card h3 { font-size: 19px; margin-bottom: 4px; }
+    .p15 .where .card p { font-size: 17px; line-height: 1.3; }
+    .p15 .strip { margin-top: auto; }
+    .p15 .strip .step h3 { line-height: 1.2; }
+    .p15 .strip code { font-family: var(--font-mono); font-size: .9em; color: inherit; }
+  </style>
+  <h2><span class="k">Part 4 · Governance, written down</span>Policy-as-code guardrails, not approval boards</h2>
+  <div class="body stack">
+    <div class="compare">
+      <div class="col" data-step="0" data-effect="stagger">
+        <div class="pill ghost">Approval board</div>
+        <ul class="bullets">
+          <li>A ticket, a queue, a meeting</li>
+          <li>Rules in people's heads and slide decks</li>
+          <li>Every company re-learns the lesson</li>
+          <li>"Approved" and "deployed" are different days</li>
+        </ul>
+      </div>
+      <div class="col" data-step="1" data-effect="rows">
+        <div class="pill">Policy as code</div>
+        <ul class="bullets">
+          <li>A PR, reviewed by Trusted Committers</li>
+          <li>Rules are files, versioned and tested</li>
+          <li>One compliance repo, shared by the group</li>
+          <li>"Merged" <b>is</b> "deployed"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="where">
+      <div class="lab" data-step="2">Where the rules run</div>
+      <div class="cols3">
+        <div class="card" data-step="2"><h3>Before merge</h3><p>CI: OPA / conftest on OpenTofu plans and manifests</p></div>
+        <div class="arr" data-step="2" data-effect="sweep" data-delay="300"></div>
+        <div class="card" data-step="2" data-delay="450"><h3>At admission</h3><p>Kyverno / Gatekeeper in the cluster</p></div>
+        <div class="arr" data-step="2" data-effect="sweep" data-delay="750"></div>
+        <div class="card" data-step="2" data-delay="900"><h3>Continuously</h3><p>Policy reports, drift</p></div>
+      </div>
+      <p class="tagline" data-step="3">It no longer reviews every change; <b>it reviews the rules.</b></p>
+    </div>
+    <div class="steps strip n4" data-step="0" data-effect="stagger" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="step dim"><div class="badge">1</div><h3>Pull requests as the unit of contribution</h3></div>
+      <div class="step dim"><div class="badge">2</div><h3>Trusted Committers in <code>CODEOWNERS</code></h3></div>
+      <div class="step lit"><div class="badge">3</div><h3>Policy-as-code guardrails</h3></div>
+      <div class="step dim"><div class="badge">4</div><h3>A control plane where merged means deployed</h3></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:30 · Policy-as-code guardrails. · Juan David</span></p>
+    <p>Approval boards exist because the rules were never written down anywhere a machine could read them. <em>(→ 1: the Policy as code column)</em> Write them as policies, put them in a repository owned by the security and risk teams, and three things happen: <em>(→ 2: the three tiles, where the rules run, left to right)</em> every PR is checked before a human reads it; the cluster refuses what the policy forbids, even if the PR slipped; and the board's job changes. <em>(→ 3: the line under the tiles)</em> It no longer reviews every change; it reviews the rules, and an exception is a PR with evidence attached. Governance doesn't get weaker when everyone can contribute. It gets written down. <em>(the last two sentences are the quote of slide 22: said here once, shown there)</em></p>
+    <p class="warn">⚠ Name the policy engines the group actually uses (OPA / conftest, Kyverno / Gatekeeper are the candidates on screen: confirm). · Do not claim the approval board has been dissolved anywhere: the claim is about the design. · The bottom strip is the four mechanisms of the abstract, mechanism 3 lit; it returns whole on 16.</p>
+  </aside>
+</section>

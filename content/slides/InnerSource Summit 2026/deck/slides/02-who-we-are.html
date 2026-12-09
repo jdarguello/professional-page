@@ -1,0 +1,59 @@
+<!-- ══════════════ 02 · WHO WE ARE ══════════════ -->
+<section class="slide content light p02" data-title="Who we are, and why this talk" data-time="1:00">
+  <style>
+    .p02 .cols2 { gap: 28px; align-items: stretch; }
+    .p02 .who { padding: 32px 30px 28px; }
+    .p02 .who .top { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; }
+    .p02 .who .ph { flex: none; width: 150px; height: 150px; border-radius: 50%; overflow: hidden; background: var(--surface-2); border: 3px solid var(--surface-2); }
+    .p02 .who .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .p02 .who .ph.slot { position: relative; display: flex; align-items: center; justify-content: center; border: 3px dashed var(--line); }
+    .p02 .who .ph.slot .lab { font-size: 15px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .p02 .who .ph.slot img { position: absolute; left: 0; top: 0; }
+    .p02 .who h3 { font-size: 24px; line-height: 1.2; margin-bottom: 6px; }
+    .p02 .who .role { font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--ink); margin-bottom: 8px; }
+    .p02 .who .li { font-family: var(--font-mono); font-size: 17px; color: var(--muted); }
+    .p02 .who .bio { list-style: none; }
+    .p02 .who .bio li { font-size: 19px; line-height: 1.35; margin-bottom: 4px; color: var(--body-c); }
+    .p02 .who.tbd .role, .p02 .who.tbd .li, .p02 .who.tbd .bio li { color: var(--muted); }
+    .p02 .who.tbd .role { font-weight: 600; }
+    .p02 .callout { margin-top: 34px; font-size: 24px; line-height: 1.4; padding: 20px 28px; }
+  </style>
+  <h2>Who we are, and why this talk</h2>
+  <div class="body">
+    <div class="cols2" data-step="0" data-effect="stagger">
+      <div class="card who tbd">
+        <div class="top">
+          <div class="ph slot"><span class="lab">photo</span><img src="assets/oscar.jpg" alt="Oscar Lobaton" data-optional></div>
+          <div>
+            <h3>Oscar Lobaton</h3>
+            <div class="role">Role, Company</div>
+            <div class="li">LinkedIn /in/handle</div>
+          </div>
+        </div>
+        <ul class="bio">
+          <li>⚠ what Oscar owns (platform? infrastructure? security?)</li>
+        </ul>
+      </div>
+      <div class="card who">
+        <div class="top">
+          <div class="ph"><img src="assets/headshot.jpg" alt="Juan David Arguello Plata"></div>
+          <div>
+            <h3>Juan David Arguello Plata</h3>
+            <div class="role">InnerSource Program Lead, Credicorp</div>
+            <div class="li">LinkedIn /in/jdarp</div>
+          </div>
+        </div>
+        <ul class="bio">
+          <li>MSc Computer Science (Bath) · Kubestronaut</li>
+          <li>Postgraduate in AI &amp; ML (UT Austin)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout" data-step="1" data-effect="enter"><b>Why us.</b> We work inside a holding group: several companies, several platform teams, the same problems arriving one after another. This talk is the roadmap we wish we had.</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:00 · Who we are. · both</span></p>
+    <p><em>(→ the two speaker cards)</em> Each speaker: one sentence, name and what they do all day. <em>(→ 1: the callout)</em> Then Juan David: we work inside a holding group, several companies, several platform teams, the same problems arriving one after another; this talk is the roadmap we wish we had. And the promise: by the end you'll have a five-stage roadmap and four mechanisms you can take back to your own platform repo.</p>
+    <p class="warn">⚠ Oscar's card is a placeholder (role, company, two bio lines, LinkedIn handle, photo `assets/oscar.jpg`): fill it in with what he owns (platform? infrastructure? security?). Verify LinkedIn handle /in/jdarp (taken from the Istio Day deck). Juan David's bio lines also come from the Istio Day deck (0b). "Credicorp" is on the committee card; do not name subsidiaries unless Oscar's company is one and he agrees. Keep the company's internal status out: this talk is a roadmap, not "we run this".</p>
+  </aside>
+</section>

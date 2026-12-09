@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InnerSource Summit 2026 — Slide Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   InnerSource Summit 2026 — HTML slide template
+   Thursday 12 November 2026 · fully virtual, around the world
+
+   PROVENANCE. InnerSource Commons publishes no speaker slide
+   template for Summit 2026 (checked 2026-10-25: the event page
+   innersourcecommons.org/events/isc-2026, the site's GitHub repo
+   InnerSourceCommons/innersourcecommons.org, and the web). What the
+   committee *does* publish is 2026 artwork, and this template is a
+   16:9 translation of it:
+   - the speaker card sent to speakers ("Juan David Arguello
+     Plata.png" in this folder, 1599×2000) — the design system below
+     (teal gradient, yellow pill, red name, dark-teal band, hex logo
+     + two-line wordmark, "12 | NOV 2026" date block, contour lines);
+   - the event banner (site repo: static/images/events/
+     2026-summit-banner.png, 3840×2160) — the "night" canvas: near-
+     black with a warm glow top-left, a green glow bottom-right,
+     contour lines, giant "12" + tracked "NOVEMBER 2026";
+   - the save-the-date (Summit-2026-Save-the-date.jpg) — same hex
+     logo; nothing else reused.
+   - 16:9, 1280×720 logical px, same scaffolding as the Istio Day
+     and DevOpsDays templates (scale-to-fit, keys, notes, ?print=1).
+
+   COLOURS (sampled from the card / banner, 2026-10-25):
+     card gradient   #317775 (top-left) · #216160 (top-right) ·
+                     #74A5A2 (mid) · #BAD8D5 (bottom)
+     band / ink      #094949 (card footer band) · #0B3B3A (pill text)
+     pill yellow     #FFC561      name red   #D32F2F
+     banner night    #0C1210 · warm glow #A43C1F · green glow #4E7018
+     website brand   #0AA8A7 / #077877 (innersourcecommons.org;
+                     used only for links and small accents)
+
+   FONTS. The card's fonts are not published; the closest Google
+   Fonts matches are used — Nunito Sans (titles, body: slanted
+   "t", straight-tailed "y", single-storey "g") and Nunito (the
+   heavy rounded display of the red name and "Join me online":
+   the uppercase "J" descends). The website itself uses PT Sans,
+   which appears in none of the artwork, so it is not used here.
+   Offline fallback: Segoe UI / Helvetica Neue / Arial.
+
+   CANVASES
+     .night  banner canvas — cover and closing
+     .teal   card gradient (top teal → light teal) + #094949 band —
+             title slide, quote
+     .deep   flat deep teal — section dividers, dark content
+     .light  white page — content
+   Content slides (.content.light / .content.dark) share markup;
+   swap the class. Page numbers in <span class="page"> auto-fill.
+
+   ASSETS (assets/)
+     summit-logo.png   232×266, the Summit 2026 hexagon cut out of
+                       the official banner (alpha); at ≤100px tall
+                       it is crisp, do not scale it above ~260px
+     qr-isc-2026.png   325×325, the registration QR from the card
+                       (bit.ly/isc-2026)
+     headshot.jpg      800×800 speaker photo
+
+   One deliberate deviation: the card sets the speaker's role line
+   in white over the light part of the gradient; on the compressed
+   16:9 gradient that is unreadable, so .title-slide .role is
+   #094949 instead.
+
+   Navigation: → / ← / Space / PgUp / PgDn / Home / End, click to
+   advance, N toggles presenter notes (<aside class="notes">), #n
+   in the URL jumps to slide n. ?print=1 stacks every slide as one
+   1280×720 page for Chrome --print-to-pdf (see the other decks'
+   make-pdf.sh).
+   ============================================================ */
+
+:root {
+  --teal-900: #094949;      /* card footer band */
+  --teal-800: #0B3B3A;      /* pill text; ink on light slides */
+  --teal-700: #216160;      /* card gradient, top-right */
+  --teal-600: #317775;      /* card gradient, top-left */
+  --teal-400: #74A5A2;      /* card gradient, middle */
+  --teal-200: #97BDBB;
+  --teal-100: #BAD8D5;      /* card gradient, bottom; secondary text on dark */
+  --teal-050: #EDF6F5;      /* website tint; surfaces on light slides */
+  --yellow:   #FFC561;      /* pill */
+  --red:      #D32F2F;      /* speaker name */
+  --night:    #0C1210;      /* banner canvas */
+  --glow-warm:  #A43C1F;    /* banner, top-left */
+  --glow-green: #4E7018;    /* banner, bottom-right */
+  --isc-teal: #0AA8A7;      /* innersourcecommons.org brand */
+  --white:    #FFFFFF;
+
+  --font-body: 'Nunito Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Nunito', 'Nunito Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* the card's faint topographic lines, redrawn as nested rings */
+  --contours: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' preserveAspectRatio='none'><g fill='none' stroke='%23ffffff' stroke-opacity='0.075' stroke-width='1.3'><g transform='translate(1040 120) rotate(-24)'><ellipse rx='120' ry='70'/><ellipse rx='190' ry='118'/><ellipse rx='265' ry='170'/><ellipse rx='345' ry='228'/><ellipse rx='430' ry='290'/></g><g transform='translate(220 640) rotate(18)'><ellipse rx='110' ry='60'/><ellipse rx='180' ry='105'/><ellipse rx='255' ry='156'/><ellipse rx='335' ry='212'/></g><g transform='translate(760 430) rotate(-8)'><ellipse rx='80' ry='50'/><ellipse rx='150' ry='98'/><ellipse rx='225' ry='150'/></g></g></svg>");
+
+  --slide-w: 1280px;
+  --slide-h: 720px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: #111;
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+/* ---------- deck scaffolding (scaling + navigation) ---------- */
+#deck {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  overflow: hidden;
+  display: none;
+  background: var(--white);
+  color: var(--teal-800);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+.slide.active { display: block; }
+
+#counter {                                 /* sits below the slide footer line, so it never collides with .page */
+  position: fixed;
+  bottom: 3px; right: 8px;
+  color: #888;
+  font-size: 12px;
+  font-family: var(--font-body);
+  z-index: 10;
+  user-select: none;
+}
+
+/* presenter notes (press N) */
+.notes { display: none; }
+#notesPanel {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  max-height: 30%;
+  overflow-y: auto;
+  background: rgba(0,0,0,0.88);
+  color: #eee;
+  font-size: 16px;
+  line-height: 1.45;
+  padding: 14px 22px;
+  z-index: 20;
+  display: none;
+  border-top: 2px solid var(--yellow);
+}
+body.show-notes #notesPanel { display: block; }
+
+/* ============================================================
+   CANVASES
+   ============================================================ */
+/* banner: night + warm glow top-left + green glow bottom-right + contours */
+.slide.night {
+  color: var(--white);
+  background-color: var(--night);
+  background-image:
+    var(--contours),
+    radial-gradient(ellipse 620px 520px at 0% 0%, rgba(164, 60, 31, 0.95) 0%, rgba(80, 35, 35, 0.55) 38%, rgba(12, 18, 16, 0) 72%),
+    radial-gradient(ellipse 560px 380px at 100% 100%, rgba(78, 112, 24, 0.9) 0%, rgba(63, 114, 31, 0.45) 40%, rgba(12, 18, 16, 0) 75%);
+  background-size: 100% 100%, auto, auto;
+}
+
+/* card: teal gradient, darker towards the top-right, light at the bottom */
+.slide.teal {
+  color: var(--white);
+  background-color: var(--teal-400);
+  background-image:
+    var(--contours),
+    radial-gradient(ellipse 760px 420px at 100% 0%, rgba(9, 73, 73, 0.55) 0%, rgba(9, 73, 73, 0) 65%),
+    linear-gradient(180deg, #2B6E6C 0%, #4E8E8B 28%, #74A5A2 50%, #9DC2BF 72%, #BAD8D5 100%);
+  background-size: 100% 100%, auto, auto;
+}
+
+/* deep: flat dark teal (the band colour), white text */
+.slide.deep {
+  color: var(--white);
+  background-color: var(--teal-900);
+  background-image:
+    var(--contours),
+    linear-gradient(160deg, #0F4F4D 0%, #094949 55%, #073B3B 100%);
+  background-size: 100% 100%, auto;
+}
+
+/* light: white page */
+.slide.light { background: var(--white); color: var(--teal-800); }
+
+/* ============================================================
+   SHARED PIECES — lockup, date block, pill, kicker, band, footer
+   ============================================================ */
+/* hex logo + two-line wordmark (card: logo 120px @ (45,70), wordmark at x=195) */
+.lockup {
+  position: absolute;
+  left: 40px; top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: inherit;
+  text-decoration: none;
+}
+.lockup img { height: 84px; width: auto; display: block; }
+.lockup .wordmark {
+  font-size: 24px;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+.lockup .wordmark b { display: block; font-weight: 800; }
+/* small variant for content slides: 44px logo, one-line wordmark */
+.lockup.sm { left: 48px; top: 26px; gap: 12px; }
+.lockup.sm img { height: 44px; }
+.lockup.sm .wordmark { font-size: 17px; font-weight: 800; }
+.lockup.sm .wordmark b { display: inline; }
+.slide.light .lockup { color: var(--teal-900); }
+
+/* "12 | NOV 2026" (card top-right) */
+.dateblock {
+  position: absolute;
+  right: 48px; top: 34px;
+  display: flex;
+  align-items: center;
+  color: var(--white);
+}
+.dateblock .d {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 54px;
+  line-height: 1;
+}
+.dateblock .rule {
+  width: 2px; height: 58px;
+  margin: 0 16px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.dateblock .my {
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* yellow pill (card: "I'm speaking") */
+.pill {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--teal-800);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1;
+  padding: 10px 18px 11px;
+  border-radius: 10px;
+}
+.pill.ghost {                              /* quiet variant for tags / "before" columns */
+  background: rgba(9, 73, 73, 0.12);
+  color: var(--teal-900);
+}
+.slide.dark .pill.ghost, .slide.deep .pill.ghost, .slide.night .pill.ghost {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+}
+
+/* tracked caps (banner: "NOVEMBER 2026") */
+.kicker {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--teal-100);
+}
+.slide.light .kicker { color: var(--teal-700); }
+
+/* dark-teal band (card footer) */
+.band {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 104px;
+  background: var(--teal-900);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 72px;
+}
+.band .l1 { font-weight: 800; font-size: 22px; line-height: 1.2; }
+.band .l2 { font-weight: 700; font-size: 17px; color: var(--yellow); margin-top: 4px; }
+.band .tag { font-weight: 700; font-size: 17px; color: var(--teal-100); letter-spacing: 0.04em; }
+
+/* content/section footer line */
+.footer {
+  position: absolute;
+  left: 48px; right: 48px; bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5C7B79;
+}
+.slide.deep .footer, .slide.night .footer, .slide.teal .footer { color: var(--teal-100); opacity: 0.85; }
+
+/* ============================================================
+   LAYOUT "cover" (banner) — holding slide
+   ============================================================ */
+.slide.cover .kicker {
+  position: absolute;
+  left: 0; right: 0; top: 196px;
+  text-align: center;
+}
+.slide.cover .big-date {
+  position: absolute;
+  left: 0; right: 0; top: 214px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 300px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.slide.cover .month {
+  position: absolute;
+  left: 0; right: 0; top: 522px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.slide.cover .theme {
+  position: absolute;
+  left: 0; right: 0; bottom: 40px;
+  text-align: center;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--teal-100);
+}
+
+/* ============================================================
+   LAYOUT "title-slide" (card → 16:9)
+   pill / title / red name / role / headshot / band
+   ============================================================ */
+.slide.title-slide .pill { position: absolute; left: 72px; top: 128px; }
+.slide.title-slide h1 {
+  position: absolute;
+  left: 72px; top: 186px;
+  width: 720px;
+  font-size: 50px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+.slide.title-slide .name {
+  position: absolute;
+  left: 72px; top: 380px;
+  width: 720px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 38px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.slide.title-slide .role {
+  position: absolute;
+  left: 72px; top: 476px;
+  width: 720px;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--teal-900);               /* white on the card — see header note */
+}
+.slide.title-slide .photo {
+  position: absolute;
+  left: 880px; top: 128px;
+  width: 330px; height: 330px;
+  object-fit: cover;
+  border-radius: 30px;
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 22px 50px rgba(9, 73, 73, 0.35);
+}
+
+/* ============================================================
+   LAYOUT "section" (deep) — big number + title + subtitle
+   ============================================================ */
+.slide.section .num {
+  position: absolute;
+  left: 72px; top: 150px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 170px;
+  line-height: 1;
+  color: var(--yellow);
+}
+.slide.section h2 {
+  position: absolute;
+  left: 72px; top: 352px;
+  width: 1050px;
+  font-size: 54px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--white);
+}
+.slide.section .sub {
+  position: absolute;
+  left: 72px; top: 482px;
+  width: 900px;
+  font-size: 24px;
+  line-height: 1.35;
+  color: var(--teal-100);
+}
+
+/* ============================================================
+   LAYOUT "content" (.light / .dark) — small lockup, title with a
+   yellow bar, body region 48..1232 × 180..650, footer
+   ============================================================ */
+.slide.content.dark {
+  color: var(--white);
+  background-color: var(--teal-900);
+  background-image: var(--contours), linear-gradient(160deg, #0F4F4D 0%, #094949 55%, #073B3B 100%);
+  background-size: 100% 100%, auto;
+}
+.slide.content h2 {
+  position: absolute;
+  left: 48px; top: 92px;
+  width: 1150px;
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.slide.content h2::after {               /* the pill's yellow, as a short bar */
+  content: '';
+  display: block;
+  width: 64px; height: 6px;
+  margin-top: 14px;
+  border-radius: 3px;
+  background: var(--yellow);
+}
+.slide.content .body {
+  position: absolute;
+  left: 48px; top: 186px;
+  width: 1184px; height: 464px;
+  font-size: 22px;
+  line-height: 1.4;
+}
+.slide.content .sub {                     /* optional one-line subtitle under the bar */
+  font-size: 20px;
+  color: #5C7B79;
+  margin-bottom: 18px;
+}
+.slide.content.dark .sub { color: var(--teal-100); }
+.slide.content.dark .footer { color: var(--teal-100); opacity: 0.85; }
+
+/* --- theme vars used by the components --- */
+.slide.light, .slide.content.light {
+  --ink: #0B3B3A;
+  --body-c: #23403F;
+  --muted: #5C7B79;
+  --surface: #EDF6F5;
+  --surface-2: #DCE8E7;
+  --accent: #0AA8A7;
+  --num: #D32F2F;
+  --line: rgba(9, 73, 73, 0.18);
+}
+.slide.content.dark, .slide.deep, .slide.night, .slide.teal {
+  --ink: #FFFFFF;
+  --body-c: #E8F3F2;
+  --muted: #BAD8D5;
+  --surface: rgba(255, 255, 255, 0.09);
+  --surface-2: rgba(255, 255, 255, 0.16);
+  --accent: #FFC561;
+  --num: #FFC561;
+  --line: rgba(255, 255, 255, 0.28);
+}
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+/* bullets with a hexagon marker (the logo's shape) */
+.bullets { list-style: none; }
+.bullets li {
+  position: relative;
+  padding-left: 34px;
+  margin-bottom: 14px;
+  color: var(--body-c);
+}
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 2px; top: 0.42em;
+  width: 13px; height: 15px;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.bullets li b { color: var(--ink); font-weight: 800; }
+.bullets.tight li { margin-bottom: 8px; font-size: 19px; }
+
+/* grids */
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cols2 > *, .cols3 > * { min-width: 0; }
+
+/* cards */
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 22px 24px;
+  color: var(--body-c);
+}
+.card h3 { font-size: 21px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+.card p { font-size: 18px; line-height: 1.4; }
+.card .pill { font-size: 15px; padding: 7px 12px 8px; margin-bottom: 12px; }
+
+/* stat tile: heavy number + tracked label */
+.stat { text-align: left; }
+.stat .n {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--num);
+  letter-spacing: -0.01em;
+}
+.stat .l {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* callout: yellow edge */
+.callout {
+  background: var(--surface);
+  border-left: 6px solid var(--yellow);
+  border-radius: 0 14px 14px 0;
+  padding: 16px 22px;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--body-c);
+}
+.callout b { color: var(--ink); font-weight: 800; }
+
+/* roadmap stepper: hexagon badges joined by a dotted line */
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+.steps::before {
+  content: '';
+  position: absolute;
+  left: 70px; right: 70px; top: 30px;
+  border-top: 2px dotted var(--line);
+}
+.step { position: relative; }
+.step .badge {
+  width: 54px; height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--teal-900);
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 24px;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  margin-bottom: 18px;
+}
+.slide.content.dark .step .badge, .slide.deep .step .badge { background: var(--yellow); color: var(--teal-900); }
+.step h3 { font-size: 21px; font-weight: 800; line-height: 1.2; color: var(--ink); margin-bottom: 8px; }
+.step p { font-size: 17px; line-height: 1.4; color: var(--body-c); }
+.step p code { font-family: var(--font-mono); font-size: 0.9em; color: var(--ink); }
+
+/* code block (CODEOWNERS, policies, manifests) */
+.code {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  line-height: 1.55;
+  background: var(--teal-800);
+  color: #E8F3F2;
+  padding: 22px 26px;
+  border-radius: 14px;
+  white-space: pre;
+  overflow: hidden;
+  tab-size: 4;
+}
+.slide.content.dark .code, .slide.deep .code { background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(255, 255, 255, 0.12); }
+.code .c { color: #8FB9B6; font-style: italic; }   /* comment */
+.code .k { color: var(--yellow); font-weight: 700; } /* owner / keyword */
+.code .s { color: #FFD9A8; }                         /* string / value */
+
+/* compare: two columns with pill headers */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.compare .col {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 22px 26px 18px;
+}
+.compare .col .pill { margin-bottom: 16px; }
+.compare .col .bullets li { font-size: 19px; margin-bottom: 10px; }
+
+/* tag chips */
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.tag.hot { background: var(--yellow); color: var(--teal-800); }
+
+/* inline link colour */
+.slide a { color: var(--isc-teal); text-decoration: none; font-weight: 700; }
+.slide.content.dark a, .slide.deep a, .slide.night a, .slide.teal a { color: var(--yellow); }
+
+/* ============================================================
+   LAYOUT "quote" (teal) — one big statement
+   ============================================================ */
+.slide.quote .mark {
+  position: absolute;
+  left: 64px; top: 96px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 180px;
+  line-height: 1;
+  color: var(--red);
+}
+.slide.quote .q {
+  position: absolute;
+  left: 110px; top: 190px;
+  width: 1060px;
+  font-size: 48px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
+.slide.quote .q em { font-style: normal; color: var(--yellow); }
+.slide.quote .who {
+  position: absolute;
+  left: 110px; top: 488px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--teal-900);
+}
+
+/* ============================================================
+   LAYOUT "closing" (night) — thanks, contact, QR
+   ============================================================ */
+.slide.closing .thanks {
+  position: absolute;
+  left: 72px; top: 176px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 84px;
+  line-height: 1;
+  color: var(--white);
+}
+.slide.closing .talk {
+  position: absolute;
+  left: 72px; top: 286px;
+  width: 700px;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--teal-100);
+}
+.slide.closing .contact {
+  position: absolute;
+  left: 72px; top: 392px;
+  width: 700px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+}
+.slide.closing .contact .n { font-size: 26px; font-weight: 800; }
+.slide.closing .contact .r { color: var(--teal-100); }
+.slide.closing .contact .links { margin-top: 10px; color: var(--teal-100); }
+.slide.closing .contact .links b { color: var(--yellow); font-weight: 700; }
+.slide.closing .qr {
+  position: absolute;
+  left: 960px; top: 176px;
+  width: 248px; height: 248px;
+  padding: 14px;
+  background: var(--white);
+  border-radius: 20px;
+}
+.slide.closing .qr img { width: 100%; height: 100%; display: block; }
+.slide.closing .qr-cap {
+  position: absolute;
+  left: 960px; top: 438px;
+  width: 248px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--teal-100);
+}
+.slide.closing .qr-cap b { display: block; color: var(--yellow); font-size: 19px; }
+.slide.closing .theme {
+  position: absolute;
+  left: 0; right: 0; bottom: 40px;
+  text-align: center;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--teal-100);
+}
+
+/* ============================================================
+   PDF build mode (?print=1) + @media print: one 1280×720 page per slide
+   ============================================================ */
+body.print-mode { overflow: visible; height: auto; background: #fff; }
+body.print-mode #counter, body.print-mode #notesPanel { display: none; }
+body.print-mode #deck { position: static; transform: none; width: 1280px; height: auto; }
+body.print-mode .slide {
+  display: block;
+  position: relative;
+  page-break-after: always;
+  break-after: page;
+}
+body.print-mode .slide:last-child { page-break-after: auto; break-after: auto; }
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  html, body { background: #fff; overflow: visible; height: auto; }
+  #counter, #notesPanel { display: none !important; }
+  #deck { position: static; transform: none; width: 1280px; height: auto; }
+  .slide { display: block !important; position: relative; page-break-after: always; break-after: page; }
+}
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+  <!-- ========== 1 · COVER (banner canvas) — holding slide before the talk ========== -->
+  <section class="slide night cover active">
+    <div class="lockup">
+      <img src="assets/summit-logo.png" alt="InnerSource Summit 2026">
+      <div class="wordmark">InnerSource<b>Summit 2026</b></div>
+    </div>
+    <div class="kicker">Online · around the world, in every timezone</div>
+    <div class="big-date">12</div>
+    <div class="month">November 2026</div>
+    <div class="theme">InnerSource in Motion: Navigating the Shifting Tides</div>
+    <aside class="notes">Cover / holding slide — the committee's banner translated to CSS: night canvas, warm glow top-left, green glow bottom-right, contour rings, hex lockup, giant Nunito-900 "12" and tracked "NOVEMBER 2026". The bottom line is the summit theme from the event page. Use it while people join the stream.</aside>
+  </section>
+
+  <!-- ========== 2 · TITLE (the speaker card, 16:9) ========== -->
+  <section class="slide teal title-slide">
+    <div class="lockup">
+      <img src="assets/summit-logo.png" alt="InnerSource Summit 2026">
+      <div class="wordmark">InnerSource<b>Summit 2026</b></div>
+    </div>
+    <div class="dateblock"><span class="d">12</span><span class="rule"></span><span class="my"><span>Nov</span><span>2026</span></span></div>
+
+    <div class="pill">InnerSource Summit 2026 · Online</div>
+    <h1>GitOps in InnerSource: A&nbsp;Roadmap for Enterprise Infrastructure Governance</h1>
+    <div class="name">Juan David<br>Arguello Plata</div>
+    <div class="role">InnerSource Program Lead, Credicorp</div>
+    <img class="photo" src="assets/headshot.jpg" alt="Juan David Arguello Plata">
+
+    <div class="band">
+      <div>
+        <div class="l1">Thursday, November 12, 2026 · Online</div>
+        <div class="l2">innersourcecommons.org/events/isc-2026</div>
+      </div>
+      <div class="tag">#InnerSourceSummit</div>
+    </div>
+    <aside class="notes">Title slide — the committee's speaker card on a 16:9 canvas: teal gradient, yellow pill, Nunito Sans 800 title, red Nunito 900 name, headshot, dark-teal band. Title, name and role are the card's. The band carries the date and the event URL (the card's "Join me online" + QR moved to the closing slide).</aside>
+  </section>
+
+  <!-- ========== 3 · SECTION DIVIDER (deep teal) ========== -->
+  <section class="slide deep section">
+    <div class="lockup sm">
+      <img src="assets/summit-logo.png" alt="InnerSource Summit 2026">
+      <div class="wordmark"><b>InnerSource Summit 2026</b></div>
+    </div>
+    <div class="num">01</div>
+    <h2>Section title goes here</h2>
+    <div class="sub">One line that says what the next few slides argue — in the audience's words, not the architecture's.</div>
+    <div class="footer"><span>GitOps in InnerSource</span><span class="page"></span></div>
+    <aside class="notes">Section divider — deep-teal canvas, yellow Nunito-900 section number (the "12" motif), 54px title, one-line subtitle. Number the sections 01, 02, 03… and keep the subtitle to one line.</aside>
+  </section>
+
+  <!-- ========== 4 · CONTENT, LIGHT — bullets + card + callout ========== -->
+  <section class="slide content light">
+    <div class="lockup sm">
+      <img src="assets/summit-logo.png" alt="InnerSource Summit 2026">
+      <div class="wordmark"><b>InnerSource Summit 2026</b></div>
+    </div>
+    <h2>Content slide, light — title with the yellow bar</h2>
+    <div class="body">
+      <div class="sub">An optional subtitle line sits under the bar, in muted teal.</div>
+      <div class="cols2">
+        <div>
+          <ul class="bullets">
+            <li><b>Hexagon bullets</b> echo the summit logo; bold the lead words, keep the rest plain.</li>
+            <li>Body copy is Nunito Sans 22px with 1.4 line-height — three to five bullets per slide, no more.</li>
+            <li>Inline links use the website teal, like <a href="https://innersourcecommons.org">innersourcecommons.org</a>.</li>
+            <li>Code inline: <code style="font-family: var(--font-mono); font-size: 0.9em;">CODEOWNERS</code>.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="card">
+            <div class="pill">Card</div>
+            <h3>A surface for a side point</h3>
+            <p>Cards sit on the website's light teal tint. Use them for a definition, an example, or the "so what" next to a list.</p>
+          </div>
+          <div class="callout" style="margin-top: 22px;"><b>Callout.</b> The yellow edge is the pill's colour — one per slide, for the sentence you want remembered.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>GitOps in InnerSource</span><span class="page"></span></div>
+    <aside class="notes">Content, light — white page, small lockup top-left, 40px title with a 64×6 yellow bar, body region 48..1232 × 186..650, footer with the talk title (left) and the auto-filled page number (right). Components shown: hexagon bullets, card with a pill header, callout.</aside>
+  </section>
+
+  <!-- ========== 5 · CONTENT, DARK — stats + tags ========== -->
+  <section class="slide content dark">
+    <div class="lockup sm">
+      <img src="assets/summit-logo.png" alt="InnerSource Summit 2026">
+      <div class="wordmark"><b>InnerSource Summit 2026</b></div>
+    </div>
+    <h2>Content slide, dark — same markup, class <em style="font-style: normal; color: var(--yellow);">dark</em></h2>
+    <div class="body">
+      <div class="sub">Deep teal for the slides that carry numbers, code, or a single hard claim.</div>
+      <div class="cols3" style="margin-top: 10px;">
+        <div class="stat"><div class="n">1</div><div class="l">Pull request, the unit of contribution</div></div>
+        <div class="stat"><div class="n">0</div><div class="l">Approval boards in the loop</div></div>
+        <div class="stat"><div class="n">100%</div><div class="l">Of "merged" meaning "deployed"</div></div>
+      </div>
+      <div class="cols2" style="margin-top: 44px;">
+        <div class="card">
+          <h3>Card on dark</h3>
+          <p>Surfaces turn translucent white; the accent becomes the pill yellow; the numbers too.</p>
+        </div>
+        <div>
+          <div class="tags">
+            <span class="tag hot">GitOps</span><span class="tag">InnerSource</span><span class="tag">Trusted Committers</span><span class="tag">CODEOWNERS</span><span class="tag">Policy as code</span><span class="tag">Control plane</span><span class="tag">Platform Engineering</span>
+          </div>
+          <div class="callout" style="margin-top: 22px;"><b>Callout on dark</b> keeps the yellow edge over a translucent surface.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>GitOps in InnerSource</span><span class="page"></span></div>
+    <aside class="notes">Content, dark — identical markup with class "dark": deep-teal canvas, white text, yellow accent for the bar, numbers, hot tags and the callout edge. Shown: three stat tiles (Nunito 900 numbers + tracked labels), a card, tag chips.</aside>
+  </section>
+
+  <!-- ========== 6 · ROADMAP STEPPER (light) ========== -->
+  <section class="slide content light">
+    <div class="lockup sm">
+      <img src="assets/summit-logo.png" alt="InnerSource Summit 2026">
+      <div class="wordmark"><b>InnerSource Summit 2026</b></div>
+    </div>
+    <h2>Roadmap stepper — four mechanisms, one row</h2>
+    <div class="body">
+      <div class="sub">The abstract's four mechanisms, as the deck's recurring spine.</div>
+      <div class="steps" style="margin-top: 14px;">
+        <div class="step"><div class="badge">1</div><h3>Pull requests as the unit of contribution</h3><p>Any team changes shared infrastructure the way they change shared code: a branch, a PR, a review.</p></div>
+        <div class="step"><div class="badge">2</div><h3>Trusted Committers in <code>CODEOWNERS</code></h3><p>Who may approve what is written in the repo, next to the code it governs — not in a wiki.</p></div>
+        <div class="step"><div class="badge">3</div><h3>Policy-as-code guardrails</h3><p>Checks replace approval boards: the rules run on every PR, the same way, every time.</p></div>
+        <div class="step"><div class="badge">4</div><h3>A control plane where merged means deployed</h3><p>The repo is the source of truth; the platform reconciles reality to it.</p></div>
+      </div>
+      <div class="callout" style="margin-top: 36px;"><b>Reuse this row</b> as a progress marker: dim the steps not yet covered, keep the current one full.</div>
+    </div>
+    <div class="footer"><span>GitOps in InnerSource</span><span class="page"></span></div>
+    <aside class="notes">Roadmap stepper — four hexagon badges (teal-900 with yellow numbers on light; inverted on dark) joined by a dotted line, with a title and one sentence each. The sample text is the abstract's four mechanisms; swap freely.</aside>
+  </section>
+
+  <!-- ========== 7 · CODE (dark) ========== -->
+  <section class="slide content dark">
+    <div class="lockup sm">
+      <img src="assets/summit-logo.png" alt="InnerSource Summit 2026">
+      <div class="wordmark"><b>InnerSource Summit 2026</b></div>
+    </div>
+    <h2>Code slide — a file next to the point it makes</h2>
+    <div class="body">
+      <div class="cols2" style="grid-template-columns: 1.15fr 1fr; align-items: start;">
+<pre class="code"><span class="c"># CODEOWNERS — Trusted Committers, encoded</span>
+<span class="c"># the rule lives next to what it governs</span>
+
+/platform/network/**     <span class="k">@holding/network-tc</span>
+/platform/kubernetes/**  <span class="k">@holding/k8s-tc</span>
+/platform/data/**        <span class="k">@holding/data-tc</span>
+
+<span class="c"># guardrails are code too — and have owners</span>
+/policies/**             <span class="k">@holding/governance-tc</span>
+
+<span class="c"># anything else: the team that lives there</span>
+/apps/<span class="s">payments</span>/**        <span class="k">@payments/maintainers</span></pre>
+        <div>
+          <ul class="bullets">
+            <li><b>Mono at 17px</b>, dark panel, yellow for the owners, muted italics for comments.</li>
+            <li>Keep it to <b>twelve lines</b>; crop with "…" rather than shrinking the font.</li>
+            <li>The right column says <b>why this file matters</b>, not what each line does.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>GitOps in InnerSource</span><span class="page"></span></div>
+    <aside class="notes">Code slide — .code block (monospace 17px, teal-800 panel on light / translucent on dark) beside a short bullet column. The CODEOWNERS sample is illustrative, not from any real repo.</aside>
+  </section>
+
+  <!-- ========== 8 · COMPARE (light) ========== -->
+  <section class="slide content light">
+    <div class="lockup sm">
+      <img src="assets/summit-logo.png" alt="InnerSource Summit 2026">
+      <div class="wordmark"><b>InnerSource Summit 2026</b></div>
+    </div>
+    <h2>Compare — before and after, side by side</h2>
+    <div class="body">
+      <div class="compare" style="margin-top: 6px;">
+        <div class="col">
+          <div class="pill ghost">Approval board</div>
+          <ul class="bullets">
+            <li>A ticket, a queue, a meeting</li>
+            <li>Rules live in people's heads and in slide decks</li>
+            <li>Every company in the group re-learns the same lessons</li>
+            <li>"Approved" and "deployed" are different days</li>
+          </ul>
+        </div>
+        <div class="col">
+          <div class="pill">Policy as code</div>
+          <ul class="bullets">
+            <li>A pull request, reviewed by Trusted Committers</li>
+            <li>Rules are files in the repo, versioned and tested</li>
+            <li>One shared platform repo, extensible per company</li>
+            <li>"Merged" <b>is</b> "deployed"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>GitOps in InnerSource</span><span class="page"></span></div>
+    <aside class="notes">Compare — two surfaces with pill headers: the quiet "ghost" pill for the before column, the yellow pill for the after column. Same number of bullets on both sides so the eye can pair them.</aside>
+  </section>
+
+  <!-- ========== 9 · QUOTE (teal) ========== -->
+  <section class="slide teal quote">
+    <div class="lockup">
+      <img src="assets/summit-logo.png" alt="InnerSource Summit 2026">
+      <div class="wordmark">InnerSource<b>Summit 2026</b></div>
+    </div>
+    <div class="mark">“</div>
+    <div class="q">Governance doesn't get weaker when everyone can contribute. <em>It finally gets written down.</em></div>
+    <div class="who">— the one line to remember</div>
+    <aside class="notes">Quote / big statement — teal card canvas, a red Nunito-900 quotation mark (the name's red), 48px statement with the key phrase in yellow, attribution in teal-900 on the light part of the gradient.</aside>
+  </section>
+
+  <!-- ========== 10 · CLOSING (banner canvas) ========== -->
+  <section class="slide night closing">
+    <div class="lockup">
+      <img src="assets/summit-logo.png" alt="InnerSource Summit 2026">
+      <div class="wordmark">InnerSource<b>Summit 2026</b></div>
+    </div>
+    <div class="thanks">Thank you</div>
+    <div class="talk">GitOps in InnerSource: A Roadmap for Enterprise Infrastructure Governance</div>
+    <div class="contact">
+      <div class="n">Juan David Arguello Plata</div>
+      <div class="r">InnerSource Program Lead, Credicorp</div>
+      <div class="links">LinkedIn <b>/in/your-handle</b> · GitHub <b>@your-handle</b></div>
+    </div>
+    <div class="qr"><img src="assets/qr-isc-2026.png" alt="QR code: bit.ly/isc-2026"></div>
+    <div class="qr-cap">Join the summit<b>bit.ly/isc-2026</b></div>
+    <div class="theme">InnerSource in Motion: Navigating the Shifting Tides</div>
+    <aside class="notes">Closing — night canvas again, Nunito-900 "Thank you", the talk title, contact lines (fill in the handles), and the card's QR (bit.ly/isc-2026) in a white tile. Swap the QR for a slides/repo link once there is one.</aside>
+  </section>
+
+</div>
+
+<div id="counter"></div>
+<div id="notesPanel"></div>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const notesPanel = document.getElementById('notesPanel');
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+
+  // auto-fill empty ".page" footer spans with "NN / NN"
+  slides.forEach((s, k) => {
+    const p = s.querySelector('.page');
+    if (p && !p.textContent.trim()) {
+      p.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    }
+  });
+
+  // PDF build mode (?print=1): stack every slide as one page and stop.
+  if (new URLSearchParams(location.search).has('print')) {
+    document.body.classList.add('print-mode');
+    slides.forEach((s) => s.classList.add('active'));
+    return;
+  }
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+    const notes = slides[i].querySelector('.notes');
+    notesPanel.innerHTML = notes ? notes.innerHTML : '<em>No notes.</em>';
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    document.getElementById('deck').style.setProperty('--scale', s * 0.985);
+  }
+
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { show(i + 1); e.preventDefault(); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key))    { show(i - 1); e.preventDefault(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End')  show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') document.body.classList.toggle('show-notes');
+  });
+  addEventListener('click', (e) => {
+    if (e.target.closest('a, button, input, #notesPanel')) return;
+    show(i + 1);
+  });
+  addEventListener('resize', fit);
+
+  fit();
+  show(i);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<svg class="dia" viewBox="0 0 1184 386" role="img" aria-label="Three layers: policies, security, observability and cost declared once in the platform repo; one reconciled band run by Argo CD or Flux; five platforms of any kind below it, each with a declarative API: Kubernetes clusters, cloud resources, cluster creation, data and ML platforms, and agentic platforms next.">
+<g data-step="0" data-effect="stagger">
+<g class="piece" id="f08b-declared">
+<rect class="box" x="0" y="0" width="1184" height="104" rx="16"/>
+<polygon class="hex y" points="62,6 101.8,29 101.8,75 62,98 22.2,75 22.2,29"/>
+<text class="ttl" x="124" y="42">declared once</text>
+<text class="ttl lg" x="124" y="72">the platform repo</text>
+<polygon class="hex t" points="400,38 412.1,45 412.1,59 400,66 387.9,59 387.9,45"/><text class="ttl lg" x="424" y="59">policies</text>
+<polygon class="hex t" points="585,38 597.1,45 597.1,59 585,66 572.9,59 572.9,45"/><text class="ttl lg" x="609" y="59">security</text>
+<polygon class="hex t" points="775,38 787.1,45 787.1,59 775,66 762.9,59 762.9,45"/><text class="ttl lg" x="799" y="59">observability</text>
+<polygon class="hex t" points="1000,38 1012.1,45 1012.1,59 1000,66 987.9,59 987.9,45"/><text class="ttl lg" x="1024" y="59">cost</text>
+</g>
+</g>
+<g data-step="1" data-effect="dia">
+<g class="piece" id="f08b-reconciled">
+<rect class="box k" x="0" y="130" width="1184" height="96" rx="16"/>
+<rect class="box w" x="20" y="155" width="46" height="46" rx="10"/>
+<rect class="box w" x="74" y="155" width="46" height="46" rx="10"/>
+<text class="ttl w" x="138" y="172">reconciled</text>
+<text class="txt w lg" x="138" y="196">Argo CD or Flux</text>
+</g>
+<path class="ln" d="M400,104 V128" marker-end="url(#ar-teal)"/>
+<path class="ln" d="M585,104 V128" marker-end="url(#ar-teal)"/>
+<path class="ln" d="M775,104 V128" marker-end="url(#ar-teal)"/>
+<path class="ln" d="M1000,104 V128" marker-end="url(#ar-teal)"/>
+<text class="ttl" x="472.2" y="254" text-anchor="middle">platforms of any kind</text>
+<g class="piece" id="f08b-k8s">
+<rect class="box w" x="0" y="270" width="225.6" height="116" rx="14"/>
+<text class="ttl lg" x="112.8" y="336" text-anchor="middle">Kubernetes clusters</text>
+<text class="txt lg" x="112.8" y="361" text-anchor="middle">a declarative API</text>
+</g>
+<path class="ln" d="M112.8,226 V268" marker-end="url(#ar-teal)"/>
+<g class="piece" id="f08b-cloud">
+<rect class="box w" x="239.6" y="270" width="225.6" height="116" rx="14"/>
+<text class="ttl lg" x="352.4" y="336" text-anchor="middle">cloud resources</text>
+<text class="txt lg" x="352.4" y="361" text-anchor="middle">through Crossplane</text>
+</g>
+<path class="ln" d="M352.4,226 V268" marker-end="url(#ar-teal)"/>
+<g class="piece" id="f08b-clusters">
+<rect class="box w" x="479.2" y="270" width="225.6" height="116" rx="14"/>
+<text class="ttl lg" x="592" y="336" text-anchor="middle">cluster creation</text>
+<text class="txt lg" x="592" y="361" text-anchor="middle">the clusters themselves</text>
+</g>
+<path class="ln" d="M592,226 V268" marker-end="url(#ar-teal)"/>
+<g class="piece" id="f08b-data">
+<rect class="box w" x="718.8" y="270" width="225.6" height="116" rx="14"/>
+<text class="ttl lg" x="831.6" y="336" text-anchor="middle">data &amp; ML platforms</text>
+<text class="txt lg" x="831.6" y="361" text-anchor="middle">a declarative API</text>
+</g>
+<path class="ln" d="M831.6,226 V268" marker-end="url(#ar-teal)"/>
+<g class="piece" id="f08b-agentic">
+<rect class="box w dash" x="958.4" y="270" width="225.6" height="116" rx="14"/>
+<text class="ttl lg" x="1071.2" y="336" text-anchor="middle">agentic platforms</text>
+<text class="txt lg" x="1071.2" y="361" text-anchor="middle">next</text>
+</g>
+<path class="ln d" d="M1071.2,226 V268" marker-end="url(#ar-teal)"/>
+</g>
+<g data-step="2" data-effect="enter">
+<g class="piece" id="f08b-free">
+<text class="ttl w" x="600" y="159">comes for free</text>
+<polygon class="hex t" points="608,170 614.9,174 614.9,182 608,186 601.1,182 601.1,174"/><text class="txt w lg" x="628" y="185">drift corrected, not just reported</text>
+<polygon class="hex t" points="608,196 614.9,200 614.9,208 608,212 601.1,208 601.1,200"/><text class="txt w lg" x="628" y="211">git history: who · what · when · approved by whom</text>
+</g>
+</g>
+</svg>

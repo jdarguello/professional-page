@@ -1,0 +1,218 @@
+<svg class="dia" viewBox="0 0 1184 370" role="img" aria-label="Four doors into the platform (a portal, a CLI, a YAML request, coding agents) all converge on a pull request; merged, it becomes the desired state in the Git repository; Argo CD, the GitOps controller, reads it, compares it with the actual state, converges and corrects drift; the actual state is what runs: cloud infrastructure (AWS, Azure, Google Cloud), the cluster, applications (Helm, Crossplane).">
+  <g data-step="0" data-effect="dia">
+    <g class="piece" id="f08-door-portal" data-pick="portal">
+      <rect class="box w" x="0" y="0" width="250" height="76" rx="14"/>
+      <text class="ttl lg" x="60" y="32">a portal</text>
+      <text class="txt lg" x="60" y="57">knows no Kubernetes</text>
+    </g>
+    <g class="piece" id="f08-door-cli" data-pick="cli">
+      <rect class="box w" x="0" y="98" width="250" height="76" rx="14"/>
+      <rect x="12" y="118" width="36" height="36" rx="8" fill="var(--teal-900)"/>
+      <text class="ttl w mono" x="30" y="142" text-anchor="middle">&gt;_</text>
+      <text class="ttl lg" x="60" y="130">a CLI</text>
+      <text class="txt lg" x="60" y="155">knows the commands</text>
+    </g>
+    <g class="piece" id="f08-door-yaml" data-pick="yaml">
+      <rect class="box w" x="0" y="196" width="250" height="76" rx="14"/>
+      <rect x="12" y="216" width="36" height="36" rx="8" fill="var(--teal-900)"/>
+      <path d="M21 223 H34 L39 228 V247 H21 Z" fill="var(--white)"/>
+      <path d="M34 223 V228 H39" fill="none" stroke="var(--teal-900)" stroke-width="1.4" stroke-linejoin="round"/>
+      <rect x="24" y="232" width="7" height="1.8" rx="0.9" fill="var(--teal-900)"/>
+      <rect x="24" y="236.5" width="12" height="1.8" rx="0.9" fill="var(--teal-900)"/>
+      <rect x="24" y="241" width="12" height="1.8" rx="0.9" fill="var(--teal-900)"/>
+      <text class="ttl lg" x="60" y="228">a YAML request</text>
+      <text class="txt lg" x="60" y="253">writes the manifest</text>
+    </g>
+    <g class="piece" id="f08-door-agents" data-pick="agents">
+      <rect class="box w" x="0" y="294" width="250" height="76" rx="14"/>
+      <text class="ttl lg" x="60" y="326">coding agents</text>
+      <text class="txt lg" x="60" y="351">propose, never push</text>
+    </g>
+  </g>
+  <g data-step="1" data-effect="flow">
+    <g class="piece" id="f08-pr">
+      <rect class="box t" x="292" y="54" width="120" height="68" rx="14"/>
+      <text class="ttl w" x="352" y="83" text-anchor="middle">pull request</text>
+      <text class="txt w lg" x="352" y="107" text-anchor="middle">merged</text>
+    </g>
+    <path class="ln" id="f08-bus-portal" d="M250 38 H270 V88 H291" marker-end="url(#ar-teal)"/>
+    <path class="ln" id="f08-bus-cli" d="M250 136 H270 V88 H291" marker-end="url(#ar-teal)"/>
+    <path class="ln" id="f08-bus-yaml" d="M250 234 H270 V88 H291" marker-end="url(#ar-teal)"/>
+    <path class="ln" id="f08-bus-agents" d="M250 332 H270 V88 H291" marker-end="url(#ar-teal)"/>
+    <path class="ln d" id="f08-ln-merge" d="M412 88 H469" marker-end="url(#ar-teal)" data-to="f08-desired"/>
+    <g class="piece" id="f08-desired" data-delay="1900">
+      <rect class="box y" x="470" y="18" width="166" height="140" rx="14"/>
+      <path d="M545 36 V82 M545 64 C545 54 566 60 566 50" fill="none" stroke="var(--teal-900)" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="545" cy="36" r="6" fill="var(--yellow)" stroke="var(--teal-900)" stroke-width="3.2"/>
+      <circle cx="566" cy="44" r="6" fill="var(--yellow)" stroke="var(--teal-900)" stroke-width="3.2"/>
+      <circle cx="545" cy="82" r="6" fill="var(--yellow)" stroke="var(--teal-900)" stroke-width="3.2"/>
+      <text class="ttl lg d" x="553" y="104" text-anchor="middle">desired state</text>
+      <text class="txt lg d" x="553" y="130" text-anchor="middle">Git repository</text>
+    </g>
+  </g>
+  <g data-step="2" data-effect="flow">
+    <g class="piece" id="f08-controller">
+      <rect class="box k" x="740" y="18" width="300" height="140" rx="14"/>
+      <text class="ttl w lg" x="842" y="50">Argo CD</text>
+      <text class="txt w lg" id="f08-argo-role" x="842" y="74">GitOps controller</text>
+      <text class="txt w lg" x="890" y="110" text-anchor="middle"><tspan id="f08-argo-cmp">compares</tspan> · <tspan id="f08-argo-cnv">converges</tspan></text>
+      <text class="txt w lg" id="f08-argo-fix" x="890" y="134" text-anchor="middle">corrects drift</text>
+    </g>
+    <path class="ln" id="f08-ln-reads" d="M636 88 H739" marker-end="url(#ar-teal)" data-to="f08-controller"/>
+    <g class="piece" id="f08-lab-reads" data-delay="500"><text class="edge-lab" x="688" y="76" text-anchor="middle">reads</text></g>
+    <g class="piece" id="f08-actual" data-delay="700">
+      <rect class="box w" x="470" y="206" width="714" height="164" rx="14"/>
+      <text class="ttl lg" x="486" y="236">actual state</text>
+      <text class="txt lg" x="620" y="236">what runs</text>
+    </g>
+    <path class="ln ok" id="f08-ln-ok" d="M930 158 V205" marker-end="url(#ar-ok)" data-to="f08-actual"/>
+    <path class="ln d bad" id="f08-ln-drift" d="M850 206 V159" marker-end="url(#ar-bad)"/>
+    <g class="piece" id="f08-lab-ok" data-delay="1300"><text class="edge-lab ok" x="944" y="188">merged = deployed</text></g>
+    <g class="piece" id="f08-real-cloud" data-delay="1500">
+      <rect class="box" x="484" y="250" width="222" height="108" rx="12"/>
+      <text class="ttl" x="595" y="338" text-anchor="middle">cloud infrastructure</text>
+    </g>
+    <g class="piece" id="f08-real-cluster" data-delay="1620">
+      <rect class="box" x="716" y="250" width="222" height="108" rx="12"/>
+      <text class="ttl" x="827" y="338" text-anchor="middle">the cluster</text>
+    </g>
+    <g class="piece" id="f08-real-apps" data-delay="1740">
+      <rect class="box" x="948" y="250" width="222" height="108" rx="12"/>
+      <text class="ttl" x="1059" y="338" text-anchor="middle">applications</text>
+    </g>
+    <g class="piece" id="f08-lab-drift" data-delay="1800"><text class="edge-lab bad" x="836" y="188" text-anchor="end">drift</text></g>
+  </g>
+  <!-- hover preview layer (data-pick on the four doors → data-show on the slide; keys 1–4): each actor's will → its PR → +1 commit → Argo CD in sync → the tile it produces.
+       Hidden by default; the slide's CSS lights it per actor, gated by the step groups already .on. Never a .piece nor a path.ln (the step effects must not touch it). -->
+  <g class="hov" aria-hidden="true">
+  <g class="hov-portal">
+    <g class="h s0">
+      <rect class="field" x="58" y="42" width="184" height="26" rx="6"/>
+      <text class="txt k will" x="66" y="60">new service: checkout</text>
+    </g>
+    <g class="h s1 t350">
+      <path class="nub" d="M343 137 L352 127 L361 137 Z"/>
+      <rect class="card" x="279" y="136" width="182" height="92" rx="10"/>
+      <text class="txt i" x="289" y="156">opened by the portal</text>
+      <text class="txt k b" x="289" y="177">Add checkout service</text>
+      <text class="txt k mono" x="289" y="197">+ apps/checkout.yaml</text>
+      <text class="txt b okt" x="289" y="217">merged</text>
+    </g>
+    <g class="h s1 t550">
+      <circle class="ring" cx="566" cy="44" r="6"/>
+      <rect class="tpill" x="579" y="34" width="82" height="22" rx="11"/>
+      <text class="txt w b" x="620" y="49.5" text-anchor="middle">+1 commit</text>
+    </g>
+    <g class="h s2 t700">
+      <rect class="pill-out" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt d b" x="981" y="44.5" text-anchor="middle">out of sync</text>
+    </g>
+    <g class="h s2 t1250">
+      <rect class="pill-in" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt w b" x="981" y="44.5" text-anchor="middle">in sync</text>
+    </g>
+    <g class="h s2 t1450">
+      <rect class="tpill" x="963" y="346" width="192" height="20" rx="10"/>
+      <text class="txt w b" x="1059" y="360.5" text-anchor="middle">+ checkout · Helm release</text>
+    </g>
+  </g>
+  <g class="hov-cli">
+    <g class="h s0">
+      <text class="txt k will mono" x="60" y="149">$ platform namespace</text>
+      <text class="txt k will mono" x="76.2" y="166">create checkout</text>
+    </g>
+    <g class="h s1 t350">
+      <path class="nub" d="M343 137 L352 127 L361 137 Z"/>
+      <rect class="card" x="279" y="136" width="182" height="92" rx="10"/>
+      <text class="txt i" x="289" y="156">opened by the CLI</text>
+      <text class="txt k b" x="289" y="177">Add namespace checkout</text>
+      <text class="txt k mono" x="289" y="197">+ ns/checkout.yaml</text>
+      <text class="txt b okt" x="289" y="217">merged</text>
+    </g>
+    <g class="h s1 t550">
+      <circle class="ring" cx="566" cy="44" r="6"/>
+      <rect class="tpill" x="579" y="34" width="82" height="22" rx="11"/>
+      <text class="txt w b" x="620" y="49.5" text-anchor="middle">+1 commit</text>
+    </g>
+    <g class="h s2 t700">
+      <rect class="pill-out" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt d b" x="981" y="44.5" text-anchor="middle">out of sync</text>
+    </g>
+    <g class="h s2 t1250">
+      <rect class="pill-in" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt w b" x="981" y="44.5" text-anchor="middle">in sync</text>
+    </g>
+    <g class="h s2 t1450">
+      <rect class="tpill" x="741" y="346" width="172" height="20" rx="10"/>
+      <text class="txt w b" x="827" y="360.5" text-anchor="middle">+ namespace checkout</text>
+    </g>
+  </g>
+  <g class="hov-yaml">
+    <g class="h s0">
+      <text class="txt k will mono" x="60" y="247">kind: Database</text>
+      <text class="txt k will mono" x="60" y="264">name: checkout-db</text>
+    </g>
+    <g class="h s1 t350">
+      <path class="nub" d="M343 137 L352 127 L361 137 Z"/>
+      <rect class="card" x="279" y="136" width="182" height="92" rx="10"/>
+      <text class="txt i" x="289" y="156">opened by hand</text>
+      <text class="txt k b" x="289" y="177">Add checkout database</text>
+      <text class="txt k mono" x="289" y="197">+ db/checkout.yaml</text>
+      <text class="txt b okt" x="289" y="217">merged</text>
+    </g>
+    <g class="h s1 t550">
+      <circle class="ring" cx="566" cy="44" r="6"/>
+      <rect class="tpill" x="579" y="34" width="82" height="22" rx="11"/>
+      <text class="txt w b" x="620" y="49.5" text-anchor="middle">+1 commit</text>
+    </g>
+    <g class="h s2 t700">
+      <rect class="pill-out" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt d b" x="981" y="44.5" text-anchor="middle">out of sync</text>
+    </g>
+    <g class="h s2 t1250">
+      <rect class="pill-in" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt w b" x="981" y="44.5" text-anchor="middle">in sync</text>
+    </g>
+    <g class="h s2 t1450">
+      <rect class="tpill" x="515" y="346" width="160" height="20" rx="10"/>
+      <text class="txt w b" x="595" y="360.5" text-anchor="middle">+ checkout database</text>
+    </g>
+  </g>
+  <g class="hov-agents">
+    <g class="h s0">
+      <rect class="bubble" x="56" y="336" width="190" height="26" rx="13"/>
+      <text class="txt k will" x="151" y="354" text-anchor="middle">“checkout, with a database”</text>
+    </g>
+    <g class="h s1 t350">
+      <path class="nub" d="M343 137 L352 127 L361 137 Z"/>
+      <rect class="card" x="279" y="136" width="182" height="112" rx="10"/>
+      <text class="txt i" x="289" y="156">drafted by an agent</text>
+      <text class="txt k b" x="289" y="177">Add checkout + database</text>
+      <text class="txt k mono" x="289" y="197">+ apps/checkout.yaml</text>
+      <text class="txt k mono" x="289" y="216">+ db/checkout.yaml</text>
+      <text class="txt b okt" x="289" y="236">human approves · merged</text>
+    </g>
+    <g class="h s1 t550">
+      <circle class="ring" cx="566" cy="44" r="6"/>
+      <rect class="tpill" x="579" y="34" width="82" height="22" rx="11"/>
+      <text class="txt w b" x="620" y="49.5" text-anchor="middle">+1 commit</text>
+    </g>
+    <g class="h s2 t700">
+      <rect class="pill-out" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt d b" x="981" y="44.5" text-anchor="middle">out of sync</text>
+    </g>
+    <g class="h s2 t1250">
+      <rect class="pill-in" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt w b" x="981" y="44.5" text-anchor="middle">in sync</text>
+    </g>
+    <g class="h s2 t1450">
+      <rect class="tpill" x="963" y="346" width="192" height="20" rx="10"/>
+      <text class="txt w b" x="1059" y="360.5" text-anchor="middle">+ checkout · Helm release</text>
+    </g>
+    <g class="h s2 t1450">
+      <rect class="tpill" x="515" y="346" width="160" height="20" rx="10"/>
+      <text class="txt w b" x="595" y="360.5" text-anchor="middle">+ checkout database</text>
+    </g>
+  </g>
+  </g>
+</svg>

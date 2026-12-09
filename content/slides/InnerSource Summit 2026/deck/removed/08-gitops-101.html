@@ -1,0 +1,37 @@
+<!-- ══════════════ 08 · GITOPS 101 ══════════════ -->
+<section class="slide content light p08" data-title="GitOps in one picture: merged means deployed" data-time="1:15">
+  <style>
+    .p08 .cols2 { grid-template-columns: 710px 1fr; gap: 28px; align-items: start; }
+    .p08 .fig { width: 710px; }
+    .p08 svg.dia .ttl { font-size: 20px; }
+    .p08 svg.dia .txt { font-size: 17px; }
+    .p08 svg.dia .edge-lab { font-size: 15px; }
+    .p08 .bullets { margin-top: 2px; }
+    .p08 .bullets li { margin-bottom: 12px; font-size: 21px; line-height: 1.35; }
+    .p08 code { font-family: var(--font-mono); font-size: .88em; color: var(--ink); }
+    .p08 .callout { margin-top: 18px; font-size: 22px; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>GitOps in one picture: <em>merged means deployed</em></h2>
+  <div class="body">
+    <div class="sub">from artifacts to a whole platform</div>
+    <div class="cols2">
+      <div class="fig">
+        <!-- @figure: 08-gitops-101-loop.svg -->
+      </div>
+      <div>
+        <ul class="bullets" data-step="2" data-effect="rows" data-delay="1200">
+          <li><b>Declarative</b> — the repo describes <em>what</em>, never <em>how</em>.</li>
+          <li><b>Versioned and immutable</b> — every state has a commit; rollback is <code>git revert</code>.</li>
+          <li><b>Pulled automatically</b> — the controller pulls; nobody pushes to the cluster.</li>
+          <li><b>Continuously reconciled</b> — drift is corrected, not just reported.</li>
+        </ul>
+        <div class="callout" data-step="3"><b>“Merged” means “deployed”.</b></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:15 · GitOps in one picture. · Oscar</span></p>
+    <p>GitOps is a loop. <em>(→ step 0: the repository enters with the slide)</em> The repository holds the desired state. <em>(→ 1: controller, cluster and reconcile enter and the ring is traced)</em> A controller, Argo CD or Flux, runs inside the cluster, compares what is with what should be, and converges. <em>(→ 2: the dot runs the loop once, then the four principles)</em> Nobody runs kubectl apply; nobody pushes to production. <em>(→ 3: the dashed PR arrow and the callout)</em> <em>(context: a merged pull request changes the desired state; the controller does the rest.)</em> You change production by merging a pull request. And that one sentence is why InnerSource applies: if a merged PR is how infrastructure changes, then who may open one, who may approve it and what checks it must pass is, by definition, the governance.</p>
+    <p class="warn">⚠ The four principles are the OpenGitOps v1.0 wording (Declarative; Versioned and immutable; Pulled automatically; Continuously reconciled): verify the exact phrasing. · Name both engines, Argo CD and Flux, on every GitOps slide; the examples in 10–12 are written with Argo CD (decision 26 Oct 2026; swap to Flux if Oscar's teams run Flux). · If 07 is cut, open with: “Single components already fit InnerSource. The missing artifact is the whole platform.”</p>
+  </aside>
+</section>

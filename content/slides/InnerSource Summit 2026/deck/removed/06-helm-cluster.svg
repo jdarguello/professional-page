@@ -1,0 +1,79 @@
+<svg class="dia" viewBox="0 0 576 300" role="img" aria-label="A Kubernetes cluster drawn as a dashed boundary over three nodes. From an OCI registry on the left, seven helm install lines fan into sockets on the cluster's edge, one per controller: ingress controller, cert-manager, external-dns, secrets operator, policy engine, Crossplane, and Argo CD / Flux themselves. Each controller is its own chart; installed together they make the cluster a platform.">
+<g data-step="0" data-effect="dia">
+<g class="piece" id="f06c-cluster">
+<rect class="box dash" x="190" y="0" width="386" height="300" rx="16"/>
+<text class="ttl lg" x="206" y="25">Kubernetes cluster</text>
+</g>
+<g class="piece" id="f06c-node-1">
+<rect class="box k" x="206" y="254" width="112" height="34" rx="8"/>
+<text class="ttl w" x="218" y="277">node</text>
+<circle cx="288" cy="271" r="3" fill="var(--teal-200)"/>
+<circle cx="298" cy="271" r="3" fill="var(--teal-200)"/>
+<circle cx="308" cy="271" r="3" fill="var(--teal-200)"/>
+</g>
+<g class="piece" id="f06c-node-2">
+<rect class="box k" x="327" y="254" width="112" height="34" rx="8"/>
+<text class="ttl w" x="339" y="277">node</text>
+<circle cx="409" cy="271" r="3" fill="var(--teal-200)"/>
+<circle cx="419" cy="271" r="3" fill="var(--teal-200)"/>
+<circle cx="429" cy="271" r="3" fill="var(--teal-200)"/>
+</g>
+<g class="piece" id="f06c-node-3">
+<rect class="box k" x="448" y="254" width="112" height="34" rx="8"/>
+<text class="ttl w" x="460" y="277">node</text>
+<circle cx="530" cy="271" r="3" fill="var(--teal-200)"/>
+<circle cx="540" cy="271" r="3" fill="var(--teal-200)"/>
+<circle cx="550" cy="271" r="3" fill="var(--teal-200)"/>
+</g>
+</g>
+<g data-step="2" data-effect="flow">
+<g class="piece" id="f06c-registry">
+<polygon class="hex t" points="60,62 110.2,91 110.2,149 60,178 9.8,149 9.8,91"/>
+<text class="ttl w" x="60" y="114" text-anchor="middle">OCI</text>
+<text class="ttl w" x="60" y="135" text-anchor="middle">registry</text>
+<text class="edge-lab mono" x="60" y="206" text-anchor="middle">helm install</text>
+</g>
+<path class="ln" d="M110,120 L181,49" data-to="f06c-ingress"/>
+<g class="piece" id="f06c-ingress">
+<rect class="box w" x="202" y="36" width="358" height="26" rx="7"/>
+<polygon class="hex t" points="190,39 198.7,44 198.7,54 190,59 181.3,54 181.3,44"/>
+<text class="ttl" x="214" y="55">ingress controller</text>
+</g>
+<path class="ln" d="M110,120 L181,79" data-to="f06c-cert-manager"/>
+<g class="piece" id="f06c-cert-manager">
+<rect class="box w" x="202" y="66" width="358" height="26" rx="7"/>
+<polygon class="hex t" points="190,69 198.7,74 198.7,84 190,89 181.3,84 181.3,74"/>
+<text class="ttl" x="214" y="85">cert-manager</text>
+</g>
+<path class="ln" d="M110,120 L181,109" data-to="f06c-external-dns"/>
+<g class="piece" id="f06c-external-dns">
+<rect class="box w" x="202" y="96" width="358" height="26" rx="7"/>
+<polygon class="hex t" points="190,99 198.7,104 198.7,114 190,119 181.3,114 181.3,104"/>
+<text class="ttl" x="214" y="115">external-dns</text>
+</g>
+<path class="ln" d="M110,120 L181,139" data-to="f06c-secrets"/>
+<g class="piece" id="f06c-secrets">
+<rect class="box w" x="202" y="126" width="358" height="26" rx="7"/>
+<polygon class="hex t" points="190,129 198.7,134 198.7,144 190,149 181.3,144 181.3,134"/>
+<text class="ttl" x="214" y="145">secrets operator</text>
+</g>
+<path class="ln" d="M110,120 L181,169" data-to="f06c-policy"/>
+<g class="piece" id="f06c-policy">
+<rect class="box w" x="202" y="156" width="358" height="26" rx="7"/>
+<polygon class="hex t" points="190,159 198.7,164 198.7,174 190,179 181.3,174 181.3,164"/>
+<text class="ttl" x="214" y="175">policy engine</text>
+</g>
+<path class="ln" d="M110,120 L181,199" data-to="f06c-crossplane"/>
+<g class="piece" id="f06c-crossplane">
+<rect class="box w" x="202" y="186" width="358" height="26" rx="7"/>
+<polygon class="hex t" points="190,189 198.7,194 198.7,204 190,209 181.3,204 181.3,194"/>
+<text class="ttl" x="214" y="205">Crossplane</text>
+</g>
+<path class="ln" d="M110,120 L181,229" data-to="f06c-gitops"/>
+<g class="piece" id="f06c-gitops">
+<rect class="box w" x="202" y="216" width="358" height="26" rx="7"/>
+<polygon class="hex t" points="190,219 198.7,224 198.7,234 190,239 181.3,234 181.3,224"/>
+<text class="ttl" x="214" y="235">Argo CD / Flux themselves</text>
+</g>
+</g>
+</svg>

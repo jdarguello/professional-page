@@ -1,0 +1,212 @@
+<!-- ══════════════ 08 · GITOPS HEART ══════════════ -->
+<section class="slide content light p08" data-title="GitOps as the heart of platform engineering: every interface converges on one desired state" data-time="1:00">
+  <style>
+    .p08 .body { display: flex; flex-direction: column; }
+    .p08.slide.content .sub { margin-bottom: 4px; }
+    .p08 .fig { position: relative; width: 1184px; height: 370px; }
+    .p08 .callout { margin-top: 10px; padding: 10px 22px; }
+    .p08 svg.dia .edge-lab.ok { fill: var(--ok); }
+    .p08 svg.dia .edge-lab.bad { fill: var(--bad); }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px). Actor tiles 36 px (Backstage on a deep-teal tile, as on 07; the coding-agents illustration);
+       the controller's Argo CD chip and the outcome chips on white (pattern of 08a) */
+    .p08 .lg { position: absolute; display: block; object-fit: contain; box-sizing: border-box; }
+    .p08 .lg.door { width: 36px; height: 36px; left: 12px; }
+    .p08 .lg.door.deep { padding: 5px; background: var(--teal-900); border-radius: 8px; }
+    .p08 .lg.bs { top: 20px; }
+    .p08 .lg.agent { top: 314px; padding: 4px; filter: invert(1); }   /* the user's origami swan (assets/coding-agent-logo.jpeg → -crop.png, black on alpha), inverted to white on the door's teal tile (a rect in the figure, like the CLI and YAML doors) */
+    .p08 .lg.chip { padding: 4px; background: var(--white); border-radius: 10px; }
+    .p08 .lg.argo { width: 44px; height: 44px; left: 788px; top: 32px; }
+    .p08 .lg.out { width: 46px; height: 46px; top: 262px; }
+    .p08 .lg.out.wide { width: 54px; }   /* the three cloud marks share one tile: 54 × 46 chips, 8 px apart, centred on it */
+    .p08 .lg.aws { left: 506px; }
+    .p08 .lg.az { left: 568px; }
+    .p08 .lg.gcp { left: 630px; }
+    .p08 .lg.k8s2 { left: 804px; }
+    .p08 .lg.helm { left: 1009px; }
+    .p08 .lg.xp { left: 1063px; }
+    /* ── hover preview (2 Nov 2026; brief §7.2): data-pick on the four doors → data-show on the slide; a click pins, keys 1–4 pin.
+       Each actor's will → its branch of the bus → its PR card → +1 commit → Argo CD out of sync → in sync → the tile it produces.
+       Cascade ≈ 1.5 s by transition-delay (0 · 200 · 350 · 550 · 700 · 850 · 1250 · 1300 · 1350 · 1450 ms); release is instant
+       (the base state has no transition). The g.hov layer is gated by the step groups already .on (sibling combinator). */
+    .p08 .lg.door { pointer-events: none; }
+    .p08 svg.dia g.hov, .p08 svg.dia g.hov * { pointer-events: none; }
+    .p08 svg.dia g.hov .h { visibility: hidden; opacity: 0; transition: none; }
+    .p08 svg.dia g.hov .t350 { transition-delay: 350ms; }
+    .p08 svg.dia g.hov .t550 { transition-delay: 550ms; }
+    .p08 svg.dia g.hov .t700 { transition-delay: 700ms; }
+    .p08 svg.dia g.hov .t1250 { transition-delay: 1250ms; }
+    .p08 svg.dia g.hov .t1450 { transition-delay: 1450ms; }
+    .p08 svg.dia g.hov .b { font-weight: 800; }
+    .p08 svg.dia g.hov .will { font-weight: 700; }
+    .p08 svg.dia g.hov .okt { fill: var(--ok); }
+    .p08 svg.dia g.hov .field { fill: var(--white); stroke: var(--teal-400); stroke-width: 1.5; }
+    .p08 svg.dia g.hov .bubble { fill: var(--teal-050); stroke: var(--teal-200); stroke-width: 1.5; }
+    .p08 svg.dia g.hov .card { fill: var(--white); stroke: var(--isc-teal); stroke-width: 2; }
+    .p08 svg.dia g.hov .nub, .p08 svg.dia g.hov .tpill { fill: var(--isc-teal); }
+    .p08 svg.dia g.hov .ring { fill: var(--isc-teal); stroke: var(--teal-900); stroke-width: 3.2; }
+    .p08 svg.dia g.hov .pill-out { fill: var(--white); }
+    .p08 svg.dia g.hov .pill-in { fill: var(--ok); }
+    .p08 svg.dia #f08-argo-cmp, .p08 svg.dia #f08-argo-cnv { stroke: var(--white); stroke-width: 0; }
+    .p08[data-show="portal"] svg.dia g.hov .hov-portal .h.s0,
+    .p08[data-show="portal"] svg.dia [data-step="1"].on ~ g.hov .hov-portal .h.s1,
+    .p08[data-show="portal"] svg.dia [data-step="2"].on ~ g.hov .hov-portal .h.s2,
+    .p08[data-show="cli"] svg.dia g.hov .hov-cli .h.s0,
+    .p08[data-show="cli"] svg.dia [data-step="1"].on ~ g.hov .hov-cli .h.s1,
+    .p08[data-show="cli"] svg.dia [data-step="2"].on ~ g.hov .hov-cli .h.s2,
+    .p08[data-show="yaml"] svg.dia g.hov .hov-yaml .h.s0,
+    .p08[data-show="yaml"] svg.dia [data-step="1"].on ~ g.hov .hov-yaml .h.s1,
+    .p08[data-show="yaml"] svg.dia [data-step="2"].on ~ g.hov .hov-yaml .h.s2,
+    .p08[data-show="agents"] svg.dia g.hov .hov-agents .h.s0,
+    .p08[data-show="agents"] svg.dia [data-step="1"].on ~ g.hov .hov-agents .h.s1,
+    .p08[data-show="agents"] svg.dia [data-step="2"].on ~ g.hov .hov-agents .h.s2
+      { visibility: visible; opacity: 1; transition-property: opacity, visibility; transition-duration: .34s, 0s; transition-timing-function: cubic-bezier(.16,1,.3,1), linear; }
+    .p08[data-show] svg.dia [id^="f08-door-"], .p08[data-show] .lg.door { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 0ms; }
+    .p08[data-show="portal"] svg.dia #f08-door-portal, .p08[data-show="portal"] .lg.bs, .p08[data-show="cli"] svg.dia #f08-door-cli, .p08[data-show="yaml"] svg.dia #f08-door-yaml, .p08[data-show="agents"] svg.dia #f08-door-agents, .p08[data-show="agents"] .lg.agent { opacity: 1; }
+    .p08[data-show="portal"] svg.dia #f08-door-portal > rect.box, .p08[data-show="cli"] svg.dia #f08-door-cli > rect.box, .p08[data-show="yaml"] svg.dia #f08-door-yaml > rect.box, .p08[data-show="agents"] svg.dia #f08-door-agents > rect.box { stroke: var(--isc-teal); stroke-width: 3; transition: stroke-width .34s cubic-bezier(.16,1,.3,1) 0ms; }
+    .p08[data-show="portal"] svg.dia #f08-door-portal > text.txt, .p08[data-show="cli"] svg.dia #f08-door-cli > text.txt, .p08[data-show="yaml"] svg.dia #f08-door-yaml > text.txt, .p08[data-show="agents"] svg.dia #f08-door-agents > text.txt { opacity: 0; transition: opacity .2s ease; }
+    .p08[data-show] svg.dia [id^="f08-bus-"] { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 200ms; }
+    .p08[data-show="portal"] svg.dia #f08-bus-portal, .p08[data-show="cli"] svg.dia #f08-bus-cli, .p08[data-show="yaml"] svg.dia #f08-bus-yaml, .p08[data-show="agents"] svg.dia #f08-bus-agents { opacity: 1; stroke: var(--teal-900); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 200ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 200ms; }
+    .p08[data-show] svg.dia #f08-ln-merge { stroke: var(--teal-900); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 550ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 550ms; }
+    .p08[data-show] svg.dia #f08-ln-reads { stroke: var(--teal-900); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 700ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 700ms; }
+    .p08[data-show] svg.dia #f08-argo-role, .p08[data-show] svg.dia #f08-argo-fix { opacity: .5; transition: opacity .34s cubic-bezier(.16,1,.3,1) 700ms; }
+    .p08[data-show] svg.dia #f08-argo-cmp { stroke-width: .8px; transition: stroke-width .34s cubic-bezier(.16,1,.3,1) 700ms; }
+    .p08[data-show] svg.dia #f08-argo-cnv { stroke-width: .8px; transition: stroke-width .34s cubic-bezier(.16,1,.3,1) 850ms; }
+    .p08[data-show] svg.dia #f08-ln-drift, .p08[data-show] svg.dia #f08-lab-drift { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 700ms; }
+    .p08[data-show] svg.dia #f08-ln-ok { stroke-width: 3.4; transition: stroke-width .34s cubic-bezier(.16,1,.3,1) 1300ms; }
+    .p08[data-show] svg.dia [id^="f08-real-"], .p08[data-show] .lg.out { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 1350ms; }
+    .p08[data-show="portal"] svg.dia #f08-real-apps, .p08[data-show="portal"] .lg.helm, .p08[data-show="portal"] .lg.xp, .p08[data-show="cli"] svg.dia #f08-real-cluster, .p08[data-show="cli"] .lg.k8s2, .p08[data-show="yaml"] svg.dia #f08-real-cloud, .p08[data-show="yaml"] .lg.aws, .p08[data-show="yaml"] .lg.az, .p08[data-show="yaml"] .lg.gcp, .p08[data-show="agents"] svg.dia #f08-real-apps, .p08[data-show="agents"] .lg.helm, .p08[data-show="agents"] .lg.xp, .p08[data-show="agents"] svg.dia #f08-real-cloud, .p08[data-show="agents"] .lg.aws, .p08[data-show="agents"] .lg.az, .p08[data-show="agents"] .lg.gcp { opacity: 1; }
+    .p08[data-show="portal"] svg.dia #f08-real-apps > rect.box, .p08[data-show="cli"] svg.dia #f08-real-cluster > rect.box, .p08[data-show="yaml"] svg.dia #f08-real-cloud > rect.box, .p08[data-show="agents"] svg.dia #f08-real-apps > rect.box, .p08[data-show="agents"] svg.dia #f08-real-cloud > rect.box { stroke: var(--isc-teal); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 1350ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 1350ms; }
+    @keyframes p08-pop { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.16); } }
+    .p08[data-show="portal"] .lg.helm.on, .p08[data-show="cli"] .lg.k8s2.on, .p08[data-show="yaml"] .lg.aws.on, .p08[data-show="yaml"] .lg.az.on, .p08[data-show="yaml"] .lg.gcp.on, .p08[data-show="agents"] .lg.helm.on, .p08[data-show="agents"] .lg.aws.on, .p08[data-show="agents"] .lg.az.on, .p08[data-show="agents"] .lg.gcp.on { animation: p08-pop .5s cubic-bezier(.16,1,.3,1) 1450ms both; }
+    /* ── click widgets (2 Nov 2026 pm): a click on a door, or its key 1–4, pins it → data-pin on the section → that door's widget opens over the
+       left 460 px of the figure (the doors and the PR card) while the hover cascade keeps running on the right (+1 commit → Argo CD → the tile).
+       × (a data-pick button, so no script) or the same key closes it; data-ui on the root keeps clicks inside from advancing the deck (shell).
+       Backstage: a scaffolder page with editable fields and a checkbox-driven Create (stepper completes, result bar); CLI · YAML · Claude Code:
+       consoles on --night with lines entering in sequence (--i on each line). Hidden in ?print=1; under reduce-motion every line shows at once. */
+    .p08 .wg { display: none; position: absolute; left: 0; top: 0; width: 460px; height: 370px; z-index: 5; flex-direction: column; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 44px -16px var(--teal-900); text-align: left; cursor: default; }
+    .p08[data-pin="portal"] .wg-portal, .p08[data-pin="cli"] .wg-cli, .p08[data-pin="yaml"] .wg-yaml, .p08 .wg-agents { display: flex; animation: p08-wg .42s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes p08-wg { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+    @keyframes p08-line { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+    .p08 .wg .bar { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px 0 12px; flex: none; color: var(--white); font-family: var(--font-body); font-size: 13px; font-weight: 700; }
+    .p08 .wg .sp { flex: 1; }
+    .p08 .wg .bar .x { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--teal-200); color: var(--teal-900); font-family: var(--font-body); font-size: 15px; font-weight: 800; line-height: 20px; text-align: center; }
+    .p08 .wg .bar .x:hover { background: var(--white); }
+    .p08 .wg .l { display: block; white-space: pre-wrap; animation: p08-line .28s ease-out both; animation-delay: calc(.15s + var(--i, 0) * .2s); }
+    /* consoles (CLI · YAML editor · Claude Code) */
+    .p08 .wg.con { background: var(--night); color: var(--teal-100); font-family: var(--font-mono); font-size: 13px; line-height: 17px; }
+    .p08 .wg.con .bar { background: var(--teal-900); }
+    .p08 .wg.con .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; margin-right: -2px; }
+    .p08 .wg.con .dot.r { background: var(--red); } .p08 .wg.con .dot.y { background: var(--yellow); } .p08 .wg.con .dot.g { background: var(--ok); }
+    .p08 .wg.con .ttl { color: var(--teal-200); font-weight: 600; margin-left: 6px; }
+    .p08 .wg.con .trm { flex: 1; padding: 11px 12px; overflow: hidden; }
+    .p08 .wg.con .l { min-height: 17px; }
+    .p08 .wg.con .pr { color: var(--teal-200); font-weight: 700; }
+    .p08 .wg.con .cm { color: var(--white); font-weight: 700; }
+    .p08 .wg.con .okl { color: var(--ok); font-weight: 700; }
+    .p08 .wg.con .mu { color: var(--teal-400); }
+    .p08 .wg.con .st { color: var(--yellow); }
+    .p08 .wg.con [contenteditable] { outline: none; }
+    .p08 .wg.con .cur { display: inline-block; width: 8px; height: 14px; margin-left: 2px; background: var(--teal-100); vertical-align: -2px; animation: p08-blink 1s steps(2, start) infinite; }
+    @keyframes p08-blink { to { opacity: 0; } }
+    .p08 .wg-cli .cmd { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; animation: p08-type 1s steps(34, end) .35s both; }
+    @keyframes p08-type { from { max-width: 0; } to { max-width: 34ch; } }
+    /* the YAML editor: gutter + editable source + a status bar */
+    .p08 .wg-yaml .ed { flex: 1; display: flex; padding-top: 10px; overflow: hidden; }
+    .p08 .wg-yaml .gut { width: 40px; flex: none; text-align: right; padding-right: 10px; color: var(--teal-700); user-select: none; }
+    .p08 .wg-yaml .gut .l { animation: none; }
+    .p08 .wg-yaml .src { flex: 1; padding-right: 12px; }
+    .p08 .wg-yaml .src .l { animation-delay: calc(.1s + var(--i, 0) * .07s); }
+    .p08 .wg-yaml .wk { color: var(--teal-200); } .p08 .wg-yaml .wv { color: var(--white); } .p08 .wg-yaml .ws { color: var(--yellow); } .p08 .wg-yaml .wc { color: var(--teal-400); font-style: italic; }
+    .p08 .wg-yaml .sb { flex: none; height: 24px; display: flex; align-items: center; gap: 10px; white-space: nowrap; padding: 0 12px; background: var(--teal-800); color: var(--teal-100); font-family: var(--font-body); font-size: 12.5px; font-weight: 700; animation: p08-line .3s ease-out 1.3s both; }
+    .p08 .wg-yaml .sb .okl { color: var(--ok); }
+    /* the Backstage scaffolder page */
+    .p08 .wg-portal { background: var(--white); color: var(--ink); font-family: var(--font-body); }
+    .p08 .wg-portal .bar { background: var(--teal-900); }
+    .p08 .wg-portal .bar img { width: 18px; height: 18px; }
+    .p08 .wg-portal .bar .crumb { color: var(--teal-200); font-weight: 600; }
+    .p08 .wg-portal .page { position: relative; flex: 1; display: flex; flex-direction: column; padding: 10px 14px 0; }
+    .p08 .wg-portal h4 { margin: 0; font-size: 17px; line-height: 1.2; font-weight: 800; color: var(--ink); }
+    .p08 .wg-portal .stp { display: flex; align-items: center; gap: 6px; margin: 8px 0 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .p08 .wg-portal .stp .s { display: flex; align-items: center; gap: 6px; }
+    .p08 .wg-portal .stp i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; background: var(--surface-2); color: var(--muted); text-align: center; line-height: 20px; flex: none; }
+    .p08 .wg-portal .stp .sl { flex: 1; height: 1.5px; background: var(--line); }
+    .p08 .wg-portal .stp .s.on { color: var(--ink); } .p08 .wg-portal .stp .s.on i { background: var(--isc-teal); color: var(--white); }
+    .p08 .wg-portal .frm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+    .p08 .wg-portal .frm label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+    .p08 .wg-portal .f { display: block; width: 100%; box-sizing: border-box; height: 30px; margin: 0; padding: 0 10px; border: 1.5px solid var(--teal-200); border-radius: 6px; background: var(--white); color: var(--ink); font-family: var(--font-body); font-size: 14.5px; font-weight: 700; outline: none; }
+    .p08 .wg-portal .f:focus { border-color: var(--isc-teal); box-shadow: 0 0 0 2px var(--teal-100); }
+    .p08 .wg-portal .act { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+    .p08 .wg-portal .btn { display: inline-block; padding: 0 14px; height: 30px; line-height: 30px; border-radius: 6px; background: var(--isc-teal); color: var(--white); font-size: 13.5px; font-weight: 800; cursor: pointer; user-select: none; }
+    .p08 .wg-portal .btn:hover { background: var(--teal-700); }
+    .p08 .wg-portal .hint { font-size: 12.5px; color: var(--muted); }
+    .p08 .wg-portal .go { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; pointer-events: none; }
+    .p08 .wg-portal .res { display: none; margin: 10px -14px 0; padding: 8px 14px; background: var(--teal-050); border-top: 1.5px solid var(--teal-100); font-size: 13.5px; line-height: 18px; color: var(--ink); }
+    .p08 .wg-portal .res b { color: var(--ok); }
+    .p08 .wg-portal .go:checked ~ .res { display: block; animation: p08-line .4s ease-out .35s both; }
+    .p08 .wg-portal .go:checked ~ .frm .f { color: var(--muted); border-color: var(--line); background: var(--surface); pointer-events: none; }
+    .p08 .wg-portal .go:checked ~ .stp .s { color: var(--ink); } .p08 .wg-portal .go:checked ~ .stp .s i { background: var(--ok); color: var(--white); }
+    .p08 .wg-portal .btn .b2, .p08 .wg-portal .go:checked ~ .act .btn .b1, .p08 .wg-portal .go:checked ~ .act .hint { display: none; }
+    .p08 .wg-portal .go:checked ~ .act .btn .b2 { display: inline; }
+    .p08:is(html.reduce-motion *) .wg, .p08:is(html.reduce-motion *) .wg *, .p08:is(body.print-mode *) .wg * { animation: none !important; }
+    .p08:is(body.print-mode *) .wg { display: none !important; }
+    .p08:is(html.reduce-motion *) svg.dia *, .p08:is(html.reduce-motion *) .lg,
+    .p08:is(body.print-mode *) svg.dia *, .p08:is(body.print-mode *) .lg { transition: none !important; animation: none !important; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>GitOps is the <em>heart</em> of the platform</h2>
+  <div class="body">
+    <div class="sub">from artifacts to a whole platform</div>
+    <div class="fig">
+<!-- @figure: 08-gitops-heart-pipeline.svg -->
+      <img class="lg door deep bs" src="assets/logos/backstage-icon-color.svg" alt="Backstage" data-step="0" data-effect="pop" data-delay="400">
+      <img class="lg door agent" src="assets/coding-agent-logo-crop.png" alt="coding agents" data-step="0" data-effect="pop" data-delay="700">
+      <img class="lg chip argo" src="assets/logos/argo-icon-color.svg" alt="Argo CD" data-step="2" data-effect="pop" data-delay="250">
+      <img class="lg chip out wide aws" src="assets/logos/aws-logo-color.svg" alt="AWS" data-step="2" data-effect="pop" data-delay="1600">
+      <img class="lg chip out wide az" src="assets/logos/azure-icon-color.svg" alt="Microsoft Azure" data-step="2" data-effect="pop" data-delay="1660">
+      <img class="lg chip out wide gcp" src="assets/logos/google-cloud-icon-color.png" alt="Google Cloud" data-step="2" data-effect="pop" data-delay="1720">
+      <img class="lg chip out k8s2" src="assets/logos/kubernetes-icon-color.svg" alt="Kubernetes" data-step="2" data-effect="pop" data-delay="1780">
+      <img class="lg chip out helm" src="assets/helm_logo.svg" alt="Helm" data-step="2" data-effect="pop" data-delay="1880">
+      <img class="lg chip out xp" src="assets/logos/crossplane-icon-color.svg" alt="Crossplane" data-step="2" data-effect="pop" data-delay="1940">
+      <!-- click widgets, one per door (opened by data-pin, see the CSS note); every example is illustrative: the checkout service, the platform CLI, the Database claim, the PR numbers -->
+      <div class="wg wg-portal" data-ui>
+        <div class="bar"><img src="assets/logos/backstage-icon-color.svg" alt="">Backstage<span class="crumb">· Create · Managed database</span><span class="sp"></span><button class="x" data-pick="portal" aria-label="close">×</button></div>
+        <div class="page">
+          <input class="go" type="checkbox" id="p08-portal-go" aria-label="create">
+          <h4>Provision a managed database</h4>
+          <div class="stp"><span class="s on"><i>1</i>Fill in parameters</span><span class="sl"></span><span class="s"><i>2</i>Review</span><span class="sl"></span><span class="s"><i>3</i>Create</span></div>
+          <div class="frm">
+            <div><label for="p08-f-name">Name *</label><input class="f" id="p08-f-name" value="checkout-db" spellcheck="false"></div>
+            <div><label for="p08-f-owner">Owner *</label><input class="f" id="p08-f-owner" value="team-payments" spellcheck="false"></div>
+            <div><label for="p08-f-engine">Engine</label><input class="f" id="p08-f-engine" value="PostgreSQL" list="p08-engines" spellcheck="false"></div>
+            <div><label for="p08-f-version">Version</label><input class="f" id="p08-f-version" value="16"></div>
+            <div><label for="p08-f-size">Size</label><input class="f" id="p08-f-size" value="small" list="p08-sizes" spellcheck="false"></div>
+            <div><label for="p08-f-env">Environment</label><input class="f" id="p08-f-env" value="production" list="p08-envs" spellcheck="false"></div>
+            <datalist id="p08-engines"><option value="PostgreSQL"><option value="MySQL"><option value="Redis"></datalist>
+            <datalist id="p08-sizes"><option value="small"><option value="medium"><option value="large"></datalist>
+            <datalist id="p08-envs"><option value="development"><option value="staging"><option value="production"></datalist>
+          </div>
+          <div class="act"><label class="btn" for="p08-portal-go"><span class="b1">Create</span><span class="b2">← Edit again</span></label><span class="hint">edit any field, then create · it opens a pull request</span></div>
+          <div class="res"><b>✔ Pull request opened</b> · <em>Add checkout database</em><br>+ db/checkout.yaml · awaiting approval · merged = deployed</div>
+        </div>
+      </div>
+      <div class="wg con wg-cli" data-ui>
+        <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">platform — zsh — 80 × 24</span><span class="sp"></span><button class="x" data-pick="cli" aria-label="close">×</button></div>
+        <div class="trm"><span class="l" style="--i:0"><span class="pr">~/platform $</span> <span class="cm cmd">platform namespace create checkout</span></span><span class="l" style="--i:7"><span class="okl">✔</span> request validated · namespace <span class="cm">checkout</span></span><span class="l" style="--i:8"><span class="okl">✔</span> owner <span class="cm">team-payments</span> · from your identity</span><span class="l" style="--i:9"><span class="okl">✔</span> wrote <span class="cm">ns/checkout.yaml</span> · branch cli/checkout</span><span class="l" style="--i:10"><span class="okl">✔</span> opened pull request <span class="cm">#1286</span></span><span class="l" style="--i:11">  <span class="cm">Add namespace checkout</span></span><span class="l" style="--i:12"><span class="mu">  awaiting approval · merged = deployed</span></span><span class="l" style="--i:13"><span class="mu">  nothing was pushed to the cluster</span></span><span class="l" style="--i:14"></span><span class="l" style="--i:14"><span class="pr">~/platform $</span><span class="cur"></span></span></div>
+      </div>
+      <div class="wg con wg-yaml" data-ui>
+        <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">db/checkout.yaml — platform</span><span class="sp"></span><button class="x" data-pick="yaml" aria-label="close">×</button></div>
+        <div class="ed"><div class="gut"><span class="l">1</span><span class="l">2</span><span class="l">3</span><span class="l">4</span><span class="l">5</span><span class="l">6</span><span class="l">7</span><span class="l">8</span><span class="l">9</span><span class="l">10</span><span class="l">11</span><span class="l">12</span><span class="l">13</span><span class="l">14</span><span class="l">15</span><span class="l">16</span></div><div class="src" contenteditable="true" spellcheck="false"><span class="l" style="--i:0"><span class="wc"># a Crossplane claim · the same fields as the form</span></span><span class="l" style="--i:1"><span class="wk">apiVersion</span>: <span class="wv">platform.example.org/v1alpha1</span></span><span class="l" style="--i:2"><span class="wk">kind</span>: <span class="wv">Database</span></span><span class="l" style="--i:3"><span class="wk">metadata</span>:</span><span class="l" style="--i:4">  <span class="wk">name</span>: <span class="wv">checkout-db</span></span><span class="l" style="--i:5">  <span class="wk">namespace</span>: <span class="wv">checkout</span></span><span class="l" style="--i:6">  <span class="wk">labels</span>:</span><span class="l" style="--i:7">    <span class="wk">owner</span>: <span class="wv">team-payments</span></span><span class="l" style="--i:8"><span class="wk">spec</span>:</span><span class="l" style="--i:9">  <span class="wk">parameters</span>:</span><span class="l" style="--i:10">    <span class="wk">engine</span>: <span class="wv">postgresql</span></span><span class="l" style="--i:11">    <span class="wk">version</span>: <span class="ws">"16"</span></span><span class="l" style="--i:12">    <span class="wk">size</span>: <span class="wv">small</span></span><span class="l" style="--i:13">    <span class="wk">environment</span>: <span class="wv">production</span></span><span class="l" style="--i:14">  <span class="wk">writeConnectionSecretToRef</span>:</span><span class="l" style="--i:15">    <span class="wk">name</span>: <span class="wv">checkout-db-conn</span></span></div></div>
+        <div class="sb"><span>⎇ yaml/checkout-db</span><span class="sp"></span><span><span class="okl">✔</span> PR #1285 · Add checkout database</span></div>
+      </div>
+      <div class="wg con wg-agents" data-ui>
+        <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">claude — ~/platform</span><span class="sp"></span><button class="x" data-pick="agents" aria-label="close">×</button></div>
+        <div class="trm"><span class="l" style="--i:0"><span class="mu">╭──────────────────────────────────────────────────╮</span></span><span class="l" style="--i:0"><span class="mu">│</span> <span class="st">✻</span> <span class="cm">Welcome to Claude Code!</span>        cwd: ~/platform <span class="mu">│</span></span><span class="l" style="--i:0"><span class="mu">╰──────────────────────────────────────────────────╯</span></span><span class="l" style="--i:2"><span class="pr">&gt;</span> <span contenteditable="true" spellcheck="false">Add a small PostgreSQL 16 database for the checkout service, owner team-payments, production. Open a PR.</span></span><span class="l" style="--i:3"></span><span class="l" style="--i:5"><span class="st">⏺</span> I'll draft the Database claim, wire it into checkout and open a PR for the team to review.</span><span class="l" style="--i:6"></span><span class="l" style="--i:7"><span class="okl">⏺</span> <span class="cm">Write</span>(db/checkout.yaml)</span><span class="l" style="--i:8"><span class="mu">  ⎿  kind: Database · checkout-db · postgresql 16</span></span><span class="l" style="--i:9"><span class="okl">⏺</span> <span class="cm">Update</span>(apps/checkout.yaml)</span><span class="l" style="--i:10"><span class="mu">  ⎿  DATABASE_URL from secret checkout-db-conn</span></span><span class="l" style="--i:11"><span class="okl">⏺</span> <span class="cm">Bash</span>(gh pr create --title "Add checkout database")</span><span class="l" style="--i:12"><span class="mu">  ⎿  PR #1287 opened · awaiting human approval</span></span><span class="l" style="--i:13"></span><span class="l" style="--i:13"><span class="pr">&gt;</span> <span class="cur"></span></span></div>
+      </div>
+    </div>
+    <div class="callout" data-step="3" data-effect="enter"><b>“Merged” means “deployed”.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:00 · GitOps as the heart of the platform. · Oscar</span></p>
+    <p>Here is that layer. A platform is a product, and people consume it at the level they choose: through a portal; through a CLI; by writing the YAML request themselves; and, increasingly, by asking a coding agent to draft it. <em>(→ 1: the four doors converge on the pull request; merged, it enters the desired state)</em> Whatever the door, it produces the same thing: a pull request. Merged, it becomes the desired state, kept in Git, and that is the only way the desired state changes. <em>(→ 2: Argo CD reads the desired state; the green arrow converges the actual state, the dashed red one brings drift back; then the three tiles of what runs)</em> At the heart sits a loop. A controller, Argo CD, runs inside the cluster, reads the desired state, compares it with what runs, and converges; if reality drifts, it corrects it. Nobody pushes to production, not even the agent. What the loop produces is the real thing: cloud infrastructure, the cluster, the applications. <em>(→ 3: the callout)</em> Merged means deployed. That one sentence is why InnerSource applies: if a merged pull request is how the platform changes, then who may open one, who may approve it and what checks it must pass is, by definition, the governance. Hold this picture: GitOps is the heart of the platform; by the end, of the holding.</p>
+    <p class="warn">⚠ Spoken text is the manager's draft (1 Nov 2026, after the user's redesign of the figure), to be read by Oscar; ≈ 175 words ≈ 1:10 (ceiling 1:15): trim “by the end, of the holding” first, then “not even the agent”. · The rhyme with 19 is deliberate: 08 plants “GitOps is the heart of the platform”, 19 scales it to “GitOps is the heart of the holding” (19 does not change). · Only Argo CD on screen and in the spoken text (user decision 1 Nov 2026: not both engines on one slide); Flux is the alternative engine, name it if asked; the examples in 10–12 stay with Argo CD. · Coding agents are the fourth door (user, 1 Nov 2026): on screen *propose, never push*; 17 develops it (“AI proposes, GitOps disposes”); the icon is the user's own illustration (`assets/coding-agents-logo.jpeg`, square crop of its icon in `assets/coding-agents-logo-crop.png`, original kept). · Outcome images: AWS · Azure · Google Cloud on *cloud infrastructure* (the production environment, user decision 1 Nov 2026; Google Cloud icon from the user's own PPTX, AWS and Azure marks from Wikimedia Commons), Kubernetes on *the cluster*, Helm and Crossplane on *applications* (Crossplane added 1 Nov 2026 at the user's request; 11 explains it). The desired-state glyph is a git fork drawn after the user's reference `assets/branches-logo.jpeg` (trunk between two ring nodes, a branch to a third), in the deck's ink. · The YAML door carries a drawn document glyph, not the Kubernetes logo (user, 1 Nov 2026: no repeated logo); “Kubernetes API + CRD” left the screen and is still spoken as “a YAML request” (11 picks it up with Crossplane). · Off screen, the four OpenGitOps v1.0 principles (Declarative · Versioned and immutable · Pulled automatically · Continuously reconciled): the figure already shows them; ⚠ verify the exact wording if quoted. · “A portal” is the InnerSource Portal / IdP of the user's deck (slide 14), drawn with the Backstage icon introduced on 07. · The model, never “we run this”. · Bridge to 08a: “Now the neighbourhood.” · Hover preview (2 Nov 2026): hover a door, or press 1–4, to show that actor's request (a click or the same key pins and releases it; it only shows as far as the current step has revealed). · Click widgets (2 Nov 2026, pm): a click on a door (or its key) also opens that door's window over the left of the figure while the cascade runs on the right — the Backstage scaffolder form (edit any field, <em>Create</em> completes the stepper and shows the pull request; <em>← Edit again</em> reopens the form), the CLI console (the command types itself, then its output), the YAML editor (the Crossplane <code>Database</code> claim with the form's fields; editable) and the Claude Code console (the same database asked for in plain words; the request line is editable). × or the same key closes it; keys 1–4 switch windows; clicks inside a window never advance the deck. Edits are not carried between windows (there is no script in a slide). Its examples (the <em>checkout</em> service, the <code>platform</code> CLI name, the <code>Database</code> claim kind, every file path, the PR titles) are illustrative, not a real repository; Argo CD's own labels for the pill are <em>OutOfSync</em> / <em>Synced</em>, shown here as <em>out of sync → in sync</em> to match 08a.</p>
+  </aside>
+</section>

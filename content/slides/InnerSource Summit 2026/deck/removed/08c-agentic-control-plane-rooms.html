@@ -1,0 +1,36 @@
+<!-- ══════════════ 08c · AGENTIC CONTROL PLANE ══════════════ -->
+<section class="slide content dark p08c" data-title="GitOps governs the agentic platform: kagent, kmcp and agentgateway are declarative Kubernetes resources, reconciled by Argo CD or Flux" data-time="1:15">
+  <style>
+    .p08c .fig { position: relative; width: 1184px; height: 382px; }
+    .p08c .callout { margin-top: 12px; }
+    /* the rooms are white cards on the dark canvas so the purple logos read; their text uses the fixed dark ink (.d) */
+    .p08c svg.dia .box.room { fill: var(--white); stroke: var(--teal-200); }
+    .p08c svg.dia .edge-lab { stroke: none; }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px); the trio are the largest pieces of the figure */
+    .p08c .lg { position: absolute; display: block; object-fit: contain; }
+    .p08c .lg.k8s { left: 484px; top: 6px; width: 30px; height: 30px; }
+    .p08c .lg.kagent { left: 533px; top: 74px; width: 104px; height: 104px; }
+    .p08c .lg.gw { left: 792px; top: 94px; width: 64px; height: 64px; }
+    .p08c .lg.kmcp { left: 1027px; top: 94px; width: 72px; height: 64px; object-fit: cover; object-position: left center; }   /* crops the wordmark to the mark alone */
+    .p08c .lg.argo { left: 222px; top: 123px; width: 34px; height: 34px; }
+    .p08c .lg.flux { left: 397px; top: 123px; width: 34px; height: 34px; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>An agentic platform is <em>desired state</em> too</h2>
+  <div class="body">
+    <div class="fig">
+      <!-- @figure: 08c-agentic-control-plane-rooms.svg -->
+      <img class="lg k8s" src="assets/logos/kubernetes-icon-color.svg" alt="Kubernetes" data-step="0" data-effect="pop" data-delay="300">
+      <img class="lg kagent" src="assets/logos/kagent-icon-color.svg" alt="kagent" data-step="1" data-effect="pop" data-delay="240">
+      <img class="lg kmcp" src="assets/logos/kmcp-logo-dark.svg" alt="kmcp" data-step="1" data-effect="pop" data-delay="330">
+      <img class="lg gw" src="assets/logos/agentgateway-icon.svg" alt="agentgateway" data-step="1" data-effect="pop" data-delay="420">
+      <img class="lg argo" src="assets/logos/argo-icon-color.svg" alt="Argo CD" data-step="2" data-effect="pop" data-delay="1000">
+      <img class="lg flux" src="assets/logos/flux-icon-color.svg" alt="Flux" data-step="2" data-effect="pop" data-delay="1080">
+    </div>
+    <div class="callout" data-step="3" data-delay="700"><b>The agentic platform is declared, reviewed and reconciled like everything else.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:15 · The agentic control plane. · Oscar</span></p>
+    <p>The newest building in the neighbourhood is the agentic platform, and it goes under the same code. <em>(→ 1: the cluster's three rooms, in this order: kagent, kmcp, then agentgateway in the middle with its two lines)</em> An agentic platform needs three things. A runtime that runs the agents: which agents exist, with which model, with which tools; in this design, kagent. Servers for the tools agents call, through MCP, the Model Context Protocol; kmcp runs them inside the cluster. And a gateway between the two that routes every call and checks who is calling, human or agent, before it reaches a tool: agentgateway. Three CNCF Sandbox projects, pinned together. <em>(→ 2: the repo with its three manifests, the arrow and the Argo CD / Flux logos)</em> The point for us is not the names. Each one is a Kubernetes resource, a YAML file, so the whole control plane lives in the platform repository and Argo CD or Flux reconciles it, exactly like the loop we just drew. <em>(→ 3: the three "the same" chips, then the callout)</em> Same pull request, same CODEOWNERS, same policies; the same hub reconciles it onto every spoke; the same compliance layer covers it. The agentic platform gets no new governance model. Part 5 shows the agents working inside it. First, what exactly goes into a platform, and why every company builds its own.</p>
+    <p class="warn">⚠ Spoken text is the planner's draft (29 Oct 2026) to be read by Oscar; ≈ 180 words ≈ 1:13, so 1:15 is a proposal. · Never "we run this": it is the design. Per the enterpriseclaw skill the agentic workload exists in GitOps as an agentic ApplicationSet (agents, mcps, mcp-gateway, llm-gateway) with a dry-run proven on 26 Jun 2026; the agent's write path, archive/artifacts, Crossplane and Kyverno are not green. Check the skill's build status before November. · kagent, kmcp and agentgateway are CNCF Sandbox, pre-1.0, pinned as one set (kagent 0.9.9 · kmcp 0.3.0 · agentgateway 1.3.1 in the reference design): say "pinned together", not versions; no versions on screen. · This is the one conscious exception to the rule that the kagent trio stays in the notes (user's request, 29 Oct): 17 and 18 keep it off screen. Names are lowercase and exact on purpose. · MCP is introduced in the sentence that uses it ("MCP, the Model Context Protocol"); "CRD" is not spoken: "a Kubernetes resource, a YAML file". · agentgateway validates the human's JWT and authorises on workload identity (SPIFFE) and claims; on screen only "checks who is calling, human or agent"; the two identity rails are one sentence on 18, not a slide. · Boundaries: 17 = the agent as contributor (the journey of one request: agent, tools, PR, merge, Argo CD / Flux, Crossplane); 18 = agents, skills and tools as marketplace artifacts; 08c = the control plane (runtime, tool servers, gateway) as resources governed by GitOps. · Logos: rooms are white cards on the dark canvas, so the light-background variant kmcp-logo-dark.svg is used (dark text, purple mark); kagent and agentgateway use their purple icons; Argo and Flux icons 32 px over the arrow. Manifest names (Agent, ModelConfig, MCPServer, gateway routes) are illustrative of the design. · Bridge: 09 opens with "When we say platform we mean a bundle"; 08c already announces it.</p>
+  </aside>
+</section>

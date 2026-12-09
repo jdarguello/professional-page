@@ -1,0 +1,39 @@
+<!-- ══════════════ 21 · PITFALLS ══════════════ -->
+<section class="slide content light p21" data-title="What breaks: pitfalls to design against" data-time="1:00">
+  <style>
+    .p21 .cols2 { gap: 32px; margin-top: 8px; }
+    .p21 .pill { margin-bottom: 18px; }
+    .p21 .bullets li { font-size: 20px; line-height: 1.4; margin-bottom: 30px; }
+    .p21 .bullets li .a { color: var(--muted); font-weight: 800; }
+    .p21 .bullets li b { color: var(--bad); }
+    .p21 .bullets li code { font-family: var(--font-mono); font-size: .88em; color: inherit; }
+  </style>
+  <h2><span class="k">Part 6 · The roadmap</span>What breaks, and <em>what to design against</em></h2>
+  <div class="body">
+    <div class="cols2">
+      <div>
+        <div class="pill ghost" data-step="0">the repo side</div>
+        <ul class="bullets" data-step="1" data-effect="rows">
+          <li><b>Forking the platform</b> instead of overlaying&nbsp;<span class="a">→</span> every fork is a company that stopped contributing</li>
+          <li><b>Unpinned refs</b> (<code>ref=main</code>)&nbsp;<span class="a">→</span> a base change deploys everywhere at once; pin and bump</li>
+          <li><b>Secrets in Git</b>&nbsp;<span class="a">→</span> an external secrets operator; Git holds references, never values</li>
+          <li><b>Policies without tests</b>&nbsp;<span class="a">→</span> a policy is code; it gets unit tests and&nbsp;a&nbsp;PR</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pill ghost" data-step="0">the people side</div>
+        <ul class="bullets" data-step="2" data-effect="rows">
+          <li><b>The board comes back</b> as a mandatory reviewer on every PR&nbsp;<span class="a">→</span> the board reviews rules, <code>CODEOWNERS</code> reviews changes</li>
+          <li><b>No Trusted Committers from subsidiaries</b>&nbsp;<span class="a">→</span> then it is a central team, not InnerSource</li>
+          <li><b>No preview</b> for platform PRs&nbsp;<span class="a">→</span> reviewers approve blind; give them a diff and an environment</li>
+          <li><b>Agents with cluster credentials</b>&nbsp;<span class="a">→</span> agents open PRs; only the GitOps controller deploys</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:00 · What breaks. · Juan David</span></p>
+    <p>A few things we have seen break, or designed against. <em>(→ 1: the repo side)</em> Forks: the moment a company forks the platform, it has stopped contributing. Unpinned references: a change in the base should never deploy everywhere by surprise. <em>(→ 2: the people side)</em> And the people side: the approval board quietly returning as a required reviewer on every pull request, or a shared repo where every Trusted Committer works for the holding and none for a subsidiary. That last one is the difference between InnerSource and a central team.</p>
+    <p class="warn">⚠ Each pitfall must be either observed in the group or clearly phrased as "design against"; the spoken line says "seen break, or designed against" on purpose: do not present any of the eight as an incident unless it was observed. · Cut candidate: if this slide is removed, the first three pitfalls (forking the platform, unpinned refs, secrets in Git) move to the notes of slide 20. · Say "the model" / "the design", never "we run this".</p>
+  </aside>
+</section>

@@ -1,0 +1,50 @@
+<svg class="dia" viewBox="0 0 740 434" role="img" aria-label="A stack of five infrastructure layers built bottom to top, each a versioned module: Networking, Identity, VMs, K8s cluster and DNS. Thin arrows up the left side show that each layer's outputs become the next layer's inputs.">
+<g data-step="1" data-effect="stagger">
+<g class="piece" id="f05-net">
+<rect class="box" x="220" y="362" width="520" height="72" rx="12"/>
+<text class="ttl nm" x="238" y="393">Networking</text>
+<text class="dt" x="238" y="419">VPC, subnets, routing, peering</text>
+<text class="ver mono" x="694" y="398" text-anchor="end">module net <tspan class="v">v2.3</tspan></text>
+<polygon class="hex t" points="716,380 726.4,386 726.4,398 716,404 705.6,398 705.6,386"/>
+</g>
+<g class="piece" id="f05-iam">
+<rect class="box" x="220" y="280" width="520" height="72" rx="12"/>
+<text class="ttl nm" x="238" y="311">Identity</text>
+<text class="dt" x="238" y="337">IAM roles, groups, policies</text>
+<text class="ver mono" x="694" y="316" text-anchor="end">module iam <tspan class="v">v1.8</tspan></text>
+<polygon class="hex t" points="716,298 726.4,304 726.4,316 716,322 705.6,316 705.6,304"/>
+</g>
+<g class="piece" id="f05-compute">
+<rect class="box" x="220" y="198" width="520" height="72" rx="12"/>
+<text class="ttl nm" x="238" y="229">VMs</text>
+<text class="dt" x="238" y="255">node pools</text>
+<text class="ver mono" x="694" y="234" text-anchor="end">module compute <tspan class="v">v3.0</tspan></text>
+<polygon class="hex t" points="716,216 726.4,222 726.4,234 716,240 705.6,234 705.6,222"/>
+</g>
+<g class="piece" id="f05-k8s">
+<rect class="box" x="220" y="116" width="520" height="72" rx="12"/>
+<text class="ttl nm" x="238" y="147">K8s cluster</text>
+<text class="dt" x="238" y="173">control plane, add-ons bootstrap</text>
+<text class="ver mono" x="694" y="152" text-anchor="end">module k8s <tspan class="v">v4.1</tspan></text>
+<polygon class="hex t" points="716,134 726.4,140 726.4,152 716,158 705.6,152 705.6,140"/>
+</g>
+<g class="piece" id="f05-edge">
+<rect class="box" x="220" y="34" width="520" height="72" rx="12"/>
+<text class="ttl nm" x="238" y="65">DNS</text>
+<text class="dt" x="238" y="91">load balancers, DNS, certificates</text>
+<text class="ver mono" x="694" y="70" text-anchor="end">module edge <tspan class="v">v1.2</tspan></text>
+<polygon class="hex t" points="716,52 726.4,58 726.4,70 716,76 705.6,70 705.6,58"/>
+</g>
+</g>
+<g data-step="2" data-effect="draw">
+<path class="ln wire" id="f05-up1" d="M220 378 H196 V336 H218" marker-end="url(#ar-teal)"/>
+<path class="ln wire" id="f05-up2" d="M220 296 H196 V254 H218" marker-end="url(#ar-teal)"/>
+<path class="ln wire" id="f05-up3" d="M220 214 H196 V172 H218" marker-end="url(#ar-teal)"/>
+<path class="ln wire" id="f05-up4" d="M220 132 H196 V90 H218" marker-end="url(#ar-teal)"/>
+<text class="edge-lab" x="184" y="363" text-anchor="end">VPC id</text>
+<text class="edge-lab" x="184" y="281" text-anchor="end">subnets for nodes</text>
+<text class="edge-lab" x="184" y="199" text-anchor="end">cluster name</text>
+<text class="edge-lab" x="184" y="117" text-anchor="end">DNS records</text>
+<text class="cap" x="0" y="27">outputs become the next layer's inputs</text>
+</g>
+</svg>

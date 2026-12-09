@@ -1,0 +1,313 @@
+<!-- ══════════════ 08f · IS OUR INNERSOURCE STRATEGY WORKING? ══════════════ -->
+<section class="slide content light p08f" data-title="Is our InnerSource strategy working? A proposed Grafana strategy review with illustrative data: who works on each shared project by role and company, which teams use what is shared, whether consumers are heard, Lead time and MTTR; the evidence records behind one cell; one project read across the panels" data-time="1:40">
+  <style>
+    .p08f .body { display: block; }
+    .p08f .fig { position: relative; width: 1184px; height: 462px; }
+    /* ── the dashboard: one --night surface; theme variables re-scoped so the shell's svg.dia classes read on it (figure coordinates: 1 unit = 1 px) */
+    .p08f .dash { position: absolute; left: 0; top: 0; width: 1184px; height: 398px; background: var(--night); border-radius: 12px; color: var(--white); font-size: 17px; line-height: 1.2;
+      --ink: var(--white); --body-c: var(--teal-050); --muted: var(--teal-100); --line: var(--teal-700); --surface: var(--teal-900); }
+    .p08f .dash svg.dia .lab { fill: var(--teal-200); }
+    .p08f .dash > * { position: absolute; }
+    .p08f .tr { left: 0; top: 0; width: 1184px; height: 36px; background: var(--teal-900); border-radius: 12px 12px 0 0; }
+    .p08f .tr .gl { position: absolute; left: 12px; top: 6px; width: 24px; height: 24px; object-fit: contain; }
+    .p08f .tr .dt { position: absolute; left: 46px; top: 0; line-height: 36px; font-size: 20px; font-weight: 800; }
+    .p08f .tr .ill { position: absolute; right: 12px; top: 5px; height: 26px; padding: 0 12px; border: 1.5px solid var(--teal-100); border-radius: 6px; font-weight: 800; line-height: 23px; white-space: nowrap; }
+    /* scope: Grafana variable chips (label | value), displayed scope, not controls: no carets. The Projects chip names the three projects in the order every project-keyed panel lists them */
+    .p08f .scope { left: 12px; top: 39px; width: 1160px; height: 24px; display: flex; gap: 8px; }
+    .p08f .ch { display: flex; height: 24px; border: 1px solid var(--teal-700); border-radius: 4px; overflow: hidden; white-space: nowrap; }
+    .p08f .ch .l { padding: 0 8px; background: var(--teal-800); color: var(--teal-200); font-size: 15px; line-height: 22px; border-right: 1px solid var(--teal-700); }
+    .p08f .ch .v { padding: 0 10px; font-size: 17px; line-height: 22px; }
+    .p08f .ch .ck { width: 15px; height: 15px; margin: 3px 0 0 8px; }
+    /* panels: title bar + thin border; every panel opens with a hero line (number 28 / 800, words 17, references right) */
+    .p08f .pn { border: 1px solid var(--teal-700); border-radius: 6px; }
+    .p08f .pn > * { position: absolute; left: 14px; right: 14px; }
+    .p08f .pn > .dat { left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; }
+    .p08f .dat > * { position: absolute; left: 14px; right: 14px; }
+    .p08f .sp { visibility: hidden; }
+    .p08f .pn > .pt { left: 0; right: 0; top: 0; height: 26px; padding: 0 12px; background: var(--teal-800); border-radius: 5px 5px 0 0; font-weight: 800; line-height: 26px; display: flex; white-space: nowrap; }
+    .p08f .hero { top: 27px; height: 28px; display: flex; align-items: baseline; white-space: nowrap; }
+    .p08f .hero .n { font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 28px; margin-right: 7px; }
+    .p08f .hero .n small { font-size: 17px; font-family: var(--font-body); }
+    .p08f .hero .ref { margin-left: auto; color: var(--teal-100); }
+    .p08f .p1 { left: 470px; top: 68px; width: 702px; height: 160px; }
+    .p08f .p2 { left: 12px; top: 68px; width: 450px; height: 324px; }
+    .p08f .p3 { left: 470px; top: 234px; width: 362px; height: 158px; }
+    .p08f .p4 { left: 840px; top: 234px; width: 332px; height: 158px; }
+    /* company identity, the same everywhere: A sky · B rose · C lilac, the letter in --night ink; the holding platform team is the neutral outlined H */
+    .p08f .c { display: inline-block; width: 30px; height: 22px; border-radius: 4px; text-align: center; font-size: 17px; font-weight: 800; line-height: 22px; color: var(--night); }
+    .p08f .tg { display: inline-block; min-width: 20px; height: 20px; padding: 0 3px; border-radius: 4px; text-align: center; font-size: 15px; font-weight: 800; line-height: 20px; color: var(--night); }
+    .p08f .ca { background: var(--p1-sky-deep); }
+    .p08f .cb { background: var(--p1-rose-deep); }
+    .p08f .cc { background: var(--p1-lilac-deep); }
+    .p08f .ch-h { background: transparent; border: 1.5px solid var(--teal-200); color: var(--white); line-height: 17px; }
+    .p08f .c.own { background: transparent; border: 1.5px solid var(--p1-rose-deep); color: var(--white); line-height: 19px; }
+    .p08f .lgd { font-size: 15px; color: var(--teal-200); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    /* P2 · who works on each project: one tall bar graph (an inline figure, 420 × 235). y = project, three clusters in the dashboard's order; three role bars per cluster;
+       x = people, one lettered block per person on a 23 px grid whose gridlines run in the gaps between blocks; totals at the bar ends and under each project name */
+    .p08f .p2 .pg { top: 59px; }
+    .p08f .p2 .lgd { top: 299px; }
+    .p08f .p2 .lgd .hh { margin-left: 10px; }
+    .p08f svg.dia .ua { fill: var(--p1-sky-deep); }
+    .p08f svg.dia .ub { fill: var(--p1-rose-deep); }
+    .p08f svg.dia .uc { fill: var(--p1-lilac-deep); }
+    .p08f svg.dia .uh { fill: none; stroke: var(--teal-200); stroke-width: 1.5; }
+    .p08f svg.dia .ul { text-anchor: middle; fill: var(--night); }
+    .p08f svg.dia .ul.h { fill: var(--white); }
+    .p08f svg.dia .gr { fill: none; stroke: var(--teal-700); stroke-width: 1; }
+    .p08f svg.dia .ax { fill: none; stroke: var(--teal-400); stroke-width: 1; }
+    .p08f svg.dia .tkl { text-anchor: middle; }
+    .p08f svg.dia .rl { text-anchor: end; }
+    .p08f svg.dia .num { font-weight: 800; fill: var(--white); }
+    /* step 2: P2 steps back while the drawer covers its lower half, back to full at 3 */
+    .p08f .p2.lit:not(.dim) { opacity: .42; }
+    .p08f .p2.dim { opacity: 1; }
+    .p08f .p2.lit:not(.dim) svg.dia .lo { visibility: hidden; }
+    /* step 3: read one project across the panels. gateway autoscaling is ringed in the graph (its cluster) and in the matrix (its row); P3 keeps its ring */
+    .p08f svg.dia .ring { fill: none; stroke: var(--white); stroke-width: 2; opacity: 0; }
+    .p08f svg.dia .ring.lit { opacity: 1; }
+    .p08f .mr .rg { position: absolute; left: -8px; right: -8px; top: 1px; bottom: 1px; border: 2px solid var(--white); border-radius: 6px; opacity: 0; pointer-events: none; }
+    .p08f .mr .rg.lit { opacity: 1; }
+    .p08f .p3.lit { outline: 2px solid var(--white); outline-offset: 2px; }
+    /* P1 · matrix: project 216 · A · B · C 152 each (the same content as before on narrower columns) */
+    .p08f .mx { top: 54px; }
+    .p08f .mr { position: relative; display: flex; height: 27px; align-items: center; }
+    .p08f .mr.hd { height: 22px; }
+    .p08f .mr > .a { width: 216px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .p08f .mr .by { font-size: 15px; color: var(--teal-200); margin-left: auto; margin-right: 10px; display: flex; align-items: center; gap: 5px; }
+    .p08f .cells { display: flex; }
+    .p08f .cl { width: 152px; height: 25px; display: flex; align-items: center; gap: 3px; white-space: nowrap; border-radius: 5px; padding-left: 5px; }
+    .p08f .hd .cl { font-size: 15px; color: var(--teal-200); gap: 6px; }
+    .p08f .win { font-size: 13px; color: var(--teal-200); margin-left: 3px; }
+    .p08f .wd { font-size: 15px; color: var(--teal-200); margin-left: 3px; }
+    .p08f .pend { height: 22px; padding: 0 8px; border: 1.5px dashed var(--teal-200); border-radius: 4px; font-size: 15px; line-height: 19px; color: var(--teal-100); }
+    /* step 2: the gateway autoscaling × A cell is ringed (lit at 2, released at 3: .dim must not fade it) */
+    .p08f .cl.lit:not(.dim) { outline: 2px solid var(--white); outline-offset: -1px; }
+    .p08f .cl.dim { opacity: 1; }
+    /* step 3: the evidence crumb in P1's title bar */
+    .p08f .crumb { margin-left: auto; font-size: 15px; font-weight: 700; color: var(--teal-100); display: flex; align-items: center; gap: 6px; }
+    .p08f .tick { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--ok); color: var(--white); font-size: 13px; font-weight: 800; line-height: 16px; text-align: center; }
+    .p08f .hol { display: inline-block; width: 13px; height: 13px; border: 2px solid var(--teal-100); border-radius: 50%; }
+    /* P3 · consumer issues by outcome */
+    .p08f .p3 .cap { top: 55px; color: var(--teal-100); white-space: nowrap; }
+    .p08f .p3 .bars { top: 76px; width: 334px; }
+    .p08f .p3 .lgd { top: 139px; gap: 5px; }
+    .p08f .sw { display: inline-block; width: 13px; height: 13px; border-radius: 2px; margin-left: 8px; }
+    .p08f .sw:first-child { margin-left: 0; }
+    .p08f .sw.dc { background: var(--teal-100); }
+    .p08f .sw.rp { border: 1.5px solid var(--teal-400); }
+    .p08f .sw.nr { background: var(--bad); }
+    /* P4 · Lead time and MTTR: two measures in one panel on P3's anatomy (hero 27 · reference 55 · three quarter rows 76 · note 138), so Q1 · Q2 · Q3 sit on the same lines in both panels.
+       The MTTR column starts at x 140 of the 302 px figure */
+    .p08f .p4 .pt .m1 { width: 140px; }
+    .p08f .p4 .k2 { left: 154px; }
+    .p08f .p4 .rf { top: 55px; color: var(--teal-100); white-space: nowrap; }
+    .p08f .p4 .bars { top: 76px; width: 302px; }
+    .p08f .p4 .ft { top: 139px; font-size: 15px; line-height: 17px; color: var(--teal-200); white-space: nowrap; }
+    .p08f .p4 .dv { left: 144px; right: auto; top: 0; bottom: 0; width: 1px; background: var(--teal-700); }
+    /* ── step 2 only: the evidence drawer over the lower row (data-step="2" + data-dim-at="3": gone from 3 on, also in print); its tab reaches the gateway autoscaling × A cell */
+    .p08f .dw { left: 12px; top: 234px; width: 1160px; height: 158px; background: var(--teal-900); border: 1.5px solid var(--teal-200); border-radius: 6px; z-index: 2; }
+    .p08f .dw.dim { display: none; }
+    .p08f .dw .tab { position: absolute; left: 755.5px; top: -10.5px; width: 16px; height: 9px; background: var(--white); }
+    .p08f .dw .dh { position: absolute; left: 0; right: 0; top: 0; height: 28px; padding: 0 12px; background: var(--teal-800); border-radius: 5px 5px 0 0; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; line-height: 28px; }
+    .p08f .dw .dh b { font-weight: 800; }
+    .p08f .dw .dh .s1 { font-size: 15px; color: var(--teal-200); }
+    .p08f .dw .dh .s2 { font-size: 15px; color: var(--teal-100); margin-left: auto; }
+    .p08f .cards { position: absolute; left: 0; top: 0; }
+    .p08f .cd { position: absolute; top: 30.5px; width: 267px; height: 120px; padding: 7px 11px 0; background: var(--night); border: 1px solid var(--teal-700); border-radius: 6px; white-space: nowrap; }
+    .p08f .cd:nth-child(1) { left: 8.5px; } .p08f .cd:nth-child(2) { left: 299.5px; } .p08f .cd:nth-child(3) { left: 590.5px; } .p08f .cd:nth-child(4) { left: 881.5px; }
+    .p08f .cd .ct { display: flex; align-items: center; font-weight: 800; height: 22px; }
+    .p08f .cd .ct i { margin-left: auto; font-style: normal; font-size: 13px; font-weight: 700; color: var(--teal-100); border: 1px solid var(--teal-400); border-radius: 3px; padding: 0 5px; line-height: 16px; }
+    .p08f .cd .l2 { margin-top: 5px; }
+    .p08f .cd .l3 { margin-top: 3px; font-size: 15px; color: var(--teal-200); }
+    .p08f .cd .vd { margin-top: 7px; color: var(--teal-100); display: flex; align-items: center; gap: 7px; }
+    .p08f .cd .vd.ok { color: var(--white); font-weight: 800; }
+    .p08f .cd::after { content: '→'; position: absolute; right: -20px; top: 44px; color: var(--teal-100); font-weight: 800; }
+    .p08f .cd:last-child::after { content: none; }
+    /* ── the collection strip, on the light canvas (its top 16 px reach into the dashboard for the ties and the return line) */
+    .p08f .strip { position: absolute; left: 0; top: 389px; width: 1184px; height: 76px; z-index: 3; }
+    .p08f .strip .gm { position: absolute; left: 961px; top: 51px; width: 22px; height: 22px; object-fit: contain; pointer-events: none; }
+    .p08f svg.dia .src > rect { transition: stroke-width .3s cubic-bezier(.16,1,.3,1); }
+    .p08f:has(.dw.on:not(.dim)) svg.dia .src > rect { stroke: var(--teal-800); stroke-width: 3; transition-delay: 700ms; }
+    .p08f:has(.dw.dim) svg.dia g.tie { display: none; }
+    .p08f:is(html.reduce-motion *) svg.dia .src > rect { transition: none !important; }
+    .p08f:is(body.print-mode *) svg.dia .src > rect { transition: none !important; }
+  </style>
+  <h2><span class="k">Part 4 · The platform as a framework</span>Is our InnerSource strategy <em>working?</em></h2>
+  <div class="body">
+    <div class="fig">
+      <div class="dash" data-step="0" data-effect="enter" role="group" aria-label="Proposed Grafana dashboard, illustrative data: InnerSource strategy review">
+        <div class="tr">
+          <img class="gl" src="assets/logos/grafana-icon-color.svg" alt="Grafana">
+          <div class="dt">InnerSource strategy review</div>
+          <div class="ill">Proposed dashboard · Illustrative data</div>
+        </div>
+        <div class="scope">
+          <span class="ch"><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="var(--teal-200)" stroke-width="1.6"/><path d="M8 4.2V8.3l2.8 1.7" fill="none" stroke="var(--teal-200)" stroke-width="1.6" stroke-linecap="round"/></svg><span class="v">Q1–Q3 2026 · quarterly</span></span>
+          <span class="ch"><span class="l">Baseline</span><span class="v">Q1 2026</span></span>
+          <span class="ch"><span class="l">Companies</span><span class="v">A · B · C</span></span>
+          <span class="ch"><span class="l">Projects</span><span class="v">shared platform · reviewer agent · gateway autoscaling</span></span>
+        </div>
+
+        <!-- P2 · who works on each project: the bar graph. Base layer = what state 0 shows (question, axis, project and role labels, legend); the data is two data-step="1" groups (the hero, the blocks) -->
+        <div class="pn p2" data-lit-at="2" data-dim-at="3">
+          <div class="pt">Who works on each project?</div>
+          <div class="hero"><span class="n sp" aria-hidden="true">19</span><span>distinct people in Q3</span></div>
+          <div class="dat" data-step="1" data-effect="enter">
+            <div class="hero"><span class="n">19</span><span class="sp" aria-hidden="true">distinct people in Q3</span><span class="ref">Q1 baseline: 14</span></div>
+          </div>
+          <div class="pg">
+            <svg class="dia" viewBox="0 0 420 235" role="img" aria-label="Horizontal bar graph, illustrative data: people working on each project in Q3 2026, by role and by company. shared platform, 16 people: Maintainers 6 (company A 2, company B 2, company C 2); Trusted Committers 6 (company A 1, company C 1, holding platform team 4); Contributors 4 (company A 1, company B 1, company C 2). reviewer agent, 5 people: Maintainers 2 (company A 1, company B 1); Trusted Committers 2 (holding platform team 2); Contributors 1 (company A 1). gateway autoscaling, 9 people: Maintainers 3 (company A 1, company B 1, company C 1); Trusted Committers 1 (company A 1); Contributors 5 (company A 1, company B 3, company C 1). Scale: 0 to 6 people, one block per person.">
+            <g class="piece" id="f08f-pp-axis">
+            <path class="gr" d="M287.5,-4 V211.5 M310.5,-4 V211.5 M333.5,-4 V211.5 M356.5,-4 V211.5 M379.5,-4 V211.5 M402.5,-4 V211.5"/>
+            <path class="ax" d="M264.5,-4 V211.5 H403 M264.5,211.5 v4.5 M287.5,211.5 v4.5 M310.5,211.5 v4.5 M333.5,211.5 v4.5 M356.5,211.5 v4.5 M379.5,211.5 v4.5 M402.5,211.5 v4.5"/>
+            <text class="txt lg tkl" x="264.5" y="231">0</text><text class="txt lg tkl" x="287.5" y="231">1</text><text class="txt lg tkl" x="310.5" y="231">2</text><text class="txt lg tkl" x="333.5" y="231">3</text><text class="txt lg tkl" x="356.5" y="231">4</text><text class="txt lg tkl" x="379.5" y="231">5</text><text class="txt lg tkl" x="402.5" y="231">6</text>
+            <text class="txt lg" x="252.5" y="231" text-anchor="end">people</text>
+            </g>
+            <g class="piece" id="f08f-pp-lab-platform">
+            <text class="ttl" x="0" y="15">shared</text><text class="ttl" x="0" y="35">platform</text>
+            <path class="gr" d="M100.5,0 V58"/>
+            <text class="txt lg w rl" x="258" y="15">Maintainers</text><text class="txt lg w rl" x="258" y="35">Trusted Committers</text><text class="txt lg w rl" x="258" y="55">Contributors</text>
+            </g>
+            <g class="piece lo" id="f08f-pp-lab-reviewer">
+            <text class="ttl" x="0" y="87">reviewer</text><text class="ttl" x="0" y="107">agent</text>
+            <path class="gr" d="M100.5,72 V130"/>
+            <text class="txt lg w rl" x="258" y="87">Maintainers</text><text class="txt lg w rl" x="258" y="107">Trusted Committers</text><text class="txt lg w rl" x="258" y="127">Contributors</text>
+            </g>
+            <g class="piece lo" id="f08f-pp-lab-autoscaling">
+            <text class="ttl" x="0" y="159">gateway</text><text class="ttl" x="0" y="179">autoscaling</text>
+            <path class="gr" d="M100.5,144 V202"/>
+            <text class="txt lg w rl" x="258" y="159">Maintainers</text><text class="txt lg w rl" x="258" y="179">Trusted Committers</text><text class="txt lg w rl" x="258" y="199">Contributors</text>
+            </g>
+            <g id="f08f-pp-data" data-step="1" data-effect="stagger" data-delay="-40">
+            <g id="f08f-pp-platform">
+            <text class="txt lg" x="0" y="55"><tspan class="num">16</tspan> people</text>
+            <rect class="ua" x="266" y="0" width="20" height="18" rx="3"/><text class="ttl ul" x="276" y="15">A</text><rect class="ua" x="289" y="0" width="20" height="18" rx="3"/><text class="ttl ul" x="299" y="15">A</text><rect class="ub" x="312" y="0" width="20" height="18" rx="3"/><text class="ttl ul" x="322" y="15">B</text><rect class="ub" x="335" y="0" width="20" height="18" rx="3"/><text class="ttl ul" x="345" y="15">B</text><rect class="uc" x="358" y="0" width="20" height="18" rx="3"/><text class="ttl ul" x="368" y="15">C</text><rect class="uc" x="381" y="0" width="20" height="18" rx="3"/><text class="ttl ul" x="391" y="15">C</text><text class="ttl w" x="407" y="15">6</text>
+            <rect class="ua" x="266" y="20" width="20" height="18" rx="3"/><text class="ttl ul" x="276" y="35">A</text><rect class="uc" x="289" y="20" width="20" height="18" rx="3"/><text class="ttl ul" x="299" y="35">C</text><rect class="uh" x="312.75" y="20.75" width="18.5" height="16.5" rx="2.5"/><text class="ttl ul h" x="322" y="35">H</text><rect class="uh" x="335.75" y="20.75" width="18.5" height="16.5" rx="2.5"/><text class="ttl ul h" x="345" y="35">H</text><rect class="uh" x="358.75" y="20.75" width="18.5" height="16.5" rx="2.5"/><text class="ttl ul h" x="368" y="35">H</text><rect class="uh" x="381.75" y="20.75" width="18.5" height="16.5" rx="2.5"/><text class="ttl ul h" x="391" y="35">H</text><text class="ttl w" x="407" y="35">6</text>
+            <rect class="ua" x="266" y="40" width="20" height="18" rx="3"/><text class="ttl ul" x="276" y="55">A</text><rect class="ub" x="289" y="40" width="20" height="18" rx="3"/><text class="ttl ul" x="299" y="55">B</text><rect class="uc" x="312" y="40" width="20" height="18" rx="3"/><text class="ttl ul" x="322" y="55">C</text><rect class="uc" x="335" y="40" width="20" height="18" rx="3"/><text class="ttl ul" x="345" y="55">C</text><text class="ttl w" x="361" y="55">4</text>
+            </g>
+            <g class="lo" id="f08f-pp-reviewer">
+            <text class="txt lg" x="0" y="127"><tspan class="num">5</tspan> people</text>
+            <rect class="ua" x="266" y="72" width="20" height="18" rx="3"/><text class="ttl ul" x="276" y="87">A</text><rect class="ub" x="289" y="72" width="20" height="18" rx="3"/><text class="ttl ul" x="299" y="87">B</text><text class="ttl w" x="315" y="87">2</text>
+            <rect class="uh" x="266.75" y="92.75" width="18.5" height="16.5" rx="2.5"/><text class="ttl ul h" x="276" y="107">H</text><rect class="uh" x="289.75" y="92.75" width="18.5" height="16.5" rx="2.5"/><text class="ttl ul h" x="299" y="107">H</text><text class="ttl w" x="315" y="107">2</text>
+            <rect class="ua" x="266" y="112" width="20" height="18" rx="3"/><text class="ttl ul" x="276" y="127">A</text><text class="ttl w" x="292" y="127">1</text>
+            </g>
+            <g class="lo" id="f08f-pp-autoscaling">
+            <text class="txt lg" x="0" y="199"><tspan class="num">9</tspan> people</text>
+            <rect class="ua" x="266" y="144" width="20" height="18" rx="3"/><text class="ttl ul" x="276" y="159">A</text><rect class="ub" x="289" y="144" width="20" height="18" rx="3"/><text class="ttl ul" x="299" y="159">B</text><rect class="uc" x="312" y="144" width="20" height="18" rx="3"/><text class="ttl ul" x="322" y="159">C</text><text class="ttl w" x="338" y="159">3</text>
+            <rect class="ua" x="266" y="164" width="20" height="18" rx="3"/><text class="ttl ul" x="276" y="179">A</text><text class="ttl w" x="292" y="179">1</text>
+            <rect class="ua" x="266" y="184" width="20" height="18" rx="3"/><text class="ttl ul" x="276" y="199">A</text><rect class="ub" x="289" y="184" width="20" height="18" rx="3"/><text class="ttl ul" x="299" y="199">B</text><rect class="ub" x="312" y="184" width="20" height="18" rx="3"/><text class="ttl ul" x="322" y="199">B</text><rect class="ub" x="335" y="184" width="20" height="18" rx="3"/><text class="ttl ul" x="345" y="199">B</text><rect class="uc" x="358" y="184" width="20" height="18" rx="3"/><text class="ttl ul" x="368" y="199">C</text><text class="ttl w" x="384" y="199">5</text>
+            </g>
+            </g>
+            <rect class="ring" data-lit-at="3" x="-7" y="140" width="434" height="66" rx="6"/>
+            </svg>
+          </div>
+          <div class="lgd"><span class="tg ca">A</span><span class="tg cb">B</span><span class="tg cc">C</span>companies<span class="tg ch-h hh">H</span>holding platform team</div>
+        </div>
+
+        <!-- P1 · who uses what. Base layer = what state 0 shows; .dat = the panel's data, one data-step="1" group (an aria-hidden .sp spacer keeps the words where they sit) -->
+        <div class="pn p1">
+          <div class="pt">Is shared work being reused?<span class="crumb" data-step="3" data-effect="fade"><span class="tick">✓</span>gateway autoscaling: B → v1.5.0 → A1, A2 in use</span></div>
+          <div class="hero"><span class="n sp" aria-hidden="true">4 <small>teams</small></span><span>reuse work contributed by another company</span></div>
+          <div class="mx">
+            <div class="mr hd"><div class="a"></div><div class="cells">
+              <div class="cl"><span class="tg ca">A</span>company A</div>
+              <div class="cl"><span class="tg cb">B</span>company B</div>
+              <div class="cl"><span class="tg cc">C</span>company C</div>
+            </div></div>
+            <div class="mr"><div class="a">shared platform<span class="by">by <span class="tg ch-h">H</span></span></div></div>
+            <div class="mr"><div class="a">reviewer agent<span class="by">by <span class="tg ch-h">H</span></span></div></div>
+            <div class="mr"><div class="a">gateway autoscaling<span class="by">by <span class="tg cb">B</span></span></div><span class="rg" data-lit-at="3"></span></div>
+          </div>
+          <div class="dat" data-step="1" data-effect="enter" data-delay="20">
+            <div class="hero"><span class="n">4 <small>teams</small></span><span class="sp" aria-hidden="true">reuse work contributed by another company</span><span class="ref">▲ Q2: 2 · Q1 baseline: 0</span></div>
+            <div class="mx">
+              <div class="mr hd"></div>
+              <div class="mr"><div class="a"></div><div class="cells">
+                <div class="cl"><span class="c ca">A1</span><span class="c ca">A2</span><span class="c ca">A3</span><span class="c ca">A4</span></div>
+                <div class="cl"><span class="c cb">B1</span><span class="c cb">B2</span><span class="c cb">B3</span></div>
+                <div class="cl"><span class="c cc">C1</span><span class="c cc">C2</span><span class="c cc">C3</span></div>
+              </div></div>
+              <div class="mr"><div class="a"></div><div class="cells">
+                <div class="cl"><span class="c ca">A3</span><span class="c ca">A4</span><span class="win">since Q1</span></div>
+                <div class="cl"><span class="pend">evidence pending</span></div>
+                <div class="cl"><span class="wd">off</span></div>
+              </div></div>
+              <div class="mr"><div class="a"></div><div class="cells">
+                <div class="cl" data-lit-at="2" data-dim-at="3"><span class="c ca">A1</span><span class="c ca">A2</span><span class="win">since Q3</span></div>
+                <div class="cl"><span class="c own">B1</span><span class="c own">B2</span><span class="wd">own</span></div>
+                <div class="cl"><span class="c cc">C1</span><span class="c cc">C2</span><span class="win">since Q2</span></div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P3 · consumers heard (leading) -->
+        <div class="pn p3" data-lit-at="3">
+          <div class="pt">Are consumers being heard?</div>
+          <div class="hero"><span class="n sp" aria-hidden="true">6 of 18</span><span>issues got a decision</span></div>
+          <div class="dat" data-step="1" data-effect="enter" data-delay="60">
+            <div class="hero"><span class="n">6 of 18</span><span class="sp" aria-hidden="true">issues got a decision</span></div>
+            <div class="cap">raised by 8 of 10 consumer teams</div>
+          </div>
+          <div class="bars"><!-- @figure: 08f-shared-value-issues.svg --></div>
+          <div class="lgd"><span class="sw dc"></span>decided<span class="sw rp"></span>replied<span class="sw nr"></span>no human reply</div>
+        </div>
+
+        <!-- P4 · Lead time and MTTR: the two names are the title bar; each column has its hero, its reference against Q1 (the baseline) and its three quarters, on the same rows as P3 -->
+        <div class="pn p4">
+          <div class="pt"><span class="m1">Lead time</span><span>MTTR</span></div>
+          <span class="dv"></span>
+          <div class="ft">request → usable</div>
+          <div class="dat" data-step="1" data-effect="enter" data-delay="10">
+            <div class="hero"><span class="n">17 <small>days</small></span></div>
+            <div class="rf">▼ 9 days vs Q1</div>
+            <div class="hero k2"><span class="n">1 <small>h</small> 20 <small>min</small></span></div>
+            <div class="rf k2">▼ 2 h 50 min vs Q1</div>
+            <div class="ft k2">4 incidents in Q3</div>
+          </div>
+          <div class="bars">
+            <svg class="dia" viewBox="0 0 302 63" role="img" aria-label="Lead time, request accepted to usable in production, per quarter: Q1 26 days (baseline), Q2 21 days, Q3 17 days. MTTR, mean time to restore, per quarter: Q1 4 h 10 min (baseline, 3 incidents), Q2 2 h 30 min (3 incidents), Q3 1 h 20 min (4 incidents). Illustrative data.">
+            <g class="piece" id="f08f-lm-ticks">
+            <text class="lab lg" x="0" y="15">Q1</text><text class="lab lg" x="0" y="36">Q2</text><text class="lab lg" x="0" y="57">Q3</text>
+            <text class="lab lg" x="140" y="15">Q1</text><text class="lab lg" x="140" y="36">Q2</text><text class="lab lg" x="140" y="57">Q3</text>
+            </g>
+            <g id="f08f-lm-bars" data-step="1" data-effect="enter" data-delay="-80">
+            <path d="M30,0 H72 A4,4 0 0 1 76,4 V15 A4,4 0 0 1 72,19 H30 Z" fill="var(--teal-400)"/><text class="ttl w" x="82" y="15.5">26 d</text>
+            <path d="M30,21 H63.15 A4,4 0 0 1 67.15,25 V36 A4,4 0 0 1 63.15,40 H30 Z" fill="var(--teal-100)"/><text class="ttl w" x="73.15" y="36.5">21 d</text>
+            <path d="M30,42 H56.08 A4,4 0 0 1 60.08,46 V57 A4,4 0 0 1 56.08,61 H30 Z" fill="var(--teal-100)"/><text class="ttl w" x="66.08" y="57.5">17 d</text>
+            <path d="M170,0 H206 A4,4 0 0 1 210,4 V15 A4,4 0 0 1 206,19 H170 Z" fill="var(--teal-400)"/><text class="ttl w" x="216" y="15.5">4 h 10 min</text>
+            <path d="M170,21 H190 A4,4 0 0 1 194,25 V36 A4,4 0 0 1 190,40 H170 Z" fill="var(--teal-100)"/><text class="ttl w" x="200" y="36.5">2 h 30 min</text>
+            <path d="M170,42 H178.8 A4,4 0 0 1 182.8,46 V57 A4,4 0 0 1 178.8,61 H170 Z" fill="var(--teal-100)"/><text class="ttl w" x="188.8" y="57.5">1 h 20 min</text>
+            </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- step 2 only: the evidence drawer opened from the gateway autoscaling × A cell -->
+        <div class="dw" data-step="2" data-dim-at="3" data-effect="enter">
+          <span class="tab"></span>
+          <div class="dh"><b>Inspect: gateway autoscaling · company A</b><span class="s2">off at the table (Q2) → on in Q3 · 184 days after the release</span></div>
+          <div class="cards" data-step="2" data-effect="stagger" data-delay="200">
+            <div class="cd"><div class="ct">1 · Contribution<i>Q1</i></div><div class="l2">PR &#35;212 · merged 24 Feb</div><div class="l3">team B1 → holding/platform</div><div class="vd"><span class="hol"></span>not adoption yet</div></div>
+            <div class="cd"><div class="ct">2 · Release<i>Q1</i></div><div class="l2">v1.5.0 · released 10 Mar</div><div class="l3">includes PR &#35;212 · optional</div><div class="vd"><span class="hol"></span>not adoption yet</div></div>
+            <div class="cd"><div class="ct">3 · Configuration<i>Q3</i></div><div class="l2">company A · merged 3 Sep</div><div class="l3">ref v1.5.0 · on · synced</div><div class="vd"><span class="hol"></span>pinned, not yet in use</div></div>
+            <div class="cd"><div class="ct">4 · Confirmed use<i>Q3</i></div><div class="l2">A1, A2 · since 10 Sep</div><div class="l3">autoscaler active, 20 days</div><div class="vd ok"><span class="tick">✓</span>counts as reuse</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- the collection strip, on the light canvas -->
+      <div class="strip" data-step="0" data-effect="fade" data-delay="500">
+        <!-- @figure: 08f-shared-value-collect.svg -->
+        <img class="gm" src="assets/logos/grafana-icon-color.svg" alt="Grafana">
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:40 · Is our InnerSource strategy working? · Juan David ⚠</span></p>
+    <p>We would know from a review like this one. Success: teams reuse what other companies build, every company works on the shared artifacts, consumers are heard, and delivery gets shorter. Every number here is illustrative: a proposed dashboard, not one we run. <em>(→ 1: the four panels fill)</em> Who uses it? All ten teams run the shared platform; four teams in two companies reuse gateway autoscaling, company B's contribution. The same capability took seventeen days against a baseline of twenty-six, with the reliability check still open. Those are outcomes; they lag. These lead. Who works on it? Nineteen people. Contributors are growing; Trusted Committers are six, four in one team, none in company B. Are consumers heard? Eighteen issues raised: six got a decision, nine have no human reply. <em>(→ 2: the drawer opens from company A's cell, tied to the strip)</em> Where does one cell come from? Open gateway autoscaling at company A. Company B's pull request. The shared release that carries it. Company A's configuration, pinned to that release with the switch on, a quarter after the table you saw. Operational evidence that two teams run it. A merge is not adoption, a pin is not use: only the fourth record counts. A scheduled job links those records by capability, team and company, version and timestamp into a reporting database. Grafana draws that model; it infers nothing. <em>(→ 3: the drawer closes; the issues panel and the Trusted Committer bar are ringed; the response lands)</em> Mixed signals do not average out; they point at a bottleneck. Reuse is growing, the people who decide are not, and consumers are waiting. So: broaden Trusted Committer review coverage before accelerating onboarding. Measure shared value, then act on the bottleneck.</p>
+    <p>That is how we would know. Now, what exactly is the platform they share?</p>
+    <p><b>Definitions</b> (proposed, illustrative). <b>Window</b> = calendar quarter; period Q1–Q3 2026, as of 30 Sep 2026; <b>baseline</b> = Q1 2026, the first measured window (a reference, not a target). Units are teams, people or issues; no person is named and no per-person figure exists. · <b>Is shared work being reused?</b> (lagging): which companies use each shared artifact, and which teams in each. A team <i>uses</i> an artifact when operational evidence shows its workloads exercising it in the window; the company's pin and switch alone do not name a team. Headline: teams that use a capability contributed by a company other than their own (A1, A2, C1, C2 = 4; Q2 2, Q1 0); no denominator, an optional capability is not expected of every team. Cell states: confirmed in use · producer's own use (shown, not counted) · <i>evidence pending</i> (enabled, no operational evidence yet: not counted, not zero) · <i>off</i> (eligible, not enabled); not eligible = no chip; mandatory controls have no switch and are not a row. · <b>Distribution and reciprocity</b>: every team runs the shared platform (distribution); only <code>gateway autoscaling</code> was built by one company and is used by others (reciprocal collaboration). · <b>Is reuse improving delivery?</b> (lagging): usable in production − request accepted, in days, for the same capability at the same scope (gateway autoscaling on one production ingress gateway): 17 days reusing the shared release in Q3 against 26 days built alone in Q1; guardrail: no rollback or incident attributed in the 30 days after usable, on 30 Sep day 20 of 30, so open. One comparable pair: an observation, never a causal claim. · <b>Who works on the shared artifacts?</b> (leading): people active in the window, once each, in the highest role exercised: Trusted Committer (reviewed or merged on a path they own) &gt; maintainer (changed their own company's overlay) &gt; contributor (opened a pull request on a shared artifact); repository membership counts for nothing. 19 in Q3, 14 in Q1. · <b>Are consumers being heard?</b> (leading): issues raised by consumer teams, by status at the end of the quarter raised: decided (shipped, scheduled, or declined with a stated reason) · replied (a human answered, no decision) · no human reply (bots only, or nothing). 6 of 18 in Q3; raised by 8 of 10 consumer teams. · <b>What aggregation does</b>: a scheduled job joins git-host events, release and configuration records and operational evidence on capability identifier, team and company identity, release version and timestamp, and writes one reporting model; Grafana visualises that model and does not infer adoption or shared value. · <b>Why the response follows</b>: contributors went from 4 to 7 and issues from 10 to 18 while Trusted Committers went from 5 to 6, four of them in the holding platform team and none in company B, which has three contributors and raised six issues; issues wait for a Trusted Committer of the path to decide. · <b>Issue detail</b>: Q3's issues by company A 7 · B 6 · C 5; decisions were 2 shipped, 3 scheduled, 1 declined with a reason; four of the nine without a human reply are older than 30 days (ages 3, 8, 15, 22, 28, 35, 47, 61, 77 days). · <b>The four records</b> (drawer): 1 · contribution: <code>holding/platform</code> PR &#35;212 <i>gateway autoscaling</i>, team B1, opened 10 Feb, merged 24 Feb 2026 after code-owner review of <code>base/**</code>; 2 · shared release: <code>v1.5.0</code>, 10 Mar 2026, includes PR &#35;212, optional component, no pinned consumer upgraded; 3 · consumer configuration: company A's overlay PR #57 merged 3 Sep 2026, <code>ref</code> v1.4.0 → v1.5.0, component enabled, Argo CD reports <i>synced</i> (off in slide 14's Q2 snapshot); 4 · confirmed use: company A's <code>ingress-gateway</code> autoscaler active from 10 Sep to 30 Sep (20 days), serving teams A1 and A2: the record that turns the cell's chips on. · <b>Verbatim</b>: A merge is not adoption. A version pin alone is not active use. Synced alone is not value, health or compliance.</p>
+    <p class="warn">⚠ Spoken text is the planner's draft (5 Nov 2026, revision 2), voice <b>Juan David ⚠ proposed, not confirmed</b>; 251 words + bridge. · <b>All data on this slide is illustrative</b>: a synthetic dataset written for the talk; no organisation's results, no benchmark, no target. · <b>Proposed dashboard, proposed implementation: nothing is provisioned</b>; never "we run this". · A drawing in Grafana's style with the project's official mark, not a screenshot; the scope chips show scope, they are not controls. · Companies A / B / C, team codes A1–C3, <code>holding/platform</code>, <code>gateway autoscaling</code>, <code>reviewer agent</code>, PR &#35;212, <code>v1.5.0</code>, dates and counts are illustrative and agree with 08c, 08d and 08e; <b>slide 14's switchboard is read as the Q2 snapshot (A off); company A's adoption is in Q3</b>. That the holding platform team built the reviewer agent is this dataset's assumption. Slide 14's incident example is not in the dataset. · <b>Team attribution</b> assumes operational evidence can be mapped to teams (workload or namespace ownership): a proposed input. · <b>People</b>: counts by role and company only; no names, no per-person figures, no rankings, scores or quotas; a real deployment must aggregate or suppress cells of one person. · <b>Heard</b> means a recorded human decision, including a decline with a stated reason; a reply is not a decision; bot acknowledgements count for nothing. · <b>No causation</b>: one like-for-like delivery pair against a stated baseline, guardrail still open. · <b>Missing evidence</b> is named and drawn hollow or dashed (<code>evidence pending</code>, <code>guardrail: day 20 of 30</code>), never as zero or as a pass. · Optional capabilities are not expected of every team (no denominator on the headline); mandatory controls are not a row. · <i>Synced</i> proves neither use, value, health nor compliance. · The talk's proposed scorecard, not a named standard. · <b>Colour</b>: company colours are slide 14's three hues in a deeper step for the dark surface (<code>--p1-*-deep</code>, palette check passed), identity doubled by the letter on every mark; the holding platform team is a neutral outlined <code>H</code>; one red series, one green tick, one yellow element. · Hover on the role bars only (keys 1–3); print and reduced motion show the complete final state. · Sources: <code>slides.md §08f</code>; <code>prompts/15-slide.md</code> and the user's redefinition of panels 1–3 (5 Nov 2026); <code>prompts/17-slide-prompt.md</code> l. 46–64.</p>
+  </aside>
+</section>

@@ -1,0 +1,85 @@
+<svg class="dia" viewBox="0 0 1184 370" role="img" aria-label="Four doors into the platform (a portal, a CLI, a YAML request, coding agents) all converge on a pull request; merged, it becomes the desired state in the Git repository; Argo CD, the GitOps controller, reads it, compares it with the actual state, converges and corrects drift; the actual state is what runs: cloud infrastructure (AWS, Azure, Google Cloud), the cluster, applications (Helm, Crossplane).">
+  <g data-step="0" data-effect="dia">
+    <g class="piece" id="f08-door-portal">
+      <rect class="box w" x="0" y="0" width="250" height="76" rx="14"/>
+      <text class="ttl lg" x="60" y="32">a portal</text>
+      <text class="txt lg" x="60" y="57">knows no Kubernetes</text>
+    </g>
+    <g class="piece" id="f08-door-cli">
+      <rect class="box w" x="0" y="98" width="250" height="76" rx="14"/>
+      <rect x="12" y="118" width="36" height="36" rx="8" fill="var(--teal-900)"/>
+      <text class="ttl w mono" x="30" y="142" text-anchor="middle">&gt;_</text>
+      <text class="ttl lg" x="60" y="130">a CLI</text>
+      <text class="txt lg" x="60" y="155">knows the commands</text>
+    </g>
+    <g class="piece" id="f08-door-yaml">
+      <rect class="box w" x="0" y="196" width="250" height="76" rx="14"/>
+      <rect x="12" y="216" width="36" height="36" rx="8" fill="var(--teal-900)"/>
+      <path d="M21 223 H34 L39 228 V247 H21 Z" fill="var(--white)"/>
+      <path d="M34 223 V228 H39" fill="none" stroke="var(--teal-900)" stroke-width="1.4" stroke-linejoin="round"/>
+      <rect x="24" y="232" width="7" height="1.8" rx="0.9" fill="var(--teal-900)"/>
+      <rect x="24" y="236.5" width="12" height="1.8" rx="0.9" fill="var(--teal-900)"/>
+      <rect x="24" y="241" width="12" height="1.8" rx="0.9" fill="var(--teal-900)"/>
+      <text class="ttl lg" x="60" y="228">a YAML request</text>
+      <text class="txt lg" x="60" y="253">writes the manifest</text>
+    </g>
+    <g class="piece" id="f08-door-agents">
+      <rect class="box w" x="0" y="294" width="250" height="76" rx="14"/>
+      <text class="ttl lg" x="60" y="326">coding agents</text>
+      <text class="txt lg" x="60" y="351">propose, never push</text>
+    </g>
+  </g>
+  <g data-step="1" data-effect="flow">
+    <g class="piece" id="f08-pr">
+      <rect class="box t" x="292" y="54" width="120" height="68" rx="14"/>
+      <text class="ttl w" x="352" y="83" text-anchor="middle">pull request</text>
+      <text class="txt w lg" x="352" y="107" text-anchor="middle">merged</text>
+    </g>
+    <path class="ln" d="M250 38 H270 V88 H291" marker-end="url(#ar-teal)"/>
+    <path class="ln" d="M250 136 H270 V88 H291" marker-end="url(#ar-teal)"/>
+    <path class="ln" d="M250 234 H270 V88 H291" marker-end="url(#ar-teal)"/>
+    <path class="ln" d="M250 332 H270 V88 H291" marker-end="url(#ar-teal)"/>
+    <path class="ln d" d="M412 88 H469" marker-end="url(#ar-teal)" data-to="f08-desired"/>
+    <g class="piece" id="f08-desired" data-delay="1900">
+      <rect class="box y" x="470" y="18" width="166" height="140" rx="14"/>
+      <path d="M545 36 V82 M545 64 C545 54 566 60 566 50" fill="none" stroke="var(--teal-900)" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="545" cy="36" r="6" fill="var(--yellow)" stroke="var(--teal-900)" stroke-width="3.2"/>
+      <circle cx="566" cy="44" r="6" fill="var(--yellow)" stroke="var(--teal-900)" stroke-width="3.2"/>
+      <circle cx="545" cy="82" r="6" fill="var(--yellow)" stroke="var(--teal-900)" stroke-width="3.2"/>
+      <text class="ttl lg d" x="553" y="104" text-anchor="middle">desired state</text>
+      <text class="txt lg d" x="553" y="130" text-anchor="middle">Git repository</text>
+    </g>
+  </g>
+  <g data-step="2" data-effect="flow">
+    <g class="piece" id="f08-controller">
+      <rect class="box k" x="740" y="18" width="300" height="140" rx="14"/>
+      <text class="ttl w lg" x="842" y="50">Argo CD</text>
+      <text class="txt w lg" x="842" y="74">GitOps controller</text>
+      <text class="txt w lg" x="890" y="110" text-anchor="middle">compares · converges</text>
+      <text class="txt w lg" x="890" y="134" text-anchor="middle">corrects drift</text>
+    </g>
+    <path class="ln" d="M636 88 H739" marker-end="url(#ar-teal)" data-to="f08-controller"/>
+    <g class="piece" id="f08-lab-reads" data-delay="500"><text class="edge-lab" x="688" y="76" text-anchor="middle">reads</text></g>
+    <g class="piece" id="f08-actual" data-delay="700">
+      <rect class="box w" x="470" y="206" width="714" height="164" rx="14"/>
+      <text class="ttl lg" x="486" y="236">actual state</text>
+      <text class="txt lg" x="620" y="236">what runs</text>
+    </g>
+    <path class="ln ok" d="M930 158 V205" marker-end="url(#ar-ok)" data-to="f08-actual"/>
+    <path class="ln d bad" d="M850 206 V159" marker-end="url(#ar-bad)"/>
+    <g class="piece" id="f08-lab-ok" data-delay="1300"><text class="edge-lab ok" x="944" y="188">merged = deployed</text></g>
+    <g class="piece" id="f08-real-cloud" data-delay="1500">
+      <rect class="box" x="484" y="250" width="222" height="108" rx="12"/>
+      <text class="ttl" x="595" y="338" text-anchor="middle">cloud infrastructure</text>
+    </g>
+    <g class="piece" id="f08-real-cluster" data-delay="1620">
+      <rect class="box" x="716" y="250" width="222" height="108" rx="12"/>
+      <text class="ttl" x="827" y="338" text-anchor="middle">the cluster</text>
+    </g>
+    <g class="piece" id="f08-real-apps" data-delay="1740">
+      <rect class="box" x="948" y="250" width="222" height="108" rx="12"/>
+      <text class="ttl" x="1059" y="338" text-anchor="middle">applications</text>
+    </g>
+    <g class="piece" id="f08-lab-drift" data-delay="1800"><text class="edge-lab bad" x="836" y="188" text-anchor="end">drift</text></g>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<!-- ══════════════ 12 · INSIDE THE COMPANY'S REPO ══════════════ -->
+<section class="slide content dark p12" data-title="Inside the company's repo: the Kustomize overlay" data-time="1:15">
+  <style>
+    .p12 .cols2 { grid-template-columns: 760px 1fr; gap: 32px; align-items: start; }
+    .p12 .tab { margin: 14px 0 10px; font-family: var(--font-mono); font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--teal-100); }
+    .p12 pre.code { margin: 0; padding: 26px 22px; line-height: 1.75; }
+    /* the bullets start level with the lines they talk about (Pin: lines 2-3 · Add: 4-6 · Patch: 7-9) */
+    .p12 .bullets { margin-top: 70px; }
+    .p12 .bullets li { font-size: 20px; line-height: 1.38; margin-bottom: 16px; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>Kustomize overlay: pin, patch, add, never fork</h2>
+  <div class="body">
+    <div class="cols2">
+<div class="file" data-step="0" data-effect="enter">
+        <p class="tab">overlays/prod/kustomization.yaml — Company A</p>
+<pre class="code"><span class="k">resources:</span>
+<span class="hl" data-lit-at="1" data-dim-at="2">  <span class="c"># the InnerSource platform, pinned</span></span>
+<span class="hl" data-lit-at="1" data-dim-at="2">  - github.com/holding/platform//base<span class="s">?ref=v1.4.0</span></span>
+<span class="hl" data-lit-at="2" data-dim-at="3">  - ../../internal/payments-operator  <span class="c"># a company-only project</span></span>
+<span class="hl" data-lit-at="2" data-dim-at="3"><span class="k">components:</span></span>
+<span class="hl" data-lit-at="2" data-dim-at="3">  - github.com/holding/platform//catalog/agents/reviewer<span class="s">?ref=v1.4.0</span></span>
+<span class="hl" data-lit-at="3"><span class="k">patches:</span></span>
+<span class="hl" data-lit-at="3">  - path: patches/cluster-ids.yaml  <span class="c"># cluster name, VPC id, role ARNs</span></span>
+<span class="hl" data-lit-at="3">  - path: patches/domain.yaml       <span class="c"># *.company-a.example</span></span></pre>
+      </div>
+      <div>
+        <ul class="bullets">
+          <li data-step="1" data-effect="enter"><b>Pin</b> the base to a tag; bump it on purpose, in a PR, with a diff.</li>
+          <li data-step="2" data-effect="enter"><b>Add</b>, don't copy: internal projects sit beside the base, in the same architecture.</li>
+          <li data-step="3" data-effect="enter"><b>Patch</b>, don't fork: the only company-specific lines are IDs and names, and those IDs are the <b>outputs of the OpenTofu layers</b> (slide 05).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:15 · Inside the company's repo. · Oscar</span></p>
+    <p>This is a company's overlay. <em>(→ 1: the pinned reference lights up; the Pin bullet)</em> Line three references the generic platform at a tag. <em>(→ 2: the company project and the components line; the Add bullet)</em> The next line adds a project only this company has. The components line enables one agent from the catalog. <em>(→ 3: the patches; the Patch bullet)</em> And the patches carry the IDs: the cluster name, the VPC id, the role ARNs, which are exactly the outputs of the infrastructure layers we built in part 2. Bumping the platform version is a one-line pull request with a visible diff; Argo CD or Flux does the rest.</p>
+    <p class="warn">⚠ Kustomize remote resource syntax (<code>github.com/org/repo//path?ref=tag</code>): verify against the Kustomize version to be shown; Flux users may prefer <code>OCIRepository</code> + <code>Kustomization</code> CRDs instead of a remote base. · On screen the file is 9 lines (limit 12) under a file tab with its name; the "pinned" comment sits on its own line so the code column fits at 17 px without shrinking the font, and the reference is line three. · <code>holding</code>, <code>company-a</code>, <code>payments-operator</code> and <code>v1.4.0</code> are placeholders. · In the notes only: the same overlay is what the reference repo builds per company; the agentic catalog (17-18) is still design.</p>
+  </aside>
+</section>

@@ -1,0 +1,257 @@
+<!-- ══════════════ 08c1 · THE PLATFORM IS GOVERNED; NOW MAKE IT YOURS ══════════════ -->
+<section class="slide content dark p08c1" data-title="Part 3 in three lines, what GitOps is to the platform: it is the heart of the platform; it enforces compliance everywhere; it is behind your AI strategy. And the question it leaves open: how do you customize the platform's experience? From a product you take to a framework you shape" data-time="0:45">
+  <style>
+    .p08c1 .body { display: flex; flex-direction: column; }
+    .p08c1 .fig { position: relative; width: 1184px; height: 400px; }
+    .p08c1 .callout { margin-top: 10px; padding: 10px 22px; }
+    /* three pictures on the floor band, one line under each: the platform building with Argo CD beating at its heart (08), a gated
+       neighbourhood guarded by a fence, a gate (Kyverno) and cameras (Falco) (08a · 08a1), the market stall: its awning over three compartments (08c) */
+    .p08c1 svg.dia .cornice { fill: var(--teal-200); }
+    .p08c1 svg.dia .aw-a { fill: var(--teal-600); }
+    .p08c1 svg.dia .aw-b { fill: var(--teal-100); }
+    .p08c1 svg.dia .af { font-size: 26px; font-weight: 600; }
+    .p08c1 svg.dia .af .hw { font-size: 28px; font-weight: 800; }
+    .p08c1 svg.dia .hex.glow { opacity: 1; }
+    .p08c1 svg.dia .street { fill: none; stroke: var(--teal-600); stroke-width: 16; stroke-linecap: round; }
+    .p08c1 svg.dia .f14 { font-size: 14px; }
+    /* the heartbeat: Argo CD and its halo pulse twice together once the first picture has risen; off under reduced motion and in print (the DOM is the final state).
+       The pop (WAAPI) goes on the wrapper, the beat (CSS) on the mark, so the two never fight over the same transform */
+    @keyframes p08c1-beat { 0%, 100% { transform: none } 14% { transform: scale(1.16) } 28% { transform: none } 42% { transform: scale(1.16) } 56% { transform: none } }
+    .p08c1 svg.dia g.beat { transform-box: fill-box; transform-origin: center; }
+    .p08c1 svg.dia [data-step="0"].on g.beat { animation: p08c1-beat 1400ms cubic-bezier(.16,1,.3,1) 1200ms both; }
+    .p08c1 .lg-wrap.on > .lg.argo { animation: p08c1-beat 1400ms cubic-bezier(.16,1,.3,1) 1200ms both; }
+    .p08c1:is(html.reduce-motion *) svg.dia [data-step="0"].on g.beat, .p08c1:is(html.reduce-motion *) .lg-wrap.on > .lg.argo { animation: none; }
+    .p08c1:is(body.print-mode *) svg.dia [data-step="0"].on g.beat, .p08c1:is(body.print-mode *) .lg-wrap.on > .lg.argo { animation: none; }
+    /* the gated neighbourhood: fence (barbed front wire, plain rear wire), gate, cameras (horizontal and vertical strokes only) */
+    .p08c1 svg.dia .fence { fill: none; stroke: var(--teal-200); stroke-width: 2.2; stroke-linecap: round; }
+    .p08c1 svg.dia .gate-frame { fill: var(--teal-600); }
+    .p08c1 svg.dia .gate { fill: var(--teal-700); stroke: var(--teal-200); stroke-width: 1.5; }
+    .p08c1 svg.dia .cam { fill: var(--teal-100); stroke: var(--teal-600); stroke-width: 1.5; }
+    .p08c1 svg.dia .visor { fill: var(--teal-200); }
+    .p08c1 svg.dia .lens { fill: var(--teal-700); stroke: var(--teal-200); stroke-width: 1.5; }
+    /* the neighbourhood, alive: three façades in three tints, lit windows (people inside), a stepped top, a water tank, doors in the site accent, an awning, a balcony, two trees */
+    .p08c1 svg.dia .hb1 { fill: var(--p1-sky); stroke: var(--teal-800); stroke-width: 1.5; }
+    .p08c1 svg.dia .hb2 { fill: var(--p1-lilac); stroke: var(--teal-800); stroke-width: 1.5; }
+    .p08c1 svg.dia .hb3 { fill: var(--p1-cream); stroke: var(--teal-800); stroke-width: 1.5; }
+    .p08c1 svg.dia .lit { fill: var(--white); stroke: var(--teal-800); stroke-width: 1; }
+    .p08c1 svg.dia .lit.soft { fill: var(--teal-050); }
+    .p08c1 svg.dia .off { fill: var(--teal-800); stroke: var(--teal-700); stroke-width: 1; }
+    .p08c1 svg.dia .entry { fill: var(--p1-rose); }
+    .p08c1 svg.dia .ledge { fill: var(--teal-050); }
+    .p08c1 svg.dia .cap { fill: var(--p1-rose); }
+    .p08c1 svg.dia .parapet { fill: var(--teal-600); }
+    .p08c1 svg.dia .plinth { fill: var(--teal-200); }
+    .p08c1 svg.dia .balcony { fill: var(--teal-200); }
+    .p08c1 svg.dia .tank { fill: var(--teal-100); }
+    .p08c1 svg.dia .tank-legs { fill: none; stroke: var(--teal-100); stroke-width: 1.5; }
+    .p08c1 svg.dia .crown { fill: var(--teal-400); }
+    .p08c1 svg.dia .crown-hi { fill: var(--teal-200); }
+    .p08c1 svg.dia .trunk { fill: var(--teal-700); }
+    /* palette P1 (pastel): figure tokens from the shell's :root; yellow stays the halo's alone */
+    .p08c1 svg.dia .aw-c { fill: var(--p1-rose); }
+    .p08c1 svg.dia .aw-d { fill: var(--white); }
+    .p08c1 svg.dia .leaf { fill: var(--p1-mint); }
+    .p08c1 svg.dia .leaf-hi { fill: var(--p1-cream); }
+    /* the platform building (step 0 only; step 2's silhouette keeps .walls): façade, cornice, glass, door, and a flat mural on the ground floor */
+    .p08c1 svg.dia .c1-wall { fill: var(--p1-sky); }
+    .p08c1 svg.dia .c1-glass.cream { fill: var(--p1-cream); }
+    .p08c1 svg.dia .c1-mid { fill: var(--p1-lilac); }
+    .p08c1 svg.dia .c1-lit { fill: var(--white); stroke: var(--teal-800); stroke-width: 1.5; }
+    .p08c1 svg.dia .c1-line { fill: none; stroke: var(--teal-800); stroke-width: 2; }
+    .p08c1 svg.dia .c1-corn { fill: var(--p1-rose); stroke: var(--teal-800); stroke-width: 1.5; }
+    .p08c1 svg.dia .c1-glass { fill: var(--p1-sky); stroke: var(--teal-800); stroke-width: 1.5; }
+    .p08c1 svg.dia .c1-door { fill: var(--p1-rose); stroke: var(--teal-800); stroke-width: 2; }
+    .p08c1 svg.dia .m-bg { fill: var(--p1-sky); }
+    .p08c1 svg.dia .m-sun { fill: var(--p1-rose); }
+    .p08c1 svg.dia .m-hill { fill: var(--p1-mint); }
+    .p08c1 svg.dia .m-r1 { fill: var(--p1-lilac); }
+    .p08c1 svg.dia .m-r2 { fill: var(--p1-cream); }
+    /* the market stall: two posts, a counter, two dividers = three compartments */
+    .p08c1 svg.dia .counter { fill: none; stroke: var(--teal-600); stroke-width: 8; stroke-linecap: butt; }
+    .p08c1 svg.dia .f13 { font-size: 13px; }
+    .p08c1 svg.dia .f15 { font-size: 15px; }
+    /* the question, large */
+    .p08c1 svg.dia .q { font-size: 34px; font-weight: 800; }
+    /* the turn: one silhouette (08d's building, at 2/3) drawn twice, finished and as an open frame */
+    .p08c1 svg.dia .walls { fill: var(--teal-100); stroke: var(--teal-600); stroke-width: 2; }
+    .p08c1 svg.dia .win { fill: var(--teal-600); }
+    .p08c1 svg.dia .door { fill: var(--teal-700); }
+    .p08c1 svg.dia .frame { fill: none; stroke: var(--teal-100); stroke-width: 2; }
+    .p08c1 svg.dia .plate { fill: none; stroke: var(--teal-200); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .p08c1 svg.dia .ghostp { fill: var(--surface-2); }
+    .p08c1 svg.dia .solidp { fill: var(--teal-100); }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px) */
+    .p08c1 .lg { position: absolute; display: block; box-sizing: border-box; object-fit: contain; pointer-events: none; }
+    .p08c1 .lg.tile { background: var(--white); }
+    .p08c1 .lg-wrap { position: absolute; left: 168px; top: 39px; width: 36px; height: 36px; pointer-events: none; }   /* the heart, on the middle floor */
+    .p08c1 .lg.argo { left: 0; top: 0; width: 36px; height: 36px; }   /* no tile: the mark carries its own disc */
+    .p08c1 .lg.kyverno { left: 577px; top: 60px; width: 30px; height: 30px; padding: 3px; border-radius: 6px; }   /* on the gate */
+    .p08c1 .lg.falco { left: 422px; top: 22px; width: 22px; height: 22px; padding: 3px; border-radius: 5px; }   /* the left camera's body */
+    .p08c1 .lg.stall { top: 60px; width: 44px; height: 44px; padding: 4px; border-radius: 10px; }   /* one per compartment */
+    .p08c1 .lg.agents { left: 884px; } .p08c1 .lg.skills { left: 976px; } .p08c1 .lg.mcp { left: 1068px; }
+    .p08c1 .lg.mural { left: 725px; top: 201px; width: 77.67px; height: 84.67px; object-fit: cover; }   /* the product's mural: the right half of the two upper floors, inside the walls' stroke (the user's illustration) */
+    /* the HTML arrow between the two buildings */
+    .p08c1 .arr.becomes { position: absolute; left: 830px; top: 263px; width: 84px; margin: 0; }
+    .p08c1 .arr.becomes span { font-size: 17px; top: -28px; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>The platform is governed; <em>now make it yours</em></h2>
+  <div class="body">
+    <div class="fig">
+      <div class="lg-wrap" data-step="0" data-effect="pop" data-delay="550" data-dim-at="1"><img class="lg argo" src="assets/logos/argo-icon-color.svg" alt="Argo CD"></div>
+      <svg class="dia" viewBox="0 0 1184 400" role="img" aria-label="Above, three pictures standing on one floor band, GitOps behind it, each over its line: the platform building, painted, a mural on its ground floor, with the Argo CD mark at the centre of its middle floor, beating twice inside a yellow glow, its heart, over It's the heart of the platform; a gated neighbourhood, three small buildings in three colours with lit windows and two trees behind a fence with barbed wire, a gate in front carrying the Kyverno mark and two cameras on the corner posts, the left one carrying the Falco mark, all on one teal floor pinned at v1.4.0, over Enforces compliance everywhere; the market stall, its striped awning over two posts and a counter split into three compartments, the agents' swan, the skills' paper plane and the MCP mark one in each, over It's behind your AI strategy. Below, left, the question: How do you customize the platform's experience? Same platform, same strategy; a different reality in each company. Right, the same building drawn twice on one ground: a finished building with a dragon mural and the plate platform.example, labelled product, take it as shipped, becomes an open frame in light lines with blank plates and the door plate *.________.example, labelled framework, a shared base each company shapes.">
+
+        <!-- step 0 · three pictures on the floor band, one line under each, left to right. Effective times (the shell adds 90 ms per
+             [data-step] in DOM order: the Argo CD wrapper sits before the svg, the five other logo overlays after it): Argo CD pop and its halo fade 550 · floor 90 ·
+             building 180 · street draw and its line 300 · awning 450 · stall frame draw 540 · rear wire and company buildings and pin 650 · fence, gate and cameras 750 ·
+             swan 820 · plane 905 · MCP 990 · Kyverno 1080 · Falco 1170; Argo CD and its halo beat (CSS) from 1000 (their delay, 1200, counts from the slide entry; the score starts at +200) -->
+        <g data-step="0" data-effect="enter" data-dim-at="1">
+          <g class="piece" id="f08c1-floor">
+            <rect class="box k" x="0" y="162" width="1184" height="24" rx="6"/>
+            <text class="ttl w" x="592" y="179.5" text-anchor="middle">GitOps behind it</text>
+          </g>
+        </g>
+        <g data-step="0" data-effect="enter" data-dim-at="1">
+          <g class="piece" id="f08c1-heart-picture">
+            <rect class="box k" x="116" y="106" width="140" height="8" rx="3"/>
+            <g id="f08c1-building" transform="translate(126.3,10.8) scale(.7)">
+              <rect class="c1-wall" x="2.67" y="4" width="164" height="132"/><rect class="c1-mid" x="2.67" y="40" width="164" height="50.67"/>
+              <g id="f08c1-mural"><rect class="m-bg" x="2.67" y="90.67" width="164" height="45.33"/><circle class="m-sun" cx="30" cy="114" r="14"/><path class="m-hill" d="M2.67 136 V126 H16 V120 H46 V128 H58 V123 H72.67 V136 Z M96.67 136 V126 H106 V136 Z"/><path class="m-r1" d="M106 136 A28 28 0 0 1 162 136 Z"/><path class="m-r2" d="M115 136 A19 19 0 0 1 153 136 Z"/><path class="m-bg" d="M124 136 A10 10 0 0 1 144 136 Z"/></g>
+              <path class="c1-line" d="M2.67,4 H166.67 V136 H2.67 Z M2.67,40 H166.67 M2.67,90.67 H166.67"/><rect class="c1-corn" x="0" y="0" width="169.33" height="4"/>
+              <rect class="c1-glass cream" x="14" y="14" width="18" height="16" rx="2"/><rect class="c1-glass cream" x="40" y="14" width="18" height="16" rx="2"/><rect class="c1-glass cream" x="66" y="14" width="18" height="16" rx="2"/><rect class="c1-glass cream" x="92" y="14" width="18" height="16" rx="2"/><rect class="c1-glass cream" x="118" y="14" width="18" height="16" rx="2"/><rect class="c1-glass cream" x="144" y="14" width="12" height="16" rx="2"/>
+              <rect class="c1-lit" x="14" y="54" width="18" height="22" rx="2"/><rect class="c1-lit" x="144" y="54" width="12" height="22" rx="2"/>
+              <rect class="c1-door" x="72.67" y="108" width="24" height="28"/>
+            </g>
+            <text class="ttl w af" x="186" y="146" text-anchor="middle">It's the <tspan class="hw">heart</tspan> of the platform</text>
+          </g>
+        </g>
+        <g data-step="0" data-effect="draw" data-delay="30" data-dim-at="1">
+          <g class="piece" id="f08c1-compliance-floor">
+            <path class="street" id="f08c1-street" d="M404 98 H780"/>
+            <text class="ttl w af" x="592" y="146" text-anchor="middle">Enforces <tspan class="hw">compliance</tspan> everywhere</text>
+          </g>
+        </g>
+        <g data-step="0" data-effect="enter" data-delay="90" data-dim-at="1">
+          <g class="piece" id="f08c1-awning">
+            <rect class="cornice" x="848" y="22" width="300" height="5"/>
+            <rect class="aw-a" x="848" y="27" width="30" height="16"/><polygon class="aw-a" points="848,43 878,43 863,50"/>
+            <rect class="aw-b" x="878" y="27" width="30" height="16"/><polygon class="aw-b" points="878,43 908,43 893,50"/>
+            <rect class="aw-a" x="908" y="27" width="30" height="16"/><polygon class="aw-a" points="908,43 938,43 923,50"/>
+            <rect class="aw-b" x="938" y="27" width="30" height="16"/><polygon class="aw-b" points="938,43 968,43 953,50"/>
+            <rect class="aw-a" x="968" y="27" width="30" height="16"/><polygon class="aw-a" points="968,43 998,43 983,50"/>
+            <rect class="aw-b" x="998" y="27" width="30" height="16"/><polygon class="aw-b" points="998,43 1028,43 1013,50"/>
+            <rect class="aw-a" x="1028" y="27" width="30" height="16"/><polygon class="aw-a" points="1028,43 1058,43 1043,50"/>
+            <rect class="aw-b" x="1058" y="27" width="30" height="16"/><polygon class="aw-b" points="1058,43 1088,43 1073,50"/>
+            <rect class="aw-a" x="1088" y="27" width="30" height="16"/><polygon class="aw-a" points="1088,43 1118,43 1103,50"/>
+            <rect class="aw-b" x="1118" y="27" width="30" height="16"/><polygon class="aw-b" points="1118,43 1148,43 1133,50"/>
+            <text class="ttl w af" x="998" y="146" text-anchor="middle">It's behind your <tspan class="hw">AI strategy</tspan></text>
+          </g>
+        </g>
+        <g data-step="0" data-effect="fade" data-delay="100" data-dim-at="1">
+          <g class="beat" id="f08c1-halo">
+            <polygon class="hex y glow" points="186,32 207.65,44.5 207.65,69.5 186,82 164.35,69.5 164.35,44.5"/>
+          </g>
+        </g>
+        <g data-step="0" data-effect="draw" data-dim-at="1">
+          <g class="piece" id="f08c1-stall">
+            <path class="fence" d="M860 27 V114"/><path class="fence" d="M1136 27 V114"/>
+            <path class="counter" d="M860 108 H1136"/>
+            <path class="fence" d="M952 52 V104"/><path class="fence" d="M1044 52 V104"/>
+          </g>
+        </g>
+        <g data-step="0" data-effect="enter" data-delay="20" data-dim-at="1">
+          <g class="piece" id="f08c1-companies">
+            <g class="piece" id="f08c1-rear-wire"><path class="fence" d="M460 30 H724"/></g>
+            <g id="f08c1-trees"><rect class="trunk" x="550.8" y="55" width="2.4" height="8"/><circle class="leaf" cx="547" cy="52" r="6"/><circle class="leaf" cx="554" cy="47" r="8"/><circle class="leaf-hi" cx="551" cy="44" r="3"/><rect class="trunk" x="627.8" y="55" width="2.4" height="8"/><circle class="leaf" cx="635.5" cy="52.5" r="5.5"/><circle class="leaf" cx="629" cy="48" r="8"/><circle class="leaf-hi" cx="626" cy="45" r="3"/></g>
+            <g id="f08c1-b1"><rect class="hb1" x="494" y="23" width="44" height="40" rx="2"/><rect class="ledge" x="491" y="20" width="50" height="4" rx="1"/><rect class="lit" x="503" y="31" width="9" height="9" rx="1"/><rect class="lit" x="520" y="31" width="9" height="9" rx="1"/><rect class="aw-c" x="494" y="42" width="11" height="5"/><polygon class="aw-c" points="494,47 505,47 499.5,51"/><rect class="aw-d" x="505" y="42" width="11" height="5"/><polygon class="aw-d" points="505,47 516,47 510.5,51"/><rect class="aw-c" x="516" y="42" width="11" height="5"/><polygon class="aw-c" points="516,47 527,47 521.5,51"/><rect class="aw-d" x="527" y="42" width="11" height="5"/><polygon class="aw-d" points="527,47 538,47 532.5,51"/><rect class="lit" x="503.5" y="54" width="9" height="7" rx="1"/><rect class="entry" x="521" y="53" width="7" height="10"/></g>
+            <g id="f08c1-b2"><path class="hb2" d="M570 63 V17 H579 V9 H605 V17 H614 V63 Z"/><rect class="cap" x="577" y="9" width="30" height="3" rx="1"/><rect class="lit" x="579" y="22" width="9" height="9" rx="1"/><rect class="lit" x="596" y="22" width="9" height="9" rx="1"/><rect class="balcony" x="576" y="32" width="32" height="3"/><rect class="lit" x="579" y="39" width="9" height="9" rx="1"/><rect class="plinth" x="570" y="50" width="44" height="4"/><rect class="lit" x="596" y="39" width="9" height="9" rx="1"/></g>
+            <g id="f08c1-b3"><path class="tank-legs" d="M672.5 13 V17 M681.5 13 V17"/><rect class="tank" x="670" y="8" width="14" height="6" rx="1.5"/><rect class="hb3" x="646" y="17" width="44" height="46" rx="2"/><rect class="parapet" x="644" y="16" width="48" height="4" rx="1"/><rect class="lit" x="655" y="27" width="9" height="9" rx="1"/><rect class="lit" x="672" y="27" width="9" height="9" rx="1"/><rect class="lit" x="655" y="43" width="9" height="9" rx="1"/><rect class="entry" x="671" y="47" width="11" height="16"/></g>
+            <polygon class="hex t" points="716,89 723.79,93.5 723.79,102.5 716,107 708.21,102.5 708.21,93.5"/>
+            <text class="txt w mono f14" x="730" y="103">v1.4.0</text>
+          </g>
+        </g>
+        <g data-step="0" data-effect="enter" data-delay="30" data-dim-at="1">
+          <g class="piece" id="f08c1-fence">
+            <path class="fence" d="M412 68 H566 M618 68 H772 M424 66 V70 M436 66 V70 M448 66 V70 M460 66 V70 M472 66 V70 M484 66 V70 M496 66 V70 M508 66 V70 M520 66 V70 M532 66 V70 M544 66 V70 M556 66 V70 M630 66 V70 M642 66 V70 M654 66 V70 M666 66 V70 M678 66 V70 M690 66 V70 M702 66 V70 M714 66 V70 M726 66 V70 M738 66 V70 M750 66 V70 M762 66 V70"/>
+            <path class="fence" d="M412 75 H566 M618 75 H772 M412 84 H566 M618 84 H772"/>
+            <path class="fence" d="M452 68 V90 M492 68 V90 M532 68 V90 M652 68 V90 M692 68 V90 M732 68 V90"/>
+            <path class="fence" d="M412 24 V90 M772 24 V90"/>
+          </g>
+          <g class="piece" id="f08c1-gate">
+            <rect class="gate-frame" x="566" y="54" width="52" height="6"/><rect class="gate-frame" x="566" y="54" width="4" height="36"/><rect class="gate-frame" x="614" y="54" width="4" height="36"/>
+            <rect class="gate" x="572" y="60" width="19" height="30"/><rect class="gate" x="593" y="60" width="19" height="30"/>
+          </g>
+          <g class="piece" id="f08c1-cameras">
+            <path class="fence" d="M412 33 H422 M762 33 H772"/>
+            <rect class="visor" x="420" y="18" width="31" height="3"/><rect class="cam" x="444" y="28" width="8" height="10"/><circle class="lens" cx="453" cy="33" r="3.5"/>
+            <rect class="cam" x="740" y="22" width="22" height="22" rx="3"/><rect class="visor" x="733" y="18" width="31" height="3"/><rect class="cam" x="732" y="28" width="8" height="10"/><circle class="lens" cx="731" cy="33" r="3.5"/>
+          </g>
+        </g>
+
+        <!-- step 1 · the question (the three lines dim) -->
+        <g data-step="1" data-effect="enter">
+          <g class="piece" id="f08c1-question">
+            <text class="ttl w q" x="0" y="250">How do you customize</text>
+            <text class="ttl w q" x="0" y="292">the platform's experience?</text>
+          </g>
+        </g>
+        <g data-step="1" data-effect="enter" data-delay="500">
+          <g class="piece" id="f08c1-question-sub">
+            <text class="txt w lg i" x="0" y="334">same platform, same strategy;</text>
+            <text class="txt w lg i" x="0" y="358">a different reality in each company</text>
+          </g>
+        </g>
+
+        <!-- step 2 · the turn: the product (finished), becomes, the framework (the same silhouette as an open frame) -->
+        <g data-step="2" data-effect="enter">
+          <g class="piece" id="f08c1-product">
+            <rect class="box k" x="600" y="332" width="584" height="8" rx="3"/>
+            <g transform="translate(637,196)">
+              <path class="walls" id="f08c1-silhouette" d="M0,0 H169.33 V4 H0 Z M2.67,4 H166.67 V136 H2.67 Z M2.67,40 H166.67 M2.67,90.67 H166.67 M72.67,108 H96.67 V136 H72.67 Z"/>
+              <rect class="win" x="14" y="14" width="18" height="16" rx="2"/><rect class="win" x="40" y="14" width="18" height="16" rx="2"/><rect class="win" x="66" y="14" width="18" height="16" rx="2"/>
+              <rect class="win" x="14" y="54" width="18" height="22" rx="2"/><rect class="win" x="40" y="54" width="18" height="22" rx="2"/><rect class="win" x="66" y="54" width="18" height="22" rx="2"/>
+              <rect class="door" x="72.67" y="108" width="24" height="28"/>
+              <text class="txt d mono f13" x="84.67" y="102" text-anchor="middle">platform.example</text>
+            </g>
+            <rect class="ghostp" x="676.67" y="352" width="90" height="26" rx="13"/>
+            <text class="ttl w" x="721.67" y="370.5" text-anchor="middle">product</text>
+            <text class="txt i f15" x="721.67" y="395" text-anchor="middle">take it as shipped</text>
+          </g>
+        </g>
+        <g data-step="2" data-effect="draw" data-delay="800">
+          <g class="piece" id="f08c1-framework" transform="translate(937,196)">
+            <path class="frame" d="M0,0 H169.33 V4 H0 Z M2.67,4 H166.67 V136 H2.67 Z M2.67,40 H166.67 M2.67,90.67 H166.67 M72.67,108 H96.67 V136 H72.67 Z"/>
+          </g>
+        </g>
+        <g data-step="2" data-effect="fade" data-delay="1400">
+          <g class="piece" id="f08c1-plates">
+            <rect class="plate" x="975.67" y="207" width="92" height="26" rx="5"/>
+            <text class="txt w mono f15" x="1021.67" y="225" text-anchor="middle">________</text>
+            <rect class="plate" x="975.67" y="249" width="92" height="26" rx="5"/>
+            <text class="txt w mono f15" x="1021.67" y="267" text-anchor="middle">________</text>
+            <text class="txt w mono f13" x="1021.67" y="298" text-anchor="middle">*.________.example</text>
+          </g>
+        </g>
+        <g data-step="2" data-effect="enter" data-delay="1600">
+          <g class="piece" id="f08c1-framework-label">
+            <rect class="solidp" x="966.67" y="352" width="110" height="26" rx="13"/>
+            <text class="ttl d" x="1021.67" y="370.5" text-anchor="middle">framework</text>
+            <text class="txt i f15" x="1021.67" y="395" text-anchor="middle">a shared base each company shapes</text>
+          </g>
+        </g>
+      </svg>
+      <img class="lg tile stall agents" src="assets/coding-agent-logo-crop.png" alt="Agents" data-step="0" data-effect="pop" data-delay="10" data-dim-at="1">
+      <img class="lg tile stall skills" src="assets/skills-logo-crop.png" alt="Skills" data-step="0" data-effect="pop" data-delay="5" data-dim-at="1">
+      <img class="lg tile stall mcp" src="assets/logos/mcp-icon.svg" alt="MCP" data-step="0" data-effect="pop" data-delay="0" data-dim-at="1">
+      <img class="lg tile kyverno" src="assets/logos/kyverno-icon-color.svg" alt="Kyverno" data-step="0" data-effect="pop" data-delay="0" data-dim-at="1">
+      <img class="lg tile falco" src="assets/logos/falco-icon-color.svg" alt="Falco" data-step="0" data-effect="pop" data-delay="0" data-dim-at="1">
+      <img class="lg mural" src="assets/dragon-mural-crop.png" alt="" data-step="2" data-effect="enter" data-delay="0">
+      <div class="arr becomes" data-step="2" data-effect="sweep" data-delay="500"><span>becomes</span></div>
+    </div>
+    <div class="callout" data-step="2" data-effect="enter" data-delay="2000"><b>From a product you take to a framework you shape.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">0:45 · The platform is governed; now make it yours. · Oscar</span></p>
+    <p><em>(→ 0: the floor band, GitOps behind it; then the three pictures rise, left to right: the platform building, Argo CD glowing and beating twice at its heart; the floor band sweeping under a gated neighbourhood, three buildings behind a wired fence with two cameras, Kyverno on the gate, Falco on a camera; the market stall, its striped awning over three compartments, one mark in each)</em> GitOps is the heart of the platform: one desired state, and merged means deployed. It enforces compliance everywhere: one versioned compliance repo, and every app inherits observability and security. And it's behind your AI strategy: even agents, skills and MCP servers arrive pinned, through an approved pull request. <em>(→ 1: the three pictures and their lines dim; the question)</em> That is a governed platform: a product, taken as shipped. But every company in the holding shares the strategy and has its own reality. So: how do you customize the platform's experience? <em>(→ 2: the finished building, the same one that had the heart; becomes; the same silhouette drawn as an open frame, blank plates; then the callout)</em> The platform has to stop being a product you take and become a framework: a shared base each company shapes. That shape has a drawing.</p>
+    <p class="warn">⚠ Spoken text is the planner's draft (3 Nov 2026, afternoon, step 0 revised; unchanged in r3 and r4, the three-picture triptych: only the stage directions describe the new screen), to be validated by Oscar; §08c1 in slides.md was synced with this step 0 (pictures and stage directions) at the r4 closing (3 Nov 2026, afternoon). ≈ 105 words ≈ 0:42 (ceiling 0:45): trim “taken as shipped” first (the label says it), then “even agents, skills and MCP servers” → “even agents” in step 0. · <i>AI strategy</i> is the user's wording (3 Nov) for the <i>agentic strategy</i> of 08c (the talk says <i>agentic</i> in 08c and in the slides.md header): the screen says <i>AI strategy</i>; out loud, either works. · <b>Never “we run this”</b>: it is <i>the design</i>; the pin <code>v1.4.0</code> is the illustrative placeholder of 08a. · <i>Product</i> and <i>framework</i> are the user's words (3 Nov) and the abstract's (“a reusable framework … extensible and customizable to every company's needs”); <i>product</i> is introduced here, in its sentence. · The finished building and the open frame are the metaphor; underneath: a pinned platform release versus a shared base with customization points (the overlays of 08d). Kustomize, tracing sheets and company names are <b>not</b> said here: they belong to 08d. · Argo CD is only the mark beating at the heart of the first picture's building (the subject is GitOps; Argo CD is named in 08 and 08c); Flux is the alternative engine, name it if asked. · Kyverno and Falco are not said here (08a1 names them; 15 introduces policy-as-code). The fence, the wire, the gate and the cameras are the metaphor for “protects”: underneath are the admission (Kyverno, policy-as-code) and the runtime watch (Falco) that the common floor brings. · The three buildings of the second picture are a drawing (companies A · B · C of 08a, without letters), not subsidiaries. · The swan and the paper plane are the user's illustrations (08c); MCP is the official mark. · Proposed bridges, still pending (08c and 08d not edited; the user decides): 08c ends today “Built with InnerSource, used by the platform, governed by GitOps. First, what exactly goes into a platform, and why every company builds its own” → proposal: “Built with InnerSource, used by the platform, governed by GitOps. Step back for a second and look at the whole street.”; 08d opens today “Back at the drawing table. One blueprint for the whole holding: the platform, release 1.4.0, kept by Trusted Committers” → proposal: “Here is that drawing, on the drawing table: one blueprint for the whole holding, the platform, release 1.4.0, kept by Trusted Committers.”</p>
+  </aside>
+</section>

@@ -1,0 +1,1779 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-deck" content="innersource-summit-2026">
+<title>GitOps in InnerSource: A Roadmap for Enterprise Infrastructure Governance — InnerSource Summit 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<!--
+  InnerSource Summit 2026 (InnerSource Commons) · online · Thursday 12 Nov 2026
+  "GitOps in InnerSource: A Roadmap for Enterprise Infrastructure Governance" · Oscar Lobaton · Juan David Arguello Plata
+
+  ASSEMBLED FILE. Built by deck/tools/assemble.mjs from deck/shell.html (this file: tokens, canvases, components, player)
+  + deck/slides/NN-slug.html (one fragment per slide, each with its own scoped <style>) + deck/figures/*.svg.
+  Do not edit presentation.html by hand: edit the fragments and re-assemble. Visual contract: deck/design-brief.md.
+  Template: template.html (the committee artwork translated to 16:9; see its header for provenance, colours and fonts).
+  Script / source of truth: slides.md — its spoken words are the presenter notes (press N).
+
+  Keys:  → ← space PgDn PgUp  step, then slide      Shift+→ / ←  slide, skipping steps      Home End
+         N notes · R replay the current step · M reduced motion on/off · A reveal every step of the slide
+         F fullscreen · B black screen · T start/stop the talk timer (Shift+T resets; it also starts by itself on the first → off the title)
+         1–9 pin the n-th hover preview of the slide (a click on the preview cell pins it too)
+  URL:   #n or #n.k (slide.step) · ?motion=reduce|full · ?steps=all · ?print=1 (every slide as one 1280×720 page, all revealed,
+         no motion — the PDF build) · ?check=1 (audit: overflow, small text, states; used by deck/tools/render.mjs)
+
+  Motion contract (presentation-motion): the DOM always holds the final state; every effect is a temporary Web-Animations
+  layer with fill: backwards that any navigation cancels. Going forward assembles a slide in the order it is spoken
+  (data-step="0" pieces), → reveals the next step with its score; going back arrives fully revealed, without motion.
+  A <video data-play-at="k"> plays once when step k turns on with its score; otherwise it is held and the .print-only image
+  placed right after it (its last frame) shows instead ("step clips").
+-->
+<style>
+/* ============================================================
+   InnerSource Summit 2026 — HTML slide template
+   Thursday 12 November 2026 · fully virtual, around the world
+
+   PROVENANCE. InnerSource Commons publishes no speaker slide
+   template for Summit 2026 (checked 2026-10-25: the event page
+   innersourcecommons.org/events/isc-2026, the site's GitHub repo
+   InnerSourceCommons/innersourcecommons.org, and the web). What the
+   committee *does* publish is 2026 artwork, and this template is a
+   16:9 translation of it:
+   - the speaker card sent to speakers ("Juan David Arguello
+     Plata.png" in this folder, 1599×2000) — the design system below
+     (teal gradient, yellow pill, red name, dark-teal band, hex logo
+     + two-line wordmark, "12 | NOV 2026" date block, contour lines);
+   - the event banner (site repo: static/images/events/
+     2026-summit-banner.png, 3840×2160) — the "night" canvas: near-
+     black with a warm glow top-left, a green glow bottom-right,
+     contour lines, giant "12" + tracked "NOVEMBER 2026";
+   - the save-the-date (Summit-2026-Save-the-date.jpg) — same hex
+     logo; nothing else reused.
+   - 16:9, 1280×720 logical px, same scaffolding as the Istio Day
+     and DevOpsDays templates (scale-to-fit, keys, notes, ?print=1).
+
+   COLOURS (sampled from the card / banner, 2026-10-25):
+     card gradient   #317775 (top-left) · #216160 (top-right) ·
+                     #74A5A2 (mid) · #BAD8D5 (bottom)
+     band / ink      #094949 (card footer band) · #0B3B3A (pill text)
+     pill yellow     #FFC561      name red   #D32F2F
+     banner night    #0C1210 · warm glow #A43C1F · green glow #4E7018
+     website brand   #0AA8A7 / #077877 (innersourcecommons.org;
+                     used only for links and small accents)
+
+   FONTS. The card's fonts are not published; the closest Google
+   Fonts matches are used — Nunito Sans (titles, body: slanted
+   "t", straight-tailed "y", single-storey "g") and Nunito (the
+   heavy rounded display of the red name and "Join me online":
+   the uppercase "J" descends). The website itself uses PT Sans,
+   which appears in none of the artwork, so it is not used here.
+   Offline fallback: Segoe UI / Helvetica Neue / Arial.
+
+   CANVASES
+     .night  banner canvas — cover and closing
+     .teal   card gradient (top teal → light teal) + #094949 band —
+             title slide, quote
+     .deep   flat deep teal — section dividers, dark content
+     .light  white page — content
+   Content slides (.content.light / .content.dark) share markup;
+   swap the class. Page numbers in <span class="page"> auto-fill.
+
+   ASSETS (file:///Users/juandavidarguello/Documents/Presentaciones/Eventos/InnerSource%20Summit%202026/assets/)
+     summit-logo.png   232×266, the Summit 2026 hexagon cut out of
+                       the official banner (alpha); at ≤100px tall
+                       it is crisp, do not scale it above ~260px
+     qr-isc-2026.png   325×325, the registration QR from the card
+                       (bit.ly/isc-2026)
+     headshot.jpg      800×800 speaker photo
+
+   One deliberate deviation: the card sets the speaker's role line
+   in white over the light part of the gradient; on the compressed
+   16:9 gradient that is unreadable, so .title-slide .role is
+   #094949 instead.
+
+   Navigation: → / ← / Space / PgUp / PgDn / Home / End, click to
+   advance, N toggles presenter notes (<aside class="notes">), #n
+   in the URL jumps to slide n. ?print=1 stacks every slide as one
+   1280×720 page for Chrome --print-to-pdf (see the other decks'
+   make-pdf.sh).
+   ============================================================ */
+
+:root {
+  --teal-900: #094949;      /* card footer band */
+  --teal-800: #0B3B3A;      /* pill text; ink on light slides */
+  --teal-700: #216160;      /* card gradient, top-right */
+  --teal-600: #317775;      /* card gradient, top-left */
+  --teal-400: #74A5A2;      /* card gradient, middle */
+  --teal-200: #97BDBB;
+  --teal-100: #BAD8D5;      /* card gradient, bottom; secondary text on dark */
+  --teal-050: #EDF6F5;      /* website tint; surfaces on light slides */
+  --yellow:   #FFC561;      /* pill */
+  --red:      #D32F2F;      /* speaker name */
+  --night:    #0C1210;      /* banner canvas */
+  --glow-warm:  #A43C1F;    /* banner, top-left */
+  --glow-green: #4E7018;    /* banner, bottom-right */
+  --isc-teal: #0AA8A7;      /* innersourcecommons.org brand */
+  --white:    #FFFFFF;
+
+  --font-body: 'Nunito Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Nunito', 'Nunito Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* the card's faint topographic lines, redrawn as nested rings */
+  --contours: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' preserveAspectRatio='none'><g fill='none' stroke='%23ffffff' stroke-opacity='0.075' stroke-width='1.3'><g transform='translate(1040 120) rotate(-24)'><ellipse rx='120' ry='70'/><ellipse rx='190' ry='118'/><ellipse rx='265' ry='170'/><ellipse rx='345' ry='228'/><ellipse rx='430' ry='290'/></g><g transform='translate(220 640) rotate(18)'><ellipse rx='110' ry='60'/><ellipse rx='180' ry='105'/><ellipse rx='255' ry='156'/><ellipse rx='335' ry='212'/></g><g transform='translate(760 430) rotate(-8)'><ellipse rx='80' ry='50'/><ellipse rx='150' ry='98'/><ellipse rx='225' ry='150'/></g></g></svg>");
+
+  --slide-w: 1280px;
+  --slide-h: 720px;
+
+  /* deck-crew aliases and the few semantic tokens the figures need (deck/design-brief.md §2) */
+  --font: var(--font-body);
+  --mono: var(--font-mono);
+  --ok:   #2E8B57;                  /* allowed · merged · contributed back */
+  --bad:  var(--red);               /* drift · what breaks · forbidden */
+  --mark: rgba(255, 197, 97, 0.45); /* the highlighter over code (.hl): the pill's yellow */
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: #111;
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+/* ---------- deck scaffolding (scaling + navigation) ---------- */
+#deck {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  overflow: hidden;
+  display: none;
+  background: var(--white);
+  color: var(--teal-800);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+.slide.active { display: block; z-index: 1; }
+.slide.leaving { display: block; z-index: 0; pointer-events: none; }   /* the outgoing slide stays under the fade-in */
+
+#counter { position: fixed; bottom: 14px; right: 18px; color: #888; font-size: 14px; font-family: var(--font-body); z-index: 10; user-select: none; opacity: 0; transition: opacity .3s; }
+body.ui-on #counter, body.show-notes #counter { opacity: 1; }   /* the audience never sees the counter (the footer's page field is theirs): it shows with the notes or on mouse movement */
+#progress { position: fixed; left: 0; bottom: 0; height: 3px; width: 0; background: var(--yellow); z-index: 10; transition: width .45s var(--ease); }
+#blk { position: fixed; inset: 0; background: #000; z-index: 100; display: none; }
+#blk.on { display: block; }
+
+/* presenter notes (press N) */
+.notes { display: none; }
+#notesPanel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 36%; overflow-y: auto; background: rgba(0,0,0,0.9); color: #eee; font-size: 16px; line-height: 1.45; padding: 12px 22px 14px; z-index: 20; display: none; border-top: 2px solid var(--yellow); font-family: var(--font-body); }
+#notesPanel .head { display: flex; justify-content: space-between; color: #9CC7C5; font-size: 13px; letter-spacing: .04em; margin-bottom: 8px; }
+#notesPanel .head b { color: #fff; font-size: 15px; }
+#notesPanel p { margin-bottom: 8px; }
+#notesPanel .t { color: var(--yellow); font-weight: 800; }
+#notesPanel .warn { color: #F3C969; }
+#notesPanel em { color: #BAD8D5; }
+body.show-notes #notesPanel { display: block; }
+
+/* ============================================================
+   CANVASES
+   ============================================================ */
+/* banner: night + warm glow top-left + green glow bottom-right + contours */
+.slide.night {
+  color: var(--white);
+  background-color: var(--night);
+  background-image:
+    var(--contours),
+    radial-gradient(ellipse 620px 520px at 0% 0%, rgba(164, 60, 31, 0.95) 0%, rgba(80, 35, 35, 0.55) 38%, rgba(12, 18, 16, 0) 72%),
+    radial-gradient(ellipse 560px 380px at 100% 100%, rgba(78, 112, 24, 0.9) 0%, rgba(63, 114, 31, 0.45) 40%, rgba(12, 18, 16, 0) 75%);
+  background-size: 100% 100%, auto, auto;
+}
+
+/* card: teal gradient, darker towards the top-right, light at the bottom */
+.slide.teal {
+  color: var(--white);
+  background-color: var(--teal-400);
+  background-image:
+    var(--contours),
+    radial-gradient(ellipse 760px 420px at 100% 0%, rgba(9, 73, 73, 0.55) 0%, rgba(9, 73, 73, 0) 65%),
+    linear-gradient(180deg, #2B6E6C 0%, #4E8E8B 28%, #74A5A2 50%, #9DC2BF 72%, #BAD8D5 100%);
+  background-size: 100% 100%, auto, auto;
+}
+
+/* deep: flat dark teal (the band colour), white text */
+.slide.deep {
+  color: var(--white);
+  background-color: var(--teal-900);
+  background-image:
+    var(--contours),
+    linear-gradient(160deg, #0F4F4D 0%, #094949 55%, #073B3B 100%);
+  background-size: 100% 100%, auto;
+}
+
+/* light: white page */
+.slide.light { background: var(--white); color: var(--teal-800); }
+
+/* ============================================================
+   SHARED PIECES — lockup, date block, pill, kicker, band, footer
+   ============================================================ */
+/* hex logo + two-line wordmark (card: logo 120px @ (45,70), wordmark at x=195) */
+.lockup {
+  position: absolute;
+  left: 40px; top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: inherit;
+  text-decoration: none;
+}
+.lockup img { height: 84px; width: auto; display: block; }
+.lockup .wordmark {
+  font-size: 24px;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+.lockup .wordmark b { display: block; font-weight: 800; }
+/* small variant for content slides: 44px logo, one-line wordmark */
+.lockup.sm { left: 48px; top: 26px; gap: 12px; }
+.lockup.sm img { height: 44px; }
+.lockup.sm .wordmark { font-size: 17px; font-weight: 800; }
+.lockup.sm .wordmark b { display: inline; }
+.slide.light .lockup { color: var(--teal-900); }
+
+/* "12 | NOV 2026" (card top-right) */
+.dateblock {
+  position: absolute;
+  right: 48px; top: 34px;
+  display: flex;
+  align-items: center;
+  color: var(--white);
+}
+.dateblock .d {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 54px;
+  line-height: 1;
+}
+.dateblock .rule {
+  width: 2px; height: 58px;
+  margin: 0 16px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.dateblock .my {
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* yellow pill (card: "I'm speaking") */
+.pill {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--teal-800);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1;
+  padding: 10px 18px 11px;
+  border-radius: 10px;
+}
+.pill.ghost {                              /* quiet variant for tags / "before" columns */
+  background: rgba(9, 73, 73, 0.12);
+  color: var(--teal-900);
+}
+.slide.dark .pill.ghost, .slide.deep .pill.ghost, .slide.night .pill.ghost {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+}
+
+/* tracked caps (banner: "NOVEMBER 2026") */
+.kicker {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--teal-100);
+}
+.slide.light .kicker { color: var(--teal-700); }
+
+/* dark-teal band (card footer) */
+.band {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 104px;
+  background: var(--teal-900);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 72px;
+}
+.band .l1 { font-weight: 800; font-size: 22px; line-height: 1.2; }
+.band .l2 { font-weight: 700; font-size: 17px; color: var(--yellow); margin-top: 4px; }
+.band .tag { font-weight: 700; font-size: 17px; color: var(--teal-100); letter-spacing: 0.04em; }
+
+/* content/section footer line */
+.footer {
+  position: absolute;
+  left: 48px; right: 48px; bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5C7B79;
+}
+.slide.deep .footer, .slide.night .footer, .slide.teal .footer { color: var(--teal-100); opacity: 0.85; }
+
+/* ============================================================
+   LAYOUT "cover" (banner) — holding slide
+   ============================================================ */
+.slide.cover .kicker {
+  position: absolute;
+  left: 0; right: 0; top: 196px;
+  text-align: center;
+}
+.slide.cover .big-date {
+  position: absolute;
+  left: 0; right: 0; top: 214px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 300px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.slide.cover .month {
+  position: absolute;
+  left: 0; right: 0; top: 522px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.slide.cover .theme {
+  position: absolute;
+  left: 0; right: 0; bottom: 40px;
+  text-align: center;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--teal-100);
+}
+
+/* ============================================================
+   LAYOUT "title-slide" (card → 16:9)
+   pill / title / red name / role / headshot / band
+   ============================================================ */
+.slide.title-slide .pill { position: absolute; left: 72px; top: 128px; }
+.slide.title-slide h1 {
+  position: absolute;
+  left: 72px; top: 186px;
+  width: 720px;
+  font-size: 50px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+.slide.title-slide .name {
+  position: absolute;
+  left: 72px; top: 380px;
+  width: 720px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 38px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.slide.title-slide .role {
+  position: absolute;
+  left: 72px; top: 476px;
+  width: 720px;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--teal-900);               /* white on the card — see header note */
+}
+.slide.title-slide .photo {
+  position: absolute;
+  left: 880px; top: 128px;
+  width: 330px; height: 330px;
+  object-fit: cover;
+  border-radius: 30px;
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 22px 50px rgba(9, 73, 73, 0.35);
+}
+
+/* ============================================================
+   LAYOUT "section" (deep) — big number + title + subtitle
+   ============================================================ */
+.slide.section .num {
+  position: absolute;
+  left: 72px; top: 150px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 170px;
+  line-height: 1;
+  color: var(--yellow);
+}
+.slide.section h2 {
+  position: absolute;
+  left: 72px; top: 352px;
+  width: 1050px;
+  font-size: 54px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--white);
+}
+.slide.section .sub {
+  position: absolute;
+  left: 72px; top: 482px;
+  width: 900px;
+  font-size: 24px;
+  line-height: 1.35;
+  color: var(--teal-100);
+}
+
+/* ============================================================
+   LAYOUT "content" (.light / .dark) — small lockup, title with a
+   yellow bar, body region 48..1232 × 180..650, footer
+   ============================================================ */
+.slide.content.dark {
+  color: var(--white);
+  background-color: var(--teal-900);
+  background-image: var(--contours), linear-gradient(160deg, #0F4F4D 0%, #094949 55%, #073B3B 100%);
+  background-size: 100% 100%, auto;
+}
+.slide.content h2 {
+  position: absolute;
+  left: 48px; top: 92px;
+  width: 1150px;
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.slide.content h2::after {               /* the pill's yellow, as a short bar */
+  content: '';
+  display: block;
+  width: 64px; height: 6px;
+  margin-top: 14px;
+  border-radius: 3px;
+  background: var(--yellow);
+}
+.slide.content .body {
+  position: absolute;
+  left: 48px; top: 186px;
+  width: 1184px; height: 464px;
+  font-size: 22px;
+  line-height: 1.4;
+}
+.slide.content .sub {                     /* optional one-line subtitle under the bar */
+  font-size: 20px;
+  color: #5C7B79;
+  margin-bottom: 18px;
+}
+.slide.content.dark .sub { color: var(--teal-100); }
+.slide.content.dark .footer { color: var(--teal-100); opacity: 0.85; }
+
+/* --- theme vars used by the components --- */
+.slide.light, .slide.content.light {
+  --ink: #0B3B3A;
+  --body-c: #23403F;
+  --muted: #5C7B79;
+  --surface: #EDF6F5;
+  --surface-2: #DCE8E7;
+  --accent: #0AA8A7;
+  --num: #D32F2F;
+  --line: rgba(9, 73, 73, 0.18);
+}
+.slide.content.dark, .slide.deep, .slide.night, .slide.teal {
+  --ink: #FFFFFF;
+  --body-c: #E8F3F2;
+  --muted: #BAD8D5;
+  --surface: rgba(255, 255, 255, 0.09);
+  --surface-2: rgba(255, 255, 255, 0.16);
+  --accent: #FFC561;
+  --num: #FFC561;
+  --line: rgba(255, 255, 255, 0.28);
+}
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+/* bullets with a hexagon marker (the logo's shape) */
+.bullets { list-style: none; }
+.bullets li {
+  position: relative;
+  padding-left: 34px;
+  margin-bottom: 14px;
+  color: var(--body-c);
+}
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 2px; top: 0.42em;
+  width: 13px; height: 15px;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.bullets li b { color: var(--ink); font-weight: 800; }
+.bullets.tight li { margin-bottom: 8px; font-size: 19px; }
+
+/* grids */
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cols2 > *, .cols3 > * { min-width: 0; }
+
+/* cards */
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 22px 24px;
+  color: var(--body-c);
+}
+.card h3 { font-size: 21px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+.card p { font-size: 18px; line-height: 1.4; }
+.card .pill { font-size: 15px; padding: 7px 12px 8px; margin-bottom: 12px; }
+
+/* stat tile: heavy number + tracked label */
+.stat { text-align: left; }
+.stat .n {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--num);
+  letter-spacing: -0.01em;
+}
+.stat .l {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* callout: yellow edge */
+.callout {
+  background: var(--surface);
+  border-left: 6px solid var(--yellow);
+  border-radius: 0 14px 14px 0;
+  padding: 16px 22px;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--body-c);
+}
+.callout b { color: var(--ink); font-weight: 800; }
+
+/* roadmap stepper: hexagon badges joined by a dotted line */
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+.steps::before {
+  content: '';
+  position: absolute;
+  left: 70px; right: 70px; top: 30px;
+  border-top: 2px dotted var(--line);
+}
+.step { position: relative; }
+.step .badge {
+  width: 54px; height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--teal-900);
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 24px;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  margin-bottom: 18px;
+}
+.slide.content.dark .step .badge, .slide.deep .step .badge { background: var(--yellow); color: var(--teal-900); }
+.step h3 { font-size: 21px; font-weight: 800; line-height: 1.2; color: var(--ink); margin-bottom: 8px; }
+.step p { font-size: 17px; line-height: 1.4; color: var(--body-c); }
+.step p code { font-family: var(--font-mono); font-size: 0.9em; color: var(--ink); }
+
+/* code block (CODEOWNERS, policies, manifests) */
+.code {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  line-height: 1.55;
+  background: var(--teal-800);
+  color: #E8F3F2;
+  padding: 22px 26px;
+  border-radius: 14px;
+  white-space: pre;
+  overflow: hidden;
+  tab-size: 4;
+}
+.slide.content.dark .code, .slide.deep .code { background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(255, 255, 255, 0.12); }
+.code .c { color: #8FB9B6; font-style: italic; }   /* comment */
+.code .k { color: var(--yellow); font-weight: 700; } /* owner / keyword */
+.code .s { color: #FFD9A8; }                         /* string / value */
+
+/* compare: two columns with pill headers */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.compare .col {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 22px 26px 18px;
+}
+.compare .col .pill { margin-bottom: 16px; }
+.compare .col .bullets li { font-size: 19px; margin-bottom: 10px; }
+
+/* tag chips */
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.tag.hot { background: var(--yellow); color: var(--teal-800); }
+
+/* inline link colour */
+.slide a { color: var(--isc-teal); text-decoration: none; font-weight: 700; }
+.slide.content.dark a, .slide.deep a, .slide.night a, .slide.teal a { color: var(--yellow); }
+
+/* ============================================================
+   LAYOUT "quote" (teal) — one big statement
+   ============================================================ */
+.slide.quote .mark {
+  position: absolute;
+  left: 64px; top: 96px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 180px;
+  line-height: 1;
+  color: var(--red);
+}
+.slide.quote .q {
+  position: absolute;
+  left: 110px; top: 190px;
+  width: 1060px;
+  font-size: 48px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
+.slide.quote .q em { font-style: normal; color: var(--yellow); }
+.slide.quote .who {
+  position: absolute;
+  left: 110px; top: 488px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--teal-900);
+}
+
+/* ============================================================
+   LAYOUT "closing" (night) — thanks, contact, QR
+   ============================================================ */
+.slide.closing .thanks {
+  position: absolute;
+  left: 72px; top: 176px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 84px;
+  line-height: 1;
+  color: var(--white);
+}
+.slide.closing .talk {
+  position: absolute;
+  left: 72px; top: 286px;
+  width: 700px;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--teal-100);
+}
+.slide.closing .contact {
+  position: absolute;
+  left: 72px; top: 392px;
+  width: 700px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+}
+.slide.closing .contact .n { font-size: 26px; font-weight: 800; }
+.slide.closing .contact .r { color: var(--teal-100); }
+.slide.closing .contact .links { margin-top: 10px; color: var(--teal-100); }
+.slide.closing .contact .links b { color: var(--yellow); font-weight: 700; }
+.slide.closing .qr {
+  position: absolute;
+  left: 960px; top: 176px;
+  width: 248px; height: 248px;
+  padding: 14px;
+  background: var(--white);
+  border-radius: 20px;
+}
+.slide.closing .qr img { width: 100%; height: 100%; display: block; }
+.slide.closing .qr-cap {
+  position: absolute;
+  left: 960px; top: 438px;
+  width: 248px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--teal-100);
+}
+.slide.closing .qr-cap b { display: block; color: var(--yellow); font-size: 19px; }
+.slide.closing .theme {
+  position: absolute;
+  left: 0; right: 0; bottom: 40px;
+  text-align: center;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--teal-100);
+}
+
+/* ============================================================
+   DECK-CREW ADDITIONS (deck/design-brief.md §5–§7): the kicker inside the h2, the stepper as a strip and in other
+   widths, two speakers on the title and closing layouts, the highlighter, the SVG figure vocabulary, steps / dim / lit,
+   hover previews and reduced motion. Fragments add their own rules in a scoped <style> (.pNN) with tokens only.
+   ============================================================ */
+/* the part label (Part 1 · The basics) as a kicker line inside the h2; the h2 must still end above the body (y 186) */
+.slide.content h2 .k { display: block; font-size: 13px; line-height: 1.2; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+.slide.content h2.long { font-size: 32px; }                   /* titles of 49–62 characters */
+.slide.content h2 em { font-style: normal; color: var(--accent); }
+
+/* the stepper in other counts, and as a thin progress strip (slides 13–16): small badges, titles only */
+.steps.n3 { grid-template-columns: repeat(3, 1fr); }
+.steps.n5 { grid-template-columns: repeat(5, 1fr); gap: 22px; }
+.steps.n6 { grid-template-columns: repeat(6, 1fr); gap: 18px; }
+.steps.strip { gap: 18px; }
+.steps.strip::before { top: 19px; left: 40px; right: 40px; }
+.steps.strip .badge { width: 34px; height: 38px; font-size: 16px; margin-bottom: 8px; }
+.steps.strip h3 { font-size: 15px; margin-bottom: 0; line-height: 1.2; }
+.steps.strip h3 code { font-family: var(--font-mono); font-size: 0.9em; color: inherit; }
+.steps.strip p { display: none; }
+.steps .step.dim { opacity: .38; }
+/* a body laid out as a column (.body.stack) pushes the mechanism strip to its foot (slides 13–16); the strip hides the dotted rail while its badges are still hidden */
+.slide.content .body.stack { display: flex; flex-direction: column; }
+.slide.content .body.stack > .steps.strip { margin-top: auto; }
+.steps .step.lit h3 { color: var(--accent); }
+
+/* two speakers on the title slide (.duo) and two contact blocks on the closing (.duo) */
+.slide.title-slide .sub { position: absolute; left: 72px; top: 332px; width: 760px; font-size: 21px; line-height: 1.35; font-weight: 700; color: var(--teal-900); }
+.slide.title-slide.duo h1 { font-size: 42px; width: 760px; }
+.slide.title-slide.duo .sub { top: 298px; }                       /* under the two-line h1, clearly apart from the names (reviewer 01) */
+.slide.title-slide.duo .name { top: 402px; font-size: 32px; width: 380px; }   /* 32, not 28: red over the mid-gradient needs size (reviewer 01) */
+.slide.title-slide.duo .role { top: 484px; font-size: 17px; width: 380px; }   /* under the 32 px names (reviewer 01) */
+.slide.title-slide.duo .name.b, .slide.title-slide.duo .role.b { left: 460px; }
+.slide.title-slide.duo .photo { width: 250px; height: 250px; left: 860px; top: 128px; border-radius: 50%; }   /* circular, as slides.md §01 asks */
+.slide.title-slide.duo .photo.b { left: 980px; top: 312px; }
+.slide.closing.duo .contact { width: 400px; }
+.slide.closing.duo .contact.b { left: 490px; }
+
+/* the thesis line under a figure (brief §5): one sentence the audience reads when the speaker pauses; b / i take the accent */
+.tagline { text-align: center; font-weight: 700; font-size: 22px; line-height: 1.3; color: var(--body-c); }
+.tagline b, .tagline i { font-style: normal; color: var(--ink); font-weight: 800; }   /* bold ink, not the accent: the slide keeps a single accent (brief §2) */
+
+/* horizontal HTML arrow (slides 15, 18): a bar with a CSS head and an optional label; data-effect="sweep" reveals it from start to head */
+.arr { position: relative; height: 3px; background: var(--teal-600); margin: 0 12px; }
+.arr::after { content: ''; position: absolute; right: -1px; top: -6px; border-left: 12px solid var(--teal-600); border-top: 7.5px solid transparent; border-bottom: 7.5px solid transparent; }
+.arr.d { background: repeating-linear-gradient(90deg, var(--teal-600) 0 8px, transparent 8px 14px); }
+.arr span { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); font-size: 15px; font-weight: 800; white-space: nowrap; color: var(--teal-700); }
+.slide.content.dark .arr, .slide.deep .arr { background: var(--teal-100); } .slide.content.dark .arr::after, .slide.deep .arr::after { border-left-color: var(--teal-100); } .slide.content.dark .arr span, .slide.deep .arr span { color: var(--teal-100); }
+
+/* the highlighter over a code line */
+.hl { background: var(--mark); border-radius: 3px; }
+.code .hl { display: inline-block; min-width: 100%; }
+/* highlighter by state (slides 12, 14): a .hl with data-lit-at="k" is plain until step k, lit from then on (and dims again with data-dim-at); the line itself stays visible */
+.code .hl[data-lit-at] { background: transparent; transition: background-color .35s ease, color .3s ease; }
+.code .hl[data-lit-at].lit { background: var(--mark); color: var(--white); }
+.code .hl[data-lit-at].lit .k, .code .hl[data-lit-at].lit .c, .code .hl[data-lit-at].lit .s { color: var(--white); }   /* a yellow owner over the yellow highlight has no contrast (reviewer 14) */
+.code .hl[data-lit-at].lit.dim { background: transparent; opacity: 1; color: inherit; }
+
+/* ---------- SVG figures (design-brief §6): svg.dia with .piece groups in narrative order, .ln connectors, boxes, hexagons, texts ---------- */
+svg.dia { display: block; width: 100%; height: auto; font-family: var(--font-body); overflow: visible; }
+svg.dia text { fill: var(--ink); font-family: var(--font-body); }
+svg.dia .piece, svg.dia [data-step] > g, svg.dia [data-effect] { transform-box: fill-box; transform-origin: center; }
+svg.dia .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+svg.dia .box.w { fill: var(--white); stroke: var(--teal-200); }                 /* a white card */
+svg.dia .box.k { fill: var(--teal-900); stroke: none; }                          /* solid deep teal, white text: a hero box */
+svg.dia .box.y { fill: var(--yellow); stroke: none; }                            /* the one yellow element: the thing to remember */
+svg.dia .box.t { fill: var(--isc-teal); stroke: none; }
+svg.dia .box.ok { fill: var(--white); stroke: var(--ok); } svg.dia .box.bad { fill: var(--white); stroke: var(--bad); }
+svg.dia .box.dash { stroke-dasharray: 6 4; }
+.slide.content.dark svg.dia .box.w, .slide.deep svg.dia .box.w { fill: var(--surface-2); stroke: var(--line); }
+.slide.content.dark svg.dia .box.ok, .slide.deep svg.dia .box.ok, .slide.content.dark svg.dia .box.bad, .slide.deep svg.dia .box.bad { fill: var(--surface); }
+svg.dia .hex { fill: var(--teal-900); }                                          /* the hexagon (the logo's shape): an artifact, or the registry when large */
+svg.dia .hex.y { fill: var(--yellow); } svg.dia .hex.t { fill: var(--isc-teal); } svg.dia .hex.w { fill: var(--white); stroke: var(--teal-200); stroke-width: 1.5; }
+.slide.content.dark svg.dia .hex, .slide.deep svg.dia .hex { fill: var(--teal-100); }
+.slide.content.dark svg.dia .hex.y, .slide.deep svg.dia .hex.y { fill: var(--yellow); }
+svg.dia .ln { fill: none; stroke: var(--teal-700); stroke-width: 2.2; }
+svg.dia .ln.g { stroke: var(--line); } svg.dia .ln.d { stroke-dasharray: 7 5; } svg.dia .ln.y { stroke: var(--yellow); } svg.dia .ln.ok { stroke: var(--ok); } svg.dia .ln.bad { stroke: var(--bad); } svg.dia .ln.w { stroke: var(--white); }
+svg.dia .ln.wire { stroke-width: 3; }
+.slide.content.dark svg.dia .ln, .slide.deep svg.dia .ln { stroke: var(--teal-100); }
+.slide.content.dark svg.dia .ln.y, .slide.deep svg.dia .ln.y { stroke: var(--yellow); }
+/* a solid chip on the dark canvas: lighter teal with a light border, so it does not merge with the background (builder 11) */
+.slide.content.dark svg.dia .box.k, .slide.deep svg.dia .box.k { fill: var(--teal-600); stroke: var(--teal-200); stroke-width: 1.5; }
+/* on dark the generic overrides above must not beat the variants (specificity): restate them */
+.slide.content.dark svg.dia .ln.w, .slide.deep svg.dia .ln.w { stroke: var(--white); }
+.slide.content.dark svg.dia .ln.ok, .slide.deep svg.dia .ln.ok { stroke: var(--ok); }
+.slide.content.dark svg.dia .ln.bad, .slide.deep svg.dia .ln.bad { stroke: var(--bad); }
+.slide.content.dark svg.dia .ln.g, .slide.deep svg.dia .ln.g { stroke: var(--line); }
+.slide.content.dark svg.dia .hex.t, .slide.deep svg.dia .hex.t { fill: var(--isc-teal); }
+.slide.content.dark svg.dia .hex.w, .slide.deep svg.dia .hex.w { fill: var(--white); }
+svg.dia .ttl { font-size: 17px; font-weight: 800; fill: var(--ink); } svg.dia .ttl.w { fill: var(--white); } svg.dia .ttl.k { fill: var(--teal-900); } svg.dia .ttl.y { fill: var(--yellow); }
+svg.dia .txt { font-size: 13.5px; fill: var(--muted); } svg.dia .txt.w { fill: var(--white); } svg.dia .txt.k { fill: var(--ink); } svg.dia .txt.i { font-style: italic; }
+/* fixed dark ink for text over a yellow box or hexagon (.box.y / .hex.y), on either canvas */
+svg.dia .ttl.d { fill: var(--teal-900); } svg.dia .txt.d { fill: var(--teal-800); } svg.dia .lab.d { fill: var(--teal-700); }
+svg.dia .lab { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; fill: var(--teal-700); } svg.dia .lab.w { fill: var(--white); } svg.dia .lab.y { fill: var(--yellow); } svg.dia .lab.g { fill: var(--muted); }
+.slide.content.dark svg.dia .lab, .slide.deep svg.dia .lab { fill: var(--teal-100); }
+.slide.content.dark svg.dia .lab.w, .slide.deep svg.dia .lab.w { fill: var(--white); }
+.slide.content.dark svg.dia .lab.y, .slide.deep svg.dia .lab.y { fill: var(--yellow); }
+.slide.content.dark svg.dia .lab.g, .slide.deep svg.dia .lab.g { fill: var(--muted); }
+.slide.content.dark svg.dia .lab.d, .slide.deep svg.dia .lab.d { fill: var(--teal-700); }
+/* larger sizes for the text that carries the meaning (brief §3): .ttl.lg 20, .txt.lg 17, .lab.lg 15 */
+svg.dia .ttl.lg { font-size: 20px; } svg.dia .txt.lg { font-size: 17px; } svg.dia .lab.lg { font-size: 15px; }
+svg.dia .mono { font-family: var(--font-mono); }
+svg.dia .big { font-size: 25px; font-weight: 900; font-family: var(--font-display); fill: var(--ink); }
+svg.dia .edge-lab { font-size: 17px; font-weight: 800; fill: var(--teal-700); paint-order: stroke; stroke: var(--white); stroke-width: 6px; stroke-linejoin: round; }
+.slide.content.dark svg.dia .edge-lab, .slide.deep svg.dia .edge-lab { fill: var(--teal-100); stroke: var(--teal-900); }
+svg.dia .flow-dot { fill: var(--isc-teal); stroke: var(--white); stroke-width: 1.5; pointer-events: none; }
+svg.dia .flow-dot.bad { fill: var(--bad); } svg.dia .flow-dot.ok { fill: var(--ok); } svg.dia .flow-dot.y { fill: var(--yellow); } svg.dia .flow-dot.w { fill: var(--white); } svg.dia .flow-dot.g { fill: var(--muted); }
+svg.dia .ln.live { stroke-dasharray: 6 8; animation: ln-live 1.4s linear infinite; }
+@keyframes ln-live { to { stroke-dashoffset: -28; } }
+.slide:not(.active) svg.dia .ln.live, html.reduce-motion svg.dia .ln.live, svg.dia [data-step]:not(.on) .ln.live { animation: none; }
+body.paused svg.dia .ln.live, body.hidden-tab svg.dia .ln.live { animation-play-state: paused; }
+
+/* ---------- steps: hidden until .on (the stable state). data-dim-at / data-lit-at switch .dim / .lit from a step on ---------- */
+[data-step]:not(.on) { visibility: hidden; }
+[data-dim-at], [data-lit-at] { transition: opacity .35s ease, color .3s ease, background-color .3s ease, border-color .3s ease; }
+.dim { opacity: .42; }
+.screen-only { } .print-only { display: none; }
+
+/* hover previews ([data-pick] cells set data-show on the slide; keys 1–9 / a click pin it) */
+[data-pick] { cursor: pointer; }
+html.reduce-motion [data-dim-at], html.reduce-motion [data-lit-at], html.reduce-motion #progress { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { [data-dim-at], [data-lit-at], #progress { transition: none !important; } }
+
+/* ============================================================
+   PDF build mode (?print=1) + @media print: every slide becomes one 1280×720 page, everything revealed, no motion
+   ============================================================ */
+@page { size: 1280px 720px; margin: 0; }
+body.print-mode { overflow: visible; height: auto; background: #fff; }
+body.print-mode #counter, body.print-mode #notesPanel, body.print-mode #progress, body.print-mode #blk { display: none; }
+body.print-mode #deck { position: static; transform: none; width: 1280px; height: auto; }
+body.print-mode .slide { display: block; position: relative; inset: auto; page-break-after: always; break-inside: avoid; transform: translateZ(0); }
+body.print-mode .slide:last-child { page-break-after: auto; }
+body.print-mode [data-step] { visibility: visible; }
+body.print-mode .print-only { display: block; } body.print-mode .screen-only { display: none; }
+body.print-mode video { display: none; }
+/* step clips (data-play-at): held = its step is on but it is not playing (arrival without motion, reduced motion, the audit);
+   the video hides and the .print-only image placed right after it shows the last frame (same pixels; the PDF shows it too) */
+video[data-play-at].held:has(+ .print-only) { visibility: hidden; }
+video[data-play-at].held + .print-only { display: block; }
+body.print-mode svg.dia .ln.live { animation: none; }
+@media print {
+  html, body { background: #fff; overflow: visible; height: auto; }
+  #counter, #notesPanel, #progress, #blk { display: none !important; }
+  #deck { position: static; transform: none; width: 1280px; height: auto; }
+  .slide { display: block !important; position: relative; page-break-after: always; break-after: page; }
+  [data-step] { visibility: visible !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ar-teal"   viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#216160"/></marker>
+    <marker id="ar-muted"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#97BDBB"/></marker>
+    <marker id="ar-light"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#BAD8D5"/></marker>
+    <marker id="ar-yellow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FFC561"/></marker>
+    <marker id="ar-white"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FFFFFF"/></marker>
+    <marker id="ar-ok"     viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E8B57"/></marker>
+    <marker id="ar-bad"    viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D32F2F"/></marker>
+  </defs>
+</svg>
+
+<div id="deck">
+
+<!-- ══════════════ 08 · GITOPS HEART ══════════════ -->
+<section class="slide content light p08" data-title="GitOps as the heart of platform engineering: every interface converges on one desired state" data-time="1:00">
+  <style>
+    .p08 .body { display: flex; flex-direction: column; }
+    .p08.slide.content .sub { margin-bottom: 4px; }
+    .p08 .fig { position: relative; width: 1184px; height: 370px; }
+    .p08 .callout { margin-top: 10px; padding: 10px 22px; }
+    .p08 svg.dia .edge-lab.ok { fill: var(--ok); }
+    .p08 svg.dia .edge-lab.bad { fill: var(--bad); }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px). Actor tiles 36 px (Backstage on a deep-teal tile, as on 07; the coding-agents illustration);
+       the controller's Argo CD chip and the outcome chips on white (pattern of 08a) */
+    .p08 .lg { position: absolute; display: block; object-fit: contain; box-sizing: border-box; }
+    .p08 .lg.door { width: 36px; height: 36px; left: 12px; }
+    .p08 .lg.door.deep { padding: 5px; background: var(--teal-900); border-radius: 8px; }
+    .p08 .lg.bs { top: 20px; }
+    .p08 .lg.agent { top: 314px; padding: 4px; filter: invert(1); }   /* the user's origami swan (file:///Users/juandavidarguello/Documents/Presentaciones/Eventos/InnerSource%20Summit%202026/assets/coding-agent-logo.jpeg → -crop.png, black on alpha), inverted to white on the door's teal tile (a rect in the figure, like the CLI and YAML doors) */
+    .p08 .lg.chip { padding: 4px; background: var(--white); border-radius: 10px; }
+    .p08 .lg.argo { width: 44px; height: 44px; left: 788px; top: 32px; }
+    .p08 .lg.out { width: 46px; height: 46px; top: 262px; }
+    .p08 .lg.out.wide { width: 54px; }   /* the three cloud marks share one tile: 54 × 46 chips, 8 px apart, centred on it */
+    .p08 .lg.aws { left: 506px; }
+    .p08 .lg.az { left: 568px; }
+    .p08 .lg.gcp { left: 630px; }
+    .p08 .lg.k8s2 { left: 804px; }
+    .p08 .lg.helm { left: 1009px; }
+    .p08 .lg.xp { left: 1063px; }
+    /* ── hover preview (2 Nov 2026; brief §7.2): data-pick on the four doors → data-show on the slide; a click pins, keys 1–4 pin.
+       Each actor's will → its branch of the bus → its PR card → +1 commit → Argo CD out of sync → in sync → the tile it produces.
+       Cascade ≈ 1.5 s by transition-delay (0 · 200 · 350 · 550 · 700 · 850 · 1250 · 1300 · 1350 · 1450 ms); release is instant
+       (the base state has no transition). The g.hov layer is gated by the step groups already .on (sibling combinator). */
+    .p08 .lg.door { pointer-events: none; }
+    .p08 svg.dia g.hov, .p08 svg.dia g.hov * { pointer-events: none; }
+    .p08 svg.dia g.hov .h { visibility: hidden; opacity: 0; transition: none; }
+    .p08 svg.dia g.hov .t350 { transition-delay: 350ms; }
+    .p08 svg.dia g.hov .t550 { transition-delay: 550ms; }
+    .p08 svg.dia g.hov .t700 { transition-delay: 700ms; }
+    .p08 svg.dia g.hov .t1250 { transition-delay: 1250ms; }
+    .p08 svg.dia g.hov .t1450 { transition-delay: 1450ms; }
+    .p08 svg.dia g.hov .b { font-weight: 800; }
+    .p08 svg.dia g.hov .will { font-weight: 700; }
+    .p08 svg.dia g.hov .okt { fill: var(--ok); }
+    .p08 svg.dia g.hov .field { fill: var(--white); stroke: var(--teal-400); stroke-width: 1.5; }
+    .p08 svg.dia g.hov .bubble { fill: var(--teal-050); stroke: var(--teal-200); stroke-width: 1.5; }
+    .p08 svg.dia g.hov .card { fill: var(--white); stroke: var(--isc-teal); stroke-width: 2; }
+    .p08 svg.dia g.hov .nub, .p08 svg.dia g.hov .tpill { fill: var(--isc-teal); }
+    .p08 svg.dia g.hov .ring { fill: var(--isc-teal); stroke: var(--teal-900); stroke-width: 3.2; }
+    .p08 svg.dia g.hov .pill-out { fill: var(--white); }
+    .p08 svg.dia g.hov .pill-in { fill: var(--ok); }
+    .p08 svg.dia #f08-argo-cmp, .p08 svg.dia #f08-argo-cnv { stroke: var(--white); stroke-width: 0; }
+    .p08[data-show="portal"] svg.dia g.hov .hov-portal .h.s0,
+    .p08[data-show="portal"] svg.dia [data-step="1"].on ~ g.hov .hov-portal .h.s1,
+    .p08[data-show="portal"] svg.dia [data-step="2"].on ~ g.hov .hov-portal .h.s2,
+    .p08[data-show="cli"] svg.dia g.hov .hov-cli .h.s0,
+    .p08[data-show="cli"] svg.dia [data-step="1"].on ~ g.hov .hov-cli .h.s1,
+    .p08[data-show="cli"] svg.dia [data-step="2"].on ~ g.hov .hov-cli .h.s2,
+    .p08[data-show="yaml"] svg.dia g.hov .hov-yaml .h.s0,
+    .p08[data-show="yaml"] svg.dia [data-step="1"].on ~ g.hov .hov-yaml .h.s1,
+    .p08[data-show="yaml"] svg.dia [data-step="2"].on ~ g.hov .hov-yaml .h.s2,
+    .p08[data-show="agents"] svg.dia g.hov .hov-agents .h.s0,
+    .p08[data-show="agents"] svg.dia [data-step="1"].on ~ g.hov .hov-agents .h.s1,
+    .p08[data-show="agents"] svg.dia [data-step="2"].on ~ g.hov .hov-agents .h.s2
+      { visibility: visible; opacity: 1; transition-property: opacity, visibility; transition-duration: .34s, 0s; transition-timing-function: cubic-bezier(.16,1,.3,1), linear; }
+    .p08[data-show] svg.dia [id^="f08-door-"], .p08[data-show] .lg.door { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 0ms; }
+    .p08[data-show="portal"] svg.dia #f08-door-portal, .p08[data-show="portal"] .lg.bs, .p08[data-show="cli"] svg.dia #f08-door-cli, .p08[data-show="yaml"] svg.dia #f08-door-yaml, .p08[data-show="agents"] svg.dia #f08-door-agents, .p08[data-show="agents"] .lg.agent { opacity: 1; }
+    .p08[data-show="portal"] svg.dia #f08-door-portal > rect.box, .p08[data-show="cli"] svg.dia #f08-door-cli > rect.box, .p08[data-show="yaml"] svg.dia #f08-door-yaml > rect.box, .p08[data-show="agents"] svg.dia #f08-door-agents > rect.box { stroke: var(--isc-teal); stroke-width: 3; transition: stroke-width .34s cubic-bezier(.16,1,.3,1) 0ms; }
+    .p08[data-show="portal"] svg.dia #f08-door-portal > text.txt, .p08[data-show="cli"] svg.dia #f08-door-cli > text.txt, .p08[data-show="yaml"] svg.dia #f08-door-yaml > text.txt, .p08[data-show="agents"] svg.dia #f08-door-agents > text.txt { opacity: 0; transition: opacity .2s ease; }
+    .p08[data-show] svg.dia [id^="f08-bus-"] { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 200ms; }
+    .p08[data-show="portal"] svg.dia #f08-bus-portal, .p08[data-show="cli"] svg.dia #f08-bus-cli, .p08[data-show="yaml"] svg.dia #f08-bus-yaml, .p08[data-show="agents"] svg.dia #f08-bus-agents { opacity: 1; stroke: var(--teal-900); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 200ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 200ms; }
+    .p08[data-show] svg.dia #f08-ln-merge { stroke: var(--teal-900); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 550ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 550ms; }
+    .p08[data-show] svg.dia #f08-ln-reads { stroke: var(--teal-900); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 700ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 700ms; }
+    .p08[data-show] svg.dia #f08-argo-role, .p08[data-show] svg.dia #f08-argo-fix { opacity: .5; transition: opacity .34s cubic-bezier(.16,1,.3,1) 700ms; }
+    .p08[data-show] svg.dia #f08-argo-cmp { stroke-width: .8px; transition: stroke-width .34s cubic-bezier(.16,1,.3,1) 700ms; }
+    .p08[data-show] svg.dia #f08-argo-cnv { stroke-width: .8px; transition: stroke-width .34s cubic-bezier(.16,1,.3,1) 850ms; }
+    .p08[data-show] svg.dia #f08-ln-drift, .p08[data-show] svg.dia #f08-lab-drift { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 700ms; }
+    .p08[data-show] svg.dia #f08-ln-ok { stroke-width: 3.4; transition: stroke-width .34s cubic-bezier(.16,1,.3,1) 1300ms; }
+    .p08[data-show] svg.dia [id^="f08-real-"], .p08[data-show] .lg.out { opacity: .42; transition: opacity .34s cubic-bezier(.16,1,.3,1) 1350ms; }
+    .p08[data-show="portal"] svg.dia #f08-real-apps, .p08[data-show="portal"] .lg.helm, .p08[data-show="portal"] .lg.xp, .p08[data-show="cli"] svg.dia #f08-real-cluster, .p08[data-show="cli"] .lg.k8s2, .p08[data-show="yaml"] svg.dia #f08-real-cloud, .p08[data-show="yaml"] .lg.aws, .p08[data-show="yaml"] .lg.az, .p08[data-show="yaml"] .lg.gcp, .p08[data-show="agents"] svg.dia #f08-real-apps, .p08[data-show="agents"] .lg.helm, .p08[data-show="agents"] .lg.xp, .p08[data-show="agents"] svg.dia #f08-real-cloud, .p08[data-show="agents"] .lg.aws, .p08[data-show="agents"] .lg.az, .p08[data-show="agents"] .lg.gcp { opacity: 1; }
+    .p08[data-show="portal"] svg.dia #f08-real-apps > rect.box, .p08[data-show="cli"] svg.dia #f08-real-cluster > rect.box, .p08[data-show="yaml"] svg.dia #f08-real-cloud > rect.box, .p08[data-show="agents"] svg.dia #f08-real-apps > rect.box, .p08[data-show="agents"] svg.dia #f08-real-cloud > rect.box { stroke: var(--isc-teal); stroke-width: 3; transition: stroke .34s cubic-bezier(.16,1,.3,1) 1350ms, stroke-width .34s cubic-bezier(.16,1,.3,1) 1350ms; }
+    @keyframes p08-pop { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.16); } }
+    .p08[data-show="portal"] .lg.helm.on, .p08[data-show="cli"] .lg.k8s2.on, .p08[data-show="yaml"] .lg.aws.on, .p08[data-show="yaml"] .lg.az.on, .p08[data-show="yaml"] .lg.gcp.on, .p08[data-show="agents"] .lg.helm.on, .p08[data-show="agents"] .lg.aws.on, .p08[data-show="agents"] .lg.az.on, .p08[data-show="agents"] .lg.gcp.on { animation: p08-pop .5s cubic-bezier(.16,1,.3,1) 1450ms both; }
+    /* ── click widgets (2 Nov 2026 pm): a click on a door, or its key 1–4, pins it → data-pin on the section → that door's widget opens over the
+       left 460 px of the figure (the doors and the PR card) while the hover cascade keeps running on the right (+1 commit → Argo CD → the tile).
+       × (a data-pick button, so no script) or the same key closes it; data-ui on the root keeps clicks inside from advancing the deck (shell).
+       Backstage: a scaffolder page with editable fields and a checkbox-driven Create (stepper completes, result bar); CLI · YAML · Claude Code:
+       consoles on --night with lines entering in sequence (--i on each line). Hidden in ?print=1; under reduce-motion every line shows at once. */
+    .p08 .wg { display: none; position: absolute; left: 0; top: 0; width: 460px; height: 370px; z-index: 5; flex-direction: column; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 44px -16px var(--teal-900); text-align: left; cursor: default; }
+    .p08 .wg-portal, .p08[data-pin="cli"] .wg-cli, .p08[data-pin="yaml"] .wg-yaml, .p08[data-pin="agents"] .wg-agents { display: flex; animation: p08-wg .42s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes p08-wg { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+    @keyframes p08-line { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+    .p08 .wg .bar { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px 0 12px; flex: none; color: var(--white); font-family: var(--font-body); font-size: 13px; font-weight: 700; }
+    .p08 .wg .sp { flex: 1; }
+    .p08 .wg .bar .x { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--teal-200); color: var(--teal-900); font-family: var(--font-body); font-size: 15px; font-weight: 800; line-height: 20px; text-align: center; }
+    .p08 .wg .bar .x:hover { background: var(--white); }
+    .p08 .wg .l { display: block; white-space: pre-wrap; animation: p08-line .28s ease-out both; animation-delay: calc(.15s + var(--i, 0) * .2s); }
+    /* consoles (CLI · YAML editor · Claude Code) */
+    .p08 .wg.con { background: var(--night); color: var(--teal-100); font-family: var(--font-mono); font-size: 13px; line-height: 17px; }
+    .p08 .wg.con .bar { background: var(--teal-900); }
+    .p08 .wg.con .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; margin-right: -2px; }
+    .p08 .wg.con .dot.r { background: var(--red); } .p08 .wg.con .dot.y { background: var(--yellow); } .p08 .wg.con .dot.g { background: var(--ok); }
+    .p08 .wg.con .ttl { color: var(--teal-200); font-weight: 600; margin-left: 6px; }
+    .p08 .wg.con .trm { flex: 1; padding: 11px 12px; overflow: hidden; }
+    .p08 .wg.con .l { min-height: 17px; }
+    .p08 .wg.con .pr { color: var(--teal-200); font-weight: 700; }
+    .p08 .wg.con .cm { color: var(--white); font-weight: 700; }
+    .p08 .wg.con .okl { color: var(--ok); font-weight: 700; }
+    .p08 .wg.con .mu { color: var(--teal-400); }
+    .p08 .wg.con .st { color: var(--yellow); }
+    .p08 .wg.con [contenteditable] { outline: none; }
+    .p08 .wg.con .cur { display: inline-block; width: 8px; height: 14px; margin-left: 2px; background: var(--teal-100); vertical-align: -2px; animation: p08-blink 1s steps(2, start) infinite; }
+    @keyframes p08-blink { to { opacity: 0; } }
+    .p08 .wg-cli .cmd { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; animation: p08-type 1s steps(34, end) .35s both; }
+    @keyframes p08-type { from { max-width: 0; } to { max-width: 34ch; } }
+    /* the YAML editor: gutter + editable source + a status bar */
+    .p08 .wg-yaml .ed { flex: 1; display: flex; padding-top: 10px; overflow: hidden; }
+    .p08 .wg-yaml .gut { width: 40px; flex: none; text-align: right; padding-right: 10px; color: var(--teal-700); user-select: none; }
+    .p08 .wg-yaml .gut .l { animation: none; }
+    .p08 .wg-yaml .src { flex: 1; padding-right: 12px; }
+    .p08 .wg-yaml .src .l { animation-delay: calc(.1s + var(--i, 0) * .07s); }
+    .p08 .wg-yaml .wk { color: var(--teal-200); } .p08 .wg-yaml .wv { color: var(--white); } .p08 .wg-yaml .ws { color: var(--yellow); } .p08 .wg-yaml .wc { color: var(--teal-400); font-style: italic; }
+    .p08 .wg-yaml .sb { flex: none; height: 24px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--teal-800); color: var(--teal-100); font-family: var(--font-body); font-size: 12.5px; font-weight: 700; animation: p08-line .3s ease-out 1.3s both; }
+    .p08 .wg-yaml .sb .okl { color: var(--ok); }
+    /* the Backstage scaffolder page */
+    .p08 .wg-portal { background: var(--white); color: var(--ink); font-family: var(--font-body); }
+    .p08 .wg-portal .bar { background: var(--teal-900); }
+    .p08 .wg-portal .bar img { width: 18px; height: 18px; }
+    .p08 .wg-portal .bar .crumb { color: var(--teal-200); font-weight: 600; }
+    .p08 .wg-portal .page { position: relative; flex: 1; display: flex; flex-direction: column; padding: 10px 14px 0; }
+    .p08 .wg-portal h4 { margin: 0; font-size: 17px; line-height: 1.2; font-weight: 800; color: var(--ink); }
+    .p08 .wg-portal .stp { display: flex; align-items: center; gap: 6px; margin: 8px 0 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .p08 .wg-portal .stp .s { display: flex; align-items: center; gap: 6px; }
+    .p08 .wg-portal .stp i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; background: var(--surface-2); color: var(--muted); text-align: center; line-height: 20px; flex: none; }
+    .p08 .wg-portal .stp .sl { flex: 1; height: 1.5px; background: var(--line); }
+    .p08 .wg-portal .stp .s.on { color: var(--ink); } .p08 .wg-portal .stp .s.on i { background: var(--isc-teal); color: var(--white); }
+    .p08 .wg-portal .frm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+    .p08 .wg-portal .frm label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+    .p08 .wg-portal .f { display: block; width: 100%; box-sizing: border-box; height: 30px; margin: 0; padding: 0 10px; border: 1.5px solid var(--teal-200); border-radius: 6px; background: var(--white); color: var(--ink); font-family: var(--font-body); font-size: 14.5px; font-weight: 700; outline: none; }
+    .p08 .wg-portal .f:focus { border-color: var(--isc-teal); box-shadow: 0 0 0 2px var(--teal-100); }
+    .p08 .wg-portal .act { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+    .p08 .wg-portal .btn { display: inline-block; padding: 0 14px; height: 30px; line-height: 30px; border-radius: 6px; background: var(--isc-teal); color: var(--white); font-size: 13.5px; font-weight: 800; cursor: pointer; user-select: none; }
+    .p08 .wg-portal .btn:hover { background: var(--teal-700); }
+    .p08 .wg-portal .hint { font-size: 12.5px; color: var(--muted); }
+    .p08 .wg-portal .go { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; pointer-events: none; }
+    .p08 .wg-portal .res { display: none; margin: 10px -14px 0; padding: 8px 14px; background: var(--teal-050); border-top: 1.5px solid var(--teal-100); font-size: 13.5px; line-height: 18px; color: var(--ink); }
+    .p08 .wg-portal .res b { color: var(--ok); }
+    .p08 .wg-portal .go ~ .res { display: block; animation: p08-line .4s ease-out .35s both; }
+    .p08 .wg-portal .go ~ .frm .f { color: var(--muted); border-color: var(--line); background: var(--surface); pointer-events: none; }
+    .p08 .wg-portal .go ~ .stp .s { color: var(--ink); } .p08 .wg-portal .go ~ .stp .s i { background: var(--ok); color: var(--white); }
+    .p08 .wg-portal .btn .b2, .p08 .wg-portal .go ~ .act .btn .b1, .p08 .wg-portal .go ~ .act .hint { display: none; }
+    .p08 .wg-portal .go ~ .act .btn .b2 { display: inline; }
+    .p08:is(html.reduce-motion *) .wg, .p08:is(html.reduce-motion *) .wg *, .p08:is(body.print-mode *) .wg * { animation: none !important; }
+    .p08:is(body.print-mode *) .wg { display: none !important; }
+    .p08:is(html.reduce-motion *) svg.dia *, .p08:is(html.reduce-motion *) .lg,
+    .p08:is(body.print-mode *) svg.dia *, .p08:is(body.print-mode *) .lg { transition: none !important; animation: none !important; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>GitOps is the <em>heart</em> of the platform</h2>
+  <div class="body">
+    <div class="sub">from artifacts to a whole platform</div>
+    <div class="fig">
+<svg class="dia" viewBox="0 0 1184 370" role="img" aria-label="Four doors into the platform (a portal, a CLI, a YAML request, coding agents) all converge on a pull request; merged, it becomes the desired state in the Git repository; Argo CD, the GitOps controller, reads it, compares it with the actual state, converges and corrects drift; the actual state is what runs: cloud infrastructure (AWS, Azure, Google Cloud), the cluster, applications (Helm, Crossplane).">
+  <g data-step="0" data-effect="dia">
+    <g class="piece" id="f08-door-portal" data-pick="portal">
+      <rect class="box w" x="0" y="0" width="250" height="76" rx="14"/>
+      <text class="ttl lg" x="60" y="32">a portal</text>
+      <text class="txt lg" x="60" y="57">knows no Kubernetes</text>
+    </g>
+    <g class="piece" id="f08-door-cli" data-pick="cli">
+      <rect class="box w" x="0" y="98" width="250" height="76" rx="14"/>
+      <rect x="12" y="118" width="36" height="36" rx="8" fill="var(--teal-900)"/>
+      <text class="ttl w mono" x="30" y="142" text-anchor="middle">&gt;_</text>
+      <text class="ttl lg" x="60" y="130">a CLI</text>
+      <text class="txt lg" x="60" y="155">knows the commands</text>
+    </g>
+    <g class="piece" id="f08-door-yaml" data-pick="yaml">
+      <rect class="box w" x="0" y="196" width="250" height="76" rx="14"/>
+      <rect x="12" y="216" width="36" height="36" rx="8" fill="var(--teal-900)"/>
+      <path d="M21 223 H34 L39 228 V247 H21 Z" fill="var(--white)"/>
+      <path d="M34 223 V228 H39" fill="none" stroke="var(--teal-900)" stroke-width="1.4" stroke-linejoin="round"/>
+      <rect x="24" y="232" width="7" height="1.8" rx="0.9" fill="var(--teal-900)"/>
+      <rect x="24" y="236.5" width="12" height="1.8" rx="0.9" fill="var(--teal-900)"/>
+      <rect x="24" y="241" width="12" height="1.8" rx="0.9" fill="var(--teal-900)"/>
+      <text class="ttl lg" x="60" y="228">a YAML request</text>
+      <text class="txt lg" x="60" y="253">writes the manifest</text>
+    </g>
+    <g class="piece" id="f08-door-agents" data-pick="agents">
+      <rect class="box w" x="0" y="294" width="250" height="76" rx="14"/>
+      <rect x="12" y="314" width="36" height="36" rx="8" fill="var(--teal-900)"/>
+      <text class="ttl lg" x="60" y="326">coding agents</text>
+      <text class="txt lg" x="60" y="351">propose, never push</text>
+    </g>
+  </g>
+  <g data-step="1" data-effect="flow">
+    <g class="piece" id="f08-pr">
+      <rect class="box t" x="292" y="54" width="120" height="68" rx="14"/>
+      <text class="ttl w" x="352" y="83" text-anchor="middle">pull request</text>
+      <text class="txt w lg" x="352" y="107" text-anchor="middle">merged</text>
+    </g>
+    <path class="ln" id="f08-bus-portal" d="M250 38 H270 V88 H291" marker-end="url(#ar-teal)"/>
+    <path class="ln" id="f08-bus-cli" d="M250 136 H270 V88 H291" marker-end="url(#ar-teal)"/>
+    <path class="ln" id="f08-bus-yaml" d="M250 234 H270 V88 H291" marker-end="url(#ar-teal)"/>
+    <path class="ln" id="f08-bus-agents" d="M250 332 H270 V88 H291" marker-end="url(#ar-teal)"/>
+    <path class="ln d" id="f08-ln-merge" d="M412 88 H469" marker-end="url(#ar-teal)" data-to="f08-desired"/>
+    <g class="piece" id="f08-desired" data-delay="1900">
+      <rect class="box y" x="470" y="18" width="166" height="140" rx="14"/>
+      <path d="M545 36 V82 M545 64 C545 54 566 60 566 50" fill="none" stroke="var(--teal-900)" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="545" cy="36" r="6" fill="var(--yellow)" stroke="var(--teal-900)" stroke-width="3.2"/>
+      <circle cx="566" cy="44" r="6" fill="var(--yellow)" stroke="var(--teal-900)" stroke-width="3.2"/>
+      <circle cx="545" cy="82" r="6" fill="var(--yellow)" stroke="var(--teal-900)" stroke-width="3.2"/>
+      <text class="ttl lg d" x="553" y="104" text-anchor="middle">desired state</text>
+      <text class="txt lg d" x="553" y="130" text-anchor="middle">Git repository</text>
+    </g>
+  </g>
+  <g data-step="2" data-effect="flow">
+    <g class="piece" id="f08-controller">
+      <rect class="box k" x="740" y="18" width="300" height="140" rx="14"/>
+      <text class="ttl w lg" x="842" y="50">Argo CD</text>
+      <text class="txt w lg" id="f08-argo-role" x="842" y="74">GitOps controller</text>
+      <text class="txt w lg" x="890" y="110" text-anchor="middle"><tspan id="f08-argo-cmp">compares</tspan> · <tspan id="f08-argo-cnv">converges</tspan></text>
+      <text class="txt w lg" id="f08-argo-fix" x="890" y="134" text-anchor="middle">corrects drift</text>
+    </g>
+    <path class="ln" id="f08-ln-reads" d="M636 88 H739" marker-end="url(#ar-teal)" data-to="f08-controller"/>
+    <g class="piece" id="f08-lab-reads" data-delay="500"><text class="edge-lab" x="688" y="76" text-anchor="middle">reads</text></g>
+    <g class="piece" id="f08-actual" data-delay="700">
+      <rect class="box w" x="470" y="206" width="714" height="164" rx="14"/>
+      <text class="ttl lg" x="486" y="236">actual state</text>
+      <text class="txt lg" x="620" y="236">what runs</text>
+    </g>
+    <path class="ln ok" id="f08-ln-ok" d="M930 158 V205" marker-end="url(#ar-ok)" data-to="f08-actual"/>
+    <path class="ln d bad" id="f08-ln-drift" d="M850 206 V159" marker-end="url(#ar-bad)"/>
+    <g class="piece" id="f08-lab-ok" data-delay="1300"><text class="edge-lab ok" x="944" y="188">merged = deployed</text></g>
+    <g class="piece" id="f08-real-cloud" data-delay="1500">
+      <rect class="box" x="484" y="250" width="222" height="108" rx="12"/>
+      <text class="ttl" x="595" y="338" text-anchor="middle">cloud infrastructure</text>
+    </g>
+    <g class="piece" id="f08-real-cluster" data-delay="1620">
+      <rect class="box" x="716" y="250" width="222" height="108" rx="12"/>
+      <text class="ttl" x="827" y="338" text-anchor="middle">the cluster</text>
+    </g>
+    <g class="piece" id="f08-real-apps" data-delay="1740">
+      <rect class="box" x="948" y="250" width="222" height="108" rx="12"/>
+      <text class="ttl" x="1059" y="338" text-anchor="middle">applications</text>
+    </g>
+    <g class="piece" id="f08-lab-drift" data-delay="1800"><text class="edge-lab bad" x="836" y="188" text-anchor="end">drift</text></g>
+  </g>
+  <!-- hover preview layer (data-pick on the four doors → data-show on the slide; keys 1–4): each actor's will → its PR → +1 commit → Argo CD in sync → the tile it produces.
+       Hidden by default; the slide's CSS lights it per actor, gated by the step groups already .on. Never a .piece nor a path.ln (the step effects must not touch it). -->
+  <g class="hov" aria-hidden="true">
+  <g class="hov-portal">
+    <g class="h s0">
+      <rect class="field" x="58" y="42" width="184" height="26" rx="6"/>
+      <text class="txt k will" x="66" y="60">new service: checkout</text>
+    </g>
+    <g class="h s1 t350">
+      <path class="nub" d="M343 137 L352 127 L361 137 Z"/>
+      <rect class="card" x="279" y="136" width="182" height="92" rx="10"/>
+      <text class="txt i" x="289" y="156">opened by the portal</text>
+      <text class="txt k b" x="289" y="177">Add checkout service</text>
+      <text class="txt k mono" x="289" y="197">+ apps/checkout.yaml</text>
+      <text class="txt b okt" x="289" y="217">merged</text>
+    </g>
+    <g class="h s1 t550">
+      <circle class="ring" cx="566" cy="44" r="6"/>
+      <rect class="tpill" x="579" y="34" width="82" height="22" rx="11"/>
+      <text class="txt w b" x="620" y="49.5" text-anchor="middle">+1 commit</text>
+    </g>
+    <g class="h s2 t700">
+      <rect class="pill-out" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt d b" x="981" y="44.5" text-anchor="middle">out of sync</text>
+    </g>
+    <g class="h s2 t1250">
+      <rect class="pill-in" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt w b" x="981" y="44.5" text-anchor="middle">in sync</text>
+    </g>
+    <g class="h s2 t1450">
+      <rect class="tpill" x="963" y="346" width="192" height="20" rx="10"/>
+      <text class="txt w b" x="1059" y="360.5" text-anchor="middle">+ checkout · Helm release</text>
+    </g>
+  </g>
+  <g class="hov-cli">
+    <g class="h s0">
+      <text class="txt k will mono" x="60" y="149">$ platform namespace</text>
+      <text class="txt k will mono" x="76.2" y="166">create checkout</text>
+    </g>
+    <g class="h s1 t350">
+      <path class="nub" d="M343 137 L352 127 L361 137 Z"/>
+      <rect class="card" x="279" y="136" width="182" height="92" rx="10"/>
+      <text class="txt i" x="289" y="156">opened by the CLI</text>
+      <text class="txt k b" x="289" y="177">Add namespace checkout</text>
+      <text class="txt k mono" x="289" y="197">+ ns/checkout.yaml</text>
+      <text class="txt b okt" x="289" y="217">merged</text>
+    </g>
+    <g class="h s1 t550">
+      <circle class="ring" cx="566" cy="44" r="6"/>
+      <rect class="tpill" x="579" y="34" width="82" height="22" rx="11"/>
+      <text class="txt w b" x="620" y="49.5" text-anchor="middle">+1 commit</text>
+    </g>
+    <g class="h s2 t700">
+      <rect class="pill-out" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt d b" x="981" y="44.5" text-anchor="middle">out of sync</text>
+    </g>
+    <g class="h s2 t1250">
+      <rect class="pill-in" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt w b" x="981" y="44.5" text-anchor="middle">in sync</text>
+    </g>
+    <g class="h s2 t1450">
+      <rect class="tpill" x="741" y="346" width="172" height="20" rx="10"/>
+      <text class="txt w b" x="827" y="360.5" text-anchor="middle">+ namespace checkout</text>
+    </g>
+  </g>
+  <g class="hov-yaml">
+    <g class="h s0">
+      <text class="txt k will mono" x="60" y="247">kind: Database</text>
+      <text class="txt k will mono" x="60" y="264">name: checkout-db</text>
+    </g>
+    <g class="h s1 t350">
+      <path class="nub" d="M343 137 L352 127 L361 137 Z"/>
+      <rect class="card" x="279" y="136" width="182" height="92" rx="10"/>
+      <text class="txt i" x="289" y="156">opened by hand</text>
+      <text class="txt k b" x="289" y="177">Add checkout database</text>
+      <text class="txt k mono" x="289" y="197">+ db/checkout.yaml</text>
+      <text class="txt b okt" x="289" y="217">merged</text>
+    </g>
+    <g class="h s1 t550">
+      <circle class="ring" cx="566" cy="44" r="6"/>
+      <rect class="tpill" x="579" y="34" width="82" height="22" rx="11"/>
+      <text class="txt w b" x="620" y="49.5" text-anchor="middle">+1 commit</text>
+    </g>
+    <g class="h s2 t700">
+      <rect class="pill-out" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt d b" x="981" y="44.5" text-anchor="middle">out of sync</text>
+    </g>
+    <g class="h s2 t1250">
+      <rect class="pill-in" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt w b" x="981" y="44.5" text-anchor="middle">in sync</text>
+    </g>
+    <g class="h s2 t1450">
+      <rect class="tpill" x="515" y="346" width="160" height="20" rx="10"/>
+      <text class="txt w b" x="595" y="360.5" text-anchor="middle">+ checkout database</text>
+    </g>
+  </g>
+  <g class="hov-agents">
+    <g class="h s0">
+      <rect class="bubble" x="56" y="336" width="190" height="26" rx="13"/>
+      <text class="txt k will" x="151" y="354" text-anchor="middle">“checkout, with a database”</text>
+    </g>
+    <g class="h s1 t350">
+      <path class="nub" d="M343 137 L352 127 L361 137 Z"/>
+      <rect class="card" x="279" y="136" width="182" height="112" rx="10"/>
+      <text class="txt i" x="289" y="156">drafted by an agent</text>
+      <text class="txt k b" x="289" y="177">Add checkout + database</text>
+      <text class="txt k mono" x="289" y="197">+ apps/checkout.yaml</text>
+      <text class="txt k mono" x="289" y="216">+ db/checkout.yaml</text>
+      <text class="txt b okt" x="289" y="236">human approves · merged</text>
+    </g>
+    <g class="h s1 t550">
+      <circle class="ring" cx="566" cy="44" r="6"/>
+      <rect class="tpill" x="579" y="34" width="82" height="22" rx="11"/>
+      <text class="txt w b" x="620" y="49.5" text-anchor="middle">+1 commit</text>
+    </g>
+    <g class="h s2 t700">
+      <rect class="pill-out" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt d b" x="981" y="44.5" text-anchor="middle">out of sync</text>
+    </g>
+    <g class="h s2 t1250">
+      <rect class="pill-in" x="934" y="28" width="94" height="24" rx="12"/>
+      <text class="txt w b" x="981" y="44.5" text-anchor="middle">in sync</text>
+    </g>
+    <g class="h s2 t1450">
+      <rect class="tpill" x="963" y="346" width="192" height="20" rx="10"/>
+      <text class="txt w b" x="1059" y="360.5" text-anchor="middle">+ checkout · Helm release</text>
+    </g>
+    <g class="h s2 t1450">
+      <rect class="tpill" x="515" y="346" width="160" height="20" rx="10"/>
+      <text class="txt w b" x="595" y="360.5" text-anchor="middle">+ checkout database</text>
+    </g>
+  </g>
+  </g>
+</svg>
+      <img class="lg door deep bs" src="file:///Users/juandavidarguello/Documents/Presentaciones/Eventos/InnerSource%20Summit%202026/assets/logos/backstage-icon-color.svg" alt="Backstage" data-step="0" data-effect="pop" data-delay="400">
+      <img class="lg door agent" src="file:///Users/juandavidarguello/Documents/Presentaciones/Eventos/InnerSource%20Summit%202026/assets/coding-agent-logo-crop.png" alt="coding agents" data-step="0" data-effect="pop" data-delay="700">
+      <img class="lg chip argo" src="file:///Users/juandavidarguello/Documents/Presentaciones/Eventos/InnerSource%20Summit%202026/assets/logos/argo-icon-color.svg" alt="Argo CD" data-step="2" data-effect="pop" data-delay="250">
+      <img class="lg chip out wide aws" src="file:///Users/juandavidarguello/Documents/Presentaciones/Eventos/InnerSource%20Summit%202026/assets/logos/aws-logo-color.svg" alt="AWS" data-step="2" data-effect="pop" data-delay="1600">
+      <img class="lg chip out wide az" src="file:///Users/juandavidarguello/Documents/Presentaciones/Eventos/InnerSource%20Summit%202026/assets/logos/azure-icon-color.svg" alt="Microsoft Azure" data-step="2" data-effect="pop" data-delay="1660">
+      <img class="lg chip out wide gcp" src="file:///Users/juandavidarguello/Documents/Presentaciones/Eventos/InnerSource%20Summit%202026/assets/logos/google-cloud-icon-color.png" alt="Google Cloud" data-step="2" data-effect="pop" data-delay="1720">
+      <img class="lg chip out k8s2" src="file:///Users/juandavidarguello/Documents/Presentaciones/Eventos/InnerSource%20Summit%202026/assets/logos/kubernetes-icon-color.svg" alt="Kubernetes" data-step="2" data-effect="pop" data-delay="1780">
+      <img class="lg chip out helm" src="file:///Users/juandavidarguello/Documents/Presentaciones/Eventos/InnerSource%20Summit%202026/assets/helm_logo.svg" alt="Helm" data-step="2" data-effect="pop" data-delay="1880">
+      <img class="lg chip out xp" src="file:///Users/juandavidarguello/Documents/Presentaciones/Eventos/InnerSource%20Summit%202026/assets/logos/crossplane-icon-color.svg" alt="Crossplane" data-step="2" data-effect="pop" data-delay="1940">
+      <!-- click widgets, one per door (opened by data-pin, see the CSS note); every example is illustrative: the checkout service, the platform CLI, the Database claim, the PR numbers -->
+      <div class="wg wg-portal" data-ui>
+        <div class="bar"><img src="file:///Users/juandavidarguello/Documents/Presentaciones/Eventos/InnerSource%20Summit%202026/assets/logos/backstage-icon-color.svg" alt="">Backstage<span class="crumb">· Create · Managed database</span><span class="sp"></span><button class="x" data-pick="portal" aria-label="close">×</button></div>
+        <div class="page">
+          <input class="go" type="checkbox" id="p08-portal-go" aria-label="create">
+          <h4>Provision a managed database</h4>
+          <div class="stp"><span class="s on"><i>1</i>Fill in parameters</span><span class="sl"></span><span class="s"><i>2</i>Review</span><span class="sl"></span><span class="s"><i>3</i>Create</span></div>
+          <div class="frm">
+            <div><label for="p08-f-name">Name *</label><input class="f" id="p08-f-name" value="checkout-db" spellcheck="false"></div>
+            <div><label for="p08-f-owner">Owner *</label><input class="f" id="p08-f-owner" value="team-payments" spellcheck="false"></div>
+            <div><label for="p08-f-engine">Engine</label><input class="f" id="p08-f-engine" value="PostgreSQL" list="p08-engines" spellcheck="false"></div>
+            <div><label for="p08-f-version">Version</label><input class="f" id="p08-f-version" value="16"></div>
+            <div><label for="p08-f-size">Size</label><input class="f" id="p08-f-size" value="small" list="p08-sizes" spellcheck="false"></div>
+            <div><label for="p08-f-env">Environment</label><input class="f" id="p08-f-env" value="production" list="p08-envs" spellcheck="false"></div>
+            <datalist id="p08-engines"><option value="PostgreSQL"><option value="MySQL"><option value="Redis"></datalist>
+            <datalist id="p08-sizes"><option value="small"><option value="medium"><option value="large"></datalist>
+            <datalist id="p08-envs"><option value="development"><option value="staging"><option value="production"></datalist>
+          </div>
+          <div class="act"><label class="btn" for="p08-portal-go"><span class="b1">Create</span><span class="b2">← Edit again</span></label><span class="hint">edit any field, then create · it opens a pull request</span></div>
+          <div class="res"><b>✔ Pull request opened</b> · <em>Add checkout database</em><br>+ db/checkout.yaml · awaiting approval · merged = deployed</div>
+        </div>
+      </div>
+      <div class="wg con wg-cli" data-ui>
+        <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">platform — zsh — 80 × 24</span><span class="sp"></span><button class="x" data-pick="cli" aria-label="close">×</button></div>
+        <div class="trm"><span class="l" style="--i:0"><span class="pr">~/platform $</span> <span class="cm cmd">platform namespace create checkout</span></span><span class="l" style="--i:7"><span class="okl">✔</span> request validated · namespace <span class="cm">checkout</span> · owner team-payments</span><span class="l" style="--i:8"><span class="okl">✔</span> wrote <span class="cm">ns/checkout.yaml</span> on branch cli/checkout</span><span class="l" style="--i:9"><span class="okl">✔</span> opened pull request <span class="cm">#1286 · Add namespace checkout</span></span><span class="l" style="--i:10"><span class="mu">  awaiting approval · merged = deployed · nothing was pushed</span></span><span class="l" style="--i:11"></span><span class="l" style="--i:11"><span class="pr">~/platform $</span><span class="cur"></span></span></div>
+      </div>
+      <div class="wg con wg-yaml" data-ui>
+        <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">db/checkout.yaml — platform</span><span class="sp"></span><button class="x" data-pick="yaml" aria-label="close">×</button></div>
+        <div class="ed"><div class="gut"><span class="l">1</span><span class="l">2</span><span class="l">3</span><span class="l">4</span><span class="l">5</span><span class="l">6</span><span class="l">7</span><span class="l">8</span><span class="l">9</span><span class="l">10</span><span class="l">11</span><span class="l">12</span><span class="l">13</span><span class="l">14</span><span class="l">15</span><span class="l">16</span></div><div class="src" contenteditable="true" spellcheck="false"><span class="l" style="--i:0"><span class="wc"># a Crossplane claim · the same fields as the form</span></span><span class="l" style="--i:1"><span class="wk">apiVersion</span>: <span class="wv">platform.example.org/v1alpha1</span></span><span class="l" style="--i:2"><span class="wk">kind</span>: <span class="wv">Database</span></span><span class="l" style="--i:3"><span class="wk">metadata</span>:</span><span class="l" style="--i:4">  <span class="wk">name</span>: <span class="wv">checkout-db</span></span><span class="l" style="--i:5">  <span class="wk">namespace</span>: <span class="wv">checkout</span></span><span class="l" style="--i:6">  <span class="wk">labels</span>:</span><span class="l" style="--i:7">    <span class="wk">owner</span>: <span class="wv">team-payments</span></span><span class="l" style="--i:8"><span class="wk">spec</span>:</span><span class="l" style="--i:9">  <span class="wk">parameters</span>:</span><span class="l" style="--i:10">    <span class="wk">engine</span>: <span class="wv">postgresql</span></span><span class="l" style="--i:11">    <span class="wk">version</span>: <span class="ws">"16"</span></span><span class="l" style="--i:12">    <span class="wk">size</span>: <span class="wv">small</span></span><span class="l" style="--i:13">    <span class="wk">environment</span>: <span class="wv">production</span></span><span class="l" style="--i:14">  <span class="wk">writeConnectionSecretToRef</span>:</span><span class="l" style="--i:15">    <span class="wk">name</span>: <span class="wv">checkout-db-conn</span></span></div></div>
+        <div class="sb">⎇ yaml/checkout-db<span class="sp"></span><span class="okl">✔</span> pull request · Add checkout database · awaiting approval</div>
+      </div>
+      <div class="wg con wg-agents" data-ui>
+        <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">claude — ~/platform</span><span class="sp"></span><button class="x" data-pick="agents" aria-label="close">×</button></div>
+        <div class="trm"><span class="l" style="--i:0"><span class="mu">╭──────────────────────────────────────────────────╮</span></span><span class="l" style="--i:0"><span class="mu">│</span> <span class="st">✻</span> <span class="cm">Welcome to Claude Code!</span>        cwd: ~/platform <span class="mu">│</span></span><span class="l" style="--i:0"><span class="mu">╰──────────────────────────────────────────────────╯</span></span><span class="l" style="--i:1"></span><span class="l" style="--i:2"><span class="pr">&gt;</span> <span contenteditable="true" spellcheck="false">Add a small PostgreSQL 16 database for the checkout service, owner team-payments, production. Open a PR.</span></span><span class="l" style="--i:3"></span><span class="l" style="--i:5"><span class="st">⏺</span> I'll draft the Database claim, wire it into checkout and open a PR for the team to review.</span><span class="l" style="--i:6"></span><span class="l" style="--i:7"><span class="okl">⏺</span> <span class="cm">Write</span>(db/checkout.yaml)</span><span class="l" style="--i:8"><span class="mu">  ⎿  kind: Database · checkout-db · postgresql 16 · small</span></span><span class="l" style="--i:9"><span class="okl">⏺</span> <span class="cm">Update</span>(apps/checkout.yaml)</span><span class="l" style="--i:10"><span class="mu">  ⎿  DATABASE_URL from the secret checkout-db-conn</span></span><span class="l" style="--i:11"><span class="okl">⏺</span> <span class="cm">Bash</span>(gh pr create --title "Add checkout database")</span><span class="l" style="--i:12"><span class="mu">  ⎿  PR #1287 opened · awaiting human approval · nothing pushed</span></span><span class="l" style="--i:13"></span><span class="l" style="--i:13"><span class="pr">&gt;</span> <span class="cur"></span></span></div>
+      </div>
+    </div>
+    <div class="callout" data-step="3" data-effect="enter"><b>“Merged” means “deployed”.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:00 · GitOps as the heart of the platform. · Oscar</span></p>
+    <p>Here is that layer. A platform is a product, and people consume it at the level they choose: through a portal; through a CLI; by writing the YAML request themselves; and, increasingly, by asking a coding agent to draft it. <em>(→ 1: the four doors converge on the pull request; merged, it enters the desired state)</em> Whatever the door, it produces the same thing: a pull request. Merged, it becomes the desired state, kept in Git, and that is the only way the desired state changes. <em>(→ 2: Argo CD reads the desired state; the green arrow converges the actual state, the dashed red one brings drift back; then the three tiles of what runs)</em> At the heart sits a loop. A controller, Argo CD, runs inside the cluster, reads the desired state, compares it with what runs, and converges; if reality drifts, it corrects it. Nobody pushes to production, not even the agent. What the loop produces is the real thing: cloud infrastructure, the cluster, the applications. <em>(→ 3: the callout)</em> Merged means deployed. That one sentence is why InnerSource applies: if a merged pull request is how the platform changes, then who may open one, who may approve it and what checks it must pass is, by definition, the governance. Hold this picture: GitOps is the heart of the platform; by the end, of the holding.</p>
+    <p class="warn">⚠ Spoken text is the manager's draft (1 Nov 2026, after the user's redesign of the figure), to be read by Oscar; ≈ 175 words ≈ 1:10 (ceiling 1:15): trim “by the end, of the holding” first, then “not even the agent”. · The rhyme with 19 is deliberate: 08 plants “GitOps is the heart of the platform”, 19 scales it to “GitOps is the heart of the holding” (19 does not change). · Only Argo CD on screen and in the spoken text (user decision 1 Nov 2026: not both engines on one slide); Flux is the alternative engine, name it if asked; the examples in 10–12 stay with Argo CD. · Coding agents are the fourth door (user, 1 Nov 2026): on screen *propose, never push*; 17 develops it (“AI proposes, GitOps disposes”); the icon is the user's own illustration (`assets/coding-agents-logo.jpeg`, square crop of its icon in `assets/coding-agents-logo-crop.png`, original kept). · Outcome images: AWS · Azure · Google Cloud on *cloud infrastructure* (the production environment, user decision 1 Nov 2026; Google Cloud icon from the user's own PPTX, AWS and Azure marks from Wikimedia Commons), Kubernetes on *the cluster*, Helm and Crossplane on *applications* (Crossplane added 1 Nov 2026 at the user's request; 11 explains it). The desired-state glyph is a git fork drawn after the user's reference `assets/branches-logo.jpeg` (trunk between two ring nodes, a branch to a third), in the deck's ink. · The YAML door carries a drawn document glyph, not the Kubernetes logo (user, 1 Nov 2026: no repeated logo); “Kubernetes API + CRD” left the screen and is still spoken as “a YAML request” (11 picks it up with Crossplane). · Off screen, the four OpenGitOps v1.0 principles (Declarative · Versioned and immutable · Pulled automatically · Continuously reconciled): the figure already shows them; ⚠ verify the exact wording if quoted. · “A portal” is the InnerSource Portal / IdP of the user's deck (slide 14), drawn with the Backstage icon introduced on 07. · The model, never “we run this”. · Bridge to 08a: “Now the neighbourhood.” · Hover preview (2 Nov 2026): hover a door, or press 1–4, to show that actor's request (a click or the same key pins and releases it; it only shows as far as the current step has revealed). · Click widgets (2 Nov 2026, pm): a click on a door (or its key) also opens that door's window over the left of the figure while the cascade runs on the right — the Backstage scaffolder form (edit any field, <em>Create</em> completes the stepper and shows the pull request; <em>← Edit again</em> reopens the form), the CLI console (the command types itself, then its output), the YAML editor (the Crossplane <code>Database</code> claim with the form's fields; editable) and the Claude Code console (the same database asked for in plain words; the request line is editable). × or the same key closes it; keys 1–4 switch windows; clicks inside a window never advance the deck. Edits are not carried between windows (there is no script in a slide). Its examples (the <em>checkout</em> service, the <code>platform</code> CLI name, the <code>Database</code> claim kind, every file path, the PR titles) are illustrative, not a real repository; Argo CD's own labels for the pill are <em>OutOfSync</em> / <em>Synced</em>, shown here as <em>out of sync → in sync</em> to match 08a.</p>
+  </aside>
+</section>
+
+</div>
+
+<div id="blk" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="counter"></div>
+<div id="notesPanel"></div>
+<script>
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const deck = $('#deck'), slides = $$('.slide'), counter = $('#counter'), notesPanel = $('#notesPanel'), progress = $('#progress');
+  const params = new URLSearchParams(location.search);
+  const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const pad = n => String(n).padStart(2, '0');
+  const LOGO = 'file:///Users/juandavidarguello/Documents/Presentaciones/Eventos/InnerSource%20Summit%202026/assets/summit-logo.png', FOOT = 'GitOps in InnerSource';
+  const TALK_MS = 30 * 60 * 1000;   // the slot length is not confirmed (slides.md header): 30 min until the committee says otherwise
+  addEventListener('error', e => { const p = document.createElement('pre'); p.id = 'audit-error'; p.textContent = 'ERROR ' + e.message + ' @' + (e.lineno || '?'); document.body.append(p); });
+
+  /* ---------- furniture: the lockup (logo + wordmark) on every slide and the footer (talk · page) on content and section slides, max step, aria ---------- */
+  const total = slides.length > 1 ? pad(slides.length) : '··';   // a single-slide render (render.mjs --slide) shows its pNN prefix over ··
+  slides.forEach((s, i) => {
+    const full = !s.classList.contains('content') && !s.classList.contains('section');   // cover, title, quote, closing: the big lockup, no footer
+    if (!s.querySelector(':scope > .lockup') && !s.hasAttribute('data-no-lockup')) {
+      const a = document.createElement('div'); a.className = full ? 'lockup' : 'lockup sm';
+      const img = document.createElement('img'); img.src = LOGO; img.alt = 'InnerSource Summit 2026';
+      const w = document.createElement('div'); w.className = 'wordmark'; w.innerHTML = full ? 'InnerSource<b>Summit 2026</b>' : '<b>InnerSource Summit 2026</b>';
+      a.append(img, w); s.prepend(a);
+    }
+    if (!full && !s.querySelector(':scope > .footer') && !s.hasAttribute('data-no-footer')) {
+      const f = document.createElement('div'); f.className = 'footer'; f.innerHTML = '<span>' + FOOT + '</span><span class="page"></span>'; s.append(f);
+    }
+    const pg = s.querySelector(':scope > .footer .page');
+    if (pg && !pg.textContent.trim()) pg.textContent = (slides.length > 1 ? pad(i + 1) : (s.className.match(/\bp(\d{2})/) || [, '01'])[1]) + ' / ' + total;
+    // a step may only switch state (data-lit-at / data-dim-at on an element that is already visible): it counts as a step too
+    const steps = [...$$('[data-step]', s).map(e => +e.dataset.step || 0), ...$$('[data-lit-at]', s).map(e => +e.dataset.litAt || 0), ...$$('[data-dim-at]', s).map(e => +e.dataset.dimAt || 0)];
+    s.dataset.max = steps.length ? Math.max(...steps) : 0;
+    if (!s.hasAttribute('aria-label')) s.setAttribute('aria-label', s.dataset.title || '');
+  });
+  $$('img[data-optional]').forEach(i => { const gone = () => i.remove(); i.addEventListener('error', gone); if (i.complete && i.naturalWidth === 0) gone(); });
+
+  const maxOf = s => +s.dataset.max || 0;
+  const stepsOf = s => $$('[data-step]', s);
+  const stepOf = e => +e.dataset.step || 0;
+
+  // the stable state of a slide at step k: .on / inert on stepped elements, .dim and .lit from data-dim-at / data-lit-at
+  function applyState(s, k) {
+    s.dataset.at = k;                                                   // the slide's current step (not data-step: that is for pieces)
+    stepsOf(s).forEach(e => { const on = stepOf(e) <= k; e.classList.toggle('on', on); e.inert = !on; e.setAttribute('aria-hidden', String(!on)); });
+    $$('[data-dim-at]', s).forEach(e => e.classList.toggle('dim', +e.dataset.dimAt <= k));
+    $$('[data-lit-at]', s).forEach(e => e.classList.toggle('lit', +e.dataset.litAt <= k));
+  }
+
+  /* ---------- PDF build mode (?print=1): stack every slide as one page, final state, no motion, and stop ---------- */
+  if (params.has('print')) {
+    document.body.classList.add('print-mode');
+    slides.forEach(s => { s.classList.add('active'); applyState(s, maxOf(s)); });
+    return;
+  }
+
+  /* ============================================================
+     Motion layer — Web Animations with cancel / pause / reduced motion (presentation-motion contract).
+     The DOM always holds the final state; every effect is a temporary layer with fill: backwards, so
+     cancelling it mid-flight simply leaves the stylesheet's own values on screen. Navigation never waits.
+     ============================================================ */
+  const motion = (function (root) {
+    const EASE = 'cubic-bezier(.16, 1, .3, 1)';
+    const pref = matchMedia('(prefers-reduced-motion: reduce)');
+    const live = new Set();
+    const onPreference = [];
+    let mode = 'system', paused = false;
+    const reduced = () => mode === 'reduce' || (mode === 'system' && pref.matches);
+    const cancel  = () => { live.forEach(a => a.cancel()); live.clear(); };
+    const sync    = () => { if (reduced()) { cancel(); return; } live.forEach(a => (paused || document.hidden) ? a.pause() : a.play()); };
+    function play(el, frames, o = {}) {
+      if (!(el instanceof Element) || !root.contains(el)) throw new TypeError('motion target must live inside #deck');
+      if (reduced()) return null;
+      const a = el.animate(frames, { duration: o.duration ?? 650, delay: o.delay ?? 0, easing: o.easing ?? EASE, fill: 'backwards' });
+      live.add(a);
+      if (paused || document.hidden) a.pause();
+      a.finished.then(() => live.delete(a), e => { live.delete(a); if (e.name !== 'AbortError') console.error('motion:', e); });
+      return a;
+    }
+    pref.addEventListener('change', () => { sync(); onPreference.forEach(f => f()); });
+    document.addEventListener('visibilitychange', () => { document.body.classList.toggle('hidden-tab', document.hidden); sync(); });
+    // freeze every live effect at t ms (headless motion captures); an effect already over at t is finished instead, so its
+    // cleanup runs (flow dots are removed) and the element shows its stylesheet state
+    const seek = t => [...live].forEach(a => { const end = a.effect.getComputedTiming().endTime; if (t >= end) a.finish(); else { a.pause(); a.currentTime = t; } });
+    return { play, cancel, seek, onPreference, get reduced() { return reduced(); }, setMode(v) { mode = v; sync(); }, setPaused(v) { paused = v; sync(); } };
+  })(deck);
+  let urlMode = params.get('motion'); if (!['reduce', 'full', 'system'].includes(urlMode)) urlMode = 'system';
+  if (params.get('check') === '1') urlMode = 'reduce';                 // the audit measures the stable state only
+  motion.setMode(urlMode);
+
+  /* ---------- effect vocabulary (durations in ms; the stylesheet always owns the final look) ---------- */
+  const T = { fade: 380, enter: 620, draw: 700, gap: 90 };
+  const RISE = y => [{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: 'translateY(0)' }];
+  const fx = {
+    fade:  (el, o = {}) => motion.play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: T.fade, ...o }),
+    rise:  (el, o = {}) => motion.play(el, RISE(o.y ?? 16), { duration: T.enter, ...o }),
+    drop:  (el, o = {}) => motion.play(el, [{ opacity: 0, transform: `translateY(-${o.y ?? 16}px)` }, { opacity: 1, transform: 'translateY(0)' }], { duration: T.enter, ...o }),
+    slide: (el, o = {}) => motion.play(el, [{ opacity: 0, transform: `translateX(${o.x ?? -14}px)` }, { opacity: 1, transform: 'translateX(0)' }], { duration: T.enter, ...o }),
+    pop:   (el, o = {}) => motion.play(el, [{ opacity: 0, transform: `scale(${o.from ?? .94})` }, { opacity: 1, transform: 'scale(1)' }], { duration: T.enter, ...o }),
+    // a horizontal HTML connector (.arr: bar + CSS head + label): revealed from its start to its head
+    sweep: (el, o = {}) => motion.play(el, [{ clipPath: `inset(${o.top ?? -26}px 100% ${o.bottom ?? -12}px 0)` }, { clipPath: `inset(${o.top ?? -26}px -8px ${o.bottom ?? -12}px 0)` }], { duration: 360, easing: 'linear', ...o }),
+    // the highlighter sweeps over a .hl span
+    mark:  (el, o = {}) => motion.play(el, [{ backgroundColor: 'rgba(255, 197, 97, 0)' }, { backgroundColor: 'rgba(255, 197, 97, 0.45)' }], { duration: 460, ...o }),
+    // an SVG path: the stroke grows from its start (a dashed path is revealed by a clip in its direction instead);
+    // the arrowhead marker is withheld until the stroke arrives (restored on finish or cancel)
+    draw(path, o = {}) {
+      const len = path.getTotalLength(); if (!len) return null;
+      let a;
+      if (getComputedStyle(path).strokeDasharray === 'none') {
+        a = motion.play(path, [{ strokeDasharray: `${len} ${len}`, strokeDashoffset: len }, { strokeDasharray: `${len} ${len}`, strokeDashoffset: 0 }], { duration: T.draw, ...o });
+      } else {
+        const p0 = path.getPointAtLength(0), p1 = path.getPointAtLength(len), bb = path.getBBox(), m = '-10px';
+        const hz = bb.width >= bb.height, fw = hz ? p1.x >= p0.x : p1.y >= p0.y;
+        const hide = hz ? (fw ? `inset(${m} 100% ${m} ${m})` : `inset(${m} ${m} ${m} 100%)`) : (fw ? `inset(${m} ${m} 100% ${m})` : `inset(100% ${m} ${m} ${m})`);
+        a = motion.play(path, [{ clipPath: hide + ' fill-box' }, { clipPath: `inset(${m} ${m} ${m} ${m}) fill-box` }], { duration: T.draw, easing: 'linear', ...o });
+      }
+      const mk = path.getAttribute('marker-end');
+      if (a && mk) { path.removeAttribute('marker-end'); const back = () => path.setAttribute('marker-end', mk); a.finished.then(back, back); }
+      return a;
+    },
+    seq(els, f, { start = 0, gap = T.gap, ...o } = {}) { Array.from(els).forEach((el, k) => f(el, { ...o, delay: start + k * gap })); },
+  };
+
+  const rowsOf = el => { const tr = $$('tr', el); if (tr.length) return tr; const li = $$('li', el); if (li.length) return li; return [...el.children]; };
+  const pathsOf = el => el.matches('path') ? [el] : $$('path', el);
+  const piecesOf = el => { const p = $$('.piece', el); return p.length ? p : [...el.children]; };
+
+  // dia: a figure assembles — pieces rise one after another, connectors draw, stray texts fade; non-SVG children enter
+  function dia(el, base) {
+    const svg = el.matches('svg') ? el : el.querySelector('svg');
+    if (!svg) { [...el.children].forEach((c, k) => fx.rise(c, { delay: base + k * 120, y: 12 })); return; }
+    if (svg !== el) [...el.children].filter(c => c !== svg).forEach((c, k) => fx.rise(c, { delay: base + k * 120, y: 12 }));
+    const root = el.matches('svg, svg *') ? el : svg;
+    piecesOf(root).forEach((p, k) => motion.play(p, RISE(14), { duration: 620, delay: base + 120 + k * 90 }));
+    $$('path.ln', root).forEach((p, k) => fx.draw(p, { delay: base + 260 + k * 70 }));
+    $$(':scope > text', root).forEach(t => fx.fade(t, { duration: 500, delay: base + 900 }));
+  }
+  // flow: the request travels — pieces in order (data-delay="ms" on a piece offsets it), each path.ln drawn in sequence,
+  // a dot runs along each connector once (data-nodot skips it; data-stop="0.6" stops it at 60 % with a red pulse: a 403 never
+  // reaches the tool), the destination (data-to="id") gets a brief emphasis. Temporary layer only: with reduced motion nothing
+  // moves and the DOM is already the final state; the dot does not exist in the final state (created and removed by this code).
+  function flow(el, base) {
+    if (motion.reduced) return;
+    const svg = el.closest('svg') || el.querySelector('svg'); if (!svg) { dia(el, base); return; }
+    const NS = 'http://www.w3.org/2000/svg';
+    piecesOf(el).forEach((p, k) => motion.play(p, RISE(14), { duration: 600, delay: base + (p.dataset.delay !== undefined ? +p.dataset.delay : k * 88) }));
+    const paths = $$('path.ln', el), gap = Math.min(420, Math.max(240, 2600 / Math.max(paths.length, 1)));
+    paths.forEach((p, k) => {
+      const t = base + 240 + k * gap, len = p.getTotalLength();
+      fx.draw(p, { duration: 650, delay: t });
+      if (p.hasAttribute('data-nodot') || !len) return;
+      const stop = Math.min(1, Math.max(0.05, parseFloat(p.dataset.stop) || 1));
+      const n = Math.max(8, Math.min(70, Math.round(len * stop / 10))), frames = [];
+      for (let j = 0; j <= n; j++) { const q = p.getPointAtLength(len * stop * j / n); frames.push({ offset: j / n, transform: `translate(${q.x}px, ${q.y}px)`, opacity: j === 0 || (j === n && stop === 1) ? 0 : 1 }); }
+      const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', '5.5');
+      const tone = ['bad', 'ok', 'g', 'w', 'y'].find(c => p.classList.contains(c)) || (p.dataset.dot || '');
+      dot.setAttribute('class', 'flow-dot' + (tone ? ' ' + tone : '')); dot.setAttribute('aria-hidden', 'true'); svg.append(dot);
+      const dd = Math.max(650, Math.min(1100, len * stop * 1.6)), td = t + 220, done = () => dot.remove();
+      const an = motion.play(dot, frames, { duration: dd, delay: td, easing: 'linear' });
+      if (!an) { done(); return; }
+      if (stop < 1) {   // stopped at a gate: a short red pulse, then gone
+        const q = p.getPointAtLength(len * stop);
+        an.finished.then(() => {
+          dot.setAttribute('class', 'flow-dot bad');
+          const pulse = motion.play(dot, [{ transform: `translate(${q.x}px, ${q.y}px) scale(1)`, opacity: 1 }, { transform: `translate(${q.x}px, ${q.y}px) scale(2.2)`, opacity: 0 }], { duration: 420, easing: 'ease-out' });
+          if (pulse) pulse.finished.then(done, done); else done();
+        }, done);
+      } else an.finished.then(done, done);
+      const to = p.dataset.to && svg.querySelector('#' + CSS.escape(p.dataset.to));
+      if (to) motion.play(to, [{ transform: 'scale(1)', composite: 'add' }, { transform: 'scale(1.035)', composite: 'add' }, { transform: 'scale(1)', composite: 'add' }], { duration: 320, delay: td + dd - 100, easing: 'cubic-bezier(.4,0,.2,1)' });
+    });
+  }
+  function effect(el, base) {
+    const kind = el.dataset.effect || 'enter';
+    const d = base + (+el.dataset.delay || 0);
+    switch (kind) {
+      case 'fade':    fx.fade(el, { delay: d }); break;
+      case 'drop':    fx.drop(el, { delay: d }); break;
+      case 'slide':   fx.slide(el, { delay: d }); break;
+      case 'pop':     fx.pop(el, { delay: d }); break;
+      // ride: the element travels along the wire to its final place (data-ride = distance in px it comes from, default 120),
+      // at constant speed, and lands on the stylesheet's own opacity — so with data-dim-at it arrives and goes out there
+      case 'ride':    { const r = +el.dataset.ride || 120, end = getComputedStyle(el).opacity; motion.play(el, [{ opacity: 1, transform: `translateX(${-r}px)` }, { offset: .78, opacity: 1, transform: 'translateX(0)' }, { opacity: end, transform: 'translateX(0)' }], { duration: 900 + Math.min(600, r), delay: d, easing: 'cubic-bezier(.4, 0, .2, 1)' }); break; }
+      case 'sweep':   { const arrs = el.matches('.arr') ? [el] : $$('.arr', el); if (!el.matches('.arr')) fx.fade(el, { delay: d, duration: 220 }); arrs.forEach((a, k) => fx.sweep(a, { delay: d + k * 120 })); break; }
+      case 'mark':    fx.fade(el, { delay: d, duration: 300 }); $$('.hl', el).forEach((h, k) => fx.mark(h, { delay: d + 260 + k * 140 })); break;
+      case 'stagger': [...el.children].forEach((c, k) => motion.play(c, RISE(14), { duration: 600, delay: d + k * 85 })); break;
+      case 'rows':    rowsOf(el).forEach((r, k) => motion.play(r, RISE(10), { duration: 520, delay: d + k * 60 })); break;
+      case 'draw':    fx.fade(el, { delay: d, duration: 200 }); pathsOf(el).forEach((p, k) => fx.draw(p, { delay: d + k * 110 })); break;
+      case 'dia':     dia(el, d); break;
+      case 'flow':    flow(el, d); break;
+      case 'rise': case 'enter': default: fx.rise(el, { delay: d });
+    }
+  }
+
+  /* ---------- state → DOM ---------- */
+  let i = clamp((parseInt(location.hash.slice(1), 10) || 1) - 1, 0, slides.length - 1);
+  let step = parseInt((location.hash.split('.')[1] || '0'), 10) || 0;
+  const stepsAll = params.get('steps') === 'all';
+  let tx = 0, first = true;
+
+  // render(n, k, o): slide n at step k, as the stable final state; o.fade crossfades from the previous slide,
+  // o.enter plays the slide's entry score (data-step="0" pieces, in DOM order), o.stepAnim plays the score of
+  // the pieces that just switched on. Every path cancels first; nothing here creates content.
+  function render(n, k, o = {}) {
+    motion.cancel();
+    const from = slides[i];
+    i = clamp(n, 0, slides.length - 1);
+    const s = slides[i];
+    step = stepsAll ? maxOf(s) : clamp(k, 0, maxOf(s));
+    const changed = from !== s;
+    const was = new Set(stepsOf(s).filter(e => e.classList.contains('on')));
+    slides.forEach(x => { x.classList.remove('leaving'); x.classList.toggle('active', x === s); x.inert = x !== s; });
+    applyState(s, step);
+    if (changed) { delete s.dataset.show; delete s.dataset.pin; }      // hover previews reset on arrival
+    if (changed || first) syncClips();                                 // a step change must not restart a clip
+    syncStepClips(o);                                                  // step clips: play on their step with its score, hold their last frame otherwise
+    first = false;
+    paint();
+
+    if (o.fade && changed) {   // the outgoing slide stays underneath until the new one is opaque (the shared bar never dips)
+      const id = ++tx;
+      const a = motion.play(s, [{ opacity: 0 }, { opacity: 1 }], { duration: o.enter ? 440 : 300, easing: 'ease-out' });
+      if (a) { from.classList.add('leaving'); const done = () => { if (id === tx) from.classList.remove('leaving'); }; a.finished.then(done, done); }
+    }
+    if (o.enter) {
+      const body = s.querySelector('.body');
+      if (body && changed) motion.play(body, [{ transform: 'translateX(16px)' }, { transform: 'translateX(0)' }], { duration: 520 });
+      stepsOf(s).filter(e => stepOf(e) === 0).forEach((e, j) => effect(e, 200 + j * T.gap));
+    }
+    if (o.stepAnim) stepsOf(s).filter(e => stepOf(e) === step && !was.has(e)).forEach((e, j) => effect(e, j * T.gap));
+  }
+
+  // Navigation: → reveals the next step, then advances; ← hides the last step, then goes back, arriving fully revealed.
+  // A jump forward enters with its score; a jump back arrives revealed.
+  function next() { if (i === 0 && timer.idle()) timer.start(); if (step < maxOf(slides[i])) render(i, step + 1, { stepAnim: true }); else if (i < slides.length - 1) render(i + 1, 0, { fade: true, enter: true }); }
+  function prev() { if (step > 0) render(i, step - 1, {}); else if (i > 0) render(i - 1, Infinity, { fade: true }); }
+  function jump(n) { n = clamp(n, 0, slides.length - 1); if (n !== i) render(n, n > i ? 0 : Infinity, { fade: true, enter: n > i }); }
+  function replay() { const s = slides[i]; stepsOf(s).forEach(e => e.classList.remove('on')); render(i, step, step ? { stepAnim: true } : { enter: true }); }
+  function revealAll() { render(i, Infinity, { stepAnim: true }); }
+
+  /* ---------- counter, progress, notes (with the talk timer) ---------- */
+  const timer = (function () {
+    let t0 = null, acc = 0;
+    const fmt = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    return {
+      idle: () => !t0 && acc === 0,
+      running: () => !!t0,
+      elapsed: () => acc + (t0 ? Date.now() - t0 : 0),
+      start() { if (!t0) t0 = Date.now(); paintHead(); },
+      toggle() { if (t0) { acc += Date.now() - t0; t0 = null; } else t0 = Date.now(); paintHead(); },
+      reset() { t0 = null; acc = 0; paintHead(); },
+      text() { const e = this.elapsed(); return (t0 ? '▶ ' : '⏸ ') + fmt(e) + ' / 30:00' + (e > TALK_MS ? ' · OVER' : ''); },
+    };
+  })();
+  function paintHead() {
+    const s = slides[i], h = notesPanel.querySelector('.head'); if (!h) return;
+    h.innerHTML = `<span><b>${i + 1} / ${slides.length}</b> · ${(s.dataset.title || '')} · step ${step} / ${maxOf(s)}</span><span>this slide: ${s.dataset.time || '—'} · talk ${timer.text()}</span>`;
+  }
+  function paint() {
+    counter.textContent = (i + 1) + ' / ' + slides.length + (motion.reduced ? ' · motion off' : '');
+    progress.style.width = (slides.length > 1 ? (i / (slides.length - 1)) * 100 : 0) + '%';
+    const notes = slides[i].querySelector('.notes');
+    notesPanel.innerHTML = '<div class="head"></div>' + (notes ? notes.innerHTML : '<em>No notes.</em>');
+    paintHead();
+    history.replaceState(null, '', '#' + (i + 1) + (step ? '.' + step : ''));
+  }
+  setInterval(() => { if (timer.running() && document.body.classList.contains('show-notes')) paintHead(); }, 1000);
+
+  /* ---------- looping clips: <video data-rate data-loop-start data-loop-end data-reveal-at> plays only on its slide;
+     at data-reveal-at seconds it reveals the slide's [data-step][data-auto] step(s) through the same render path as a key ---------- */
+  const clips = $$('.slide video[data-loop-end]');
+  function autoReveal(s) {
+    if (s !== slides[i]) return;
+    const k = Math.max(0, ...stepsOf(s).filter(e => e.hasAttribute('data-auto')).map(stepOf));
+    if (k > step) render(i, k, { stepAnim: true });
+  }
+  clips.forEach(v => {
+    const rate = parseFloat(v.dataset.rate) || 1, start = parseFloat(v.dataset.loopStart) || 0, end = parseFloat(v.dataset.loopEnd);
+    const apply = () => { v.playbackRate = rate; v.defaultPlaybackRate = rate; };
+    apply(); v.addEventListener('loadedmetadata', apply); v.addEventListener('play', apply);
+    v.addEventListener('ratechange', () => { if (v.playbackRate !== rate) apply(); });
+    const revealAt = parseFloat(v.dataset.revealAt);
+    const wrap = () => { if (!isNaN(revealAt) && v.currentTime >= revealAt) autoReveal(v.closest('.slide')); if (v.currentTime >= end) v.currentTime = start; };
+    const tick = () => { if (v.paused) return; wrap(); requestAnimationFrame(tick); };
+    v.addEventListener('play', () => requestAnimationFrame(tick));
+    v.addEventListener('timeupdate', wrap);
+    v.addEventListener('ended', () => { v.currentTime = start; v.play(); });
+  });
+  function syncClips() {
+    clips.forEach(v => {
+      const active = v.closest('.slide').classList.contains('active');
+      if (active) { v.currentTime = parseFloat(v.dataset.loopStart) || 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      else if (!v.paused) v.pause();
+    });
+  }
+
+  /* ---------- step clips: <video data-play-at="k"> (no data-loop-end) plays once from its start when step k switches on with
+     its score (→, R, A); shown without motion (←, a jump back, reduced motion, the audit) it holds its last frame; below step k,
+     or on any other slide, it is rewound and stopped. It never loops: a video without data-loop-end stays on its last frame when
+     it ends. In ?print=1 every video is hidden, so the slide carries a .print-only image of the last frame next to it. ---------- */
+  const stepClips = $$('.slide video[data-play-at]');
+  function syncStepClips(o = {}) {
+    stepClips.forEach(v => {
+      const at = +v.dataset.playAt || 0, s = v.closest('.slide');
+      const due = () => s === slides[i] && step >= at;                 // re-checked when a deferred seek fires
+      if (!due()) { v.classList.remove('held'); if (!v.paused) v.pause(); if (v.currentTime) v.currentTime = 0; return; }
+      if (o.stepAnim && step === at && !motion.reduced) { v.classList.remove('held'); v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); return; }
+      if (!v.paused) return;                                             // playing already (a later step of the same slide)
+      // held: the .print-only image next to the video shows its last frame (deterministic, also for the headless audit); the seek
+      // below is only the fallback when that image is missing (a seek alone does not always paint before a headless capture)
+      v.classList.add('held');
+      const toEnd = () => { if (due() && v.paused && isFinite(v.duration)) v.currentTime = Math.max(0, v.duration - 0.1); };
+      if (v.readyState >= 1) toEnd(); else v.addEventListener('loadedmetadata', toEnd, { once: true });
+    });
+  }
+
+  /* ---------- hover previews: hovering a [data-pick] cell sets data-show on its slide (the slide's CSS reacts);
+     a click pins it (and is not a slide advance); keys 1–9 pin the n-th cell for a clicker ---------- */
+  function pin(sl, k) { if (sl.dataset.pin === k) { delete sl.dataset.pin; delete sl.dataset.show; } else { sl.dataset.pin = k; sl.dataset.show = k; } }
+  $$('[data-pick]').forEach(el => {
+    const sl = el.closest('.slide'), k = el.dataset.pick;
+    el.addEventListener('mouseenter', () => { if (!sl.dataset.pin) sl.dataset.show = k; });
+    el.addEventListener('mouseleave', () => { if (!sl.dataset.pin) delete sl.dataset.show; });
+    el.addEventListener('click', e => { e.stopPropagation(); pin(sl, k); });
+  });
+  function pinByKey(d) { const el = $$('[data-pick]', slides[i])[Number(d) - 1]; if (el) pin(slides[i], el.dataset.pick); }
+
+  /* ---------- reduced motion: follows the OS setting; M toggles it by hand (shown in the counter) ---------- */
+  const html = document.documentElement;
+  let manual = urlMode;
+  function reflectMotion() { html.classList.toggle('reduce-motion', motion.reduced); paint(); }
+  function toggleMotion() { manual = manual === 'reduce' ? 'system' : 'reduce'; motion.setMode(manual); reflectMotion(); render(i, step, {}); }
+  motion.onPreference.push(reflectMotion);
+
+  let paused = false;
+  function setPaused(v) { paused = v; motion.setPaused(v); document.body.classList.toggle('paused', v); }
+  async function fullscreen() { try { if (document.fullscreenElement) await document.exitFullscreen(); else await html.requestFullscreen(); } catch {} }
+
+  function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 720); deck.style.setProperty('--scale', s * 0.985); }
+
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+    const k = e.key, kl = k.toLowerCase();
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); e.shiftKey ? jump(i + 1) : next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); e.shiftKey ? jump(i - 1) : prev(); }
+    else if (k === 'Home') jump(0);
+    else if (k === 'End') jump(slides.length - 1);
+    else if (kl === 'n') { document.body.classList.toggle('show-notes'); paintHead(); }
+    else if (kl === 'r') replay();
+    else if (kl === 'a') revealAll();
+    else if (kl === 'm') toggleMotion();
+    else if (kl === 'f') fullscreen();
+    else if (kl === 't') { if (e.shiftKey) timer.reset(); else timer.toggle(); }
+    else if (kl === 'b') { $('#blk').classList.toggle('on'); setPaused($('#blk').classList.contains('on')); }
+    else if (k === 'Escape') { $('#blk').classList.remove('on'); setPaused(false); }
+    else if (/^[1-9]$/.test(k)) pinByKey(k);
+  });
+  $('#blk').addEventListener('click', () => { $('#blk').classList.remove('on'); setPaused(false); });
+  addEventListener('click', (e) => { if (e.target.closest('a, button, input, select, textarea, label, [contenteditable], #notesPanel, [data-pick], [data-ui]')) return; next(); });   // data-ui: an interactive region of a slide (a widget): clicks inside never advance
+  addEventListener('hashchange', () => { const [a, b] = location.hash.slice(1).split('.').map(Number); const n = clamp((a || 1) - 1, 0, slides.length - 1), s = b || 0; if (n !== i || s !== step) render(n, s, { fade: n !== i, enter: n > i }); });
+  addEventListener('resize', fit);
+  addEventListener('pagehide', () => motion.cancel());
+  let uiTimer; addEventListener('pointermove', () => { document.body.classList.add('ui-on'); clearTimeout(uiTimer); uiTimer = setTimeout(() => document.body.classList.remove('ui-on'), 1800); });
+
+  fit();
+  reflectMotion();
+  // ?play=1 with #n.k: arrive at step k-1 and reveal step k with its score (k = 0: the entry score); with &at=T every effect is
+  // frozen at T ms, so a headless capture shows the exact state of the motion at that instant (deck/tools/render.mjs --mid)
+  if (params.has('play')) {
+    const k = step;   // render() rewrites `step`, so keep the target
+    if (k > 0) { render(i, k - 1, {}); render(i, k, { stepAnim: true }); } else render(i, 0, { enter: true });
+    const at = +params.get('at'); if (at > 0) motion.seek(at);
+    if (params.has('debug')) { const d = document.createElement('pre'); d.id = 'play-debug'; d.textContent = 'step=' + step + ' max=' + maxOf(slides[i]) + ' reduced=' + motion.reduced + ' anims=' + document.getAnimations().map(a => (a.effect && a.effect.target ? a.effect.target.tagName + '.' + (a.effect.target.getAttribute('class') || '').split(' ')[0] : '?') + ':' + a.playState + '@' + Math.round(a.currentTime || 0)).join(' | '); document.body.append(d); }
+  } else render(i, step, { enter: true });
+
+  /* ============================================================
+     Audit (?check=1, used by deck/tools/render.mjs): per slide at its final step — leaf elements outside the safe box
+     (content: y 86–654, x 44–1236 besides the lockup/footer/h2; full-page canvases: the 1280×720 page), an h2 that reaches the body,
+     text under 12.5 px effective (SVG text scaled by its viewBox) — then the state machine: next / prev / reveal / jump.
+     ============================================================ */
+  if (params.get('check') === '1') {
+    motion.setMode('reduce'); html.classList.add('reduce-motion');
+    deck.style.transform = 'none'; deck.style.top = '0'; deck.style.left = '0';
+    const out = [];
+    const SKIP = '.lockup, .footer, .notes, #counter, #notesPanel, #progress, #blk, .print-only, .flow-dot';
+    const desc = (el, r) => el.tagName.toLowerCase() + (el.getAttribute('class') ? '.' + String(el.getAttribute('class')).split(' ')[0] : '') + '@t' + Math.round(r.top) + '/b' + Math.round(r.bottom) + '/l' + Math.round(r.left) + '/r' + Math.round(r.right) + ' «' + el.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) + '»';
+    slides.forEach((s, gi) => {
+      render(gi, maxOf(s), {});
+      const content = s.classList.contains('content');
+      const box = content ? { t: 86, b: 654, l: 44, r: 1236 } : { t: -0.5, b: 720, l: -0.5, r: 1280 };   // content: the template's body region (48..1232 × 186..650) with 4 px of grace; full-page canvases: the page
+      const bad = [], small = []; let maxB = 0;
+      if (content) { const h = s.querySelector(':scope > h2'); if (h) { const rr = h.getBoundingClientRect(); if (rr.bottom > 186.5) bad.push('h2 reaches the body: bottom ' + Math.round(rr.bottom) + ' > 186 (one line: shorten it, or h2.long) «' + h.textContent.trim().slice(0, 50) + '»'); if (rr.right > 1232.5) bad.push('h2 past the body edge @r' + Math.round(rr.right)); } }
+      $$('*', s).forEach(el => {
+        if (el.closest(SKIP) || el.matches(SKIP) || (content && el.closest('h2'))) return;
+        const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
+        if (r.bottom > maxB) maxB = r.bottom;
+        const leaf = !el.querySelector('*');
+        const over = r.bottom > box.b + 0.5 || r.right > box.r + 0.5 || r.left < box.l - 0.5 || r.top < box.t - 0.5;
+        if (over && leaf) bad.push(desc(el, r));
+        const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+        if (own) {
+          let fs = parseFloat(getComputedStyle(el).fontSize);
+          const svg = el.closest('svg'); if (svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) fs *= svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+          if (fs < 12.45) small.push(desc(el, r) + ' ' + fs.toFixed(1) + 'px');
+        }
+      });
+      const status = bad.length ? 'OVERFLOW' : small.length ? 'SMALL' : 'ok';
+      out.push(`${pad(gi + 1)} ${status.padEnd(8)} max-bottom=${Math.round(maxB)} limit=${box.b} steps=${maxOf(s)} ${s.dataset.title || ''}` + (bad.length ? '\n     ' + bad.slice(0, 8).join('\n     ') : '') + (small.length ? '\n     small: ' + small.slice(0, 8).join('\n     small: ') : ''));
+    });
+    const t = []; const probe = slides.findIndex(s => maxOf(s) >= 2);
+    if (probe < 0) t.push('states: no slide with ≥ 2 steps; state test skipped');
+    else {
+      const on = () => $$('[data-step].on', slides[probe]).length;
+      render(probe, 0, {}); const on0 = on(); next(); const on1 = on(); prev(); const back = on(); revealAll(); const onAll = on(), total = stepsOf(slides[probe]).length;
+      jump(0); const act = slides.filter(s => s.classList.contains('active')).length; motion.cancel(); const anims = document.getAnimations().length;
+      const hidden = $$('[data-step]:not(.on)', slides[probe]); const inertOk = hidden.every(e => e.inert);
+      t.push(`states: step0=${on0} step1=${on1} back=${back} all=${onAll}/${total} active-after-jump=${act} animations-after-cancel=${anims} hidden-inert=${inertOk}`);
+    }
+    const pre = document.createElement('pre'); pre.id = 'audit'; pre.textContent = out.join('\n') + '\n' + t.join('\n'); document.body.append(pre);
+    document.title = 'AUDIT ' + (out.some(l => /OVERFLOW|SMALL/.test(l)) ? 'FAIL' : 'OK');
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!-- ══════════════ 13 · CONTRIBUTION FLOW ══════════════ -->
+<section class="slide content light p13" data-title="The pull request as the unit of contribution" data-time="1:15">
+  <style>
+    .p13 .row { position: relative; margin-top: 14px; }
+    .p13 .row .step p { font-size: 18px; }
+    .p13 .row .step h3 { font-size: 22px; }
+    .p13 .row.steps::before { display: none; }
+    .p13 .row .step h3 { white-space: nowrap; }
+    .p13 .track { position: absolute; left: 0; top: 0; width: 1184px; height: 60px; overflow: visible; pointer-events: none; }
+    .p13 .callout { margin-top: 40px; font-size: 22px; }
+  </style>
+  <h2><span class="k">Part 4 · Governance, written down</span>The pull request is the unit of contribution</h2>
+  <div class="body stack">
+    <div class="row steps n6">
+      <div class="step" data-step="1">
+        <div class="badge">1</div><h3>Need</h3><p>a company engineer needs something the platform doesn't do</p>
+      </div>
+      <div class="step" data-step="1" data-delay="700">
+        <div class="badge">2</div><h3>PR to the base</h3><p>against the InnerSource repo, never a fork</p>
+      </div>
+      <div class="step" data-step="2" data-delay="550">
+        <div class="badge">3</div><h3>Checks</h3><p>lint, policy tests, plan / diff, preview on an ephemeral cluster</p>
+      </div>
+      <div class="step" data-step="2" data-delay="900">
+        <div class="badge">4</div><h3>Review</h3><p>the Trusted Committers that <code>CODEOWNERS</code> names</p>
+      </div>
+      <div class="step" data-step="3" data-delay="550">
+        <div class="badge">5</div><h3>Merge + tag</h3><p>a new platform release</p>
+      </div>
+      <div class="step" data-step="3" data-delay="900">
+        <div class="badge">6</div><h3>Bump</h3><p>each company raises its ref when ready; merged = deployed where it is referenced</p>
+      </div>
+      <svg class="dia track" viewBox="0 0 1184 60" aria-hidden="true">
+        <g data-step="1" data-effect="flow"><path class="ln" d="M60 30 H194"/></g>
+        <g data-step="2" data-effect="flow"><path class="ln" d="M260 30 H395 M461 30 H595"/></g>
+        <g data-step="3" data-effect="flow"><path class="ln" d="M661 30 H795 M861 30 H996"/></g>
+        <circle class="flow-dot" data-step="3" data-effect="pop" data-delay="1150" cx="996" cy="30" r="7"/>
+      </svg>
+    </div>
+    <div class="callout" data-step="3" data-delay="2000"><b>Contributing back is cheaper than forking,</b> and the contributor keeps a stake in the result (30 Day Warranty).</div>
+    <div class="steps strip" data-step="0" data-effect="stagger">
+      <div class="step lit"><div class="badge">1</div><h3>Pull requests as the unit of contribution</h3></div>
+      <div class="step dim"><div class="badge">2</div><h3>Trusted Committers in <code>CODEOWNERS</code></h3></div>
+      <div class="step dim"><div class="badge">3</div><h3>Policy-as-code guardrails</h3></div>
+      <div class="step dim"><div class="badge">4</div><h3>A control plane where merged means deployed</h3></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:15 · The pull request as the unit of contribution. · Juan David</span></p>
+    <p>Governance starts with the unit of contribution. <em>(→ 1: Need and PR to the base, the dot runs between them)</em> Not a ticket to a central team: a pull request to the shared platform. <em>(→ 2: Checks and Review, the dot runs on)</em> The checks run before any human looks, and a preview cluster shows the change for real. The reviewers are not a board; they are the Trusted Committers named next to the code. <em>(→ 3: Merge + tag, Bump and the callout)</em> After the merge there is a release, and each company decides when to take it. The contributor stays around for the first weeks, the way the 30 Day Warranty pattern describes.</p>
+    <p class="warn">⚠ "30 Day Warranty" is an InnerSource Commons pattern: verify the name. · Ephemeral preview clusters for platform PRs: say "a preview environment" if the group has no ephemeral-cluster tooling yet. · The bottom strip is the four mechanisms of the abstract, mechanism 1 lit; it returns on 14 and 15 and whole on 16.</p>
+  </aside>
+</section>

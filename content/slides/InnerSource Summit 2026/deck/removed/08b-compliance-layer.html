@@ -1,0 +1,31 @@
+<!-- ══════════════ 08b · COMPLIANCE LAYER ══════════════ -->
+<section class="slide content light p08b" data-title="GitOps as a reusable compliance layer: policies, security, observability and cost, declared once and reconciled onto platforms of any kind" data-time="0:45">
+  <style>
+    .p08b .fig { position: relative; width: 1184px; height: 386px; margin-top: -2px; }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px) */
+    .p08b .lg { position: absolute; display: block; object-fit: contain; }
+    .p08b .lg.ff { width: 32px; height: 32px; top: 162px; }
+    .p08b .lg.ar { left: 27px; }
+    .p08b .lg.fl { left: 81px; }
+    .p08b .lg.tl { width: 28px; height: 28px; top: 281px; }
+    .p08b .lg.k8s { left: 99px; }
+    .p08b .lg.xp { left: 338px; }
+    .p08b .callout { margin-top: 6px; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>Declared once, reconciled on <em>every platform</em></h2>
+  <div class="body">
+    <div class="fig">
+      <!-- @figure: 08b-compliance-layer-bands.svg -->
+      <img class="lg ff ar" src="assets/logos/argo-icon-color.svg" alt="Argo CD" data-step="1" data-effect="pop" data-delay="300">
+      <img class="lg ff fl" src="assets/logos/flux-icon-color.svg" alt="Flux" data-step="1" data-effect="pop" data-delay="400">
+      <img class="lg tl k8s" src="assets/logos/kubernetes-icon-color.svg" alt="Kubernetes" data-step="1" data-effect="pop" data-delay="700">
+      <img class="lg tl xp" src="assets/logos/crossplane-icon-color.svg" alt="Crossplane" data-step="1" data-effect="pop" data-delay="800">
+    </div>
+    <div class="callout" data-step="2" data-effect="enter" data-delay="500"><b>Declare compliance once;</b> the same layer governs platforms of any kind.</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">0:45 · Compliance as a layer. · Oscar</span></p>
+    <p>And the code is not written for one kind of building. Policies, security, observability, cost: declared once, in the platform repository, <em>(→ 1: the reconciled band with Argo CD and Flux, then the five platforms)</em> and reconciled onto anything that speaks a declarative API: Kubernetes clusters; cloud resources, through Crossplane; the creation of the clusters themselves; data and machine-learning platforms; and, next, agentic platforms. <em>(→ 2: the two "comes for free" lines and the callout)</em> Two things come for free with the loop. Drift is corrected, not just reported. And the trace is the git history: who changed what, when, approved by whom. How the policies are written and enforced is Part 4; here the point is the layer: declare compliance once, and the same layer governs platforms of any kind.</p>
+    <p class="warn">⚠ Spoken text is the planner's draft (29 Oct 2026), to be read by Oscar; ≈ 105 words ≈ 0:43, so 0:45 is a proposal. · Layer level only: no Kyverno / OPA, no PR + admission (that is 15, Part 4), no CODEOWNERS (14) on this slide; point to Part 4 if asked. · "Cluster creation" = the clusters themselves are provisioned by reconciliation too (OpenTofu / Crossplane in the notes; no tool on screen). · "Data &amp; ML platforms" and "cluster creation" are examples of reach (anything with a declarative API), not an inventory of the group: the model, the design, never "we run this". · "Cost" links to OpenCost on 05a without naming it. · Bridge to 08c: "The newest building in the neighbourhood is the agentic platform…" · Logos (Argo CD, Flux, Kubernetes, Crossplane) are HTML overlays, never &lt;image&gt; in the SVG.</p>
+  </aside>
+</section>

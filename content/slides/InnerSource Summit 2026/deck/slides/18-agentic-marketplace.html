@@ -1,0 +1,46 @@
+<!-- ══════════════ 18 · AGENTIC MARKETPLACE ══════════════ -->
+<section class="slide content light p18" data-title="The agentic marketplace: agents, skills and tools as artifacts" data-time="1:15">
+  <style>
+    .p18 .cols3 { gap: 12px 18px; }
+    .p18 .card { padding: 18px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .p18 .card .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .p18 .card .top .pill { margin: 0; }
+    .p18 .card .own { font-family: var(--font-mono); font-size: 15px; color: var(--muted); white-space: nowrap; }
+    .p18 .card .nm { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 19px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .p18 .card .hx { width: 22px; height: 25px; flex: none; background: var(--isc-teal); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+    .p18 .card .nm .v { font-weight: 600; color: var(--muted); }
+    .p18 .card .allow { font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--body-c); padding: 3px 8px 4px; margin: 0 -8px; border-left: 3px solid transparent; border-radius: 6px; white-space: nowrap; transition: background-color .3s ease, color .3s ease; }
+    .p18 .card .allow .al { color: var(--muted); font-weight: 600; }
+    .p18 .card .allow.lit { background: var(--white); border-left: 3px solid var(--accent); color: var(--ink); font-weight: 800; }
+    .p18 .card .allow.lit .al { color: var(--ink); }
+    .p18 .strip { display: grid; grid-template-columns: 330px 190px 1fr; align-items: center; margin-top: 20px; }
+    .p18 .cell { background: var(--surface); border-radius: 12px; padding: 12px 18px; font-size: 17px; line-height: 1.35; color: var(--body-c); }
+    .p18 .cell b { display: block; color: var(--ink); font-weight: 800; }
+    .p18 .cell code { font-family: var(--font-mono); font-weight: 700; color: var(--ink); }
+    .p18 .arr { margin: 0 8px; }
+    .p18 .arr span { font-size: 17px; top: -30px; color: var(--ink); }
+    .p18 .callout { margin-top: 20px; padding: 12px 22px; }
+  </style>
+  <h2><span class="k">Part 5 · Agentic platforms</span>An agent is just <em>another package</em></h2>
+  <div class="body">
+    <div class="cols3" data-step="1" data-effect="stagger">
+      <div class="card"><div class="top"><span class="pill ghost">Agent</span><span class="own">@holding/ai-platform-tc</span></div><div class="nm"><span class="hx"></span><span>reviewer-agent <span class="v">v0.3</span></span></div><div class="allow" data-lit-at="2"><span class="al">allowed for:</span> contributors · review</div></div>
+      <div class="card"><div class="top"><span class="pill ghost">Skill</span><span class="own">@holding/ai-platform-tc</span></div><div class="nm"><span class="hx"></span><span>golden-path-service <span class="v">v1.1</span></span></div><div class="allow" data-lit-at="2"><span class="al">allowed for:</span> platform teams · propose</div></div>
+      <div class="card"><div class="top"><span class="pill ghost">MCP server</span><span class="own">@holding/governance-tc</span></div><div class="nm"><span class="hx"></span><span>github-mcp <span class="v">v2.0</span></span></div><div class="allow" data-lit-at="2"><span class="al">allowed for:</span> engineers · read-only by default</div></div>
+      <div class="card"><div class="top"><span class="pill ghost">MCP server</span><span class="own">@holding/network-tc</span></div><div class="nm"><span class="hx"></span><span>cloud-mcp <span class="v">v0.9</span></span></div><div class="allow" data-lit-at="2"><span class="al">allowed for:</span> on-call SREs · read</div></div>
+      <div class="card"><div class="top"><span class="pill ghost">API</span><span class="own">@holding/k8s-tc</span></div><div class="nm"><span class="hx"></span><span>platform-api <span class="v">v3</span></span></div><div class="allow" data-lit-at="2"><span class="al">allowed for:</span> all teams · read</div></div>
+      <div class="card"><div class="top"><span class="pill ghost">CLI</span><span class="own">@holding/ai-platform-tc</span></div><div class="nm"><span class="hx"></span><span>platform-cli <span class="v">v1.4</span></span></div><div class="allow" data-lit-at="2"><span class="al">allowed for:</span> platform teams · run</div></div>
+    </div>
+    <div class="strip">
+      <div class="cell" data-step="3" data-effect="enter"><b>InnerSource repo</b><code>catalog/</code> holds the listing</div>
+      <div class="arr" data-step="3" data-effect="sweep" data-delay="300"><span>consume · pinned</span></div>
+      <div class="cell" data-step="3" data-effect="enter" data-delay="600"><b>Internal repo</b><code>components:</code> selects what is enabled, and for whom (identity claims)</div>
+    </div>
+    <div class="callout" data-step="3" data-delay="1000"><b>An agent is just another package:</b> published, versioned, owned, allow-listed.</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:15 · The agentic marketplace. · Oscar</span></p>
+    <p>Where do agents, skills and tools come from? <em>(→ 1: the six cards)</em> From the same registry. Each is published with a version and an owner, <em>(→ 2: the allowed-for lines light up)</em> and, new for this kind of artifact, an allow-list: which identities may reach it, and with which scope. <em>(→ 3: the two-repo strip and the callout)</em> The platform repo holds the catalog; a company's overlay enables what it wants, exactly the way it enables a controller. That is the agentic marketplace: not a store, a shelf in the registry you already have.</p>
+    <p class="warn">⚠ Card names, versions, owners and allowed-for scopes are illustrative placeholders (reviewer-agent v0.3, golden-path-service v1.1, github-mcp v2.0, cloud-mcp v0.9, platform-api v3, platform-cli v1.4; owners reuse the @holding/… placeholders of slide 14 (ai-platform-tc, governance-tc, network-tc, k8s-tc)); say "for example". · Tool-agnostic on screen: if you name the kagent trio (kagent, kmcp, agentgateway), do it here in the notes, as one implementation of the idea. · "Allowed for" is the two-identity-rails idea (the human's JWT plus the workload's identity): one phrase on stage, not a slide. · The strip is the two repos of slide 10 in one line; the cell texts and the "consume · pinned" label follow the registry grammar of slide 03.</p>
+  </aside>
+</section>

@@ -1,0 +1,142 @@
+<!-- ══════════════ 08a1 · INSIDE AN APP ══════════════ -->
+<section class="slide content dark p08a1" data-title="Inside one of company B's apps: the team wrote the app; observability (OpenTelemetry → Prometheus and Jaeger → Grafana) and security (Kyverno at admission, Falco at runtime) came from the compliance repo" data-time="0:50">
+  <style>
+    .p08a1 .body { display: flex; flex-direction: column; gap: 8px; }
+    .p08a1 .fig { position: relative; width: 1184px; height: 390px; }
+    .p08a1 .callout { padding: 10px 22px; }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px), tool marks on white tiles (the pattern of 08a) */
+    .p08a1 .lg { position: absolute; display: block; box-sizing: border-box; object-fit: contain; }
+    .p08a1 .lg.tile { width: 44px; height: 44px; padding: 4px; background: var(--white); border-radius: 10px; }
+    .p08a1 .lg.otel { left: 649px; top: 258px; }
+    .p08a1 .lg.jaeger { left: 550px; top: 180px; }
+    .p08a1 .lg.prom { left: 550px; top: 76px; }
+    .p08a1 .lg.grafana { left: 424px; top: 128px; }
+    .p08a1 .lg.falco { left: 889px; top: 78px; }
+    .p08a1 .lg.kyverno { left: 946px; top: 226px; }
+    /* company B's card is 08a's, redrawn: apps are small windows */
+    .p08a1 svg.dia .app { fill: var(--teal-100); }
+    .p08a1 svg.dia .app-bar { fill: var(--teal-900); }
+    .p08a1 svg.dia .ring { fill: none; stroke: var(--teal-200); stroke-width: 3; }
+    .p08a1 svg.dia .box.w.lens-edge { stroke: var(--teal-200); stroke-width: 3; }
+    .p08a1 svg.dia .bars { fill: var(--teal-200); }
+    .p08a1 svg.dia .tick { fill: none; stroke: var(--white); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .p08a1 svg.dia .dot-ok { fill: var(--ok); }
+    .p08a1 svg.dia .dot-bad { fill: var(--bad); }
+    /* the zoom: the lens grows from the highlighted window (centre 185,195 in figure units); the shell fades the group,
+       this adds the scale. Off under reduced motion and in print: the DOM is the final state. */
+    @keyframes p08a1-zoom { from { transform: scale(.08); opacity: 0 } to { transform: none; opacity: 1 } }
+    .p08a1 svg.dia g.lens { transform-box: view-box; transform-origin: 185px 195px; }
+    .p08a1 svg.dia [data-step="1"].on > g.lens { animation: p08a1-zoom 900ms cubic-bezier(.16,1,.3,1) both; }
+    .p08a1:is(html.reduce-motion *) svg.dia [data-step="1"].on > g.lens { animation: none; }
+    .p08a1:is(body.print-mode *) svg.dia [data-step="1"].on > g.lens { animation: none; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>GitOps enforces <em>compliance</em> in your company</h2>
+  <div class="body">
+    <div class="fig">
+      <img class="lg tile otel" src="assets/logos/opentelemetry-icon-color.svg" alt="OpenTelemetry" data-step="2" data-effect="pop" data-delay="100">
+      <img class="lg tile jaeger" src="assets/logos/jaeger-icon-color.svg" alt="Jaeger" data-step="2" data-effect="pop" data-delay="800">
+      <img class="lg tile prom" src="assets/logos/prometheus-icon-color.svg" alt="Prometheus" data-step="2" data-effect="pop" data-delay="1200">
+      <img class="lg tile grafana" src="assets/logos/grafana-icon-color.svg" alt="Grafana" data-step="2" data-effect="pop" data-delay="2000">
+      <img class="lg tile kyverno" src="assets/logos/kyverno-icon-color.svg" alt="Kyverno" data-step="3" data-effect="pop" data-delay="100">
+      <img class="lg tile falco" src="assets/logos/falco-icon-color.svg" alt="Falco" data-step="3" data-effect="pop" data-delay="700">
+      <svg class="dia" viewBox="0 0 1184 390" role="img" aria-label="Company B's card, as on the previous slide: its own apps, four small windows on the governance package from the hub, with one window ringed. A lens grows from that window into a large panel showing company B's app, written by the team, standing on a band: governance package from the compliance repo. On the left, observability from the compliance repo: OpenTelemetry sits against the app and instruments it; metrics go to Prometheus, traces to Jaeger, and both feed Grafana dashboards. On the right, security from the compliance repo: Kyverno guards the app's door at admission, the security configuration, what may run, with a green check; Falco watches the app at runtime, security monitoring, what is happening, and raises an alert on what it sees.">
+        <g data-step="0" data-effect="dia">
+          <g class="piece" id="f08a1-card">
+            <rect class="box w" x="0" y="150" width="350" height="92" rx="12"/>
+            <text class="ttl lg" x="18" y="178">company B</text>
+            <text class="txt k lg" x="18" y="204">its own apps</text>
+            <rect class="app" x="140" y="184" width="26" height="22" rx="5"/><rect class="app-bar" x="140" y="184" width="26" height="5" rx="2"/>
+            <rect class="app" x="172" y="184" width="26" height="22" rx="5"/><rect class="app-bar" x="172" y="184" width="26" height="5" rx="2"/>
+            <rect class="app" x="204" y="184" width="26" height="22" rx="5"/><rect class="app-bar" x="204" y="184" width="26" height="5" rx="2"/>
+            <rect class="app" x="236" y="184" width="26" height="22" rx="5"/><rect class="app-bar" x="236" y="184" width="26" height="5" rx="2"/>
+            <rect class="box k" x="10" y="212" width="330" height="22" rx="7"/>
+            <text class="txt w lg" x="175" y="228" text-anchor="middle">governance package · from the hub</text>
+          </g>
+        </g>
+        <g data-step="0" data-effect="pop" data-delay="500"><rect class="ring" id="f08a1-ring" x="168" y="180" width="34" height="30" rx="7"/></g>
+
+        <g data-step="1" data-effect="fade">
+          <g class="lens">
+            <rect class="box w lens-edge" id="f08a1-lens" x="392" y="4" width="792" height="382" rx="18"/>
+            <g class="piece" id="f08a1-app">
+              <rect class="app" x="693" y="220" width="190" height="138" rx="12"/>
+              <rect class="app-bar" x="693" y="220" width="190" height="18" rx="9"/>
+              <rect class="app-bar" x="693" y="228" width="190" height="10"/>
+              <text class="ttl lg d" x="788" y="292" text-anchor="middle">company B's app</text>
+              <text class="txt lg i d" x="788" y="318" text-anchor="middle">written by the team</text>
+            </g>
+            <g class="piece" id="f08a1-band">
+              <rect class="box k" x="408" y="358" width="760" height="22" rx="7"/>
+              <text class="txt w lg" x="788" y="374" text-anchor="middle">governance package · from the compliance repo</text>
+            </g>
+          </g>
+        </g>
+
+        <g data-step="2" data-effect="flow">
+          <g class="piece" id="f08a1-obs-head">
+            <text class="ttl lg" x="408" y="36">observability</text>
+            <text class="txt lg i" x="408" y="58">from the compliance repo</text>
+          </g>
+          <g class="piece" id="f08a1-otel" data-delay="100">
+            <text class="ttl lg" x="684" y="326" text-anchor="end">OpenTelemetry</text>
+            <text class="txt lg i" x="684" y="346" text-anchor="end">instruments it</text>
+          </g>
+          <g class="piece" id="f08a1-jaeger" data-delay="800">
+            <text class="ttl lg" x="572" y="248" text-anchor="middle">Jaeger</text>
+            <text class="txt lg i" x="572" y="268" text-anchor="middle">traces</text>
+          </g>
+          <g class="piece" id="f08a1-prom" data-delay="1200">
+            <text class="ttl lg" x="572" y="144" text-anchor="middle">Prometheus</text>
+            <text class="txt lg i" x="572" y="164" text-anchor="middle">metrics</text>
+          </g>
+          <g class="piece" id="f08a1-grafana" data-delay="2000">
+            <text class="ttl lg" x="446" y="196" text-anchor="middle">Grafana</text>
+            <text class="txt lg i" x="446" y="218" text-anchor="middle">dashboards</text>
+          </g>
+          <g class="piece" id="f08a1-dash" data-delay="2300">
+            <rect class="box" x="406" y="230" width="80" height="54" rx="6"/>
+            <path class="ln" d="M414,256 L428,244 L442,250 L456,236 L478,242" stroke-linejoin="round"/>
+            <rect class="bars" x="414" y="262" width="34" height="5" rx="2"/>
+            <rect class="bars" x="424" y="269" width="40" height="5" rx="2"/>
+            <rect class="bars" x="440" y="276" width="28" height="5" rx="2"/>
+          </g>
+          <path class="ln" id="f08a1-c-jaeger" d="M671,258 V202 H600" marker-end="url(#ar-light)" data-to="f08a1-jaeger"/>
+          <path class="ln" id="f08a1-c-prom" d="M671,258 V98 H600" marker-end="url(#ar-light)" data-to="f08a1-prom"/>
+          <path class="ln" id="f08a1-c-g1" d="M544,98 H506 V140 H474" marker-end="url(#ar-light)" data-to="f08a1-grafana"/>
+          <path class="ln" id="f08a1-c-g2" d="M544,202 H506 V160 H474" marker-end="url(#ar-light)" data-to="f08a1-grafana"/>
+        </g>
+
+        <g data-step="3" data-effect="enter" data-delay="0">
+          <text class="ttl lg" x="889" y="36">security</text>
+          <text class="txt lg i" x="889" y="58">from the compliance repo</text>
+        </g>
+        <g data-step="3" data-effect="enter" data-delay="0">
+          <rect class="box" x="889" y="222" width="28" height="54" rx="6"/>
+          <path class="ln" d="M897,258 V270 M903,258 V270 M909,258 V270"/>
+          <circle class="dot-ok" cx="903" cy="243" r="10"/>
+          <polyline class="tick" points="898,243 902,247 909,238"/>
+          <path class="ln" d="M944,248 H923" marker-end="url(#ar-light)"/>
+          <text class="ttl lg" x="889" y="304">Kyverno</text>
+          <text class="txt lg i" x="889" y="326">security configuration</text>
+          <text class="txt lg i" x="889" y="346">admission: what may run</text>
+        </g>
+        <g data-step="3" data-effect="enter" data-delay="600">
+          <path class="ln" d="M887,100 H838 V212" marker-end="url(#ar-light)"/>
+          <text class="ttl lg" x="945" y="96">Falco</text>
+          <text class="txt lg i" x="945" y="118">security monitoring</text>
+          <text class="txt lg i" x="945" y="140">runtime: what is happening</text>
+        </g>
+        <g data-step="3" data-effect="enter" data-delay="1200">
+          <circle class="dot-bad" cx="838" cy="186" r="7"/>
+          <text class="txt lg i" x="852" y="192">alert</text>
+        </g>
+      </svg>
+    </div>
+    <div class="callout" data-step="3" data-effect="enter" data-delay="1800"><b>The team wrote the app.</b> Observability and security came with the floor: versioned, from the compliance repo.</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">0:50 · One app, up close. · Oscar</span></p>
+    <p>Let's zoom in on one of company B's applications: one of those small windows. <em>(→ 1: the lens grows from the ringed window: the app on the band)</em> The team wrote the app. Everything around it, they did not write. <em>(→ 2: observability: OpenTelemetry sits against the app, the dot runs to Prometheus and Jaeger, then to Grafana, and the dashboard appears)</em> Observability: OpenTelemetry instruments the app; metrics go to Prometheus, traces to Jaeger; and Grafana shows both on dashboards that came with the floor, open from day one. <em>(→ 3: security: Kyverno at the door, Falco watching, the alert; then the callout)</em> Security: a policy engine, Kyverno, sets the security configuration at admission: what may run, and with which privileges. And Falco watches at runtime: what is happening, and raises the alert. Nobody on the team wrote a dashboard or a policy; they consume them. The same for every app, in every company, versioned in the compliance repo. The team wrote the app; the compliance repo brought the rest.</p>
+    <p class="warn">⚠ Spoken text is the planner's draft (2 Nov 2026), to be read and validated by Oscar (voice also to be confirmed); ≈ 120 words ≈ 0:48, so 0:50 is a proposal. With this slide the deck runs ≈ 30:45 without 08a's clip and ≈ 31:00 with it (29:40 in the running order + 0:15 from 08a v2 + 0:50): the pending cuts (16, then 21) are the user's call. · Grafana, Jaeger and Falco are the user's choice (2 Nov 2026); Grafana is not a CNCF project (OpenTelemetry is CNCF incubating; Prometheus, Jaeger and Falco are CNCF graduated); 05a names "OpenTelemetry &amp; Prometheus"; Jaeger, Grafana and Falco appear here for the first time. · The exact flow is OpenTelemetry (SDK + Collector) → Prometheus (metrics) and Jaeger (traces), with Grafana reading both as data sources; on screen it is simplified to metrics / traces / dashboards. · Kyverno = admission control (validate / mutate / generate) → "security configuration"; Falco = runtime security (syscalls / Kubernetes audit) → "security monitoring". Say "a policy engine, Kyverno": 15 (policy-as-code) introduces it properly; Istio (mTLS, the encrypt-traffic.yaml rule) stays on 08a. · The model, never "we run this"; company B is a drawing name; the dashboard, the traces and the alert drawn are illustrative. · 08a shows two representative logos per shelf (Istio · Kyverno; Prometheus · OpenTelemetry): this slide completes the set. · The app team writes no policies and no dashboards: it consumes them (the band is 08a's band). · 08a = who enforces, where, with what proof; 08a1 = the view from the project; 08b = the layer for platforms of any kind; 08c = the agentic platform under the same code. · Bridge: 08b opens with "And the code is not written for one kind of building".</p>
+  </aside>
+</section>

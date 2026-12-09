@@ -1,0 +1,298 @@
+<svg class="dia" viewBox="0 0 1184 388" role="img" aria-label="A street with three buildings. Left, the shared platform, a depot kept by Trusted Committers, with a reception and a loading dock; centre, company A; right, company B. A crate, gateway autoscaling, leaves B&#8217;s door, travels a dashed rail, contribute back (PR), to the depot&#8217;s reception (post: contribution), leaves the loading dock as release v1.5.0 (post: release), and travels the street, consume · pinned, time to adoption, to A&#8217;s door, where it is confirmed in use (post: adoption evidence). Above company A, the headline indicator: improvements contributed by one company and reused by another. Four question boards hang where their evidence would be observed: is it reused?, do consumers contribute?, can collaboration last?, does reuse help delivery?. A program lead watches from the street. A red warning under the reception: unanswered work, review resting on one or two people.">
+<g data-step="0" data-effect="dia">
+<g class="piece" id="f08f-street">
+<rect x="0" y="296" width="1184" height="44" fill="var(--teal-050)"/>
+<rect x="0" y="340" width="1184" height="48" fill="var(--teal-100)"/>
+<path d="M0,340 H1184" fill="none" stroke="var(--teal-200)" stroke-width="3"/>
+</g>
+<g class="piece" id="f08f-depot">
+<rect x="38" y="64" width="372" height="8" rx="1" fill="var(--p1-cream)" stroke="var(--teal-800)" stroke-width="1.5"/>
+<rect x="44" y="72" width="360" height="224" fill="var(--p1-cream)" stroke="var(--teal-800)" stroke-width="1.5"/>
+<rect class="glass" x="60" y="82" width="57" height="34" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="63,95 73,85 79,85 63,101" fill="var(--white)"/>
+<path class="mullion" d="M88.5,82 V116 M60,99 H117" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="127" y="82" width="57" height="34" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="130,95 140,85 146,85 130,101" fill="var(--white)"/>
+<path class="mullion" d="M155.5,82 V116 M127,99 H184" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="194" y="82" width="57" height="34" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="197,95 207,85 213,85 197,101" fill="var(--white)"/>
+<path class="mullion" d="M222.5,82 V116 M194,99 H251" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="261" y="82" width="57" height="34" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="264,95 274,85 280,85 264,101" fill="var(--white)"/>
+<path class="mullion" d="M289.5,82 V116 M261,99 H318" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="328" y="82" width="57" height="34" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="331,95 341,85 347,85 331,101" fill="var(--white)"/>
+<path class="mullion" d="M356.5,82 V116 M328,99 H385" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="box y" x="56" y="126" width="336" height="46" rx="10"/>
+<text class="ttl lg d" x="140" y="146">the shared platform</text>
+<text class="txt lg d i" x="140" y="165">kept by Trusted Committers</text>
+<rect class="glass" x="60" y="182" width="57" height="46" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="63,195 73,185 79,185 63,201" fill="var(--white)"/>
+<path class="mullion" d="M88.5,182 V228 M60,205.0 H117" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="127" y="182" width="57" height="46" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="130,195 140,185 146,185 130,201" fill="var(--white)"/>
+<path class="mullion" d="M155.5,182 V228 M127,205.0 H184" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="194" y="182" width="57" height="46" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="197,195 207,185 213,185 197,201" fill="var(--white)"/>
+<path class="mullion" d="M222.5,182 V228 M194,205.0 H251" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="261" y="182" width="57" height="46" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="264,195 274,185 280,185 264,201" fill="var(--white)"/>
+<path class="mullion" d="M289.5,182 V228 M261,205.0 H318" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="328" y="182" width="57" height="46" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="331,195 341,185 347,185 331,201" fill="var(--white)"/>
+<path class="mullion" d="M356.5,182 V228 M328,205.0 H385" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<path d="M44,236 H404" fill="none" stroke="var(--teal-800)" stroke-width="1.5"/>
+<rect x="56" y="238" width="140" height="17" rx="2" fill="var(--white)" stroke="var(--teal-800)" stroke-width="1.5"/>
+<text class="lab lg" x="126" y="252" text-anchor="middle">reception</text>
+<rect class="glass" x="64" y="262" width="124" height="24" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="67,273.0 77,265 83,265 67,277.0" fill="var(--white)"/>
+<path class="mullion" d="M126.0,262 V286 M64,274.0 H188" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect x="58" y="286" width="136" height="6" rx="1" fill="var(--white)" stroke="var(--teal-800)" stroke-width="1.5"/>
+<rect x="98" y="280" width="56" height="6" rx="1" fill="var(--white)" stroke="var(--teal-700)" stroke-width="1.6"/>
+<g id="f08f-envelopes" data-lit-at="3" fill="var(--white)" stroke="var(--teal-700)" stroke-width="1.6">
+<rect x="103" y="268" width="17" height="12" rx="1"/>
+<path d="M103,268 L111.5,275 L120,268" fill="none"/>
+<rect x="118" y="265" width="17" height="12" rx="1"/>
+<path d="M118,265 L126.5,272 L135,265" fill="none"/>
+<rect x="133" y="268" width="17" height="12" rx="1"/>
+<path d="M133,268 L141.5,275 L150,268" fill="none"/>
+</g>
+<rect class="glass" x="208" y="244" width="22" height="40" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="211,257 218.33333333333334,247 222.0,247 211,263" fill="var(--white)"/>
+<path class="mullion" d="M219.0,244 V284 M208,264.0 H230" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect x="240" y="238" width="152" height="17" rx="2" fill="var(--white)" stroke="var(--teal-800)" stroke-width="1.5"/>
+<text class="ttl" x="316" y="252" text-anchor="middle">loading dock</text>
+<rect x="240" y="257" width="152" height="39" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<path d="M242,262 H390 M242,267 H390 M242,272 H390 M242,277 H390 M242,282 H390 M242,287 H390 M242,292 H390" fill="none" stroke="var(--teal-200)" stroke-width="1.5"/>
+</g>
+<g class="piece" id="f08f-a">
+<rect x="434" y="54" width="380" height="8" rx="1" fill="var(--p1-sky)" stroke="var(--teal-800)" stroke-width="1.5"/>
+<rect x="440" y="62" width="368" height="234" fill="var(--p1-sky)" stroke="var(--teal-800)" stroke-width="1.5"/>
+<text class="ttl lg" x="452" y="82">company A</text>
+<rect x="596" y="65" width="206" height="22" rx="4" fill="var(--white)" stroke="var(--teal-800)" stroke-width="1.5"/>
+<text class="ttl mono" x="699" y="81" text-anchor="middle">*.company-a.example</text>
+<rect class="glass" x="762" y="92" width="38" height="44" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="765,105 775,95 781,95 765,111" fill="var(--white)"/>
+<path class="mullion" d="M781,92 V136 M762,114 H800" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="762" y="143" width="38" height="44" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="765,156 775,146 781,146 765,162" fill="var(--white)"/>
+<path class="mullion" d="M781,143 V187 M762,165 H800" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="762" y="194" width="38" height="44" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="765,207 775,197 781,197 765,213" fill="var(--white)"/>
+<path class="mullion" d="M781,194 V238 M762,216 H800" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="456" y="95" width="66" height="62" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="459,108 469,98 475,98 459,114" fill="var(--white)"/>
+<path class="mullion" d="M489,95 V157 M456,126 H522" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="530" y="95" width="66" height="62" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="533,108 543,98 549,98 533,114" fill="var(--white)"/>
+<path class="mullion" d="M563,95 V157 M530,126 H596" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="604" y="95" width="66" height="62" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="607,108 617,98 623,98 607,114" fill="var(--white)"/>
+<path class="mullion" d="M637,95 V157 M604,126 H670" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="678" y="95" width="66" height="62" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="681,108 691,98 697,98 681,114" fill="var(--white)"/>
+<path class="mullion" d="M711,95 V157 M678,126 H744" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="456" y="171" width="66" height="62" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="459,184 469,174 475,174 459,190" fill="var(--white)"/>
+<path class="mullion" d="M489,171 V233 M456,202 H522" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="530" y="171" width="66" height="62" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="533,184 543,174 549,174 533,190" fill="var(--white)"/>
+<path class="mullion" d="M563,171 V233 M530,202 H596" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="604" y="171" width="66" height="62" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="607,184 617,174 623,174 607,190" fill="var(--white)"/>
+<path class="mullion" d="M637,171 V233 M604,202 H670" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="678" y="171" width="66" height="62" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="681,184 691,174 697,174 681,190" fill="var(--white)"/>
+<path class="mullion" d="M711,171 V233 M678,202 H744" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<path d="M440,242 H808" fill="none" stroke="var(--teal-800)" stroke-width="1.5"/>
+<rect class="glass" x="448" y="248" width="158" height="42" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="451,261 461,251 467,251 451,267" fill="var(--white)"/>
+<path class="mullion" d="M527,248 V290 M448,269 H606" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="614" y="250" width="92" height="30" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="617,263 627,253 633,253 617,269" fill="var(--white)"/>
+<path class="mullion" d="M660,250 V280 M614,265 H706" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect x="716" y="248" width="48" height="48" rx="2" fill="var(--p1-cream)" stroke="var(--teal-800)" stroke-width="2"/>
+<rect class="glass" x="724" y="254" width="32" height="16" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<circle cx="755" cy="278" r="2.6" fill="var(--teal-800)"/>
+<rect class="glass" x="772" y="250" width="28" height="30" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="775,263 785,253 791,253 775,269" fill="var(--white)"/>
+<path class="mullion" d="M786,250 V280" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+</g>
+<g class="piece" id="f08f-b">
+<rect x="830" y="54" width="352" height="8" rx="1" fill="var(--p1-rose)" stroke="var(--teal-800)" stroke-width="1.5"/>
+<rect x="836" y="62" width="344" height="234" fill="var(--p1-rose)" stroke="var(--teal-800)" stroke-width="1.5"/>
+<text class="ttl lg" x="848" y="82">company B</text>
+<rect x="966" y="65" width="206" height="22" rx="4" fill="var(--white)" stroke="var(--teal-800)" stroke-width="1.5"/>
+<text class="ttl mono" x="1069" y="81" text-anchor="middle">*.company-b.example</text>
+<rect class="glass" x="1128" y="92" width="40" height="68" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="1131,105 1141,95 1147,95 1131,111" fill="var(--white)"/>
+<path class="mullion" d="M1148,92 V160 M1128,126 H1168" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="852" y="95" width="58" height="62" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="855,108 865,98 871,98 855,114" fill="var(--white)"/>
+<path class="mullion" d="M881,95 V157 M852,126 H910" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="918" y="95" width="58" height="62" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="921,108 931,98 937,98 921,114" fill="var(--white)"/>
+<path class="mullion" d="M947,95 V157 M918,126 H976" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="984" y="95" width="58" height="62" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="987,108 997,98 1003,98 987,114" fill="var(--white)"/>
+<path class="mullion" d="M1013,95 V157 M984,126 H1042" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="1050" y="95" width="58" height="62" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="1053,108 1063,98 1069,98 1053,114" fill="var(--white)"/>
+<path class="mullion" d="M1079,95 V157 M1050,126 H1108" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="848" y="168" width="56" height="30" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="851,181 861,171 867,171 851,187" fill="var(--white)"/>
+<path class="mullion" d="M876,168 V198 M848,183 H904" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="914" y="168" width="56" height="30" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="917,181 927,171 933,171 917,187" fill="var(--white)"/>
+<path class="mullion" d="M942,168 V198 M914,183 H970" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="980" y="168" width="56" height="30" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="983,181 993,171 999,171 983,187" fill="var(--white)"/>
+<path class="mullion" d="M1008,168 V198 M980,183 H1036" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="1046" y="168" width="56" height="30" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="1049,181 1059,171 1065,171 1049,187" fill="var(--white)"/>
+<path class="mullion" d="M1074,168 V198 M1046,183 H1102" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="1112" y="168" width="56" height="30" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="1115,181 1125,171 1131,171 1115,187" fill="var(--white)"/>
+<path class="mullion" d="M1140,168 V198 M1112,183 H1168" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="848" y="204" width="56" height="30" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="851,217 861,207 867,207 851,223" fill="var(--white)"/>
+<path class="mullion" d="M876,204 V234 M848,219 H904" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="914" y="204" width="56" height="30" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="917,217 927,207 933,207 917,223" fill="var(--white)"/>
+<path class="mullion" d="M942,204 V234 M914,219 H970" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="980" y="204" width="56" height="30" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="983,217 993,207 999,207 983,223" fill="var(--white)"/>
+<path class="mullion" d="M1008,204 V234 M980,219 H1036" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="1046" y="204" width="56" height="30" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="1049,217 1059,207 1065,207 1049,223" fill="var(--white)"/>
+<path class="mullion" d="M1074,204 V234 M1046,219 H1102" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="1112" y="204" width="56" height="30" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="1115,217 1125,207 1131,207 1115,223" fill="var(--white)"/>
+<path class="mullion" d="M1140,204 V234 M1112,219 H1168" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<path d="M836,242 H1180" fill="none" stroke="var(--teal-800)" stroke-width="1.5"/>
+<rect x="848" y="248" width="48" height="48" rx="2" fill="var(--p1-cream)" stroke="var(--teal-800)" stroke-width="2"/>
+<rect class="glass" x="856" y="254" width="32" height="16" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<circle cx="887" cy="278" r="2.6" fill="var(--teal-800)"/>
+<rect class="glass" x="912" y="250" width="120" height="40" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="915,263 925,253 931,253 915,269" fill="var(--white)"/>
+<path class="mullion" d="M972,250 V290 M912,270 H1032" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+<rect class="glass" x="1046" y="250" width="122" height="40" rx="2" fill="var(--teal-050)" stroke="var(--teal-800)" stroke-width="2"/>
+<polygon points="1049,263 1059,253 1065,253 1049,269" fill="var(--white)"/>
+<path class="mullion" d="M1107,250 V290 M1046,270 H1168" fill="none" stroke="var(--teal-800)" stroke-width="1.4"/>
+</g>
+</g>
+<g id="f08f-lead" data-step="0" data-effect="enter" data-delay="900">
+<circle cx="422" cy="247" r="7.5" fill="var(--teal-700)"/>
+<path d="M411,262 Q411,257 416,257 H428 Q433,257 433,262 V281 H411 Z" fill="var(--teal-700)"/>
+<path d="M416,281 V296 M428,281 V296" fill="none" stroke="var(--teal-700)" stroke-width="5"/>
+<rect x="427" y="262" width="11" height="15" rx="1" fill="var(--white)" stroke="var(--teal-800)" stroke-width="1.5"/>
+<path d="M429.5,267 H435.5 M429.5,271 H435.5" fill="none" stroke="var(--teal-700)" stroke-width="1.2"/>
+<text class="ttl" x="422" y="309" text-anchor="middle">you</text>
+<text class="ttl" x="422" y="325" text-anchor="middle">· program lead</text>
+</g>
+<g id="f08f-pr" data-step="1" data-effect="flow">
+<path id="f08f-rail-pr" class="ln d" d="M848,272 H822 V48 H12 V276 H40" marker-end="url(#ar-teal)" data-nodot=""/>
+<g class="piece" id="f08f-lab-pr" data-delay="300">
+<rect x="112" y="37" width="176" height="22" rx="4" fill="var(--white)"/>
+<text class="edge-lab" x="200" y="54" text-anchor="middle">contribute back (PR)</text>
+</g>
+<circle class="cap" data-lit-at="2" cx="848" cy="272" r="6" fill="var(--white)" stroke="var(--teal-700)" stroke-width="2.2"/>
+<circle class="cap" data-lit-at="2" cx="40" cy="276" r="6" fill="var(--white)" stroke="var(--teal-700)" stroke-width="2.2"/>
+</g>
+<g id="f08f-post-1" data-step="1" data-effect="pop" data-delay="1500">
+<path d="M125.0,326 V340" fill="none" stroke="var(--teal-700)" stroke-width="3"/>
+<rect x="66" y="300" width="118" height="26" rx="6" fill="var(--white)" stroke="var(--teal-700)" stroke-width="2.2"/>
+<text class="ttl" x="125.0" y="319" text-anchor="middle">contribution</text>
+</g>
+<g id="f08f-dock-plate" data-step="1" data-effect="pop" data-delay="2000">
+<rect x="238" y="259" width="156" height="22" rx="4" fill="var(--white)" stroke="var(--teal-800)" stroke-width="1.5"/>
+<text class="ttl mono" x="316" y="276" text-anchor="middle">release v1.5.0</text>
+</g>
+<g id="f08f-post-2" data-step="1" data-effect="pop" data-delay="2000">
+<path d="M276.0,326 V340" fill="none" stroke="var(--teal-700)" stroke-width="3"/>
+<rect x="236" y="300" width="80" height="26" rx="6" fill="var(--white)" stroke="var(--teal-700)" stroke-width="2.2"/>
+<text class="ttl" x="276.0" y="319" text-anchor="middle">release</text>
+</g>
+<g id="f08f-route-g" data-step="1" data-effect="flow" data-delay="1700">
+<path id="f08f-route" class="ln wire" d="M360,296 V341 H643" marker-end="url(#ar-teal)" data-nodot=""/>
+<g class="piece" id="f08f-lab-consume" data-delay="500">
+<text class="edge-lab" x="535" y="357" text-anchor="middle">consume · pinned</text>
+</g>
+<g class="piece" id="f08f-lab-adopt" data-delay="600">
+<text class="txt lg i k" x="535" y="375" text-anchor="middle">time to adoption</text>
+</g>
+</g>
+<g id="f08f-a-pin" data-step="1" data-effect="pop" data-delay="2700">
+<rect x="454" y="248" width="146" height="44" rx="4" fill="var(--white)" stroke="var(--teal-800)" stroke-width="1.5"/>
+<text class="ttl mono" x="527" y="266" text-anchor="middle">ref v1.5.0</text>
+<text class="txt lg i k" x="527" y="285" text-anchor="middle">· confirmed in use</text>
+</g>
+<g id="f08f-post-3" data-step="1" data-effect="pop" data-delay="2800">
+<path d="M557.5,326 V340" fill="none" stroke="var(--teal-700)" stroke-width="3"/>
+<rect x="482" y="300" width="151" height="26" rx="6" fill="var(--white)" stroke="var(--teal-700)" stroke-width="2.2"/>
+<text class="ttl" x="557.5" y="319" text-anchor="middle">adoption evidence</text>
+</g>
+<g id="f08f-q1" class="qb" data-pick="q1" data-step="1" data-effect="enter" data-delay="2900">
+<rect x="452" y="90" width="300" height="72" rx="10" fill="var(--white)" stroke="var(--teal-700)" stroke-width="2"/>
+<text class="ttl lg" x="464" y="112">Is it reused?</text>
+<text class="txt lg i k" x="464" y="133">active consumers · improvements</text>
+<text class="txt lg i k" x="464" y="152">adopted across companies</text>
+</g>
+<g id="f08f-headline" data-step="1" data-effect="pop" data-delay="3100">
+<rect x="300" y="2" width="648" height="34" rx="10" fill="var(--white)" stroke="var(--teal-700)" stroke-width="3"/>
+<text class="ttl lg" x="624" y="26" text-anchor="middle">Improvements contributed by one company and reused by another</text>
+</g>
+<g id="f08f-q2" class="qb" data-pick="q2" data-step="2" data-effect="enter">
+<rect x="848" y="90" width="268" height="72" rx="10" fill="var(--white)" stroke="var(--teal-700)" stroke-width="2"/>
+<text class="ttl lg" x="860" y="112">Do consumers contribute?</text>
+<text class="txt lg i k" x="860" y="133">contributing teams outside the</text>
+<text class="txt lg i k" x="860" y="152">owning team · teams that return</text>
+</g>
+<g id="f08f-q3" class="qb" data-pick="q3" data-step="2" data-effect="enter" data-delay="450">
+<rect x="56" y="178" width="336" height="54" rx="10" fill="var(--white)" stroke="var(--teal-700)" stroke-width="2"/>
+<text class="ttl lg" x="68" y="201">Can collaboration last?</text>
+<text class="txt lg i k" x="68" y="223">time to a first human reply</text>
+</g>
+<g id="f08f-q4" class="qb" data-pick="q4" data-step="3" data-effect="enter">
+<rect x="452" y="166" width="300" height="72" rx="10" fill="var(--white)" stroke="var(--teal-700)" stroke-width="2"/>
+<text class="ttl lg" x="464" y="188">Does reuse help delivery?</text>
+<text class="txt lg i k" x="464" y="209">time to deliver a comparable</text>
+<text class="txt lg i k" x="464" y="228">capability, against a baseline</text>
+</g>
+<g id="f08f-warn" data-step="3" data-effect="pop" data-delay="900">
+<path d="M84,326 V333 M166,326 V333" fill="none" stroke="var(--teal-700)" stroke-width="1.6"/>
+<rect x="24" y="333" width="320" height="41" rx="8" fill="var(--white)" stroke="var(--bad)" stroke-width="2.2"/>
+<text class="ttl bad" x="184" y="350" text-anchor="middle">watch for: unanswered work ·</text>
+<text class="ttl bad" x="184" y="368" text-anchor="middle">review resting on one or two people</text>
+</g>
+<g id="f08f-crate" data-step="1" data-effect="fade">
+<g class="mv">
+<rect x="645" y="326" width="190" height="30" rx="3" fill="var(--white)" stroke="var(--teal-700)" stroke-width="2.2"/>
+<path d="M651,327 V355 M829,327 V355" fill="none" stroke="var(--teal-200)" stroke-width="4"/>
+<path d="M646,333 L652,327 M834,333 L828,327 M646,349 L652,355 M834,349 L828,355" fill="none" stroke="var(--teal-200)" stroke-width="2"/>
+<text class="ttl" x="740" y="347" text-anchor="middle">gateway autoscaling</text>
+</g>
+</g>
+<g class="hov" aria-hidden="true">
+<g class="c-q1">
+<rect x="252" y="304" width="680" height="80" rx="10" fill="var(--white)" stroke="var(--teal-700)" stroke-width="2.2"/>
+<text class="ttl" x="270" y="333">where it would come from</text>
+<text class="txt lg k" x="270" y="361">consumer config: ref v1.5.0 · operational evidence of use · not clones, stars or downloads</text>
+</g>
+<g class="c-q2">
+<rect x="252" y="304" width="680" height="80" rx="10" fill="var(--white)" stroke="var(--teal-700)" stroke-width="2.2"/>
+<text class="ttl" x="270" y="333">where it would come from</text>
+<text class="txt lg k" x="270" y="361">review history: authors outside the owning team · the same team again, next window</text>
+</g>
+<g class="c-q3">
+<rect x="252" y="304" width="680" height="80" rx="10" fill="var(--white)" stroke="var(--teal-700)" stroke-width="2.2"/>
+<text class="ttl" x="270" y="333">where it would come from</text>
+<text class="txt lg k" x="270" y="361">review history: first human reply · open items without one · reviews per person</text>
+</g>
+<g class="c-q4">
+<rect x="252" y="304" width="680" height="80" rx="10" fill="var(--white)" stroke="var(--teal-700)" stroke-width="2.2"/>
+<text class="ttl" x="270" y="333">where it would come from</text>
+<text class="txt lg k" x="270" y="361">two comparable capabilities, request → usable · your own baseline · short interviews</text>
+</g>
+</g>
+</svg>

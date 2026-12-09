@@ -1,0 +1,13 @@
+<svg class="dia" viewBox="0 0 304 44" role="img" aria-label="Time from request to usable for the same capability: built alone in Q1, 26 days (baseline); reused in Q3, 17 days. Illustrative data.">
+<g class="piece" id="f08f-dl-labels">
+<text class="txt lg" x="0" y="17">built alone · Q1</text>
+<text class="txt lg" x="0" y="39">reused · Q3</text>
+</g>
+<g id="f08f-dl-bars" data-step="1" data-effect="enter" data-delay="-40">
+<path d="M150,2 H237 A4,4 0 0 1 241,6 V16 A4,4 0 0 1 237,20 H150 Z" fill="var(--teal-400)"/>
+<text class="ttl w" x="249" y="17">26 d</text>
+<path d="M150,24 H205.5 A4,4 0 0 1 209.5,28 V38 A4,4 0 0 1 205.5,42 H150 Z" fill="var(--teal-100)"/>
+<text class="ttl w" x="217.5" y="39">17 d</text>
+<path d="M150,0 V44" fill="none" stroke="var(--teal-400)" stroke-width="1.5"/>
+</g>
+</svg>

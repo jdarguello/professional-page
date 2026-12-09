@@ -1,0 +1,34 @@
+<!-- ══════════════ 16 · FOUR MECHANISMS ══════════════ -->
+<section class="slide content light p16" data-title="The four mechanisms in one row" data-time="0:40">
+  <style>
+    .p16 .steps { margin-top: 12px; }
+    .p16 .step h3 { font-size: 23px; }
+    .p16 .step p { font-size: 18px; text-wrap: pretty; }
+    .p16 .files { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 16px; }
+    .p16 .files .f { display: flex; align-items: center; justify-content: center; line-height: 1.35; background: var(--surface); border-radius: 10px; padding: 6px 14px; text-align: center; }
+    .p16 .files code { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--ink); }
+    .p16 .callout { margin-top: 22px; font-size: 22px; max-width: 1060px; }
+    .p16 .callout code { font-family: var(--font-mono); font-size: .88em; color: inherit; }
+  </style>
+  <h2><span class="k">Part 4 · Governance, written down</span>Four mechanisms, four files</h2>
+  <div class="body">
+    <div class="steps" data-step="1" data-effect="stagger">
+      <div class="step lit"><div class="badge">1</div><h3>Pull requests as the unit of contribution</h3><p>Any team changes shared infrastructure the way they change shared code: a branch, a PR, a review.</p></div>
+      <div class="step lit"><div class="badge">2</div><h3>Trusted Committers in <code>CODEOWNERS</code></h3><p>Who may approve what is written in the repo, next to the code it governs — not in a wiki.</p></div>
+      <div class="step lit"><div class="badge">3</div><h3>Policy-as-code guardrails</h3><p>Checks replace approval boards: the rules run on every PR, the same way, every time.</p></div>
+      <div class="step lit"><div class="badge">4</div><h3>A control plane where merged means deployed</h3><p>The repo is the source of truth; the platform reconciles reality to it.</p></div>
+    </div>
+    <div class="files" data-step="2" data-effect="stagger">
+      <div class="f"><span><code>CONTRIBUTING.md</code></span></div>
+      <div class="f"><span><code>CODEOWNERS</code></span></div>
+      <div class="f"><span><code>policies/</code></span></div>
+      <div class="f"><span><code>Application</code> /<br><code>Kustomization</code></span></div>
+    </div>
+    <div class="callout" data-step="3" data-delay="400"><b>Four files in a repo:</b> <code>CONTRIBUTING.md</code>, <code>CODEOWNERS</code>, <code>policies/</code>,<br>and the GitOps <code>Application</code> / <code>Kustomization</code> that points at it.</div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">0:40 · The four mechanisms in one row. · Juan David</span></p>
+    <p>That is the whole governance model: <em>(→ 1: the four mechanisms, one after another)</em> four mechanisms, <em>(→ 2: each mechanism gets its file underneath)</em> and every one of them is a file in a repository. <em>(→ 3: the callout)</em> If you remember nothing else from this part, remember that governance here is readable.</p>
+    <p class="warn">⚠ None: this is a recap. · Cut candidate: if this slide is removed, the four mechanisms still appear as the dimmed strip on 13–15 (mechanism 4 is also covered by 08 and 10).</p>
+  </aside>
+</section>

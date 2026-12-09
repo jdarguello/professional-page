@@ -1,0 +1,20 @@
+<!-- ══════════════ 10 · TWO REPOS ══════════════ -->
+<section class="slide content light p10" data-title="Two repos" data-time="2:00">
+  <style>
+    .p10 .fig { margin-top: -6px; }
+    .p10 .tagline { margin: 6px 0 0; }
+    .p10 .tagline code { font-family: var(--font-mono); font-size: .88em; }
+  </style>
+  <h2><span class="k">Part 3 · GitOps</span>One generic platform, one overlay per company</h2>
+  <div class="body">
+    <div class="fig">
+      <!-- @figure: 10-two-repos-boxes.svg -->
+    </div>
+    <p class="tagline" data-step="3">Kustomize overlay for the platform = <code>values.yaml</code> for a chart = inputs for a module: <b>customize, never fork.</b></p>
+  </div>
+  <aside class="notes">
+    <p><span class="t">2:00 · Two repos. · Oscar</span></p>
+    <p>Here is the whole idea in one picture. On the left, the InnerSource repo: the generic platform. It says which tools and packages a platform is made of, and it is owned the InnerSource way: Trusted Committers, a contributing guide, releases with tags. <em>(→ 1: the company's repo and the consume arrow)</em> On the right, each company's repo. It does three things: it references the generic platform at a version; it patches what is specific to the company, the domain, the cluster name, the IDs of the infrastructure that company provisioned; and it adds the company's own projects to the architecture. <em>(→ 2: the cluster and merged = deployed)</em> Argo CD or Flux in the company's cluster watches the company's repo, so a merge there is a deployment there. <em>(→ 3: the dashed arrow and the tagline)</em> And when a company needs something the platform doesn't do, the arrow goes the other way: a pull request to the base. Same picture as slide 3: publish, consume, contribute back.</p>
+    <p class="warn">⚠ This is the design the group is converging on, not a claim that every subsidiary runs it today: say "the model" on stage. Keep the framing sentence (a holding with more than two companies reusing one platform concept). Kustomize remote-base syntax is shown on 12, not here. Version numbers (v1.3.0, v1.4.0) are illustrative.</p>
+  </aside>
+</section>

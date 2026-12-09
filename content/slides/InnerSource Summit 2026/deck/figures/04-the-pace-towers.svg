@@ -1,0 +1,116 @@
+<svg class="dia" viewBox="0 0 560 320" role="img" aria-label="The same five-storey building drawn three times, side by side, each under construction at a different height: the first has two storeys, the second and third have three, the third also has scaffolding on its fourth storey; each sits inside a dashed ghost outline of the finished five-storey building, and in each the ground floor is red and cracked.">
+<line x1="0" y1="312" x2="560" y2="312" stroke="var(--teal-100)" stroke-opacity=".35" stroke-width="2"/>
+<g data-step="0" data-effect="dia">
+<g class="piece" id="f04-ghost">
+<rect x="29" y="52" width="112" height="260" fill="none" stroke="var(--teal-100)" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 5"/>
+<polygon points="141,52 157,48 157,312 141,312" fill="none" stroke="var(--teal-100)" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M29,104 H141 L157,100" fill="none" stroke="var(--teal-100)" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M29,156 H141 L157,152" fill="none" stroke="var(--teal-100)" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M29,208 H141 L157,204" fill="none" stroke="var(--teal-100)" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M29,260 H141 L157,256" fill="none" stroke="var(--teal-100)" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="216" y="52" width="112" height="260" fill="none" stroke="var(--teal-100)" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 5"/>
+<polygon points="328,52 344,48 344,312 328,312" fill="none" stroke="var(--teal-100)" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M216,104 H328 L344,100" fill="none" stroke="var(--teal-100)" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M216,156 H328 L344,152" fill="none" stroke="var(--teal-100)" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M216,208 H328 L344,204" fill="none" stroke="var(--teal-100)" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M216,260 H328 L344,256" fill="none" stroke="var(--teal-100)" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="403" y="52" width="112" height="260" fill="none" stroke="var(--teal-100)" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 5"/>
+<polygon points="515,52 531,48 531,312 515,312" fill="none" stroke="var(--teal-100)" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M403,104 H515 L531,100" fill="none" stroke="var(--teal-100)" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M403,156 H515 L531,152" fill="none" stroke="var(--teal-100)" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M403,208 H515 L531,204" fill="none" stroke="var(--teal-100)" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M403,260 H515 L531,256" fill="none" stroke="var(--teal-100)" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 5"/>
+</g>
+<g class="piece" id="f04-tower-a">
+<rect x="29" y="260" width="112" height="52" fill="var(--teal-600)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="141,260 157,256 157,312 141,312" fill="var(--teal-600)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="141,260 157,256 157,312 141,312" fill="var(--teal-900)" fill-opacity=".25"/>
+<rect x="40.2" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/><rect x="65.4" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/><rect x="90.6" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/><rect x="115.8" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/><rect x="145" y="276" width="8" height="16" rx="2" fill="var(--teal-900)"/>
+<rect x="29" y="208" width="112" height="52" fill="var(--teal-400)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="141,208 157,204 157,256 141,260" fill="var(--teal-400)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="141,208 157,204 157,256 141,260" fill="var(--teal-900)" fill-opacity=".25"/>
+<rect x="40.2" y="226" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="65.4" y="226" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="90.6" y="226" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="115.8" y="226" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="145" y="224" width="8" height="16" rx="2" fill="var(--teal-800)"/>
+<rect x="83" y="164" width="4" height="44" fill="var(--teal-100)"/>
+<rect x="71" y="164" width="60" height="3" fill="var(--teal-100)"/>
+<rect x="71" y="167" width="8" height="9" fill="var(--teal-100)"/>
+<line x1="125" y1="167" x2="125" y2="186" stroke="var(--teal-100)" stroke-width="1.5"/>
+<rect x="112" y="186" width="26" height="6" fill="var(--teal-100)"/>
+</g>
+<g class="piece" id="f04-tower-b">
+<rect x="216" y="260" width="112" height="52" fill="var(--teal-600)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="328,260 344,256 344,312 328,312" fill="var(--teal-600)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="328,260 344,256 344,312 328,312" fill="var(--teal-900)" fill-opacity=".25"/>
+<rect x="227.2" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/><rect x="252.4" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/><rect x="277.6" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/><rect x="302.8" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/><rect x="332" y="276" width="8" height="16" rx="2" fill="var(--teal-900)"/>
+<rect x="216" y="208" width="112" height="52" fill="var(--teal-400)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="328,208 344,204 344,256 328,260" fill="var(--teal-400)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="328,208 344,204 344,256 328,260" fill="var(--teal-900)" fill-opacity=".25"/>
+<rect x="227.2" y="226" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="252.4" y="226" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="277.6" y="226" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="302.8" y="226" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="332" y="224" width="8" height="16" rx="2" fill="var(--teal-800)"/>
+<rect x="216" y="156" width="112" height="52" fill="var(--teal-400)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="328,156 344,152 344,204 328,208" fill="var(--teal-400)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="328,156 344,152 344,204 328,208" fill="var(--teal-900)" fill-opacity=".25"/>
+<rect x="227.2" y="174" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="252.4" y="174" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="277.6" y="174" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="302.8" y="174" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="332" y="172" width="8" height="16" rx="2" fill="var(--teal-800)"/>
+<rect x="270" y="112" width="4" height="44" fill="var(--teal-100)"/>
+<rect x="258" y="112" width="60" height="3" fill="var(--teal-100)"/>
+<rect x="258" y="115" width="8" height="9" fill="var(--teal-100)"/>
+<line x1="312" y1="115" x2="312" y2="134" stroke="var(--teal-100)" stroke-width="1.5"/>
+<rect x="299" y="134" width="26" height="6" fill="var(--teal-100)"/>
+</g>
+<g class="piece" id="f04-tower-c">
+<rect x="403" y="260" width="112" height="52" fill="var(--teal-600)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="515,260 531,256 531,312 515,312" fill="var(--teal-600)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="515,260 531,256 531,312 515,312" fill="var(--teal-900)" fill-opacity=".25"/>
+<rect x="414.2" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/><rect x="439.4" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/><rect x="464.6" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/><rect x="489.8" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/><rect x="519" y="276" width="8" height="16" rx="2" fill="var(--teal-900)"/>
+<rect x="403" y="208" width="112" height="52" fill="var(--teal-400)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="515,208 531,204 531,256 515,260" fill="var(--teal-400)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="515,208 531,204 531,256 515,260" fill="var(--teal-900)" fill-opacity=".25"/>
+<rect x="414.2" y="226" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="439.4" y="226" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="464.6" y="226" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="489.8" y="226" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="519" y="224" width="8" height="16" rx="2" fill="var(--teal-800)"/>
+<rect x="403" y="156" width="112" height="52" fill="var(--teal-400)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="515,156 531,152 531,204 515,208" fill="var(--teal-400)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="515,156 531,152 531,204 515,208" fill="var(--teal-900)" fill-opacity=".25"/>
+<rect x="414.2" y="174" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="439.4" y="174" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="464.6" y="174" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="489.8" y="174" width="14" height="16" rx="2" fill="var(--teal-800)"/><rect x="519" y="172" width="8" height="16" rx="2" fill="var(--teal-800)"/>
+<path d="M403,104 V156 M435,104 V156 M467,104 V156 M499,104 V156 M531,104 V156 M403,104 H531 M403,130 H531 M403,156 H531 M403,104 L435,130 M435,130 L403,156 M467,104 L435,130 M435,130 L467,156 M467,104 L499,130 M499,130 L467,156 M531,104 L499,130 M499,130 L531,156 " fill="none" stroke="var(--teal-100)" stroke-opacity=".85" stroke-width="1.5"/>
+<rect x="457" y="112" width="4" height="44" fill="var(--teal-100)"/>
+<rect x="445" y="112" width="60" height="3" fill="var(--teal-100)"/>
+<rect x="445" y="115" width="8" height="9" fill="var(--teal-100)"/>
+<line x1="499" y1="115" x2="499" y2="134" stroke="var(--teal-100)" stroke-width="1.5"/>
+<rect x="486" y="134" width="26" height="6" fill="var(--teal-100)"/>
+</g>
+</g>
+<g data-step="2" data-effect="dia">
+<g class="piece" id="f04-broken-a">
+<rect x="29" y="260" width="112" height="52" fill="var(--red)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="141,260 157,256 157,312 141,312" fill="var(--red)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="141,260 157,256 157,312 141,312" fill="var(--teal-900)" fill-opacity=".25"/>
+<rect x="40.2" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/>
+<rect x="65.4" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/>
+<rect x="115.8" y="278" width="14" height="16" rx="2" fill="var(--teal-900)" transform="rotate(14 122.8 286)"/>
+<rect x="145" y="276" width="8" height="16" rx="2" fill="var(--teal-900)"/>
+<path d="M59,260 L67,274 L57,284 L69,296 L63,312" fill="none" stroke="var(--teal-900)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M95,260 L89,276 L101,288 L93,312" fill="none" stroke="var(--teal-900)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M127,284 L119,294 L129,304 L123,312" fill="none" stroke="var(--teal-900)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g class="piece" id="f04-broken-b">
+<rect x="216" y="260" width="112" height="52" fill="var(--red)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="328,260 344,256 344,312 328,312" fill="var(--red)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="328,260 344,256 344,312 328,312" fill="var(--teal-900)" fill-opacity=".25"/>
+<rect x="227.2" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/>
+<rect x="252.4" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/>
+<rect x="302.8" y="278" width="14" height="16" rx="2" fill="var(--teal-900)" transform="rotate(14 309.8 286)"/>
+<rect x="332" y="276" width="8" height="16" rx="2" fill="var(--teal-900)"/>
+<path d="M246,260 L254,274 L244,284 L256,296 L250,312" fill="none" stroke="var(--teal-900)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M282,260 L276,276 L288,288 L280,312" fill="none" stroke="var(--teal-900)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M314,284 L306,294 L316,304 L310,312" fill="none" stroke="var(--teal-900)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g class="piece" id="f04-broken-c">
+<rect x="403" y="260" width="112" height="52" fill="var(--red)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="515,260 531,256 531,312 515,312" fill="var(--red)" stroke="var(--teal-900)" stroke-width="1.5"/>
+<polygon points="515,260 531,256 531,312 515,312" fill="var(--teal-900)" fill-opacity=".25"/>
+<rect x="414.2" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/>
+<rect x="439.4" y="278" width="14" height="16" rx="2" fill="var(--teal-900)"/>
+<rect x="489.8" y="278" width="14" height="16" rx="2" fill="var(--teal-900)" transform="rotate(14 496.8 286)"/>
+<rect x="519" y="276" width="8" height="16" rx="2" fill="var(--teal-900)"/>
+<path d="M433,260 L441,274 L431,284 L443,296 L437,312" fill="none" stroke="var(--teal-900)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M469,260 L463,276 L475,288 L467,312" fill="none" stroke="var(--teal-900)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M501,284 L493,294 L503,304 L497,312" fill="none" stroke="var(--teal-900)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g></svg>

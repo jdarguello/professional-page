@@ -1,0 +1,73 @@
+<!-- ══════════════ 07 · THE GAP ══════════════ -->
+<section class="slide content dark p07" data-title="From the product's seat: a registry of parts is not a platform" data-time="1:00">
+  <style>
+    .p07 .body { display: flex; flex-direction: column; gap: 14px; }
+    .p07 .fig { position: relative; width: 1184px; height: 130px; }
+    /* logos: <img> overlays in figure coordinates (1 unit = 1 px): InnerSource Commons nested in the registry hex (as in 03); OpenTofu and Helm on white tiles so they read on the dark canvas (as in 08a) */
+    .p07 .lg { position: absolute; display: block; object-fit: contain; width: 38px; height: 38px; padding: 4px; box-sizing: content-box; background: var(--white); border-radius: 10px; left: 126px; }
+    .p07 .lg.isc { left: 36px; top: 13px; width: 38px; height: 44px; padding: 0; background: none; border-radius: 0; }
+    .p07 .lg.tofu { top: 15px; }
+    .p07 .lg.helm { top: 69px; }
+    .p07 .lg.product { left: 436px; top: 35px; width: 60px; height: 60px; padding: 0; background: none; border-radius: 0; }
+    .p07 .cards { gap: 14px 24px; }
+    .p07 .card { padding: 16px 20px 17px; }
+    .p07 .card h3 { display: inline; margin: 0 2px 0 0; padding: 1px 8px 2px; border-radius: 8px; background: var(--bad); color: var(--white); font-size: 19px; font-weight: 800; }
+    .p07 .card p { display: inline; font-size: 18px; line-height: 1.45; }
+    .p07 .card code { font-family: var(--font-mono); font-size: .88em; color: var(--ink); }
+    .p07 .callout { padding: 12px 22px; }
+    .p07.slide.content.dark svg.dia .box.dash.bad { fill: var(--bad); fill-opacity: .14; stroke-width: 3; }
+  </style>
+  <h2><span class="k">Part 2 · Infrastructure as artifacts</span>Parts are artifacts; <em>the assembly</em> is not</h2>
+  <div class="body">
+    <div class="fig">
+      <img class="lg isc" src="assets/innersource-commons-logo.png" alt="InnerSource Commons" data-step="0" data-effect="pop" data-delay="350">
+      <img class="lg tofu" src="assets/opentofu_logo.webp" alt="OpenTofu" data-step="0" data-effect="pop" data-delay="500">
+      <img class="lg helm" src="assets/helm_logo.svg" alt="Helm" data-step="0" data-effect="pop" data-delay="600">
+      <img class="lg product" src="assets/platform-logo.webp" alt="" data-step="1" data-effect="pop" data-delay="700">
+      <svg class="dia" viewBox="0 0 1184 130" role="img" aria-label="The same InnerSource registry holds OpenTofu modules and Helm charts; the product (a platform team) consumes them, pinned; the product assembles them alone into an assembly with no version, no owner, no PR and no record of what runs.">
+        <g data-step="0" data-effect="dia">
+          <g class="piece" id="f07-registry">
+            <polygon class="hex y" points="55,2 109.6,33.5 109.6,96.5 55,128 0.4,96.5 0.4,33.5"/>
+            <text class="ttl d lg" text-anchor="middle"><tspan x="55" y="80">the same</tspan><tspan x="55" y="101">registry</tspan></text>
+          </g>
+          <g class="piece" id="f07-modules">
+            <text class="txt lg" x="184" y="44">modules</text>
+          </g>
+          <g class="piece" id="f07-charts">
+            <text class="txt lg" x="184" y="98">charts</text>
+          </g>
+        </g>
+        <g data-step="1" data-effect="flow">
+          <g class="piece" id="f07-lab-consume"><text class="edge-lab" x="341" y="54" text-anchor="middle">consume · pinned</text></g>
+          <g class="piece" id="f07-product">
+            <rect class="box k" x="424" y="18" width="246" height="94" rx="12"/>
+            <text class="ttl w lg" x="586" y="48" text-anchor="middle">the product</text>
+            <text class="txt w lg" text-anchor="middle"><tspan x="586" y="73">a team that needs</tspan><tspan x="586" y="93">a platform to run on</tspan></text>
+          </g>
+          <path class="ln" id="f07-consume" d="M262 65 H420" marker-end="url(#ar-light)" data-to="f07-product"/>
+        </g>
+        <g data-step="3" data-effect="dia">
+          <g class="piece" id="f07-lab-assemble"><text class="edge-lab" x="767" y="54" text-anchor="middle">assembles · alone</text></g>
+          <g class="piece" id="f07-gap">
+            <rect class="box dash bad" x="860" y="8" width="324" height="114" rx="12"/>
+            <text class="ttl lg" x="1022" y="42" text-anchor="middle">the assembly</text>
+            <text class="txt k lg" text-anchor="middle"><tspan x="1022" y="72">no version · no owner · no PR</tspan><tspan x="1022" y="94">no record of what runs</tspan></text>
+          </g>
+          <path class="ln bad d" id="f07-assemble" d="M678 65 H856" marker-end="url(#ar-bad)" data-to="f07-gap"/>
+        </g>
+      </svg>
+    </div>
+    <div class="cols2 cards" data-step="2" data-effect="stagger">
+      <div class="card"><h3>Versions</h3><p> — Each artifact ships on its own clock. Which set works together, the product finds out — in production.</p></div>
+      <div class="card"><h3>Order</h3><p> — Outputs → inputs → values; controllers before the charts that need them. The sequence lives in scripts, wikis and heads.</p></div>
+      <div class="card"><h3>Hands</h3><p> — <code>tofu apply</code> from a laptop, <code>helm upgrade</code> from a pipeline. What runs is whatever somebody ran last.</p></div>
+      <div class="card"><h3>Owner</h3><p> — <code>CODEOWNERS</code> covers every module; nobody owns “company A’s platform”. Nothing to revert, no fix flows back.</p></div>
+    </div>
+    <div class="callout" data-step="3" data-effect="enter" data-delay="900">The assembly needs a version, an owner, a pull request and a state that is enforced. <b>That layer is what GitOps adds.</b></div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:00 · The gap. · Oscar</span></p>
+    <p>Modules and charts live where the code lives: in the same registry, published, versioned, pinned. <em>(→ 1: the consume · pinned arrow and the product box)</em> Now take the seat of a product team that needs a platform to run on. The registry hands them a catalogue of parts, and the parts work. The platform, they assemble themselves. <em>(→ 2: the four cards, Versions, Order, Hands, Owner)</em> That is where the complexity goes. Every artifact ships on its own clock, so which versions work together is something the product finds out, in production. Order matters: outputs feed inputs feed values, controllers before the charts that need them, and that sequence lives in scripts, wikis and people's heads. It is applied by many hands, from laptops and from pipelines, so what is running is whatever somebody ran last. And every module has an owner, but nobody owns the assembly: nothing to revert, and no fix finds its way back. <em>(→ 3: the assembles · alone arrow, the red dashed box, then the callout)</em> The parts are artifacts. The assembly is nobody's: no version, no owner, no pull request, no record of what runs. That is the gap in governance, and the layer that closes it is what we open next: GitOps.</p>
+    <p class="warn">⚠ Spoken text is the planner's draft (29 Oct 2026), to be validated by Oscar. · Say “the model” / “the design”, never “we run this”: the four complexities are the usual pattern of composing pinned modules and charts by hand, not a report on the group; if a real, anonymised case exists (a version pair that broke, a laptop apply), tell it in one sentence and mark it as real. · <code>tofu apply</code> / <code>helm upgrade</code> from a laptop or a pipeline are illustrative commands; “company A” is a placeholder; modules · charts are the artifact kinds of 05 and 05a. · “Controllers before the charts that need them”: Helm installs a chart's CRDs but does not order them across charts; the exact mechanisms (CRDs, <code>helm install</code> ordering, <code>depends_on</code> in OpenTofu, remote state) stay in the notes, not on screen. · ≈ 170 words ≈ 1:05, so 1:00 is a proposal (ceiling 1:15): trim “and the parts work” and “people's” first. · GitOps appears only in the callout, as the name of the layer, without Argo CD / Flux (the two-engine rule binds 08–12). · 07 is no longer a cut candidate (cut order 16 → 21); last resort: shrink it to its callout, spoken at the start of 08. · Bridge: 08 opens with “GitOps is a loop”.</p>
+  </aside>
+</section>

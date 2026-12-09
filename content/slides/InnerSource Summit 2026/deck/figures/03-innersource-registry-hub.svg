@@ -1,0 +1,51 @@
+<svg class="dia" viewBox="0 0 780 340" role="img" aria-label="InnerSource in one picture: teams publish versioned artifacts into an internal registry, the companies of the group (Yape, BCP, Credicorp) consume them pinned to a version, and a consumer contributes back with a pull request">
+  <g data-step="0" data-effect="dia">
+    <g class="piece" id="f03-registry">
+      <polygon class="hex y" points="390.0,35.0 489.6,92.5 489.6,207.5 390.0,265.0 290.4,207.5 290.4,92.5"/>
+      <text class="ttl d" text-anchor="middle"><tspan x="390" y="138">internal</tspan><tspan x="390" y="158">registry</tspan></text>
+      <text class="txt d" text-anchor="middle"><tspan x="390" y="186">your PyPI · Maven ·</tspan><tspan x="390" y="203">npm · container registry</tspan></text>
+    </g>
+  </g>
+  <g data-step="1" data-effect="flow">
+    <g class="piece" id="f03-producers">
+      <rect class="box w" x="1" y="36" width="220" height="68" rx="12"/>
+      <text class="ttl" x="66" y="62">library</text>
+      <text class="txt" x="66" y="79">a framework,</text>
+      <text class="txt" x="66" y="94">a SDK</text>
+      <rect class="box w" x="1" y="116" width="220" height="68" rx="12"/>
+      <text class="ttl" x="66" y="142">template</text>
+      <text class="txt" x="66" y="159">a service skeleton,</text>
+      <text class="txt" x="66" y="174">a pipeline</text>
+      <rect class="box w" x="1" y="196" width="220" height="68" rx="12"/>
+      <text class="ttl" x="66" y="222">service</text>
+      <text class="txt" x="66" y="239">a container image</text>
+      <text class="txt" x="66" y="254">+ its chart</text>
+    </g>
+    <path class="ln" data-dim-at="3" d="M222,70 L290.4,100" marker-end="url(#ar-teal)" data-to="f03-registry"/>
+    <path class="ln" data-dim-at="3" d="M222,150 L290.4,150" marker-end="url(#ar-teal)" data-to="f03-registry"/>
+    <path class="ln" data-dim-at="3" d="M222,230 L290.4,200" marker-end="url(#ar-teal)" data-to="f03-registry"/>
+    <text class="edge-lab" x="256" y="26" text-anchor="middle">publish</text>
+  </g>
+  <g data-step="2" data-effect="flow">
+    <g class="piece" id="f03-consumers">
+      <rect class="box w" x="559" y="36" width="220" height="68" rx="12"/>
+      <text class="ttl" x="624" y="67">Yape</text>
+      <text class="txt mono" x="624" y="87">v1.4.0</text>
+      <rect class="box w" x="559" y="116" width="220" height="68" rx="12"/>
+      <text class="ttl" x="624" y="147">BCP</text>
+      <text class="txt mono" x="624" y="167">v1.4.0</text>
+      <rect class="box w" x="559" y="196" width="220" height="68" rx="12"/>
+      <text class="ttl" x="624" y="227">Credicorp</text>
+      <text class="txt mono" x="624" y="247">v1.4.0</text>
+    </g>
+    <path class="ln" data-dim-at="3" d="M489.6,100 L558,70" marker-end="url(#ar-teal)" data-to="f03-consumers"/>
+    <path class="ln" data-dim-at="3" d="M489.6,150 L558,150" marker-end="url(#ar-teal)" data-to="f03-consumers"/>
+    <path class="ln" data-dim-at="3" d="M489.6,200 L558,230" marker-end="url(#ar-teal)" data-to="f03-consumers"/>
+    <text class="edge-lab" x="524" y="26" text-anchor="middle">consume · pinned</text>
+  </g>
+  <g data-step="3" data-effect="flow">
+    <path class="ln d" d="M669,264 V289 Q669,305 653,305 H406 Q390,305 390,289 V267" marker-end="url(#ar-teal)" data-to="f03-registry"/>
+    <text class="edge-lab" x="530" y="293" text-anchor="middle">contribute back (PR)</text>
+    <text class="txt" x="530" y="327" text-anchor="middle">reviewed by a Trusted Committer</text>
+  </g>
+</svg>

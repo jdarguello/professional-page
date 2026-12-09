@@ -1,0 +1,48 @@
+<svg class="dia" viewBox="0 0 1184 420" role="img" aria-label="Three bands: the holding's InnerSource registry of six shelves publishes into one InnerSource platform repo, which releases down to four companies; contributions travel back up as pull requests.">
+<g data-step="0" data-effect="stagger">
+<g class="piece" id="f19-shelves">
+<text class="lab lg" x="12" y="16">the holding's InnerSource registry</text>
+<rect class="box w" x="0" y="28" width="177" height="46" rx="12"/><text class="ttl w" x="88.5" y="56" text-anchor="middle">modules</text>
+<rect class="box w" x="201" y="28" width="177" height="46" rx="12"/><text class="ttl w" x="289.5" y="56" text-anchor="middle">charts &amp; images</text>
+<rect class="box w" x="402" y="28" width="177" height="46" rx="12"/><text class="ttl w" x="490.5" y="56" text-anchor="middle">compositions</text>
+<rect class="box w" x="603" y="28" width="177" height="46" rx="12"/><text class="ttl w" x="691.5" y="56" text-anchor="middle">policies</text>
+<rect class="box w" x="804" y="28" width="177" height="46" rx="12"/><text class="ttl w" x="892.5" y="56" text-anchor="middle">agents &amp; tools</text>
+<rect class="box w" x="1005" y="28" width="177" height="46" rx="12"/><text class="ttl w" x="1093.5" y="56" text-anchor="middle">templates</text>
+</g>
+</g>
+<g data-step="1" data-effect="dia">
+<g class="piece" id="f19-platform">
+<polygon class="hex y" points="592,114 663,155 663,237 592,278 521,237 521,155"/>
+<text class="ttl d" x="592" y="178" text-anchor="middle"><tspan x="592" dy="0">the</tspan><tspan x="592" dy="21">InnerSource</tspan><tspan x="592" dy="21">platform repo</tspan></text>
+<text class="txt d mono lg" x="592" y="244" text-anchor="middle">v1.4.0</text>
+<rect class="box w" x="672" y="162" width="112" height="26" rx="8"/><text class="txt w mono" x="728" y="180" text-anchor="middle">CODEOWNERS</text>
+<rect class="box w" x="672" y="194" width="112" height="26" rx="8"/><text class="txt w mono" x="728" y="212" text-anchor="middle">policies/</text>
+</g>
+<path class="ln" d="M88.5,76 V148 H530.1" marker-end="url(#ar-light)"/>
+<path class="ln" d="M289.5,76 V134 H554.3" marker-end="url(#ar-light)"/>
+<path class="ln" d="M490.5,76 V120 H578.6" marker-end="url(#ar-light)"/>
+<path class="ln" d="M691.5,76 V120 H605.4" marker-end="url(#ar-light)"/>
+<path class="ln" d="M892.5,76 V134 H629.7" marker-end="url(#ar-light)"/>
+<path class="ln" d="M1093.5,76 V148 H653.9" marker-end="url(#ar-light)"/>
+<text class="edge-lab" x="592" y="104" text-anchor="middle">publish</text>
+</g>
+<g data-step="2" data-effect="flow">
+<g class="piece" id="f19-companies">
+<rect class="box w" x="0" y="332" width="278" height="86" rx="12"/><text class="ttl" x="139" y="357" text-anchor="middle">Company A</text><text class="txt w mono lg" x="139" y="384" text-anchor="middle">ref v1.4.0</text><text class="lab" x="139" y="407" text-anchor="middle">Argo CD / Flux</text>
+<rect class="box w" x="302" y="332" width="278" height="86" rx="12"/><text class="ttl" x="441" y="357" text-anchor="middle">Company B</text><text class="txt w mono lg" x="441" y="384" text-anchor="middle">ref v1.3.2</text><text class="lab" x="441" y="407" text-anchor="middle">Argo CD / Flux</text>
+<rect class="box w" x="604" y="332" width="278" height="86" rx="12"/><text class="ttl" x="743" y="357" text-anchor="middle">Company C</text><text class="txt w mono lg" x="743" y="384" text-anchor="middle">ref v1.4.0</text><text class="lab" x="743" y="407" text-anchor="middle">Argo CD / Flux</text>
+<rect class="box w" x="906" y="332" width="278" height="86" rx="12"/><text class="ttl" x="1045" y="357" text-anchor="middle">Company D</text><text class="txt w mono lg" x="1045" y="384" text-anchor="middle">ref v1.4.0-rc</text><text class="lab" x="1045" y="407" text-anchor="middle">Argo CD / Flux</text>
+</g>
+<path class="ln y wire" d="M521,226 H139 V330" marker-end="url(#ar-yellow)" data-to="f19-companies"/>
+<path class="ln y wire" d="M550,253.8 V330" marker-end="url(#ar-yellow)" data-to="f19-companies"/>
+<path class="ln y wire" d="M634,253.8 V330" marker-end="url(#ar-yellow)" data-to="f19-companies"/>
+<path class="ln y wire" d="M663,231 H1070 V330" marker-end="url(#ar-yellow)" data-to="f19-companies"/>
+<text class="edge-lab" x="592" y="300" text-anchor="middle">releases</text>
+</g>
+<g data-step="3" data-effect="flow">
+<path class="ln d w wire" d="M528,332 V243" marker-end="url(#ar-white)" data-to="f19-platform"/>
+<path class="ln d w wire" d="M940,332 V312 H656 V243" marker-end="url(#ar-white)" data-to="f19-platform"/>
+<path class="ln d w wire" d="M1150,332 V76" marker-end="url(#ar-white)" data-to="f19-shelves"/>
+<text class="edge-lab" x="1138" y="200" text-anchor="end">contributions</text>
+</g>
+</svg>

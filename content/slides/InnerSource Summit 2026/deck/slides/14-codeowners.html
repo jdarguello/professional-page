@@ -1,0 +1,43 @@
+<!-- ══════════════ 14 · CODEOWNERS ══════════════ -->
+<section class="slide content dark p14" data-title="Trusted Committers in CODEOWNERS" data-time="1:00">
+  <style>
+    .p14 h2 code { font-family: var(--font-mono); font-size: .9em; color: inherit; }
+    .p14 .cols2 { grid-template-columns: 580px 1fr; gap: 36px; align-items: start; margin-top: 4px; }
+    .p14 pre.code { margin: 0; padding: 22px 22px; line-height: 1.7; }
+    .p14 .bullets li { font-size: 22px; line-height: 1.38; margin-bottom: 18px; }
+    .p14 .bullets li span { display: block; font-size: 19px; color: var(--body-c); margin-top: 2px; }
+  </style>
+  <h2><span class="k">Part 4 · Governance, written down</span>Trusted Committers, written in <code>CODEOWNERS</code></h2>
+  <div class="body stack">
+    <div class="cols2">
+<pre class="code" data-step="0" data-effect="enter"><span class="hl" data-lit-at="3"><span class="c"># CODEOWNERS — Trusted Committers, encoded</span></span>
+/base/network/**          <span class="k">@holding/network-tc</span>
+/base/kubernetes/**       <span class="k">@holding/k8s-tc</span>
+/base/data/**             <span class="k">@holding/data-tc</span>
+<span class="c"># guardrails are code too, and have owners</span>
+<span class="hl" data-lit-at="1" data-dim-at="2">/policies/**              <span class="k">@holding/governance-tc</span></span>
+<span class="c"># the agentic catalog has its own</span>
+/catalog/agents/**        <span class="k">@holding/ai-platform-tc</span>
+<span class="c"># everything else: the team that lives there</span>
+<span class="hl" data-lit-at="2" data-dim-at="3">/components/payments/**   <span class="k">@company-a/payments</span></span></pre>
+      <div>
+        <ul class="bullets">
+          <li data-step="1" data-effect="enter"><b>Ownership is explicit</b><span>and lives next to what it governs; the Git host requires a Code Owner review before merge.</span></li>
+          <li data-step="2" data-effect="enter"><b>Trusted Committers are people with names</b><span>from any company in the group; the file is how a subsidiary earns a seat.</span></li>
+          <li data-step="3" data-effect="enter"><b>The file is itself reviewed</b><span>changing who owns what is a PR too.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="steps strip n4" data-step="0" data-effect="stagger" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="step dim"><div class="badge">1</div><h3>Pull requests as the unit of contribution</h3></div>
+      <div class="step lit"><div class="badge">2</div><h3>Trusted Committers in <code>CODEOWNERS</code></h3></div>
+      <div class="step dim"><div class="badge">3</div><h3>Policy-as-code guardrails</h3></div>
+      <div class="step dim"><div class="badge">4</div><h3>A control plane where merged means deployed</h3></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="t">1:00 · Trusted Committers in CODEOWNERS. · Juan David</span></p>
+    <p>Who may approve what is not a policy document; <em>(→ 1: the policies line is highlighted; the Ownership bullet)</em> it is a file in the repo. Each path has its Trusted Committers, and the security team owns the policies folder the same way the network team owns networking. Two things matter for a holding: <em>(→ 2: the payments line, a subsidiary's team; the Trusted Committers bullet)</em> Trusted Committers come from any company, which is how a subsidiary stops being a consumer and becomes a maintainer; <em>(→ 3: the header line lights up; the file-is-reviewed bullet)</em> and changing the file is a pull request like any other.</p>
+    <p class="warn">⚠ <code>CODEOWNERS</code> with required Code Owner review exists on GitHub and GitLab: name the host the group uses. · Team handles (<code>@holding/…</code>, <code>@company-a/…</code>) are placeholders. · The bottom strip is the four mechanisms of the abstract, mechanism 2 lit; it returns on 15 and whole on 16.</p>
+  </aside>
+</section>
