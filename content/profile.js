@@ -37,31 +37,27 @@ export default {
       { en: "Patent co-inventor", es: "Coinventor de una patente" },
     ],
     summary: {
-      en: "I lead the Credicorp group's strategy for InnerSource and AI-orchestrated platforms across all 15 of its subsidiaries. I became a Kubestronaut in 2026, after five Kubernetes certifications, and I am now studying for an MSc in Computer Science at the University of Bath.",
+      en: "I lead the Credicorp group's strategy for InnerSource across all 15 of its subsidiaries. I'm doing a master's in Computer Science at the University of Bath and also hold the title of Kubestronaut.",
       es: "Lidero la estrategia de InnerSource y de plataformas orquestadas por IA para las 15 subsidiarias del Grupo Credicorp. En 2026 me convertí en Kubestronaut tras sumar cinco certificaciones de Kubernetes, y hoy curso la maestría en Ciencias de la Computación de la Universidad de Bath.",
     },
     about: [
       {
-        en: "I live with three questions: Why? What else is still missing? What is the next step? I am usually deep in a book, trying to understand the world around me.",
-        es: "Vivo con tres preguntas: ¿por qué?, ¿qué más me hace falta por hacer?, ¿cuál es el siguiente paso? Suelo estar inmerso en la lectura, intentando entender el mundo que me rodea.",
+        en: "I am a person who has always found himself immersed in reading. One who tries to discover the way the world works in its different environments. Science, engineering and software development are part of my personal interests, but nature and family are the things I value the most.",
+        es: "Soy una persona que suele encontrarse inmerso en la lectura. Alguien que trata constantemente de entender el mundo que le rodea. La ciencia, la ingeniería y el desarrollo de software se encuentran entre mis pasiones e intereses personales, pero la naturaleza y mi familia son las cosas que más valoro en la vida.",
       },
       {
-        en: "The questions come from mechanical engineering, where creating what does not exist means asking them constantly. As a student, I co-invented a patented extraction plant that takes a lab technique to industrial scale. Answering them showed me what lights me up: automation and AI. I wrote a Python tool that designed metal structures on its own, down to their CAD drawings.",
-        es: "Esas preguntas vienen de la ingeniería mecánica, donde crear lo que no existe obliga a hacérselas siempre. De estudiante fui coinventor de una planta de extracción patentada que industrializa una técnica de laboratorio. Al responderlas descubrí lo que me enciende la vida: la automatización y la IA. Escribí en Python un programa que diseñaba automáticamente estructuras metálicas, planos CAD incluidos.",
+        en: "Being a mechanical engineer, an innovator and the fact of understanding the creative process required to build things that does not exists have always made myself surrounded by questions. Why?, What else can I do? What is the next step for me to achieve? The answer to these questions has made me realize of that something that moves us all. That passion for life that makes us want even more with the pass of time and make our work a thrilling experience: automation and artificial intelligence.",
+        es: 'Ser ingeniero mecánico, innovador y el hecho de entender el proceso creativo requerido para la creación de cosas que no existen me han llevado a rodearme constantemente de interrogantes. ¿Por qué?, ¿qué más me hace falta por hacer?, ¿cuál es el siguiente paso?. La respuesta a estos interrogantes me ha permitido caer en cuenta de ese "algo" que nos enciende la vida. Esa pasión que sentimos y que incrementa con el paso del tiempo. Ese algo que hace de mi vida una experiencia emocionante: la automatización y la inteligencia artificial.',
       },
       {
-        en: "If it doesn't exist, build it. With InnerSource I take that rule to every company in the Credicorp group: a team missing a piece of a shared framework adds it instead of waiting for whoever maintains it.",
-        es: "Si no existe, créalo. Con InnerSource llevo esa regla a cada empresa del Grupo Credicorp: el equipo al que le falta una pieza en un framework compartido la agrega sin esperar a quienes lo mantienen.",
-      },
-      {
-        en: "My next step is a question: what if a company's whole infrastructure were an InnerSource project that anyone in the company could extend?",
-        es: "Mi siguiente paso es una pregunta: ¿y si toda la infraestructura de una empresa fuera un proyecto InnerSource que cualquiera en la organización pudiera ampliar?",
-      },
+        en: "Between my specialties, I can highlight that I am very quick learner, someone ambitious who loves to give the best of himself at every chance he gets and who will always find the way to problem solving.",
+        es: "Entre mis especialidades, puedo destacar el hecho de ser una persona de rápido aprendizaje, ambiciosa y que ama dar lo mejor de sí en cada oportunidad que se presenta. Alguien que no le teme al fracaso y que siempre encontrará la forma de solucionar problemas.",
+      }
     ],
     highlights: [
-      { value: "15", label: { en: "Subsidiaries, one strategy", es: "Subsidiarias, una estrategia" } },
+      { value: "15", label: { en: "Companies, under the same strategy", es: "Empresas, una estrategia" } },
       { value: "~US$6M", label: { en: "Legal risk averted at Bancolombia", es: "Riesgo legal evitado en Bancolombia" } },
-      { value: "30%+", label: { en: "Cut in time to market at Bancolombia", es: "Menos tiempo a producción en Bancolombia" } },
+      { value: "12", label: { en: "Talks, both local and international", es: "Charlas, tanto locales como internacionales" } },
       { value: "~US$1M", label: { en: "Yearly savings at Bancolombia", es: "Ahorro anual en Bancolombia" } },
     ],
     skills: [
@@ -70,9 +66,7 @@ export default {
         items: [
           "InnerSource",
           "OSPO",
-          { en: "License compliance", es: "Cumplimiento de licencias" },
           { en: "Governance models", es: "Modelos de gobierno" },
-          { en: "GenAI quality and security controls", es: "Controles de calidad y seguridad con IA generativa" },
           { en: "Developer experience (DevEx)", es: "Experiencia del desarrollador (DevEx)" },
         ],
       },
@@ -85,7 +79,6 @@ export default {
         items: [
           "Istio",
           "SPIFFE / mTLS",
-          { en: "AI agent identity (MCP)", es: "Identidad de agentes de IA (MCP)" },
           "Kyverno",
           "OPA",
           "Falco",
@@ -104,8 +97,7 @@ export default {
           "Machine learning",
           "Deep learning",
           "TensorFlow",
-          { en: "Computer vision", es: "Visión por computador" },
-          { en: "Natural language processing", es: "Procesamiento de lenguaje natural" },
+          { en: "Computer vision", es: "Visión por computador" }
         ],
       },
       {
@@ -184,10 +176,6 @@ export default {
                 {
                   en: "Defined the bank's open source governance model so that its more than 10,000 repositories comply with the terms of every license they use.",
                   es: "Definí el modelo de gobierno open source del banco para que sus más de 10.000 repositorios cumplan con los términos de cada licencia que usan.",
-                },
-                {
-                  en: "Cut time to market by more than 30% and raised overall efficiency by more than 20% with GenAI controls that apply centralized quality and security guidelines to open source and InnerSource projects across Grupo Bancolombia.",
-                  es: "Reduje en más de un 30% el tiempo de salida a producción y aumenté en más de un 20% la eficiencia operativa con controles basados en IA generativa, que aplican lineamientos centralizados de calidad y seguridad a los proyectos open source e InnerSource del Grupo Bancolombia.",
                 },
                 {
                   en: "Led 15 developers in modernizing the bank with open source technology in the cloud, a strategy named Journey to Open that has cut costs by close to US$1 million.",
