@@ -193,7 +193,7 @@ if [[ "$INTERACT" == 1 ]]; then
     echo "Interaction check: failed; see $REPORT"
     STATUS=1
   else
-    echo "Interaction check: menu, keys, pager, language, theme, buttons and slide decks all respond."
+    echo "Interaction check: menu, keys, pager, language, theme, downloads, buttons and slide decks all respond."
   fi
 fi
 [[ "$STATUS" == 0 ]] && echo "Now look at the screenshots."

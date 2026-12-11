@@ -29,7 +29,8 @@ server when it finishes. It does three things:
 3. **Interaction check.** A headless browser clicks through the menu, arrow
    keys, pager, shared links (`#/id`), language and theme switches, every
    button on every screen, and the phone menu, and reports any error the page
-   logs. Every slide deck is opened in its viewer: it has to load, take the
+   logs. Every download the site holds (the CV, in each language) has to be
+   there. Every slide deck is opened in its viewer: it has to load, take the
    arrow keys without moving the page behind it, close with Escape and with
    its button, hand the focus back, open again at once, and fit a phone.
    The check shows that a deck opens, not that its slides look right; open
@@ -73,7 +74,8 @@ A browser is found automatically (Chrome, Chromium, Edge or Brave). Set
 - **Anything in `src/`**: the default run, plus `--profile
   tests/fixtures/every-type.js` and `--profile tests/fixtures/minimal.js`. The
   template has to hold for profiles that look nothing like this one, and those
-  two fixtures are the extremes.
+  two fixtures are the extremes. For the CV button or its file, add
+  `--profile tests/fixtures/with-cv.js`: every-type has no CV.
 
 ## Look at the screenshots
 

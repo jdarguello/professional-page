@@ -1,4 +1,5 @@
 import Icon from "./Icon.jsx";
+import { cvUrl } from "../lib/cv.js";
 import { useSite } from "../lib/site.jsx";
 import { asset, fileExtension, fullName, initials } from "../lib/text.js";
 
@@ -64,7 +65,7 @@ export function CvLink({ primary = false }) {
   return (
     <a
       className={cx("btn", primary && "primary")}
-      href={asset(file)}
+      href={cvUrl(file)}
       download={extension ? `${saveAs}.${extension}` : saveAs}
     >
       <Icon id="download" />

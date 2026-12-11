@@ -113,6 +113,64 @@ describe("validateProfile", () => {
     expect(paths(check(profile))).toContain("links.cv.es");
   });
 
+  it("takes a CV kept beside the profile, under cv/", () => {
+    const profile = clone(minimal);
+    const withCv = (cv, options) => {
+      profile.links = { cv };
+      return check(profile, options).errors;
+    };
+    const nowhere = { cvExists: () => false, assetExists: () => false };
+    expect(withCv("cv/my-cv.pdf")).toEqual([]);
+    expect(withCv("cv/2026/Mi currículum.pdf")).toEqual([]);
+    // A way out of the folder is not a path under it.
+    for (const wrong of ["cv/../profile.js", "cv/./my-cv.pdf", "cv//my-cv.pdf", "cv/"]) {
+      const errors = withCv(wrong);
+      expect(errors.map((error) => error.path), wrong).toEqual(["links.cv"]);
+      expect(errors[0].message, wrong).toContain("plain path under cv/");
+    }
+    // The file has to be there, in the letter case the profile gives it.
+    const missing = withCv("cv/my-cv.pdf", nowhere);
+    expect(missing.map((error) => error.path)).toEqual(["links.cv"]);
+    expect(missing[0].message).toContain("does not exist");
+    expect(missing[0].message).toContain("beside the profile file, in cv/");
+    const miscased = withCv("cv/My-CV.pdf", { ...nowhere, nearestCv: () => "cv/my-cv.pdf" });
+    expect(miscased[0].message).toContain("the file is cv/my-cv.pdf; capital letters must match");
+  });
+
+  it("checks the CV of every language, each in its own place", () => {
+    const profile = clone(minimal);
+    profile.site.languages = ["en", "es"];
+    profile.identity.headline = { en: "Engineer", es: "Ingeniera" };
+    profile.identity.summary = { en: "Builds.", es: "Construye." };
+    const files = {
+      cvExists: (path) => path === "cv/cv-english.pdf",
+      assetExists: (path) => path === "assets/cv-es.pdf",
+    };
+    profile.links = { cv: { en: "cv/cv-english.pdf", es: "assets/cv-es.pdf" } };
+    expect(check(profile, files).errors).toEqual([]);
+    profile.links = { cv: { en: "cv/cv-english.pdf", es: "cv/cv-spanish.pdf" } };
+    expect(paths(check(profile, files))).toEqual(["links.cv.es"]);
+    profile.links = { cv: { en: "cv/cv-english.pdf" } };
+    expect(paths(check(profile, files))).toEqual(["links.cv.es"]);
+  });
+
+  it("still finds a CV that public/ holds under cv/, and refuses one that is in both places", () => {
+    const profile = clone(minimal);
+    profile.links = { cv: "cv/my-cv.pdf" };
+    const inPublic = { cvExists: () => false, assetExists: (path) => path === "cv/my-cv.pdf" };
+    expect(check(profile, inPublic).errors).toEqual([]);
+    const miscased = check(profile, {
+      cvExists: () => false,
+      assetExists: () => false,
+      nearestAsset: () => "cv/My-CV.pdf",
+    }).errors;
+    expect(miscased[0].message).toContain("the file is public/cv/My-CV.pdf; capital letters must match");
+    const both = check(profile, { ...inPublic, cvExists: () => true }).errors;
+    expect(both.map((error) => error.path)).toEqual(["links.cv"]);
+    expect(both[0].message).toContain("public/cv/my-cv.pdf");
+    expect(both[0].message).toContain("remove or rename one");
+  });
+
   it("rejects links that are not full URLs and emails written as mailto:", () => {
     const profile = clone(minimal);
     profile.links = { email: "mailto:ada@example.com", profiles: [{ label: "Site", url: "example.com" }] };

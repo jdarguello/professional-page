@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { UI_LANGUAGES } from "../src/i18n/ui.js";
 import { decksOf } from "../src/lib/decks.js";
 import { validateProfile } from "../src/lib/schema.js";
+import { cvLibrary } from "./cv-files.mjs";
 import { publicFileChecks } from "./public-files.mjs";
 import { deckLibrary } from "./slide-decks.mjs";
 
@@ -20,12 +21,15 @@ const shown = process.env.PROFILE ?? "content/profile.js";
 
 const { files, assetExists, nearestAsset } = publicFileChecks(root);
 const decks = deckLibrary(dirname(profilePath));
+const cv = cvLibrary(dirname(profilePath));
 const { errors, warnings } = validateProfile(profile, {
   uiLanguages: UI_LANGUAGES,
   assetExists,
   nearestAsset,
   deckExists: decks.exists,
   nearestDeck: decks.nearest,
+  cvExists: cv.exists,
+  nearestCv: cv.nearest,
 });
 
 /* A deck is published with the files its HTML names. One that is not there

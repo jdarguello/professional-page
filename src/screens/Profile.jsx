@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Icon from "../components/Icon.jsx";
 import Motif from "../components/Motif.jsx";
-import { Chips, CvLink, ExternalLink } from "../components/bits.jsx";
+import { Chips, CvLink, ExternalLink, cx } from "../components/bits.jsx";
 import { prefersReducedMotion } from "../lib/prefs.js";
 import { useSite } from "../lib/site.jsx";
 import { asset, fullName, monogramOf } from "../lib/text.js";
@@ -60,16 +60,14 @@ export default function Profile() {
           </h1>
           {roles.length > 0 && <Roles roles={roles} />}
           <p className="lede">{t(identity.summary)}</p>
-          {/* One main action: the CV when there is one, otherwise the way to Contact. */}
+          {/* One main action: the CV when there is one, with the way to Contact
+              beside it; without a CV, the way to Contact is the main one. */}
           <div className="actions">
-            {hasCv ? (
-              <CvLink primary />
-            ) : (
-              <a className="btn primary" href="#/contact">
-                {ui.common.getInTouch}
-                <Icon id="arrow-right" />
-              </a>
-            )}
+            <CvLink primary />
+            <a className={cx("btn", !hasCv && "primary")} href="#/contact">
+              {ui.common.getInTouch}
+              <Icon id="arrow-right" />
+            </a>
           </div>
           {profiles.length > 0 && (
             <ul className="profiles">

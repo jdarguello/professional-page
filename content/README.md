@@ -60,10 +60,17 @@ about files in `public/` that nothing links to (they are published anyway).
 | Field | Kind | |
 |---|---|---|
 | `email` | plain address | Optional. `"you@example.com"`, no `mailto:`. Shown on the Contact screen. |
-| `cv` | file, or one file per language | Optional. Becomes the main button on the Profile screen ("Download CV", with the file type beside it) and is repeated on Contact. Visitors save it under your name, whatever the file is called here. `{ en: "assets/cv-en.pdf", es: "assets/cv-es.pdf" }` serves each visitor the right one. Without a CV, the main button leads to the Contact screen instead. Check the file for private details first: a CV written to be sent to one employer often carries a phone number, a home address and referees' contact details. |
+| `cv` | file, or one file per language | Optional. Becomes the main button on the Profile screen ("Download CV", with the file type beside it), with the way to the Contact screen as a second button beside it, and is repeated on Contact. Visitors save it under your name, whatever the file is called here. `{ en: "cv/cv-en.pdf", es: "cv/cv-es.pdf" }` serves each visitor the right one. A path starting at `cv/` is a file in `content/cv/`; see below. Without a CV, the main button leads to the Contact screen instead. Check the file for private details first: a CV written to be sent to one employer often carries a phone number, a home address and referees' contact details. |
 | `profiles` | list | Optional. Links to your other pages, in the order to show them. |
 | `profiles[].label` | string | "GitHub", "LinkedIn", "Google Scholar", … |
 | `profiles[].url` | link | |
+
+A CV can be kept in `content/cv/`, beside this file, with whatever it is made
+from: give `cv` its path starting at `cv/`. Only the files `cv` names are
+published, at that same path. The rest of the folder stays off the site,
+though whatever you commit there is in the repository. A path under `cv/`
+with no file there is looked for under `public/`, like any other file; if
+both places have it, `npm run validate` asks you to remove or rename one.
 
 ## `sections`
 
@@ -234,7 +241,7 @@ All optional. The Contact screen also shows `links.email`, `links.cv` and
 | Talk photos | `public/assets/talks/<id>.jpg` | Landscape, about 1600px wide. |
 | Slide decks | `content/slides/<talk>/<deck>.html` | Not under `public/`: only the deck and the files it names are published. |
 | Project images | `public/assets/projects/<id>.jpg` | Landscape. |
-| CV | `public/assets/cv.pdf` or `cv-en.pdf`, `cv-es.pdf` | Everything in `public/` is published. |
+| CV | `content/cv/cv.pdf`, or `cv-en.pdf` and `cv-es.pdf` | Not under `public/`: only the files `links.cv` names are published. |
 
 Paths are only suggestions; what matters is that the path in `profile.js`
 matches the file.

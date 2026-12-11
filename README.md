@@ -29,8 +29,9 @@ means editing that file and nothing else.
   and visitors can filter by that. The selected talk shows its slides, talk
   page, recording and event links, and a globe turns to where it was given.
   Slides written as a web page open on the page itself, in a viewer.
-- **Your CV, for people who prefer a PDF.** Point `links.cv` at a file and it
-  becomes the main button on the first screen, saved under your name.
+- **Your CV, for people who prefer a PDF.** Point `links.cv` at a file, or at
+  one per language, and it becomes the main button on the first screen, saved
+  under your name, with the way to the Contact screen beside it.
 - **Your colour.** One number (`site.theme.hue`) sets the palette for both
   themes: green by default. Text stays legible at every hue; the tests check.
 - **Mistakes caught early.** `npm run validate` names the exact field that is
@@ -57,7 +58,8 @@ You need [Node.js](https://nodejs.org) 22.12 or newer and a GitHub account.
 
 3. **Replace the sample with you** in [`content/profile.js`](content/profile.js).
    Every field is explained in [`content/README.md`](content/README.md). Put
-   your photo, logos and CV under `public/assets/` and delete the sample logos.
+   your photo and logos under `public/assets/` and your CV in `content/cv/`,
+   and delete the sample logos.
 4. **Check it:**
 
    ```bash
@@ -89,7 +91,8 @@ anything else you would not print on a poster.
 content/profile.js     your content: the only file you need to edit
 content/README.md      every field, explained
 content/slides/        slide decks your talks open on the page (optional)
-public/                your photo, logos and CV, published as-is
+content/cv/            your CV, one file per language if you like (optional)
+public/                your photo and logos, published as-is
 src/                   the template: shell, one component per section type, styles
 tests/                 rules that keep the template reusable
 .claude/skills/        step-by-step guides for AI coding agents

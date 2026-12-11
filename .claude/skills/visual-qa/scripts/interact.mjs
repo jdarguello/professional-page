@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* Drives the built site in a real headless browser and checks that it
    behaves: the menu, arrow keys, pager and deep links, the language and
-   theme switches, every button on every screen, every slide deck in its
-   viewer, and the phone menu.
+   theme switches, every download, every button on every screen, every slide
+   deck in its viewer, and the phone menu.
 
    Nothing here names a screen or a language. Everything is read from the
    page, so the checks keep working when the content changes.
@@ -421,6 +421,33 @@ try {
   check("the theme choice survives a reload", await page(`document.documentElement.dataset.theme === ${quote(after.theme)}`));
   await load(`?theme=${before.theme}`);
   check("?theme= in the address overrides it", await page(`document.documentElement.dataset.theme === ${quote(before.theme)}`));
+  await page(`localStorage.clear()`);
+
+  /* A download (the CV) is a file of this site: it has to be there, in
+     whichever language offers it. One kept on another site is not fetched. */
+  const downloads = new Map();
+  for (const code of codes.length > 1 ? codes : [""]) {
+    await load(code && `?lang=${code}`);
+    for (const id of ids) {
+      await click(`.nav a[href="#/${id}"]`);
+      await until(onScreen(id));
+      const links = await page(`[...document.querySelectorAll("main a[download]")]
+        .filter((a) => a.origin === location.origin)
+        .map((a) => ({ href: a.href, name: decodeURIComponent(a.getAttribute("href")) }))`);
+      for (const { href, name } of links) downloads.set(href, name);
+    }
+  }
+  for (const [href, name] of downloads) {
+    const answer = await page(`fetch(${quote(href)}, { method: "HEAD" }).then(
+      (response) => ({ ok: response.ok, type: response.headers.get("content-type") ?? "" }),
+      () => ({ ok: false, type: "" }),
+    )`);
+    check(
+      `the download is there: ${name}`,
+      answer.ok && !answer.type.startsWith("text/html"),
+      answer.ok ? "its address leads to a page, not to a file" : "no such file on the site",
+    );
+  }
   await page(`localStorage.clear()`);
 
   /* Every button on every screen does what its state says. */

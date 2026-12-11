@@ -7,6 +7,7 @@ import profile from "../content/profile.js";
 import { UI_LANGUAGES } from "../src/i18n/ui.js";
 import { validateProfile } from "../src/lib/schema.js";
 import { buildScreens } from "../src/lib/screens.js";
+import { cvLibrary } from "../scripts/cv-files.mjs";
 import { publicFileChecks } from "../scripts/public-files.mjs";
 import { deckLibrary } from "../scripts/slide-decks.mjs";
 
@@ -14,6 +15,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const { assetExists, nearestAsset } = publicFileChecks(root);
 
 const decks = deckLibrary(resolve(root, "content"));
+const cv = cvLibrary(resolve(root, "content"));
 
 describe("content/profile.js", () => {
   const { errors, warnings } = validateProfile(profile, {
@@ -21,6 +23,8 @@ describe("content/profile.js", () => {
     nearestAsset,
     deckExists: decks.exists,
     nearestDeck: decks.nearest,
+    cvExists: cv.exists,
+    nearestCv: cv.nearest,
     uiLanguages: UI_LANGUAGES,
   });
 

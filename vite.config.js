@@ -2,6 +2,7 @@ import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { cvMiddleware, publishCv } from "./scripts/cv-files.mjs";
 import { deckMiddleware, publishDecks } from "./scripts/slide-decks.mjs";
 import { DEFAULT_HUE, oklchToHex } from "./src/lib/color.js";
 import { fullName, monogramOf, tr } from "./src/lib/text.js";
@@ -122,8 +123,28 @@ function slideDecks() {
   };
 }
 
+/* The CV can live beside the profile file too, in cv/, with whatever it is
+   made from. The build copies only the files links.cv names, to the same
+   paths; the dev server serves the same list and nothing more. */
+function cvFiles() {
+  let outDir;
+  return {
+    name: "cv-files",
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
+    configureServer(server) {
+      server.middlewares.use(cvMiddleware(profilePath));
+    },
+    writeBundle() {
+      const { files, bytes } = publishCv(profile, dirname(profilePath), outDir);
+      if (files > 0) this.info(`cv: ${files} file(s), ${Math.ceil(bytes / 1024)} KB`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), profileHead(), slideDecks()],
+  plugins: [react(), profileHead(), slideDecks(), cvFiles()],
   /* Relative URLs: the same build works at https://you.github.io/repo/,
      at a custom domain, and from a local file server. */
   base: "./",

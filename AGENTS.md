@@ -43,11 +43,13 @@ content/profile.js      the owner's content: the only file most edits touch
 content/README.md       every field, explained
 content/slides/         slide decks a talk opens on the page; only a deck and the
                         files it names are published, the rest is working files
-public/                 files published as-is (photo, logos, CV)
+content/cv/             the CV download, one file per language; only the files
+                        links.cv names are published, the rest is working files
+public/                 files published as-is (photo, logos)
 index.html              empty shell; identity is injected at build time
 vite.config.js          build config + the plugins that write title, description,
                         icon and no-JavaScript fallback from the profile, and
-                        that serve and publish the slide decks
+                        that serve and publish the slide decks and the CV
 src/App.jsx             shell: top bar (owner, screen title, language and theme
                         switches), the stage that shows one screen, bottom bar
                         (menu, pager); routing by #/id; moves between screens
@@ -59,6 +61,7 @@ src/lib/screens.js      section types, talk categories and the screen list
                         derived from content
 src/lib/text.js         language lookup, dates, names, flags, asset URLs
 src/lib/decks.js        what counts as a slide deck, and its address on the site
+src/lib/cv.js           which CV is a file under content/cv/, and its address
 src/lib/prefs.js        which language and theme a visitor starts in
 src/lib/geo.js          the globe's geometry (projection, land outline, grid)
 src/data/land.js        the globe's coastlines; generated, do not edit by hand
@@ -68,7 +71,8 @@ src/styles/app.css      layout and components
 scripts/                validate-content, list-screens, public-files, build-land
                         (regenerates src/data/land.js), slide-decks (which
                         files a deck publishes; serves them in dev and copies
-                        them into the build), list-decks
+                        them into the build), list-decks, cv-files (the same
+                        for the CV), beside-profile (what those two share)
 tests/                  rules as tests; fixtures/ holds profiles used only by tests
 .claude/skills/         content-manager, profile-content, visual-qa, deploy-pages
 .claude/agents/         section-writer, section-reviewer: the content team
@@ -103,8 +107,8 @@ impossible for the next person to reuse. `npm test` enforces most of them.
    `"./"`. The same build has to work at `user.github.io/repo/`, at a custom
    domain and from a local server.
 7. **Tests do not depend on the owner's content.** They run against
-   `tests/fixtures/` (minimal, every-type, with-files). The only test that
-   reads `content/profile.js` checks that it is valid and renders.
+   `tests/fixtures/` (minimal, every-type, with-files, with-cv). The only
+   test that reads `content/profile.js` checks that it is valid and renders.
 8. **One list of fields.** `FIELDS` in `src/lib/schema.js` is the source of
    truth. A new field needs: the rule in `schema.js`, the component that shows
    it, a row in `content/README.md`, and a value in a fixture. Tests fail until
@@ -218,6 +222,8 @@ directly.
   off the site, but a commit puts it in the repository, which is public.
   `npm run decks` lists both; commit only what a deck publishes unless the
   owner says otherwise.
+- `content/cv/` works the same way: only the files `links.cv` names are on
+  the site, but whatever is committed there is in the repository.
 - Do not commit, push, enable Pages or change repository settings unless the
   owner asks for that step. A push to the default branch publishes the site.
   The content team's writers commit their drafts to `draft/…` branches in

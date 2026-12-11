@@ -849,6 +849,15 @@ img, svg {
   margin-top: 28px;
 }
 
+/* Two buttons in a phone's column: they share the row when both fit and take
+   a row each when they do not, so neither way leaves a ragged edge. */
+@container (max-width: 460px) {
+  .actions .btn:not(:only-child) {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
 .profiles {
   display: flex;
   flex-wrap: wrap;

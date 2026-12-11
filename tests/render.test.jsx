@@ -8,10 +8,12 @@ import App from "../src/App.jsx";
 import { Pager } from "../src/components/bits.jsx";
 import { buildScreens, SECTION_TYPES } from "../src/lib/screens.js";
 import { SiteContext, makeSite } from "../src/lib/site.jsx";
+import { cvUrl } from "../src/lib/cv.js";
 import { asset, fullName } from "../src/lib/text.js";
 import { SCREEN_COMPONENTS } from "../src/screens/index.js";
 import everyType from "./fixtures/every-type.js";
 import minimal from "./fixtures/minimal.js";
+import withCv from "./fixtures/with-cv.js";
 import withFiles from "./fixtures/with-files.js";
 
 function renderScreen(source, lang, id) {
@@ -75,10 +77,37 @@ describe("languages and links", () => {
     expect(buttons[0]).toContain(">PDF<");
   });
 
+  it("keeps the way to Contact beside the CV, as a plain button after it", () => {
+    for (const lang of withFiles.site.languages) {
+      const html = renderScreen(withFiles, lang, "profile");
+      const actions = html.match(/<div class="actions">(.*?)<\/div>/)?.[1] ?? "";
+      expect(actions.match(/<a class="[^"]*"[^>]*>/g)?.map((tag) => tag.replace(/ download="[^"]*"/, ""))).toEqual([
+        `<a class="btn primary" href="https://example.com/cv-${lang}.pdf">`,
+        '<a class="btn" href="#/contact">',
+      ]);
+    }
+  });
+
   it("leads to Contact from the profile when there is no CV", () => {
     const html = renderScreen(everyType, "en", "profile");
     expect(html.match(/<a class="btn primary"[^>]*>/g)).toEqual(['<a class="btn primary" href="#/contact">']);
+    // It is the only button there.
+    expect(html.match(/<div class="actions">(.*?)<\/div>/)?.[1].match(/<a /g)).toHaveLength(1);
     expect(html).not.toContain("download=");
+  });
+
+  it("downloads a CV kept beside the profile from its own path, on both screens", () => {
+    for (const [lang, file] of Object.entries(withCv.links.cv)) {
+      const href = `href="${cvUrl(file)}"`;
+      expect(href).not.toContain(" de "); // spaces in a file name are encoded
+      const profile = renderScreen(withCv, lang, "profile");
+      expect(profile.match(/<a class="btn primary"[^>]*>/g)).toEqual([
+        `<a class="btn primary" ${href} download="${fullName(withCv.identity)} - CV.pdf">`,
+      ]);
+      const contact = renderScreen(withCv, lang, "contact");
+      expect(contact).toContain(`<a class="btn" ${href} download="${fullName(withCv.identity)} - CV.pdf">`);
+      expect(contact).toContain(">PDF<");
+    }
   });
 
   it("shows a deck on the page, and opens slides kept elsewhere in a new tab", () => {

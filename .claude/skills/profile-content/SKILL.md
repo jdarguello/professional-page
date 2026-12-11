@@ -160,7 +160,11 @@ case-sensitive even if this computer is not.
   owner's to publish. If the owner has already named the file to use, you can
   put it in place so they can see the button working, but list exactly what it
   exposes and do not commit or publish it until they have decided. Check the
-  PDF's document properties too (author, file path).
+  PDF's document properties too (author, file path). The file can be kept in
+  `content/cv/` instead of `public/`, beside whatever it is made from, one
+  per language when the owner has both; its path then starts at `cv/`. Only
+  the files `links.cv` names are published from that folder, but anything
+  committed to it is in the repository.
 
 Delete files that are no longer referenced; everything in `public/` is
 published whether or not the page links to it.

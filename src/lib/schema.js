@@ -4,6 +4,7 @@
    (ordering, text that looks private). The field reference a person reads is
    content/README.md — keep the two in step. */
 
+import { CV_ROOT, isCvFile } from "./cv.js";
 import { DECK_ROOT, isDeck } from "./decks.js";
 import { RESERVED_IDS, SECTION_TYPES, TALK_CATEGORIES } from "./screens.js";
 
@@ -61,6 +62,8 @@ export function validateProfile(profile, options = {}) {
     nearestAsset = () => null,
     deckExists = () => true,
     nearestDeck = () => null,
+    cvExists = () => true,
+    nearestCv = () => null,
     uiLanguages = null,
   } = options;
   const errors = [];
@@ -218,14 +221,50 @@ export function validateProfile(profile, options = {}) {
     );
   }
 
-  function localizedFile(path, value) {
-    if (!isObject(value)) {
+  /** The CV: a file like any other, or one kept beside the profile file,
+      under cv/. A path under cv/ with no file there is looked for under
+      public/, where a profile may have kept it all along. */
+  function cvFile(path, value) {
+    if (!isCvFile(value)) {
       file(path, value);
+      return;
+    }
+    if (value.split("/").some((part) => part === "" || part === "." || part === "..")) {
+      fail(path, `must be a plain path under ${CV_ROOT}/, with no "./", "../" or doubled slash in it`);
+      return;
+    }
+    if (cvExists(value)) {
+      /* Only a caller that can see public/ knows whether it holds one too. */
+      if (options.assetExists?.(value)) {
+        fail(
+          path,
+          `is two files: ${value} beside the profile file, and public/${value}; ` +
+            "the site has one file at that address, so remove or rename one of them",
+        );
+      }
+      return;
+    }
+    if (assetExists(value)) return;
+    const near = nearestCv(value);
+    const nearPublic = nearestAsset(value);
+    fail(
+      path,
+      near
+        ? `points to ${value}, but the file is ${near}; capital letters must match once published`
+        : nearPublic
+          ? `points to public/${value}, but the file is public/${nearPublic}; capital letters must match once published`
+          : `points to ${value}, which does not exist (a CV is kept beside the profile file, in ${CV_ROOT}/, or under public/)`,
+    );
+  }
+
+  function localizedFile(path, value, check = file) {
+    if (!isObject(value)) {
+      check(path, value);
       return;
     }
     for (const lang of languages) {
       if (missing(value[lang])) fail(`${path}.${lang}`, `is missing (site.languages includes "${lang}")`);
-      else file(`${path}.${lang}`, value[lang]);
+      else check(`${path}.${lang}`, value[lang]);
     }
     for (const key of Object.keys(value)) {
       if (!languages.includes(key)) fail(`${path}.${key}`, `is not in site.languages (${languages.join(", ")})`);
@@ -341,7 +380,7 @@ export function validateProfile(profile, options = {}) {
     if (!missing(email) && !(typeof email === "string" && EMAIL.test(email))) {
       fail("links.email", 'must be a plain address such as "name@example.com" (no mailto:)');
     }
-    if (!missing(cv)) localizedFile("links.cv", cv);
+    if (!missing(cv)) localizedFile("links.cv", cv, cvFile);
     list("links.profiles", profiles).forEach((entry, i) => {
       const path = `links.profiles[${i}]`;
       if (!object(path, entry, FIELDS.profileLink)) return;

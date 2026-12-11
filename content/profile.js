@@ -109,6 +109,7 @@ export default {
 
   links: {
     email: "juandavidarguello@gmail.com",
+    cv: { en: "cv/cv-english.pdf", es: "cv/cv-spanish.pdf" }, // built from content/cv/*.html with content/cv/build.sh
     profiles: [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/jdarp" },
       { label: "GitHub", url: "https://github.com/jdarguello" },
@@ -920,10 +921,10 @@ export default {
   ],
 
   contact: {
-    heading: { en: "If it doesn't exist, let's build it.", es: "Si no existe, creémoslo." },
+    heading: { en: "If it doesn't exist, let's build it together.", es: "Si no existe, creémoslo juntos." },
     sub: {
-      en: "Write to me about AI-orchestrated platforms and InnerSource culture: I lead Credicorp's group-wide strategy for both, across its 15 subsidiaries. At Bancolombia, my GenAI-based controls cut time to market by more than 30%.",
-      es: "Escríbeme para hablar de plataformas orquestadas por IA y cultura InnerSource: lidero la estrategia corporativa de Credicorp para impulsarlas en sus 15 subsidiarias. En Bancolombia implanté controles basados en IA generativa que recortaron más de un 30% el tiempo de salida a producción.",
+      en: "Write to me about AI-orchestrated platforms and InnerSource culture: I lead Credicorp's group-wide strategy for both, across its 15 subsidiaries.",
+      es: "Escríbeme para hablar de plataformas orquestadas por IA y cultura InnerSource: lidero la estrategia corporativa de Credicorp para impulsarlas en sus 15 subsidiarias.",
     },
     meta: [
       { en: "Based in Bucaramanga, Colombia", es: "Desde Bucaramanga, Colombia" },
