@@ -300,6 +300,7 @@ export default {
           image: "assets/talks/innersource-summit-2026.jpg",
           links: {
             slides: "slides/InnerSource Summit 2026/presentation-final.html",
+            video: "https://www.youtube.com/watch?v=O9iAMZkk0qA",
             event: "https://innersourcecommons.org/list-events/innersource-summit-2026/",
           },
         },
